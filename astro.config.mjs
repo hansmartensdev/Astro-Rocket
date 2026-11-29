@@ -97,13 +97,15 @@ const pairFamilies = {
 };
 const fonts = [...(pairFamilies[rocket.font] ?? pairFamilies.studio), 'jetbrainsMono'].map((key) => families[key]());
 
-// Search results are noindex, so keep them out of the sitemap in every language
-const searchPages = new Set(
-  locales.map((locale) => {
+// Search results are noindex, so keep them out of the sitemap in every language,
+// with the newsletter's confirmation page (/newsletter/, also noindex)
+const searchPages = new Set([
+  ...locales.map((locale) => {
     const slug = routes.search?.slugs?.[locale] ?? routes.search?.path ?? 'search';
     return locale === defaultLocale ? `/${slug}/` : `/${locale}/${slug}/`;
   }),
-);
+  '/newsletter/',
+]);
 
 export default defineConfig({
   site: process.env.SITE_URL || 'https://example.com',
@@ -132,6 +134,11 @@ export default defineConfig({
       SITE_URL: envField.string({ context: 'server', access: 'public', optional: true }),
       PUBLIC_GA_MEASUREMENT_ID: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_GTM_ID: envField.string({ context: 'client', access: 'public', optional: true }),
+      // The forms through Resend (src/lib/resend.ts). Read at runtime, so the
+      // key stays out of the build and can be changed without a rebuild.
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
+      RESEND_FROM_EMAIL: envField.string({ context: 'server', access: 'secret', optional: true }),
+      RESEND_SEGMENT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
       CONTACT_FORM_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
       NEWSLETTER_ENDPOINT: envField.string({ context: 'server', access: 'secret', optional: true }),
       NEWSLETTER_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),

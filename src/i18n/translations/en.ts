@@ -14,6 +14,10 @@ const en = {
   },
 
   meta: {
+    newsletter: {
+      title: 'Confirm your subscription',
+      description: 'Confirm that you want new posts by email.',
+    },
     blog: { title: 'Blog', description: 'How to set up Astro Rocket and make it yours.' },
     services: {
       title: 'Services — Web Design, Development & Optimisation',
@@ -38,6 +42,43 @@ const en = {
       title: 'Contact',
       description: 'Starting something new? Tell me about your project and I will get back to you.',
     },
+  },
+
+  /**
+   * The forms' own messages, beside Velocity's under `form` in src/i18n/ui.ts
+   * (patterns/ContactForm.astro, patterns/NewsletterForm.astro).
+   */
+  form: {
+    tooMany: 'Too many attempts from your connection. Please try again in a minute.',
+    confirmSent: 'Almost done: check your inbox and click the link in the email to confirm.',
+  },
+
+  /** The email a contact form message arrives in (src/lib/resend.ts). {name}, {site}. */
+  contactMail: {
+    subject: 'Message from {name} via {site}',
+    via: "Sent with the contact form on {site}. Reply to answer.",
+  },
+
+  /** The email that confirms a newsletter signup (src/lib/resend.ts). {site}. */
+  newsletterMail: {
+    subject: 'Confirm your subscription to {site}',
+    intro: 'Please confirm that you want an email from {site} when a new post is published.',
+    button: 'Confirm my subscription',
+    ignore: "Didn't ask for this? Then ignore this email: your address won't be added.",
+  },
+
+  /** The page the confirmation link opens (views/NewsletterView.astro). */
+  newsletterPage: {
+    eyebrow: 'Newsletter',
+    title: 'Confirm your subscription',
+    text: 'Click the button to confirm that you want new posts by email.',
+    button: 'Confirm',
+    done: 'Subscription confirmed',
+    doneText: "Thanks. You'll get an email when a new post is published.",
+    expired: "This link has expired or isn't valid. Subscribe again on the blog to get a new link.",
+    failed: 'Something went wrong. Please try again later.',
+    busy: 'Too many attempts from your connection. Please try again in a minute.',
+    back: 'To the blog',
   },
 
   /** The bar above the header (site/AnnounceBar.astro, rocket.config.mjs → announcement). */

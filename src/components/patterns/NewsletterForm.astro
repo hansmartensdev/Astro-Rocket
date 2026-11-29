@@ -30,6 +30,9 @@ const messages = JSON.stringify({
   failed: t('form.subscribeFailed'),
   generic: t('form.genericError'),
   invalidEmail: t('form.errors.invalidEmail'),
+  tooMany: t('form.tooMany'),
+  // Shown instead of `success` when the signup sent a confirmation email (double opt-in).
+  confirm: t('form.confirmSent'),
 });
 ---
 
@@ -67,7 +70,15 @@ const messages = JSON.stringify({
 <script>
   import { actions, isInputError } from 'astro:actions';
 
-  type Messages = { success: string; sending: string; failed: string; generic: string; invalidEmail: string };
+  type Messages = {
+    success: string;
+    sending: string;
+    failed: string;
+    generic: string;
+    invalidEmail: string;
+    tooMany: string;
+    confirm: string;
+  };
 
   function initNewsletterForms() {
     const forms = document.querySelectorAll('.newsletter-form') as NodeListOf<HTMLFormElement>;
@@ -92,6 +103,7 @@ const messages = JSON.stringify({
         try {
           const formData = new FormData(form);
           let errorText: string | null = null;
+          let successText = msg.success;
 
           if (form.dataset.endpoint) {
             // Custom endpoint: expects JSON { success, error? }
@@ -99,14 +111,20 @@ const messages = JSON.stringify({
             const data = await response.json();
             if (!data.success) errorText = data.error || msg.generic;
           } else {
-            const { error } = await actions.newsletter(formData);
+            const { data, error } = await actions.newsletter(formData);
             if (error) {
-              errorText = isInputError(error) ? msg.invalidEmail : msg.generic;
+              errorText = isInputError(error)
+                ? msg.invalidEmail
+                : error.code === 'TOO_MANY_REQUESTS'
+                  ? msg.tooMany
+                  : msg.generic;
+            } else if (data?.confirm) {
+              successText = msg.confirm;
             }
           }
 
           if (!errorText) {
-            message.textContent = msg.success;
+            message.textContent = successText;
             message.className = 'newsletter-message mt-3 text-sm text-success';
             form.reset();
           } else {

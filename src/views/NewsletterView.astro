@@ -1,0 +1,161 @@
+---
+/**
+ * Newsletter confirmation: /newsletter/?t=<token>, the link in the email the
+ * signup sends (src/actions/index.ts). Rendered by src/pages/newsletter.astro.
+ *
+ * The page is static. Its script puts the token from the address into the
+ * form, and the reader's click on Confirm posts it to /api/newsletter, which
+ * adds the address to Resend's contacts. `?status=` shows how a click sent
+ * without JavaScript ended: done, expired, failed or busy. Without a token
+ * or a status, the page says the link isn't valid. Copy under
+ * `newsletterPage` in the translations.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<LandingLayout title={t('meta.newsletter.title')} description={t('meta.newsletter.description')} noindex>
+  <section
+    class="rk-nl"
+    aria-labelledby="rk-nl-title"
+    data-newsletter-confirm
+    data-title={t('newsletterPage.title')}
+    data-done={t('newsletterPage.done')}
+    data-done-text={t('newsletterPage.doneText')}
+    data-expired={t('newsletterPage.expired')}
+    data-failed={t('newsletterPage.failed')}
+    data-busy={t('newsletterPage.busy')}
+  >
+    <div class="rk-nl__glow" aria-hidden="true"></div>
+    <div class="rk-wrap rk-head rk-nl__body">
+      <p class="rk-pill">{t('newsletterPage.eyebrow')}</p>
+      <h1 id="rk-nl-title" class="rk-nl__title" data-confirm-title>{t('newsletterPage.title')}</h1>
+      <p class="rk-lead" data-confirm-text role="status" aria-live="polite">{t('newsletterPage.text')}</p>
+
+      <form class="rk-nl__form" action="/api/newsletter" method="POST" data-confirm-form>
+        <input type="hidden" name="token" value="" />
+        <Button type="submit" variant="brand" size="lg" leadingIcon="check">{t('newsletterPage.button')}</Button>
+      </form>
+
+      <p class="rk-nl__back" data-confirm-back hidden>
+        <Button href={localizeRoute('blog', locale)} variant="outline" trailingIcon="arrow-right">{t('newsletterPage.back')}</Button>
+      </p>
+    </div>
+  </section>
+</LandingLayout>
+
+<script>
+  function initConfirm() {
+    const root = document.querySelector<HTMLElement>('[data-newsletter-confirm]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+
+    const title = root.querySelector<HTMLElement>('[data-confirm-title]');
+    const text = root.querySelector<HTMLElement>('[data-confirm-text]');
+    const form = root.querySelector<HTMLFormElement>('[data-confirm-form]');
+    const back = root.querySelector<HTMLElement>('[data-confirm-back]');
+    const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const input = form?.querySelector<HTMLInputElement>('input[name="token"]');
+    if (!title || !text || !form || !back || !button || !input) return;
+
+    const d = root.dataset;
+    /** One of the page's end states: its heading and line, without the button. */
+    const show = (state: string) => {
+      const states: Record<string, [string, string]> = {
+        done: [d.done ?? '', d.doneText ?? ''],
+        expired: [d.title ?? '', d.expired ?? ''],
+        failed: [d.title ?? '', d.failed ?? ''],
+        busy: [d.title ?? '', d.busy ?? ''],
+      };
+      const [heading, line] = states[state] ?? states.failed;
+      title.textContent = heading;
+      text.textContent = line;
+      form.hidden = true;
+      back.hidden = state !== 'done';
+    };
+
+    const params = new URLSearchParams(location.search);
+    const status = params.get('status');
+    const token = params.get('t');
+    if (status) return show(status);
+    if (!token) return show('expired');
+    input.value = token;
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+        const data = (await response.json()) as { success?: boolean; state?: string };
+        show(data.state ?? (data.success ? 'done' : 'failed'));
+        // Keep the token out of the address bar and the history.
+        history.replaceState(null, '', location.pathname);
+      } catch {
+        show('failed');
+      } finally {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+      }
+    });
+  }
+
+  initConfirm();
+  document.addEventListener('astro:after-swap', initConfirm);
+</script>
+
+<style>
+  .rk-nl {
+    position: relative;
+    overflow-x: clip;
+    padding: 6rem 0 clamp(80px, 10vw, 128px);
+  }
+  .rk-nl__glow {
+    position: absolute;
+    width: 760px;
+    height: 760px;
+    left: 50%;
+    top: -500px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 66%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  :global(.dark) .rk-nl__glow {
+    opacity: 0.7;
+  }
+  .rk-nl__body {
+    position: relative;
+    max-width: 760px;
+    margin-bottom: 0;
+  }
+  .rk-nl__title {
+    margin: 22px auto 0;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .rk-nl__form,
+  .rk-nl__back {
+    margin: 32px 0 0;
+  }
+  .rk-nl__form[hidden],
+  .rk-nl__back[hidden] {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .rk-nl {
+      padding-top: 3rem;
+    }
+  }
+</style>

@@ -101,3 +101,24 @@ test('newsletter form subscribes via Astro Action', async ({ page }) => {
   await form.getByRole('button').click();
   await expect(form.locator('.newsletter-message')).toHaveText('Thanks for subscribing!');
 });
+
+test.describe('newsletter confirmation page', () => {
+  test('says a link without a token is not valid, and offers no button', async ({ page }) => {
+    await page.goto('/newsletter/');
+    await expect(page.locator('[data-confirm-text]')).toHaveText(en.newsletterPage.expired);
+    await expect(page.locator('[data-confirm-form]')).toBeHidden();
+  });
+
+  test('shows a confirmed subscription after a click sent without JavaScript', async ({ page }) => {
+    await page.goto('/newsletter/?status=done');
+    await expect(page.locator('h1')).toHaveText(en.newsletterPage.done);
+    await expect(page.locator('[data-confirm-back]')).toBeVisible();
+  });
+
+  test('turns down a forged token', async ({ request }) => {
+    const response = await request.post('/api/newsletter', { form: { token: 'not.valid' } });
+    // Without RESEND_API_KEY the endpoint can't confirm anything: it fails.
+    expect(response.status()).toBe(500);
+    expect((await response.json()).success).toBe(false);
+  });
+});
