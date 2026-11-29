@@ -16,7 +16,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 ### Settings
 
-- The theme's switches are in `src/config/aurora.config.mjs`: `language`, `color`, `projects`, `motion`, `newsletter`, `readingProgress`, `comments`, `showcase` and `announcement`. It's plain JavaScript because `astro.config.mjs` reads it through `nav.config.ts`; keep it that way.
+- The theme's switches are in `src/config/aurora.config.mjs`: `language`, `color`, `projects`, `docs`, `motion`, `newsletter`, `readingProgress`, `comments`, `showcase` and `announcement`. It's plain JavaScript because `astro.config.mjs` reads it through `nav.config.ts`; keep it that way.
 - A setting that turns a page off removes its route from `routes` in `nav.config.ts`, its menu and footer links, and its pages build nothing (`getStaticPaths` returns `[]`). Follow the same pattern for a new switch, and never call `localizeRoute` for a route that may be off without checking the setting first.
 
 ### Colour, logo and favicon
@@ -39,6 +39,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 - Below the hero, a page is built only from the shared parts, as Astro Rocket 2.7 was: `Section` (`tone` 'default' or 'secondary'; sections take turns, starting with 'secondary'), `SectionHead` (centred pill, heading and line), `ProofTile` (2.7's tile) and Velocity's `Card` with `data-spot`. One width: `max-w-6xl`. Don't give a page its own section styles, widths or cards; dark and light mode stay the same layout.
 - The second background, `--rk-alt` in `theme.css`, is a see-through tint of the site's colour, so the moving light shows across the whole page.
 - The blog and the projects each use one catch-all page (`src/pages/blog/[...slug].astro`, `src/pages/projects/[...slug].astro`) for the list in pages of twelve, the tag pages and the single entry; `getBlogPaths` and `getProjectsPaths` in `src/lib/` build the paths.
+- The docs are the `docs` collection (`src/config/collections.ts`): one Markdown file per page in `src/content/docs/`, English only, listed by `group` and `order` (`src/lib/docs.ts`); `index` is /docs/. `src/views/DocsView.astro` draws them with RocketHero and a Section. They're linked from the footer and the announcement bar, not the header's menu. They describe the theme, so check every claim in them against the code, and update the page when you change what it describes.
 - `/components` is `src/pages/components/[...slug].astro`: each component in a `Specimen`, whose name, description and code come from `component-registry.json`, then the page sections. The groups are in `src/lib/showcase.ts`.
 
 ### Forms

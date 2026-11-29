@@ -49,7 +49,26 @@ const projects = defineCollection({
     }),
 });
 
-export const siteCollections = { projects };
+/**
+ * The theme's docs (aurora.config.mjs → docs): one file per page in
+ * src/content/docs/, in English; the file name is the address under /docs/,
+ * and `index` is /docs/ itself. The sidebar lists them by `group`, then
+ * `order`.
+ */
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
+  schema: z.object({
+    title: z.string().max(80),
+    /** One sentence under the title and for the meta description. */
+    description: z.string().max(200),
+    /** The sidebar group it sits in. */
+    group: z.enum(['Start', 'Make it yours', 'Content', 'The theme']),
+    /** Lower comes first within its group. */
+    order: z.number().default(0),
+  }),
+});
+
+export const siteCollections = { projects, docs };
 
 /**
  * Extra blog fields. `category` sets the filter a post falls under on the

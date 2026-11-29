@@ -32,9 +32,11 @@ const en = {
     label: 'Announcement',
     /** The demo's bar: switch it off in aurora.config.mjs → announcement.show. */
     first: { tag: 'Demo', title: 'Astro Rocket', text: 'This is the demo of a free Astro theme. Get it on GitHub.' },
+    docs: { title: 'Docs', text: 'How to set up Astro Rocket and make it yours.' },
   },
 
   nav: {
+    docs: 'Docs',
     /** The About page in the menu: one person's site. */
     about: 'About',
     navigate: 'Navigate',

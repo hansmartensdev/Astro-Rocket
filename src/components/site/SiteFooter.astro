@@ -58,6 +58,7 @@ const linkGroups = [
         {
           title: t('footer.theme'),
           links: [
+            ...(aurora.docs ? [{ label: t('nav.docs'), href: localizeRoute('docs', locale) }] : []),
             { label: t('nav.components'), href: localizeRoute('components', locale) },
             { label: t('nav.github'), href: repo, external: true },
             { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },

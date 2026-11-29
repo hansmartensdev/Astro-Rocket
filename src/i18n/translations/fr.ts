@@ -30,8 +30,10 @@ const fr: SiteStrings = {
       title: 'Astro Rocket',
       text: "Ceci est la démo d'un thème Astro gratuit. Disponible sur GitHub.",
     },
+    docs: { title: 'Docs', text: "Comment installer Astro Rocket et l'adapter à votre site." },
   },
   nav: {
+    docs: 'Documentation',
     about: 'À propos',
     navigate: 'Navigation',
     getInTouch: 'Me contacter',

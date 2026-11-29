@@ -31,6 +31,7 @@ const nl: SiteStrings & UIStrings = {
       title: 'Astro Rocket',
       text: 'Dit is de demo van een gratis Astro-thema. Haal het op GitHub.',
     },
+    docs: { title: 'Docs', text: 'Hoe je Astro Rocket installeert en eigen maakt.' },
   },
   nav: {
     navigate: 'Navigatie',

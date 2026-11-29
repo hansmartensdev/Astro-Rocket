@@ -45,7 +45,10 @@ export const routes = {
   // What the site does with personal data (views/PrivacyView.astro).
   privacy: { path: 'privacy', slugs: slugs({ es: 'privacidad', fr: 'confidentialite', nl: 'privacy' }) },
   search: { path: 'search', slugs: slugs({ es: 'buscar', fr: 'recherche' }) },
-  // The components page, when aurora.config.mjs → showcase is on. English only.
+  // The docs and the components page, when aurora.config.mjs → docs and
+  // showcase are on. English only, and not in the header's menu: the footer
+  // and the announcement bar link to them.
+  ...(aurora.docs ? { docs: { path: 'docs', localized: false } } : {}),
   ...(aurora.showcase ? { components: { path: 'components', localized: false } } : {}),
 } satisfies Record<string, RouteDefinition>;
 

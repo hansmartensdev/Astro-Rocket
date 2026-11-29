@@ -13,6 +13,7 @@ Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/h
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
 - **Four colours:** Blue, Indigo, Violet and Teal, set in one file. The logo and the favicon are the first letter of the site's name in a badge in that colour, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
+- **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
 - **Projects:** tags, pages of twelve projects, and a page per project with its facts, its links and a table of contents.
 - **Forms:** a contact form and a newsletter with double opt-in in the footer, both through Resend, with a limit of five submissions a minute per address.
@@ -54,6 +55,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `color` | The site's colour: `'blue'`, `'indigo'`, `'violet'` or `'teal'` |
 | `projects` | `false` removes the projects pages and their menu item |
+| `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |
 | `newsletter` | `false` removes the newsletter signup from the footer |
 | `readingProgress` | `false` removes the reading bar from blog posts |

@@ -1,0 +1,36 @@
+---
+title: Projects
+description: Adding a project, its fields, its page, and the projects on the homepage.
+group: Content
+order: 3
+---
+
+Projects are files in `src/content/projects/<language>/`. The file name is the address: `src/content/projects/en/my-shop.md` is `/projects/my-shop/`. The text under the fields is the project's page.
+
+## The fields
+
+The fields are described in `src/config/collections.ts`:
+
+| Field | What it is |
+|-------|------------|
+| `title` | The project's name |
+| `description` | One sentence for the card, the page and search engines |
+| `category` | `website`, `product` or `open-source` |
+| `year` | The year |
+| `tone` | The colour of the drawn cover when there's no picture: `violet` (the site's colour), `magenta` or `emerald` |
+| `tags` | Topics; each has its own page, `/projects/tag/<tag>/` |
+| `cover`, `coverAlt` | A picture for the card, in `src/assets/`, and what it shows |
+| `hero` | A wider picture for the project's own page, about 2.4:1 |
+| `client` | The client or owner, in the facts |
+| `services` | What was done, in the facts |
+| `url`, `repo` | The live site and the code |
+| `featured`, `order` | Featured projects come first, then by `order`, lower first |
+| `draft` | `true` keeps it off the site |
+
+## Where projects show
+
+- The homepage shows the first four, two to a row.
+- `/projects/` shows them all, twelve to a page, with the tags above.
+- A project's page shows its facts, its links, its cover, its text with a table of contents, and two more projects.
+
+`projects: false` in the settings removes all of it.

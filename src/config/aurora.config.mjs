@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'indigo' | 'violet' | 'teal', projects: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'indigo' | 'violet' | 'teal', projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const aurora = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -35,6 +35,14 @@ export const aurora = {
    * and takes Projects out of the menu.
    */
   projects: true,
+
+  /**
+   * The docs: /docs/, a page for each part of the theme, from the files in
+   * src/content/docs/ (English). They're for the theme's demo: a link in the
+   * footer and in the announcement bar leads there, not the header's menu.
+   * false builds no docs pages and removes those links.
+   */
+  docs: true,
 
   /**
    * The components page: /components, every design-system component live,
@@ -128,6 +136,9 @@ export const aurora = {
     show: true,
     mobile: true,
     id: 'rocket-demo',
-    items: [{ href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first' }],
+    items: [
+      { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first' },
+      { href: '/docs/', key: 'announcement.docs', icon: 'book-open' },
+    ],
   },
 };
