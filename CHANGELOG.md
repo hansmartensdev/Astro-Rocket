@@ -12,7 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- **Aurora's moving light and dots** behind the whole page, and a dark hero in the site's colour on every page, the same in light and dark mode, with a light of its own and rounded corners. The light runs only on a device with a graphics chip and stands still under reduced motion.
+- **Aurora's moving light and dots** behind the whole page, and a dark hero in the site's colour on every page, the same in light and dark mode, with a light of its own. The light runs only on a device with a graphics chip and stands still under reduced motion.
 - **Shared parts for every page:** `Section`, `SectionHead` and `ProofTile` (2.7's tile), so every page has 2.7's spacing, headings, tiles and width, with the sections taking turns on two backgrounds.
 - **One settings file,** `src/config/aurora.config.mjs`: the language, the colour, the projects, the animations, the newsletter, the reading bar, comments, the components page and the announcement bar.
 - **Docs** at `/docs/`: fourteen pages on setting up the theme and making it yours, linked from the footer and the demo's announcement bar. `docs: false` in `aurora.config.mjs` removes them.

@@ -35,7 +35,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 ### Pages
 
 - `src/views/PortfolioHomeView.astro` is the homepage; its copy is under `portfolio`. Services, About, Contact, Privacy and the newsletter confirmation are views too, with their copy under `servicesPage`, `about`, `contact`, `privacy` and `newsletterPage`.
-- Every page opens with `RocketHero` (`src/components/site/RocketHero.astro`): the same dark hero in the site's colour in light and dark mode, with its own moving light, the dots and a rim along its rounded bottom edge. Its first line on the homepage and About is `siteConfig.name`.
+- Every page opens with `RocketHero` (`src/components/site/RocketHero.astro`): the same dark hero in the site's colour in light and dark mode, with its own moving light, the dots and a fine rim along its straight bottom edge. Its first line on the homepage and About is `siteConfig.name`.
 - Below the hero, a page is built only from the shared parts, as Astro Rocket 2.7 was: `Section` (`tone` 'default' or 'secondary'; sections take turns, starting with 'secondary'), `SectionHead` (centred pill, heading and line), `ProofTile` (2.7's tile) and Velocity's `Card` with `data-spot`. One width: `max-w-6xl`. Don't give a page its own section styles, widths or cards; dark and light mode stay the same layout.
 - The second background, `--rk-alt` in `theme.css`, is a see-through tint of the site's colour, so the moving light shows across the whole page.
 - The blog and the projects each use one catch-all page (`src/pages/blog/[...slug].astro`, `src/pages/projects/[...slug].astro`) for the list in pages of twelve, the tag pages and the single entry; `getBlogPaths` and `getProjectsPaths` in `src/lib/` build the paths.
