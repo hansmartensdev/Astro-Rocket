@@ -1,15 +1,88 @@
 ---
 /**
- * Your site's header. Every layout renders this file, so a change here reaches
- * every page, and upgrades never overwrite it.
+ * SiteHeader: the header on every page (every layout renders this file).
  *
- * Set defaults on <Header /> below, or replace it with your own markup. If your
- * header isn't fixed, or isn't 4rem tall, set --header-offset in your theme.
+ * Velocity's floating header, made into a wide pill: the Rocket logo
+ * (RocketMark), the menu from nav.config.ts, then the colour swatches, the
+ * dark-mode toggle, GitHub and the "Let's talk" button. From 1024px the menu
+ * shows (headerConfig.breakpoint); narrower screens get the phone menu
+ * (MobileMenu), which has the swatches too. The button is left out on a
+ * phone, upright or on its side: the phone menu has it. It looks the same on
+ * every page (colorScheme default), also over a dark page hero.
  */
 import type { ComponentProps } from 'astro/types';
 import Header from '@/components/layout/Header.astro';
+import ThemeToggle from '@/components/layout/ThemeToggle.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import RocketMark from '@/components/site/RocketMark.astro';
+import ColorSwitch from '@/components/site/ColorSwitch.astro';
+import MobileMenu from '@/components/site/MobileMenu.astro';
+import { headerConfig } from '@/config/nav.config';
+import { getLocale, localizePath, useTranslations } from '@/i18n';
 
 type Props = ComponentProps<typeof Header>;
+
+const locale = getLocale(Astro);
+const t = useTranslations(getLocale(Astro));
+const cta = headerConfig.cta;
 ---
 
-<Header position="fixed" size="lg" showActiveState showCta {...Astro.props} />
+<Header position="fixed" shape="floating" size="lg" showActiveState showCta {...Astro.props} colorScheme="default" class="rk-header">
+  <RocketMark slot="logo" />
+  <div slot="actions" class="rk-actions">
+    <ColorSwitch class="rk-actions__colors" />
+    <ThemeToggle />
+    {
+      headerConfig.actions.map((action) => (
+        <Button variant="ghost" size="sm" icon={action.iconOnly} href={action.href} target={action.target} aria-label={t(action.label)}>
+          <Icon name={action.icon} size="sm" />
+        </Button>
+      ))
+    }
+    {cta && <Button size="sm" href={localizePath(cta.href, locale)} class="rk-actions__cta">{t(cta.label)}</Button>}
+  </div>
+  <MobileMenu slot="mobile-menu" />
+</Header>
+
+<style is:global>
+  /* The floating header as a wide pill. */
+  .rk-header {
+    max-width: 1240px !important;
+    border-radius: 999px !important;
+    padding-inline: 10px 10px;
+    box-shadow: 0 6px 24px color-mix(in oklch, var(--color-foreground) 6%, transparent);
+  }
+  /* With the phone menu open the pill grows into a panel: a card's radius. */
+  .rk-header:has([aria-expanded='true']) {
+    border-radius: 28px !important;
+  }
+  /* Menu links: the muted text colour (5.9:1 on the page) rather than
+     Velocity's 80% opacity, and the full colour on hover. */
+  .rk-header .nav-link.opacity-80 {
+    opacity: 1;
+    color: var(--color-foreground-muted);
+  }
+  .rk-header .nav-link.opacity-80:hover {
+    color: var(--color-foreground);
+  }
+  .rk-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .rk-actions__colors {
+    margin-right: 6px;
+  }
+  /* The swatches live in the phone menu below 1024px. */
+  @media (max-width: 1023px) {
+    .rk-header .rk-actions .rk-actions__colors {
+      display: none;
+    }
+  }
+  @media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
+    .rk-header .rk-actions .rk-actions__cta {
+      display: none;
+    }
+  }
+</style>

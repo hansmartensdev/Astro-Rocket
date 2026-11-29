@@ -42,14 +42,17 @@ export interface NavItem {
   /** Any other link: an absolute path, a #hash or an external URL */
   href?: string;
   external?: boolean;
+  /** A Lucide icon for the phone menu (src/components/site/MobileMenu.astro). */
+  icon?: string;
 }
 
 export const navItems: NavItem[] = [
-  { label: 'nav.components', route: 'components', order: 1 },
-  { label: 'nav.blog', route: 'blog', order: 2 },
-  { label: 'nav.about', route: 'about', order: 3 },
-  { label: 'nav.contact', route: 'contact', order: 4 },
-  { label: 'nav.search', route: 'search', order: 5 },
+  // Services and Projects are sections of the homepage until their pages exist.
+  { label: 'nav.services', href: '/#services', order: 1, icon: 'layout-template' },
+  { label: 'nav.projects', href: '/#work', order: 2, icon: 'layers' },
+  { label: 'nav.blog', route: 'blog', order: 3, icon: 'pen-line' },
+  { label: 'nav.about', route: 'about', order: 4, icon: 'user' },
+  { label: 'nav.contact', route: 'contact', order: 5, icon: 'mail' },
 ];
 
 export interface HeaderAction {
@@ -67,25 +70,29 @@ export const headerConfig: {
   actions: HeaderAction[];
   /** Extra items shown before the nav, e.g. landing-page anchors */
   extraNav: NavItem[];
+  /** Width from which the header shows the menu: 'md' (768px), 'lg' (1024px) or 'xl'. */
+  breakpoint?: 'md' | 'lg' | 'xl';
 } = {
-  cta: { label: 'nav.docs', href: 'https://docs.deployvelocity.com' },
+  cta: { label: 'nav.letsTalk', href: '/contact' },
+  // The menu, the swatches and the button fit from 1024px; narrower screens get the phone menu.
+  breakpoint: 'lg',
   actions: [
     {
       icon: 'github',
-      href: 'https://github.com/southwellmedia/velocity',
+      href: 'https://github.com/hansmartensdev/Astro-Rocket',
       label: 'nav.github',
       iconOnly: true,
       target: '_blank',
     },
   ],
-  extraNav: [{ label: 'nav.features', href: '/#features', order: 0 }],
+  extraNav: [{ label: 'nav.home', route: 'home', order: 0 }],
 };
 
 /** Defaults for <Footer />. */
 export const footerConfig: { extraLinks: NavItem[] } = {
   extraLinks: [
-    { label: 'GitHub', href: 'https://github.com/southwellmedia/velocity', external: true, order: 100 },
-    { label: 'License', href: 'https://github.com/southwellmedia/velocity/blob/main/LICENSE', external: true, order: 101 },
+    { label: 'GitHub', href: 'https://github.com/hansmartensdev/Astro-Rocket', external: true, order: 100 },
+    { label: 'License', href: 'https://github.com/hansmartensdev/Astro-Rocket/blob/main/LICENSE', external: true, order: 101 },
   ],
 };
 

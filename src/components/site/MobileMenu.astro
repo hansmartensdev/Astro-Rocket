@@ -1,0 +1,208 @@
+---
+/**
+ * MobileMenu: the menu that opens from the header on a phone, filled into
+ * Velocity's Header through its `mobile-menu` slot (SiteHeader.astro).
+ *
+ * Top to bottom: a search field that opens the search page with the words,
+ * "Navigate" with Home and the menu items (an icon in a rounded square, the
+ * label and an arrow; the current page in the brand colour), the colour
+ * swatches, and the header's button.
+ * The icons are `icon` on the items in nav.config.ts. The header's own
+ * script opens and closes it, and closes it when a link is clicked.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import ColorSwitch from '@/components/site/ColorSwitch.astro';
+import { getNavItems, headerConfig } from '@/config/nav.config';
+import { getLocale, localizePath, localizeRoute, useTranslations } from '@/i18n';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+
+const home = localizeRoute('home', locale);
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+const active = (href: string) => (href === home ? current === home : current === href || current.startsWith(`${href}/`));
+
+const items = [
+  { label: t('nav.home'), href: home, icon: 'house' },
+  ...getNavItems().map((item) => ({
+    label: t(item.label),
+    href: item.route ? localizeRoute(item.route, locale) : localizePath(item.href ?? '/', locale),
+    icon: item.icon ?? 'circle',
+  })),
+];
+
+const cta = headerConfig.cta;
+const search = localizeRoute('search', locale);
+---
+
+<div class="mm">
+  <form action={search} method="get" role="search" class="mm-search">
+    <label for="mm-search" class="sr-only">{t('search.label')}</label>
+    <span class="mm-search__icon" aria-hidden="true"><Icon name="search" size="sm" /></span>
+    <input id="mm-search" name="q" type="search" placeholder={t('search.placeholder')} autocomplete="off" />
+  </form>
+
+  <p class="mm-label" id="mm-navigate">{t('nav.navigate')}</p>
+  <ul class="mm-list" role="list" aria-labelledby="mm-navigate">
+    {
+      items.map((item) => (
+        <li>
+          <a href={item.href} class:list={['mm-link', active(item.href) && 'is-active']} aria-current={active(item.href) ? 'page' : undefined}>
+            <span class="mm-link__icon" aria-hidden="true">
+              <Icon name={item.icon} size="sm" />
+            </span>
+            <span class="mm-link__label">{item.label}</span>
+            <Icon name="chevron-right" size="sm" class="mm-link__go" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mm-colors">
+    <p class="mm-label">{t('colors.label')}</p>
+    <ColorSwitch />
+  </div>
+
+  {
+    cta && (
+      <div class="mm-cta">
+        <Button fullWidth href={localizePath(cta.href, locale)}>
+          {t(cta.label)}
+        </Button>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .mm {
+    display: grid;
+    gap: 14px;
+    padding: 16px 20px 22px;
+  }
+
+  .mm-search {
+    position: relative;
+  }
+  .mm-search__icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    translate: 0 -50%;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: color-mix(in oklch, var(--color-foreground) 7%, transparent);
+    color: var(--color-foreground-muted);
+  }
+  .mm-search input {
+    width: 100%;
+    padding: 14px 14px 14px 50px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 14px;
+    background: color-mix(in oklch, var(--color-card) 80%, transparent);
+    font: inherit;
+    font-size: 16px;
+    color: var(--color-foreground);
+  }
+  .mm-search input::placeholder {
+    color: var(--color-foreground-muted);
+  }
+  .mm-search input:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  .mm-label {
+    margin: 6px 4px 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+
+  .mm-list {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mm-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 12px 8px 8px;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .mm-link:hover {
+    background: color-mix(in oklch, var(--color-foreground) 5%, transparent);
+    color: var(--color-foreground);
+  }
+  .mm-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .mm-link__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--color-card-border);
+    border-radius: 11px;
+    background: var(--color-card);
+    color: var(--color-foreground-secondary);
+  }
+  .mm-link__label {
+    flex: 1;
+  }
+  .mm-link :global(.mm-link__go) {
+    color: var(--color-foreground-muted);
+  }
+
+  /* The current page: a row in the brand colour. */
+  .mm-link.is-active {
+    border-color: color-mix(in oklch, var(--brand-500) 35%, transparent);
+    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .mm-link.is-active .mm-link__icon {
+    border-color: transparent;
+    background: var(--brand-fill);
+    color: var(--brand-ink);
+  }
+  .mm-link.is-active :global(.mm-link__go) {
+    color: var(--brand-text);
+  }
+
+  .mm-colors {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+  .mm-colors .mm-label {
+    margin: 0;
+  }
+  .mm-cta {
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+  }
+</style>

@@ -226,3 +226,15 @@
   --rocket-accent-weight: 700;
   --rocket-heading-weight: 700;
 }
+
+/* -------------------------------------------------------------------------
+   The accent word in a heading: <em class="rk-accent">, in the pair's accent
+   font and the brand colour (--brand-text: 4.8:1 or more on the page).
+   ------------------------------------------------------------------------- */
+.rk-accent {
+  font-family: var(--rocket-font-accent);
+  font-style: var(--rocket-accent-style);
+  font-weight: var(--rocket-accent-weight);
+  letter-spacing: -0.02em;
+  color: var(--brand-text);
+}

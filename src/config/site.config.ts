@@ -71,11 +71,12 @@ export interface SiteConfig {
 const siteConfig: SiteConfig = {
   // Your site's identity. Used in page titles, metadata, structured data,
   // the web manifest and share images.
-  name: 'My Site',
-  description: 'A website built with Astro and Tailwind CSS',
-  url: SITE_URL || 'https://example.com',
-  author: 'Your Name',
-  email: 'hello@example.com',
+  name: 'Astro Rocket',
+  description:
+    "A free, fast Astro 7 theme for a web designer's or a studio's website: services, projects, a blog, 8 colour themes and dark mode.",
+  url: SITE_URL || 'https://astrorocket.dev',
+  author: 'Hans Martens',
+  email: 'hello@hansmartens.dev',
   // Optional business details, used in structured data and the GoogleMap component:
   // phone: '+1 (555) 123-4567',
   // address: {
@@ -86,7 +87,7 @@ const siteConfig: SiteConfig = {
   //   country: 'US',
   // },
   // Your profiles (GitHub, LinkedIn, X...). Listed as `sameAs` in structured data.
-  socialLinks: [],
+  socialLinks: ['https://github.com/hansmartensdev', 'https://www.linkedin.com/in/hansmartensdev'],
   // twitter: {
   //   site: '@yourhandle',
   //   creator: '@yourhandle',
@@ -99,13 +100,13 @@ const siteConfig: SiteConfig = {
   // Replace the SVG files there with your own.
   branding: {
     logo: {
-      alt: 'My Site',
+      alt: 'Astro Rocket',
     },
     favicon: {
       svg: '/favicon.svg',
     },
     colors: {
-      themeColor: '#F94C10',
+      themeColor: '#316fff',
       backgroundColor: '#ffffff',
     },
   },

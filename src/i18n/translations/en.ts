@@ -10,14 +10,14 @@
  */
 const en = {
   site: {
-    tagline: 'A modern website built with Astro and Tailwind CSS',
+    tagline: "A free Astro theme for a web designer's or a studio's website.",
   },
 
   meta: {
     home: {
-      title: 'Astro 7 starter demo',
+      title: 'Free Astro 7 theme for designers and studios',
       description:
-        'The Velocity starter as you get it: components, design tokens, forms, search and i18n, with the build figures for this page.',
+        "Astro Rocket: a free Astro 7 theme for a web designer's or a studio's website, with services, projects, a blog, 8 colour themes and dark mode.",
     },
     about: {
       title: 'About Us',
@@ -29,102 +29,77 @@ const en = {
     },
   },
 
+  nav: {
+    home: 'Home',
+    navigate: 'Navigate',
+    services: 'Services',
+    projects: 'Projects',
+    letsTalk: "Let's talk",
+    github: 'Astro Rocket on GitHub',
+  },
+
+  /** The colour swatches in the header (site/ColorSwitch.astro). */
+  colors: {
+    label: 'Colour theme',
+    blue: 'Blue',
+    sky: 'Sky',
+    cyan: 'Cyan',
+    teal: 'Teal',
+    emerald: 'Emerald',
+    indigo: 'Indigo',
+    violet: 'Violet',
+    purple: 'Purple',
+  },
+
+  /** The homepage (views/HomeView.astro). An <em> word is set in the accent font. */
   home: {
     hero: {
-      badge: 'Velocity v{version} · built {date}',
-      badgeNoVersion: 'Built {date}',
-      title: 'This page is Velocity,',
-      titleHighlight: 'measured',
-      titleEnd: '.',
-      leadBefore: 'Every figure below is counted or measured when this page builds. Create a project with',
-      leadAfter: 'and this becomes your home page, with your own numbers.',
-      whatsNew: 'What 2.x changed',
-      copied: 'Copied',
+      badge: 'Available for new projects',
+      title: 'Web',
+      titleAccent: 'designer',
+      titleEnd: '& developer',
+      lead: "A free, fast Astro 7 theme for a designer's or a studio's website: services, projects, a blog, and 8 colour themes your visitors can switch.",
+      primary: 'Get it on GitHub',
+      secondary: 'See the projects',
     },
-    receipt: {
-      title: 'Build receipt',
-      commit: 'commit {sha}',
-      components: 'Components',
-      agentSkills: 'Agent skills',
-      locales: 'Locales',
-      jsKb: 'JS on this page',
-      pages: 'Pages built',
-      buildTime: 'Build time',
-      installed: 'installed',
-      counted: 'counted',
-      measured: 'measured',
-      config: 'config',
-      note: "Versions come from the installed packages and counts from the project's files while this page renders. JavaScript (gzipped), pages and build time are measured once the build finishes and written into the page. A figure that can't be measured is left out.",
-    },
-    whatsNew: {
-      eyebrow: "What's new in 2.x",
-      heading: 'The changelog, running on this page.',
-      intro: 'Each card is a 2.x change you can see here. The tag says whether it is new or changed since 1.x.',
-      new: 'New',
-      changed: 'Changed',
-      astro: {
-        title: 'Astro 7 underneath',
-        text: 'Rust compiler, Vite 8, Actions and route caching. Pages are prerendered HTML, and this section ships no JavaScript.',
+    services: {
+      eyebrow: 'What I do',
+      title: 'Design, build,',
+      titleAccent: 'optimise.',
+      lead: 'Every project gets all three services.',
+      design: {
+        title: 'Web Design',
+        text: 'Interfaces that feel obvious. Layouts shaped around your content, your brand, and how people actually read on screens.',
       },
-      agents: {
-        title: 'Agent skills in every project',
-        text: 'Rules and skills for Claude Code, Codex and Cursor: how to add a page or a component, and which files an upgrade replaces.',
+      development: {
+        title: 'Web Development',
+        text: 'Sites built to last. Astro, Tailwind, and a clean architecture: fast on day one, easy to maintain on day 500.',
       },
-      hue: {
-        title: 'One brand hue, OKLCH scale',
-        textBefore: 'All ten brand steps derive from',
-        textAfter: '. Change one number and every brand color follows.',
+      optimisation: {
+        title: 'Web Optimisation',
+        text: 'SEO, Core Web Vitals, and accessibility, built in from day one so your site ranks, loads well, and works for everyone.',
       },
-      blocks: {
-        title: 'Page sections as components',
-        text: 'Hero, features, pricing, FAQ, contact and more take your copy as props, so a new page is mostly writing.',
+      colors: {
+        label: 'Colour themes',
+        value: '8',
+        text: 'Pick one with the swatches in the header.',
       },
     },
-    specimens: {
-      eyebrow: 'Components',
-      heading: '{count} components, in their states.',
-      intro: 'Real components, not screenshots. Hover, focus and press work here, and each tile names its source file. Switch the theme to see both.',
-      theme: 'Theme',
-      dark: 'Dark',
-      light: 'Light',
-      browse: 'Browse every component on the components page',
-      primary: 'Primary',
-      secondary: 'Secondary',
-      outline: 'Outline',
-      disabled: 'Disabled',
-      emailLabel: 'Email',
-      emailPlaceholder: 'you@example.com',
-      emailHint: 'Hints sit under the field. Errors replace them.',
-      tabAstro: 'Astro',
-      tabReact: 'React',
-      tabTokens: 'Tokens',
-      tabAstroText: 'Static by default. No JavaScript unless a component needs it.',
-      tabReactText: 'React 19 islands hydrate only where you add a client directive.',
-      tabTokensText: 'Colors, spacing and radii are CSS variables in src/styles/tokens.',
-      alertTitle: 'Message sent',
-      alertText: 'Alerts come in info, success, warning and error.',
-      switchLabel: 'Email me about releases',
-      switchHint: 'A real checkbox with a switch role.',
-      badgeDefault: 'Default',
-      badgeSuccess: 'Success',
-      badgeWarning: 'Warning',
-      badgeInfo: 'Info',
-      kbdText: 'Open search',
+    work: {
+      eyebrow: 'Selected work',
+      title: "Projects I've",
+      titleAccent: 'built',
     },
-    start: {
-      eyebrow: 'Get started',
-      heading: 'Start a project from this demo.',
-      intro: 'Run the command, choose the flags you need, then follow the docs to make the site your own.',
-      flagsLabel: 'CLI flags',
-      flags: {
-        demo: 'This page, the sample pages and blog posts',
-        components: 'Choose which UI components to include',
-        i18n: 'Multi-language routing, with Spanish and French copy',
-        pages: 'Generate pages with routes and nav already wired',
-        yes: 'Skip the prompts and use the defaults',
-      },
-      docs: 'Read the docs',
-      github: 'Source on GitHub',
+    quote: {
+      text: 'The new site launched on time and hit every goal we set. Performance improved dramatically: load times dropped and the feedback from our customers has been overwhelmingly positive.',
+      name: 'Alex Morgan',
+      role: 'Founder, Bright Studio',
+    },
+    cta: {
+      title: "Let's talk about",
+      titleAccent: 'what you need',
+      lead: "The first talk is free and informative, with no obligations. And from the first conversation to the final delivery, it's me.",
+      primary: 'Send a message',
     },
   },
 

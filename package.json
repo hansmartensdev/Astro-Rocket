@@ -1,6 +1,6 @@
 {
-  "name": "velocity",
-  "version": "2.7.4",
+  "name": "astro-rocket",
+  "version": "3.0.0",
   "description": "A production-ready starter built on Astro 7 and Tailwind CSS v4",
   "type": "module",
   "author": "Southwell Media",

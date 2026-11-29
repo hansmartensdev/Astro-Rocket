@@ -1,0 +1,108 @@
+---
+/**
+ * ColorSwitch: the colour swatches in the header. A swatch sets data-color on
+ * <html>, and the brand colour of the whole page follows at once (the
+ * palettes are in styles/themes/rocket-colors.css). The choice is kept in the
+ * browser (localStorage 'color'); the theme script applies it before the next
+ * page paints. Hidden with rocket.config.mjs → colorSwitch: false.
+ *
+ * The swatches are a group of toggle buttons (aria-pressed), each named by
+ * its colour. Each carries its own data-color, so its dot is that theme's
+ * --brand-500 without repeating the palettes here.
+ */
+import { colors, rocket } from '@/config/rocket.config.mjs';
+import { getLocale, useTranslations } from '@/i18n';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+---
+
+{
+  rocket.colorSwitch && (
+    <div class:list={['rk-colors', className]} role="group" aria-label={t('colors.label')} data-color-switch>
+      {colors.map((color) => (
+        <button
+          type="button"
+          class="rk-colors__swatch"
+          data-swatch={color}
+          data-color={color}
+          aria-label={t(`colors.${color}`)}
+          aria-pressed={color === rocket.color ? 'true' : 'false'}
+        />
+      ))}
+    </div>
+  )
+}
+
+<script>
+  function initColorSwitch() {
+    document.querySelectorAll<HTMLElement>('[data-color-switch]').forEach((group) => {
+      if (group.dataset.init) return;
+      group.dataset.init = '';
+      const root = document.documentElement;
+      const buttons = [...group.querySelectorAll<HTMLButtonElement>('[data-swatch]')];
+      const mark = () => buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.swatch === root.dataset.color)));
+      mark();
+      buttons.forEach((button) =>
+        button.addEventListener('click', () => {
+          const color = button.dataset.swatch!;
+          root.dataset.color = color;
+          try {
+            localStorage.setItem('color', color);
+          } catch {
+            /* site data blocked: the colour holds for this page */
+          }
+          document.dispatchEvent(new CustomEvent('rocket:color', { detail: color }));
+        })
+      );
+      document.addEventListener('rocket:color', mark);
+    });
+  }
+  initColorSwitch();
+  document.addEventListener('astro:after-swap', initColorSwitch);
+</script>
+
+<style>
+  .rk-colors {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .rk-colors__swatch {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+  }
+  /* The dot: 12px, inside a 22px target. */
+  .rk-colors__swatch::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border-radius: 999px;
+    background: var(--brand-500);
+    transition: transform 0.15s ease;
+  }
+  .rk-colors__swatch[aria-pressed='true']::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border-radius: 999px;
+    border: 2px solid var(--brand-500);
+  }
+  .rk-colors__swatch:hover::before {
+    transform: scale(1.15);
+  }
+  .rk-colors__swatch:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 1px;
+  }
+</style>

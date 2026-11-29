@@ -1,24 +1,21 @@
 ---
 /**
- * Home view — the demo landing page.
- * Rendered by src/pages/index.astro (default locale) and
- * src/pages/[lang]/index.astro (other locales).
+ * Home view: Astro Rocket's homepage. Rendered by src/pages/index.astro and
+ * src/pages/[lang]/index.astro.
  *
- * Every figure on the page is read or measured at build time (see
- * src/components/landing/receipt.ts and integrations/build-receipt.mjs),
- * so it is true wherever the demo is deployed.
+ * Top to bottom: the hero (a glow in the brand colour, the heading with its
+ * accent word, two buttons), the services as a bento with the colour themes,
+ * three projects, a quote and the closing band. Everything follows the colour
+ * theme and the font pair (rocket.config.mjs). All copy is under `home` in
+ * src/i18n/translations/<locale>.ts; the projects come from the collection.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
-import { Hero } from '@/components/hero';
-import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';
-import BuildReceipt from '@/components/landing/BuildReceipt.astro';
-import WhatsNew from '@/components/landing/WhatsNew.astro';
-import SpecimenWall from '@/components/landing/SpecimenWall.astro';
-import GetStarted from '@/components/landing/GetStarted.astro';
-import { getReceipt } from '@/components/landing/receipt';
-import { useTranslations, type Locale } from '@/i18n';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { colors } from '@/config/rocket.config.mjs';
+import { headerConfig } from '@/config/nav.config';
+import { localizePath, useTranslations, type Locale } from '@/i18n';
+import { getProjects } from '@/lib/projects';
 
 interface Props {
   locale: Locale;
@@ -26,48 +23,456 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const receipt = getReceipt();
+const repo = headerConfig.actions.find((a) => a.icon === 'github')?.href;
+const projects = (await getProjects(locale)).slice(0, 3);
+const services = [
+  { key: 'design', icon: 'layout-template' },
+  { key: 'development', icon: 'code' },
+  { key: 'optimisation', icon: 'trending-up' },
+] as const;
 ---
 
 <LandingLayout title={t('meta.home.title')} description={t('meta.home.description')}>
-  <Hero layout="centered" size="lg" showGrid>
-    <Badge slot="badge" pill>
-      {receipt.velocity
-        ? t('home.hero.badge', { version: receipt.velocity, date: receipt.builtOn })
-        : t('home.hero.badgeNoVersion', { date: receipt.builtOn })}
-    </Badge>
+  <section class="rk-hero" aria-labelledby="rk-hero-title">
+    <div class="rk-hero__glow" aria-hidden="true"></div>
+    <div class="rk-wrap rk-hero__copy">
+      <p class="rk-badge"><span class="rk-badge__dot" aria-hidden="true"></span>{t('home.hero.badge')}</p>
+      <h1 id="rk-hero-title" class="rk-hero__title">
+        {t('home.hero.title')} <em class="rk-accent">{t('home.hero.titleAccent')}</em> {t('home.hero.titleEnd')}
+      </h1>
+      <p class="rk-hero__lead">{t('home.hero.lead')}</p>
+      <div class="rk-hero__actions">
+        {repo && <Button variant="brand" size="lg" href={repo} trailingIcon="arrow-right">{t('home.hero.primary')}</Button>}
+        <Button variant="outline" size="lg" href="#work" class="rk-btn-card">{t('home.hero.secondary')}</Button>
+      </div>
+    </div>
 
-    <h1 slot="title" class="max-w-4xl">
-      {t('home.hero.title')} <span class="hero-highlight">{t('home.hero.titleHighlight')}</span>{t('home.hero.titleEnd')}
-    </h1>
+    <div id="services" class="rk-wrap rk-bento">
+      <div class="rk-box rk-box--brand">
+        <p class="rk-eyebrow rk-eyebrow--on-brand">{t('home.services.eyebrow')}</p>
+        <h2 class="rk-box__title">
+          {t('home.services.title')}<br /><em class="rk-box__accent">{t('home.services.titleAccent')}</em>
+        </h2>
+        <p class="rk-box__lead">{t('home.services.lead')}</p>
+      </div>
+      {
+        services.map((s, i) => (
+          <article class:list={['rk-box', `rk-box--s${i + 1}`]} data-spot>
+            <span class="rk-box__icon" aria-hidden="true">
+              <Icon name={s.icon} />
+            </span>
+            <h3>{t(`home.services.${s.key}.title`)}</h3>
+            <p>{t(`home.services.${s.key}.text`)}</p>
+          </article>
+        ))
+      }
+      <div class="rk-box rk-box--colors">
+        <p class="rk-eyebrow">{t('home.services.colors.label')}</p>
+        <p class="rk-box__big">{t('home.services.colors.value')}</p>
+        <p class="rk-box__small">{t('home.services.colors.text')}</p>
+        <span class="rk-box__dots" aria-hidden="true">
+          {colors.map((c) => <i data-color={c} />)}
+        </span>
+      </div>
+    </div>
+  </section>
 
-    <p slot="description">
-      {t('home.hero.leadBefore')} <code class="bg-secondary text-foreground-secondary rounded px-1.5 py-0.5 font-mono text-[0.875em]">--demo</code> {t('home.hero.leadAfter')}
-    </p>
+  {
+    projects.length > 0 && (
+      <section id="work" class="rk-section" aria-labelledby="rk-work-title">
+        <div class="rk-wrap">
+          <div class="rk-head">
+            <p class="rk-pill">{t('home.work.eyebrow')}</p>
+            <h2 id="rk-work-title" class="rk-h2">
+              {t('home.work.title')} <em class="rk-accent">{t('home.work.titleAccent')}</em>
+            </h2>
+          </div>
+          <ul class="rk-work" role="list">
+            {projects.map((p, i) => (
+              <li class="rk-card">
+                <div class:list={['rk-card__cover', `rk-card__cover--${i + 1}`]} aria-hidden="true">
+                  <Icon name={p.data.icon ?? 'layers'} size="xl" />
+                </div>
+                <div class="rk-card__meta">
+                  <h3>{p.data.title}</h3>
+                  <p>{p.data.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
-    <Fragment slot="actions">
-      <NpmCopyButton copiedText={t('home.hero.copied')} class="max-sm:px-4 max-sm:text-sm" />
-      <Button size="lg" variant="secondary" href="#features" trailingIcon="arrow-right">
-        {t('home.hero.whatsNew')}
-      </Button>
-    </Fragment>
-  </Hero>
+  <section class="rk-section rk-quote" aria-label={t('home.quote.name')}>
+    <figure class="rk-wrap">
+      <blockquote><p>“{t('home.quote.text')}”</p></blockquote>
+      <figcaption><strong>{t('home.quote.name')}</strong> · {t('home.quote.role')}</figcaption>
+    </figure>
+  </section>
 
-  <BuildReceipt receipt={receipt} />
-  <WhatsNew skills={receipt.agentSkills} />
-  <SpecimenWall count={receipt.components} />
-  <GetStarted />
+  <section class="rk-section rk-section--last" aria-labelledby="rk-cta-title">
+    <div class="rk-wrap">
+      <div class="rk-cta">
+        <div class="rk-cta__glow" aria-hidden="true"></div>
+        <h2 id="rk-cta-title" class="rk-h2 rk-cta__title">
+          {t('home.cta.title')} <em class="rk-accent rk-cta__accent">{t('home.cta.titleAccent')}</em>
+        </h2>
+        <p class="rk-cta__lead">{t('home.cta.lead')}</p>
+        <Button variant="brand" size="lg" href={localizePath('/contact', locale)} trailingIcon="arrow-right">{t('home.cta.primary')}</Button>
+      </div>
+    </div>
+  </section>
 </LandingLayout>
 
 <style>
-  /* The one use of the brand color on the first screen */
-  .hero-highlight {
-    /* --brand-ink passes AA on --brand-fill */
-    background: var(--color-brand-fill);
-    color: var(--color-brand-ink);
-    padding: 0 0.18em;
-    border-radius: 6px;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
+  .rk-wrap {
+    width: min(1240px, 100% - 48px);
+    margin-inline: auto;
+  }
+
+  /* Hero */
+  .rk-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--header-offset, 5rem) + 7rem);
+  }
+  .rk-hero__glow {
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    right: -220px;
+    top: -360px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 40%, color-mix(in oklch, var(--brand-500) 55%, transparent), color-mix(in oklch, var(--brand-300) 25%, transparent) 45%, transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  :global(.dark) .rk-hero__glow {
+    opacity: 0.7;
+  }
+  .rk-hero__copy {
+    position: relative;
+    text-align: center;
+  }
+  .rk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+  .rk-badge__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+  }
+  .rk-hero__title {
+    max-width: 1100px;
+    margin: 28px auto 0;
+    font-size: clamp(3rem, 8.4vw, 7rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .rk-hero__lead {
+    max-width: 620px;
+    margin: 28px auto 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--color-foreground-muted);
+  }
+  .rk-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .rk-hero__actions :global(.rk-btn-card) {
+    background: var(--color-card);
+  }
+
+  /* Bento: the services and the colour themes */
+  .rk-bento {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+    margin-top: 80px;
+    scroll-margin-top: 110px;
+  }
+  .rk-box {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-xl);
+    background: var(--color-card);
+  }
+  .rk-box--brand {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    background: var(--brand-fill);
+    color: var(--brand-ink);
+  }
+  .rk-box__title {
+    margin: 22px 0 0;
+    font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+    line-height: 1;
+    color: inherit;
+  }
+  .rk-box__accent {
+    font-family: var(--rocket-font-accent);
+    font-style: var(--rocket-accent-style);
+    font-weight: var(--rocket-accent-weight);
+  }
+  .rk-box__lead {
+    margin: auto 0 0;
+    padding-top: 40px;
+    max-width: 340px;
+    line-height: 1.55;
+  }
+  .rk-eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+  .rk-eyebrow--on-brand {
+    color: inherit;
+  }
+  .rk-box__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: color-mix(in oklch, var(--brand-500) 12%, var(--color-card));
+    color: var(--brand-text);
+  }
+  .rk-box h3 {
+    margin: 36px 0 6px;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  .rk-box p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-foreground-muted);
+  }
+  .rk-box--brand p {
+    color: inherit;
+  }
+  .rk-box__big {
+    margin-top: 28px !important;
+    font-family: var(--font-display);
+    font-size: 3.4rem !important;
+    font-weight: var(--theme-heading-weight);
+    line-height: 1 !important;
+    letter-spacing: -0.04em;
+    color: var(--color-foreground) !important;
+  }
+  .rk-box__small {
+    margin-top: 10px !important;
+  }
+  .rk-box__dots {
+    position: absolute;
+    right: 28px;
+    top: 28px;
+    display: flex;
+    gap: 5px;
+  }
+  .rk-box__dots i {
+    display: block;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--brand-500);
+  }
+
+  /* Sections */
+  .rk-section {
+    padding-top: clamp(80px, 10vw, 128px);
+    scroll-margin-top: 90px;
+  }
+  .rk-section--last {
+    padding-bottom: clamp(60px, 8vw, 100px);
+  }
+  .rk-head {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .rk-pill {
+    display: inline-block;
+    margin: 0;
+    padding: 6px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .rk-h2 {
+    margin: 16px 0 0;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  /* Projects */
+  .rk-work {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rk-card {
+    overflow: hidden;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-xl);
+    background: var(--color-card);
+  }
+  .rk-card__cover {
+    display: grid;
+    place-items: center;
+    height: 260px;
+    margin: 10px;
+    border-radius: 20px;
+    color: var(--brand-ink);
+    background: linear-gradient(140deg, var(--brand-fill), var(--brand-400));
+  }
+  .rk-card__cover--2 {
+    background: linear-gradient(140deg, var(--surface-invert), var(--brand-fill));
+    color: var(--on-invert);
+  }
+  .rk-card__cover--3 {
+    background: linear-gradient(140deg, var(--brand-300), var(--brand-100));
+    color: var(--brand-900);
+  }
+  .rk-card__meta {
+    padding: 14px 22px 24px;
+  }
+  .rk-card__meta h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    letter-spacing: -0.02em;
+  }
+  .rk-card__meta p {
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--color-foreground-muted);
+  }
+
+  /* Quote */
+  .rk-quote figure {
+    margin-inline: auto;
+    text-align: center;
+  }
+  .rk-quote blockquote {
+    margin: 0;
+  }
+  .rk-quote blockquote p {
+    max-width: 1050px;
+    margin: 0 auto;
+    font-family: var(--rocket-font-accent);
+    font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--color-foreground);
+  }
+  .rk-quote figcaption {
+    margin-top: 24px;
+    color: var(--color-foreground-muted);
+  }
+  .rk-quote strong {
+    color: var(--color-foreground);
+  }
+
+  /* Closing band: dark in both modes, with a glow in the brand colour. */
+  .rk-cta {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(56px, 8vw, 90px) clamp(24px, 6vw, 90px);
+    border-radius: 36px;
+    text-align: center;
+    background: var(--surface-invert);
+    color: var(--on-invert);
+  }
+  :global(.dark) .rk-cta {
+    border: 1px solid var(--color-border);
+  }
+  .rk-cta__glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 55%, transparent), transparent 65%);
+    filter: blur(30px);
+    pointer-events: none;
+  }
+  .rk-cta > :not(.rk-cta__glow) {
+    position: relative;
+  }
+  .rk-cta__title {
+    color: var(--on-invert);
+  }
+  .rk-cta__accent {
+    color: var(--brand-300);
+  }
+  .rk-cta__lead {
+    max-width: 620px;
+    margin: 20px auto 32px;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    color: var(--on-invert-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .rk-bento {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rk-box--brand {
+      grid-column: span 2;
+      grid-row: auto;
+    }
+    .rk-work {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .rk-hero {
+      padding-top: calc(var(--header-offset, 5rem) + 3.5rem);
+    }
+    .rk-bento,
+    .rk-work {
+      grid-template-columns: 1fr;
+    }
+    .rk-box--brand {
+      grid-column: auto;
+    }
+    .rk-card__cover {
+      height: 200px;
+    }
   }
 </style>
