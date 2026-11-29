@@ -1,0 +1,120 @@
+---
+/**
+ * TypingWords: words that type themselves out one after another in a
+ * heading, the way the homepage hero's accent word does (from Rocket 2.7's
+ * typing effect). rocket.config.mjs → effects.typing turns it off.
+ *
+ * It types through the words once and stops on the last, with the caret
+ * gone: the whole run takes under five seconds, so it needs no pause button
+ * (WCAG 2.2.2 asks for one when motion lasts longer). Without JavaScript and
+ * under reduced motion the last word stands there from the start.
+ *
+ * Every word sits invisibly in the same place, so the space is the widest
+ * word's from the first paint and nothing moves as the letters come. Screen
+ * readers get the words once, as a list ("developer, studio and designer"),
+ * not the letters as they're typed.
+ */
+import { getLocale } from '@/i18n';
+
+interface Props {
+  words: string[];
+  class?: string;
+}
+
+const { words, class: className } = Astro.props;
+const locale = getLocale(Astro);
+const spoken = new Intl.ListFormat(locale, { type: 'conjunction' }).format(words);
+const last = words.at(-1) ?? '';
+---
+
+<span class:list={['rk-type', className]} data-typing={JSON.stringify(words)}>
+  <span class="rk-type__sizer" aria-hidden="true">{words.map((w) => <span>{w}</span>)}</span>
+  <span class="rk-type__text" aria-hidden="true">{last}</span>
+  <span class="sr-only">{spoken}</span>
+</span>
+
+<style>
+  .rk-type {
+    display: inline-grid;
+    justify-items: start;
+    vertical-align: bottom;
+  }
+  .rk-type__sizer,
+  .rk-type__sizer > span,
+  .rk-type__text {
+    grid-area: 1 / 1;
+  }
+  .rk-type__sizer {
+    display: grid;
+    visibility: hidden;
+  }
+  .rk-type__text {
+    white-space: nowrap;
+  }
+  /* The caret while typing: a thin bar after the letters. */
+  .rk-type[data-running] .rk-type__text::after {
+    content: '';
+    display: inline-block;
+    width: 0.06em;
+    height: 0.8em;
+    margin-left: 0.05em;
+    vertical-align: -0.04em;
+    background: currentColor;
+    animation: rk-caret 0.8s step-end infinite;
+  }
+  @keyframes rk-caret {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  // One run, under five seconds for the demo's three words: each word types
+  // at TYPE ms a letter, stays HOLD ms, and is deleted at DELETE ms a letter.
+  const TYPE = 65;
+  const DELETE = 35;
+  const HOLD = 750;
+  const GAP = 200;
+
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  async function run(root: HTMLElement, text: HTMLElement, words: string[]) {
+    root.dataset.running = 'true';
+    text.textContent = '';
+    await wait(GAP);
+    for (const [i, word] of words.entries()) {
+      for (let n = 1; n <= word.length; n++) {
+        text.textContent = word.slice(0, n);
+        await wait(TYPE);
+      }
+      if (i === words.length - 1) break;
+      await wait(HOLD);
+      for (let n = word.length - 1; n >= 0; n--) {
+        text.textContent = word.slice(0, n);
+        await wait(DELETE);
+      }
+      await wait(GAP);
+    }
+    delete root.dataset.running;
+  }
+
+  function initTyping() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLElement>('[data-typing]').forEach((root) => {
+      if (root.dataset.typingReady) return;
+      root.dataset.typingReady = 'true';
+      const text = root.querySelector<HTMLElement>('.rk-type__text');
+      let words: string[];
+      try {
+        words = JSON.parse(root.dataset.typing ?? '[]');
+      } catch {
+        return;
+      }
+      if (text && words.length) run(root, text, words);
+    });
+  }
+
+  initTyping();
+  document.addEventListener('astro:after-swap', initTyping);
+</script>

@@ -53,6 +53,12 @@ const en = {
     confirmSent: 'Almost done: check your inbox and click the link in the email to confirm.',
   },
 
+  /** Labels of the moving parts (site/Ticker.astro, site/BackToTop.astro). */
+  a11y: {
+    pauseMotion: 'Pause the moving row',
+    playMotion: 'Play the moving row',
+  },
+
   /** A YouTube video in a post (patterns/YouTube.astro), shown without JavaScript. */
   video: {
     watchOn: 'Watch on YouTube',
@@ -111,6 +117,8 @@ const en = {
     /** The credit beside the copyright: "Built with Astro Rocket by Hans Martens". */
     creditWith: 'Built with',
     creditBy: 'by',
+    /** The round button bottom right (site/BackToTop.astro). */
+    backToTop: 'Back to top',
   },
 
   blog: {
@@ -146,9 +154,29 @@ const en = {
       title: 'Web',
       titleAccent: 'designer',
       titleEnd: '& developer',
+      /**
+       * With effects.typing on, the accent word types these out in turn and
+       * stays on the last; titleAccent and titleEnd are then not shown.
+       */
+      typing: ['developer', 'studio', 'designer'],
       lead: "A free, fast Astro 7 theme for a designer's or a studio's website: services, projects, a blog, and 8 colour themes your visitors can switch.",
       primary: 'Get it on GitHub',
       secondary: 'See the projects',
+    },
+    /** The running row of tools (effects.stack in rocket.config.mjs). */
+    stack: {
+      label: 'Built with',
+      items: [
+        'Astro 7',
+        'Velocity 2.7',
+        'Tailwind CSS 4',
+        'TypeScript',
+        'MDX',
+        'React 19 islands',
+        'Lucide icons',
+        'Pagefind search',
+        'Playwright and axe tests',
+      ],
     },
     services: {
       eyebrow: 'What I do',

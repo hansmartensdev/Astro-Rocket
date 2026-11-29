@@ -12,7 +12,10 @@
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { colors } from '@/config/rocket.config.mjs';
+import { colors, rocket } from '@/config/rocket.config.mjs';
+import TypingWords from '@/components/site/TypingWords.astro';
+import Ticker from '@/components/site/Ticker.astro';
+import en from '@/i18n/translations/en';
 import { headerConfig } from '@/config/nav.config';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 import { getProjects } from '@/lib/projects';
@@ -27,6 +30,9 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 const repo = headerConfig.actions.find((a) => a.icon === 'github')?.href;
 const projects = (await getProjects(locale)).slice(0, 3);
+// The number of entries in the English copy; other languages have the same.
+const typingWords = en.home.hero.typing.map((_, i) => t(`home.hero.typing.${i}` as never));
+const stackItems = en.home.stack.items.map((_, i) => t(`home.stack.items.${i}` as never));
 const services = [
   { key: 'design', icon: 'layout-template' },
   { key: 'development', icon: 'code' },
@@ -40,7 +46,20 @@ const services = [
     <div class="rk-wrap rk-hero__copy">
       <p class="rk-badge"><span class="rk-badge__dot" aria-hidden="true"></span>{t('home.hero.badge')}</p>
       <h1 id="rk-hero-title" class="rk-hero__title">
-        {t('home.hero.title')} <em class="rk-accent">{t('home.hero.titleAccent')}</em> {t('home.hero.titleEnd')}
+        {
+          rocket.effects.typing ? (
+            <>
+              {t('home.hero.title')}{' '}
+              <em class="rk-accent">
+                <TypingWords words={typingWords} />
+              </em>
+            </>
+          ) : (
+            <>
+              {t('home.hero.title')} <em class="rk-accent">{t('home.hero.titleAccent')}</em> {t('home.hero.titleEnd')}
+            </>
+          )
+        }
       </h1>
       <p class="rk-hero__lead">{t('home.hero.lead')}</p>
       <div class="rk-hero__actions">
@@ -78,6 +97,17 @@ const services = [
       </div>
     </div>
   </section>
+
+  {
+    rocket.effects.stack && (
+      <section class="rk-stack" aria-labelledby="rk-stack-title">
+        <p id="rk-stack-title" class="rk-stack__label">
+          {t('home.stack.label')}
+        </p>
+        <Ticker items={stackItems} duration={40} />
+      </section>
+    )
+  }
 
   {
     projects.length > 0 && (
@@ -157,6 +187,18 @@ const services = [
     height: 8px;
     border-radius: 50%;
     background: var(--color-success);
+  }
+  .rk-stack {
+    padding: clamp(56px, 7vw, 88px) 0 clamp(64px, 8vw, 96px);
+  }
+  .rk-stack__label {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
   }
   .rk-hero__title {
     max-width: 1100px;

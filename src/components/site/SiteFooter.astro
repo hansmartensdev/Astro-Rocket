@@ -6,11 +6,16 @@
  * then two groups of links (the pages, and the theme: the components page,
  * GitHub and the licence), and underneath the copyright with the theme's
  * credit, "Built with Astro Rocket by Hans Martens". Labels come from
- * `footer` and `nav` in the translations.
+ * `footer` and `nav` in the translations. It also renders the back-to-top
+ * button and the cards' pointer light, so they're on every page
+ * (rocket.config.mjs → effects).
  */
 import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
 import RocketMark from '@/components/site/RocketMark.astro';
+import BackToTop from '@/components/site/BackToTop.astro';
+import Spotlight from '@/components/site/Spotlight.astro';
+import { rocket } from '@/config/rocket.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getNavItems } from '@/config/nav.config';
 import { getLocale, localizePath, localizeRoute, useTranslations } from '@/i18n';
@@ -65,6 +70,8 @@ const linkGroups = [
     </p>
   </Fragment>
 </Footer>
+{rocket.effects.backToTop && <BackToTop />}
+{rocket.effects.spotlight && <Spotlight />}
 
 <style>
   /* The credit's links: underlined, so they read as links in the grey line. */

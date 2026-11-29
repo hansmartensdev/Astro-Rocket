@@ -7,6 +7,8 @@ import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import ShareButtons from '@/components/blog/ShareButtons.astro';
 import Comments from '@/components/site/Comments.astro';
+import ReadingProgress from '@/components/site/ReadingProgress.astro';
+import { rocket } from '@/config/rocket.config.mjs';
 import PostCover from '@/components/site/PostCover.astro';
 import PostToc from '@/components/site/PostToc.astro';
 import ClosingBand from '@/components/site/ClosingBand.astro';
@@ -148,6 +150,8 @@ const postSchema = createBlogPostSchema({
   <div class="rk-wrap rk-post-cover">
     <PostCover image={image} alt={imageAlt} word={cover} icon={icon} size="hero" />
   </div>
+
+  {rocket.effects.readingProgress && <ReadingProgress target=".rk-post-main [data-pagefind-body]" />}
 
   <article class="rk-wrap rk-post-grid">
     <div class="rk-post-toc-inline"><PostToc headings={headings} variant="inline" /></div>

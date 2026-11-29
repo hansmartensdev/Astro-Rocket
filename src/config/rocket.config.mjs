@@ -31,6 +31,7 @@ export const colors = /** @type {const} */ (['blue', 'sky', 'cyan', 'teal', 'eme
  *     },
  *     artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string },
  *   },
+ *   effects: { typing: boolean, stack: boolean, spotlight: boolean, readingProgress: boolean, backToTop: boolean },
  * }}
  */
 export const rocket = {
@@ -115,5 +116,29 @@ export const rocket = {
       server: '',
       site: '',
     },
+  },
+  /**
+   * The moving parts, each on its own switch. All of them stand still under
+   * reduced motion, and the site reads the same without them.
+   *
+   * typing           the homepage hero's accent word types out the words under
+   *                  home.hero.typing in the translations, once, and stays on
+   *                  the last (site/TypingWords)
+   * stack            a row of the tools the theme is built with, running across
+   *                  the homepage, under home.stack in the translations
+   *                  (site/Ticker)
+   * spotlight        a soft light in the brand colour that follows the mouse
+   *                  over cards (site/Spotlight)
+   * readingProgress  a thin bar along the top of the window that fills as a
+   *                  reader goes through a blog post (site/ReadingProgress)
+   * backToTop        a round button bottom right, with a ring that fills as the
+   *                  page scrolls (site/BackToTop)
+   */
+  effects: {
+    typing: true,
+    stack: true,
+    spotlight: true,
+    readingProgress: true,
+    backToTop: true,
   },
 };
