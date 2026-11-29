@@ -38,6 +38,16 @@ const en = {
     },
   },
 
+  /** The bar above the header (site/AnnounceBar.astro, rocket.config.mjs → announcement). */
+  announcement: {
+    label: 'Announcement',
+    first: {
+      tag: 'New',
+      title: 'Astro Rocket 3.0',
+      text: 'A new design on Velocity 2, with 8 colour themes and 4 font pairs.',
+    },
+  },
+
   footer: {
     pages: 'Pages',
     theme: 'The theme',

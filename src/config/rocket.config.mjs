@@ -20,6 +20,7 @@ export const colors = /** @type {const} */ (['blue', 'sky', 'cyan', 'teal', 'eme
  *   font: typeof fontPairs[number],
  *   color: typeof colors[number],
  *   colorSwitch: boolean,
+ *   announcement: { show: boolean, mobile: boolean, id: string, items: { href: string, key: string, icon?: string }[] },
  * }}
  */
 export const rocket = {
@@ -46,4 +47,21 @@ export const rocket = {
    * the swatches and fixes the site on `color`.
    */
   colorSwitch: true,
+
+  /**
+   * The bar above the header for launches and news (site/AnnounceBar): one or
+   * two announcements on a gradient in the brand colour. Each `items` entry
+   * links to `href` (a path on this site or a full URL) and takes its words
+   * from the translations under `key`: .tag (a small label such as "New"),
+   * .title and .text. `icon` (a Lucide name) replaces the label. Visitors can
+   * close the bar, and it stays closed for this `id`: give each new
+   * announcement a new id. show: false removes the bar. mobile: false hides
+   * it on a phone (below 640px), where the top of the screen is short.
+   */
+  announcement: {
+    show: true,
+    mobile: false,
+    id: 'rocket-3',
+    items: [{ href: 'https://github.com/hansmartensdev/Astro-Rocket/blob/main/CHANGELOG.md', key: 'announcement.first' }],
+  },
 };

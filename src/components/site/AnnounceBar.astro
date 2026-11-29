@@ -1,0 +1,190 @@
+---
+/**
+ * AnnounceBar: the bar above the header for launches and news.
+ *
+ * A gradient in the brand colour with one or two announcements side by side,
+ * divided by a thin line. Each is one link: an optional label ("New"), a bold
+ * title, a short line and an arrow. On a phone only the label and title show,
+ * and only the first announcement. A close button hides the bar, and it stays
+ * closed for this `id` (localStorage); give each new announcement a new id.
+ *
+ * Set in rocket.config.mjs → announcement; the text is `announcement` in the
+ * translations. Rendered by SiteHeader, joined to the header below it.
+ *
+ * The gradient runs between the theme's button fill and the next darker
+ * shade, both with white text at 4.5:1 or more in all eight themes.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { getLocale, localizePath, useTranslations } from '@/i18n';
+
+interface Item {
+  /** A path on this site or a full URL. */
+  href: string;
+  /** Translation key prefix, e.g. 'announcement.first' (reads .tag, .title, .text). */
+  key: string;
+  /** Optional Lucide icon in place of the label. */
+  icon?: string;
+}
+
+interface Props {
+  id: string;
+  items: Item[];
+  class?: string;
+}
+
+const { id, items, class: className } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const has = (k: string) => t(k) !== k;
+const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href, locale));
+---
+
+<aside class:list={['fx-announce', className]} aria-label={t('announcement.label')} data-announce={id}>
+  <div class="fx-announce__inner">
+    {
+      items.slice(0, 2).map((item, i) => (
+        <>
+          {i > 0 && <span class="fx-announce__divider" aria-hidden="true" />}
+          <a href={link(item.href)} class:list={['fx-announce__link', i > 0 && 'fx-announce__second']}>
+            {item.icon ? (
+              <Icon name={item.icon} size="sm" />
+            ) : (
+              has(`${item.key}.tag`) && <span class="fx-announce__tag">{t(`${item.key}.tag`)}</span>
+            )}
+            <span>
+              <b>{t(`${item.key}.title`)}</b>
+              {has(`${item.key}.text`) && <span class="fx-announce__more"> {t(`${item.key}.text`)}</span>}
+            </span>
+            <Icon name="arrow-right" size="sm" class="fx-announce__arrow" />
+          </a>
+        </>
+      ))
+    }
+  </div>
+  <button type="button" class="fx-announce__close" aria-label={t('a11y.dismiss')} data-announce-close>
+    <Icon name="x" size="sm" />
+  </button>
+</aside>
+
+<style>
+  .fx-announce {
+    position: relative;
+    color: #fff;
+    background: linear-gradient(90deg, var(--brand-fill-hover), var(--brand-fill) 50%, var(--brand-fill-hover));
+    font-size: 14px;
+  }
+  .fx-announce[hidden] {
+    display: none;
+  }
+  .fx-announce__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 9px 52px;
+  }
+  .fx-announce__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+  }
+  .fx-announce__link:hover b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .fx-announce__link:focus-visible,
+  .fx-announce__close:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .fx-announce__tag {
+    flex: none;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-900);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .fx-announce__more {
+    color: rgb(255 255 255 / 0.9);
+  }
+  .fx-announce__link :global(.fx-announce__arrow) {
+    flex: none;
+    transition: translate 0.2s ease;
+  }
+  .fx-announce__link:hover :global(.fx-announce__arrow) {
+    translate: 3px 0;
+  }
+  .fx-announce__divider {
+    width: 1px;
+    height: 18px;
+    background: rgb(255 255 255 / 0.35);
+  }
+  .fx-announce__close {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    translate: 0 -50%;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .fx-announce__close:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+  @media (max-width: 900px) {
+    .fx-announce__more,
+    .fx-announce__divider,
+    .fx-announce__second {
+      display: none;
+    }
+    .fx-announce__inner {
+      justify-content: flex-start;
+      padding: 9px 50px 9px 16px;
+    }
+  }
+</style>
+
+<script>
+  const key = (id: string) => `aurora-announcement:${id}`;
+
+  function initAnnounce() {
+    document.querySelectorAll<HTMLElement>('[data-announce]').forEach((bar) => {
+      if (bar.dataset.announceInit) return;
+      bar.dataset.announceInit = 'true';
+      const id = bar.dataset.announce ?? '';
+      try {
+        if (localStorage.getItem(key(id))) {
+          bar.hidden = true;
+          return;
+        }
+      } catch {
+        // Storage can be blocked; the bar then simply shows.
+      }
+      bar.querySelector('[data-announce-close]')?.addEventListener('click', () => {
+        bar.hidden = true;
+        try {
+          localStorage.setItem(key(id), '1');
+        } catch {
+          // Closed for this page view only.
+        }
+      });
+    });
+  }
+
+  initAnnounce();
+  document.addEventListener('astro:after-swap', initAnnounce);
+</script>

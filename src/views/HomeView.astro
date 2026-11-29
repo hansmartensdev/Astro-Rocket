@@ -117,7 +117,8 @@ const services = [
   /* Hero */
   .rk-hero {
     position: relative;
-    overflow: hidden;
+    /* Clipped sideways only, so the glow reaches up behind the header. */
+    overflow-x: clip;
     padding-top: calc(var(--header-offset, 5rem) + 7rem);
   }
   .rk-hero__glow {

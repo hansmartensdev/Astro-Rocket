@@ -135,7 +135,8 @@ const questions = en.services.faq.items.map((_, i) => ({
 <style>
   .rk-sv-hero {
     position: relative;
-    overflow: hidden;
+    /* Clipped sideways only, so the glow reaches up behind the header. */
+    overflow-x: clip;
     padding-top: calc(var(--header-offset, 5rem) + 6rem);
   }
   .rk-sv-hero__glow {
