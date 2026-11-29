@@ -1,0 +1,111 @@
+---
+/**
+ * Giscus comments (https://giscus.app): the thread lives in the GitHub
+ * Discussions of the repository in rocket.config.mjs → comments.giscus.
+ * Rendered by site/Comments.astro.
+ *
+ * The server renders an empty box with room reserved for the thread, so the
+ * page doesn't jump when it loads. Giscus's script loads only when the box
+ * comes within 300px of the screen. With `theme` empty the thread follows the
+ * site's light/dark mode, also when the reader switches; with `lang` empty it
+ * follows the page's language.
+ *
+ * Security policy: the page lets in scripts and styles from giscus.app (the
+ * client script adds Giscus's stylesheet); the thread itself is an iframe
+ * from giscus.app.
+ */
+import { rocket } from '@/config/rocket.config.mjs';
+import { getLocale, useTranslations } from '@/i18n';
+
+const GISCUS = 'https://giscus.app';
+Astro.csp?.insertScriptResource(GISCUS);
+// As a stylesheet (style-src-elem), the directive this site's policy uses for <link> and <style>.
+Astro.csp?.insertStyleResource({ resource: GISCUS, kind: 'element' });
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const g = rocket.comments.giscus;
+const adaptive = !g.theme;
+---
+
+<div
+  class="rk-giscus"
+  data-giscus
+  data-repo={g.repo}
+  data-repo-id={g.repoId}
+  data-category={g.category}
+  data-category-id={g.categoryId}
+  data-mapping={g.mapping ?? 'pathname'}
+  data-strict={g.strict ? '1' : '0'}
+  data-reactions-enabled={g.reactionsEnabled === false ? '0' : '1'}
+  data-input-position={g.inputPosition ?? 'bottom'}
+  data-theme={adaptive ? '' : g.theme}
+  data-lang={g.lang || locale}
+>
+  <noscript>{t('comments.requiresJs')}</noscript>
+</div>
+
+<style>
+  .rk-giscus {
+    /* Room for the thread, so the page doesn't jump when it loads. */
+    min-height: 320px;
+  }
+</style>
+
+<script>
+  const ORIGIN = 'https://giscus.app';
+
+  function initGiscus() {
+    const mount = document.querySelector<HTMLElement>('[data-giscus]');
+    if (!mount || mount.dataset.ready) return;
+    mount.dataset.ready = 'true';
+
+    const d = mount.dataset;
+    const adaptive = !d.theme;
+    const siteTheme = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+
+    const load = () => {
+      const s = document.createElement('script');
+      s.src = `${ORIGIN}/client.js`;
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      const attrs: Record<string, string | undefined> = {
+        'data-repo': d.repo,
+        'data-repo-id': d.repoId,
+        'data-category': d.category,
+        'data-category-id': d.categoryId,
+        'data-mapping': d.mapping,
+        'data-strict': d.strict,
+        'data-reactions-enabled': d.reactionsEnabled,
+        'data-emit-metadata': '0',
+        'data-input-position': d.inputPosition,
+        'data-theme': adaptive ? siteTheme() : d.theme,
+        'data-lang': d.lang,
+        'data-loading': 'lazy',
+      };
+      for (const [name, value] of Object.entries(attrs)) if (value) s.setAttribute(name, value);
+      mount.appendChild(s);
+
+      // Following the site: tell the thread when the reader switches mode.
+      if (adaptive) {
+        new MutationObserver(() => {
+          const frame = mount.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+          frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: siteTheme() } } }, ORIGIN);
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+      }
+    };
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        load();
+      },
+      { rootMargin: '300px' }
+    );
+    io.observe(mount);
+  }
+
+  initGiscus();
+  document.addEventListener('astro:after-swap', initGiscus);
+</script>
