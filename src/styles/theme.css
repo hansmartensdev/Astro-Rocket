@@ -1,0 +1,10 @@
+/* =============================================================================
+   Active theme
+   =============================================================================
+   Change this import to switch themes. Upgrades never overwrite this file.
+   To use the midnight theme:
+     @import './themes/midnight.css';
+   ============================================================================= */
+
+@import './themes/rocket.css';
+@import './themes/rocket-colors.css';

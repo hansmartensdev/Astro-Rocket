@@ -1,9 +1,4 @@
 {
-  "name": "Astro Rocket",
-  "bio": "Astro Rocket is a free, open-source Astro 7 starter theme to build anything on. Made for speed, accessibility, and developer experience — clone it and build something beautiful.",
-  "social": {
-    "github": "https://github.com",
-    "linkedin": "https://linkedin.com",
-    "twitter": "https://x.com"
-  }
+  "name": "Velocity",
+  "bio": "Sample author profile. Replace it with your own in src/content/authors/."
 }

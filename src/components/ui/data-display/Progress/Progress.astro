@@ -6,7 +6,6 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
 import { progressTrackVariants, progressBarVariants } from './progress.variants';
-import { t, getLocaleFromPath } from '@/i18n';
 
 interface Props extends HTMLAttributes<'div'> {
   /** Progress value between 0 and 100. Omit for indeterminate mode. */
@@ -17,11 +16,6 @@ interface Props extends HTMLAttributes<'div'> {
   size?: 'sm' | 'md' | 'lg';
   /** Show percentage label */
   showLabel?: boolean;
-  /**
-   * Accessible name for the bar. Only needed when there is no visible label:
-   * with `showLabel` the slotted text names the bar already.
-   */
-  label?: string;
 }
 
 const {
@@ -30,36 +24,24 @@ const {
   variant = 'default',
   size = 'md',
   showLabel = false,
-  label,
   class: className,
   ...attrs
 } = Astro.props;
 
 const isIndeterminate = value === undefined;
 const percentage = isIndeterminate || max <= 0 ? 0 : Math.min(100, Math.max(0, (value / max) * 100));
-
-// A `progressbar` needs an accessible name of its own: with only `aria-valuenow`
-// a screen reader announces a bare number and nothing about what is loading.
-// Point at the visible label when there is one, so what is announced matches
-// what is on screen, and fall back to a generic name when there is neither.
-const hasVisibleLabel = showLabel && !isIndeterminate && Astro.slots.has('default');
-const labelId = hasVisibleLabel ? `progress-label-${Math.random().toString(36).slice(2, 9)}` : undefined;
-const ariaLabel = label ?? (hasVisibleLabel ? undefined : t('common.progress', getLocaleFromPath(Astro.url.pathname)));
-const ariaLabelledBy = !label && hasVisibleLabel ? labelId : undefined;
 ---
 
 <div class={cn('w-full', className)} {...attrs}>
   {showLabel && !isIndeterminate && (
     <div class="flex justify-between mb-1.5">
-      <span id={labelId}><slot /></span>
+      <slot />
       <span class="text-xs font-medium text-foreground-muted">{Math.round(percentage)}%</span>
     </div>
   )}
   <div
     class={cn(progressTrackVariants({ size }))}
     role="progressbar"
-    aria-label={ariaLabel}
-    aria-labelledby={ariaLabelledBy}
     aria-valuenow={isIndeterminate ? undefined : Math.round(percentage)}
     aria-valuemin={0}
     aria-valuemax={max}

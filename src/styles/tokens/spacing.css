@@ -1,5 +1,5 @@
 /* =============================================================================
-   Astro Rocket Design Tokens - Spacing
+   Velocity Design Tokens - Spacing
    =============================================================================
    4px base unit spacing system
    ============================================================================= */
@@ -47,8 +47,11 @@
   /* ---------------------------------------------------------------------------
      Semantic Spacing
      --------------------------------------------------------------------------- */
+  /* Top padding that clears a fixed header. Set to 0 in your theme if yours is sticky. */
+  --header-offset: 4rem;
+
   --space-section: clamp(var(--space-16), 10vw, var(--space-24));
-  --space-section-header: clamp(var(--space-4), 2vw, var(--space-6));
+  --space-section-header: clamp(var(--space-6), 5vw, var(--space-16));
   --space-container-x: clamp(var(--space-4), 5vw, var(--space-8));
   --space-stack-sm: var(--space-2);
   --space-stack-md: var(--space-4);
@@ -68,7 +71,7 @@
   /* ---------------------------------------------------------------------------
      Section Grid Gaps - Fluid Scaling
      --------------------------------------------------------------------------- */
-  --space-section-gap: clamp(var(--space-8), 5vw, var(--space-12));
+  --space-section-gap: clamp(var(--space-12), 8vw, var(--space-16));
 
   /* ---------------------------------------------------------------------------
      Content Block Spacing
@@ -83,6 +86,6 @@
   /* ---------------------------------------------------------------------------
      Page Top Spacing (after fixed header)
      --------------------------------------------------------------------------- */
-  --space-page-top: var(--space-32); /* 128px - clearance for fixed header + breathing room */
-  --space-page-top-sm: var(--space-24); /* 96px - smaller top clearance */
+  --space-page-top: calc(var(--space-32) + var(--header-offset) - 4rem); /* 128px - clearance for fixed header + breathing room */
+  --space-page-top-sm: calc(var(--space-24) + var(--header-offset) - 4rem); /* 96px - smaller top clearance */
 }

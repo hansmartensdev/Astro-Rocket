@@ -1,201 +1,102 @@
 /**
- * Navigation Configuration
+ * Navigation & route configuration
  *
- * Defines navigation menus for the site. Astro handles routing via the
- * filesystem — this only controls which links appear in nav menus.
+ * - `routes`: every static page and its URL slug, per locale. Used to build
+ *   localized links, hreflang alternates and the [lang] pages.
+ * - `navItems`: what appears in the header and footer nav, in order.
+ * - `headerConfig` / `footerConfig`: header CTA and actions, footer extra links.
  *
- * - `navItems`       → main (header) navigation
- * - `footerNavItems` → footer navigation, configured independently from
- *                      the header so you can show different links in the
- *                      footer (e.g. add a Privacy link, drop About, etc.)
- * - `legalLinks`     → small legal-style links (Privacy, Terms, Imprint…)
- *                      shown in the footer's bottom row when supported
- *                      by the active footer layout.
- *
- * ## i18n
- *
- * You write each link once. When i18n is enabled, the Header and Footer
- * localize it automatically for the active locale:
- *
- * - **href** is locale-prefixed via `localizedPath` — `/blog` stays `/blog`
- *   on the default locale and becomes `/<locale>/blog` elsewhere — so nav
- *   keeps the visitor inside their locale. External, `mailto:`/`tel:`, and
- *   `#anchor` hrefs are left untouched.
- * - **label** is translated when you give the item a `labelKey` pointing at
- *   a string in `src/i18n/<locale>.json` (resolved with `t()`); without one,
- *   the literal `label` is used as-is.
- *
- * For the rare case where a locale needs a structurally different label or
- * path (e.g. a localized slug like `/over-ons`), add a `locales` override —
- * see `NavItemOverride`. With i18n off, none of this runs and the output is
- * identical to a single-locale site.
+ * Labels may be translation keys ('nav.blog') or plain text ('Pricing').
+ * Astro still routes from the filesystem. This file only controls links and menus.
  */
-import { localizedPath, t, defaultLocale, type Locale } from '@/i18n';
 
-/** Per-locale override for a nav item or legal link's label and/or path. */
-export interface NavItemOverride {
-  /** Replaces the resolved label for this locale. */
-  label?: string;
-  /** Replaces the canonical path for this locale (still locale-prefixed). */
-  href?: string;
+export interface RouteDefinition {
+  /** URL path for the default locale, without slashes ('' = home). */
+  path: string;
+  /**
+   * Translated slugs for other locales, e.g. { es: 'sobre-nosotros' }. Falls back to `path`.
+   * Not available for `blog`, whose pages live in a fixed folder.
+   */
+  slugs?: Partial<Record<string, string>>;
+  /** Set false for pages that only exist in the default locale. */
+  localized?: boolean;
 }
+
+export const routes = {
+  home: { path: '' },
+  blog: { path: 'blog' },
+  about: { path: 'about', slugs: { es: 'sobre-nosotros', fr: 'a-propos' } },
+  contact: { path: 'contact', slugs: { es: 'contacto' } },
+  search: { path: 'search', slugs: { es: 'buscar', fr: 'recherche' } },
+  components: { path: 'components', localized: false },
+} satisfies Record<string, RouteDefinition>;
+
+export type RouteId = keyof typeof routes;
 
 export interface NavItem {
+  /** Translation key or plain text */
   label: string;
-  href: string;
   order: number;
+  /** Internal route (localized automatically) */
+  route?: RouteId;
+  /** Any other link: an absolute path, a #hash or an external URL */
+  href?: string;
   external?: boolean;
-  /** i18n dictionary key for the label (e.g. `'nav.items.blog'`). Falls back to `label`. */
-  labelKey?: string;
-  /** Per-locale label/path overrides, keyed by locale code. */
-  locales?: Record<string, NavItemOverride>;
-}
-
-/**
- * A footer column declared in config. `titleKey` is looked up in the locale
- * files when present, so a translated site gets a translated heading;
- * `title` is the fallback for a column that has no key.
- */
-export interface FooterLinkGroupConfig {
-  titleKey?: string;
-  title: string;
-  /**
-   * `LegalLink` rather than `NavItem`: the two carry the same fields except
-   * `order`, which a group has no use for — the array is the order.
-   */
-  links: LegalLink[];
-}
-
-export interface LegalLink {
-  label: string;
-  href: string;
-  external?: boolean;
-  /** i18n dictionary key for the label. Falls back to `label`. */
-  labelKey?: string;
-  /** Per-locale label/path overrides, keyed by locale code. */
-  locales?: Record<string, NavItemOverride>;
-}
-
-/** A nav item resolved for one locale: label translated, href locale-prefixed. */
-export interface ResolvedNavItem {
-  label: string;
-  href: string;
-  external?: boolean;
+  /** A Lucide icon for the phone menu (src/components/site/MobileMenu.astro). */
+  icon?: string;
 }
 
 export const navItems: NavItem[] = [
-  { label: 'Home', href: '/', order: 0, labelKey: 'nav.items.home' },
-  { label: 'Services', href: '/services', order: 1, labelKey: 'nav.items.services' },
-  { label: 'Projects', href: '/projects', order: 2, labelKey: 'nav.items.projects' },
-  { label: 'Blog', href: '/blog', order: 3, labelKey: 'nav.items.blog' },
-  { label: 'About', href: '/about', order: 4, labelKey: 'nav.items.about' },
-  { label: 'Contact', href: '/contact', order: 5, labelKey: 'nav.items.contact' },
+  // Services and Projects are sections of the homepage until their pages exist.
+  { label: 'nav.services', href: '/#services', order: 1, icon: 'layout-template' },
+  { label: 'nav.projects', href: '/#work', order: 2, icon: 'layers' },
+  { label: 'nav.blog', route: 'blog', order: 3, icon: 'pen-line' },
+  { label: 'nav.about', route: 'about', order: 4, icon: 'user' },
+  { label: 'nav.contact', route: 'contact', order: 5, icon: 'mail' },
 ];
 
-export const footerNavItems: NavItem[] = [
-  { label: 'Home', href: '/', order: 0, labelKey: 'nav.items.home' },
-  { label: 'Services', href: '/services', order: 1, labelKey: 'nav.items.services' },
-  { label: 'Projects', href: '/projects', order: 2, labelKey: 'nav.items.projects' },
-  { label: 'Blog', href: '/blog', order: 3, labelKey: 'nav.items.blog' },
-  { label: 'About', href: '/about', order: 4, labelKey: 'nav.items.about' },
-  { label: 'Contact', href: '/contact', order: 5, labelKey: 'nav.items.contact' },
-  { label: 'GitHub', href: 'https://github.com/hansmartensdev/Astro-Rocket', order: 6, external: true },
-];
-
-export const legalLinks: LegalLink[] = [];
-
-/**
- * Extra columns for the footer's `columns` layout.
- *
- * Leave this empty and the footer builds its own from the site: a Site column
- * from `footerNavItems`, a Topics column from the most-used blog tags, and a
- * Projects column from the visible projects. Each is dropped when it has
- * nothing in it, so a new site shows one column and fills out as it grows.
- *
- * Anything here is *added* to those, which is what this is for: a column the
- * site has that cannot be derived — a support column, an offices column, a
- * second product. To replace the derived set entirely rather than add to it,
- * pass `linkGroups` to `<Footer>` directly.
- *
- * Every link is real on the demo. A footer that pads itself out with links to
- * somewhere else is worse than a short one, and worse still on a theme people
- * fork: they inherit whatever is here.
- */
-export const footerLinkGroups: FooterLinkGroupConfig[] = [
-  {
-    titleKey: 'footer.groups.questions',
-    title: 'Got questions?',
-    links: [
-      { label: 'FAQ', href: '/about#faq' },
-      { label: 'Email', href: 'mailto:hello@hansmartens.dev' },
-      { label: 'GitHub', href: 'https://github.com/hansmartensdev/Astro-Rocket', external: true },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/hansmartensdev', external: true },
-      { label: 'Bluesky', href: 'https://bsky.app/profile/hansmartensdev.bsky.social', external: true },
-    ],
-  },
-];
-
-/**
- * Hrefs that must never be locale-prefixed: absolute/protocol-relative URLs,
- * `mailto:`/`tel:` links, and in-page `#anchor`s.
- */
-function isExternalOrAnchorHref(href: string): boolean {
-  return (
-    /^(https?:)?\/\//.test(href) ||
-    href.startsWith('mailto:') ||
-    href.startsWith('tel:') ||
-    href.startsWith('#')
-  );
+export interface HeaderAction {
+  icon: string;
+  href: string;
+  /** Translation key or plain text (used as the accessible name) */
+  label: string;
+  iconOnly?: boolean;
+  target?: string;
 }
 
-/**
- * Resolve a single item for a locale: apply any per-locale override, translate
- * the label (when a `labelKey` is set), and locale-prefix the path (unless it's
- * external or an anchor). On the default locale with i18n off, this returns the
- * item's literal label and unmodified href. Exported for reuse in custom nav
- * components (and unit tests).
- */
-export function resolveNavItem(item: NavItem | LegalLink, locale: Locale): ResolvedNavItem {
-  const override = item.locales?.[locale];
-  const label = override?.label ?? (item.labelKey ? t(item.labelKey, locale) : item.label);
-  const rawHref = override?.href ?? item.href;
-  const href =
-    item.external || isExternalOrAnchorHref(rawHref) ? rawHref : localizedPath(rawHref, locale);
-  return { label, href, external: item.external };
-}
+/** Defaults for <Header />. Props passed to Header still win. */
+export const headerConfig: {
+  cta?: { label: string; href: string };
+  actions: HeaderAction[];
+  /** Extra items shown before the nav, e.g. landing-page anchors */
+  extraNav: NavItem[];
+  /** Width from which the header shows the menu: 'md' (768px), 'lg' (1024px) or 'xl'. */
+  breakpoint?: 'md' | 'lg' | 'xl';
+} = {
+  cta: { label: 'nav.letsTalk', href: '/contact' },
+  // The menu, the swatches and the button fit from 1024px; narrower screens get the phone menu.
+  breakpoint: 'lg',
+  actions: [
+    {
+      icon: 'github',
+      href: 'https://github.com/hansmartensdev/Astro-Rocket',
+      label: 'nav.github',
+      iconOnly: true,
+      target: '_blank',
+    },
+  ],
+  extraNav: [{ label: 'nav.home', route: 'home', order: 0 }],
+};
 
-/**
- * Get header navigation items sorted by order, localized for `locale`.
- */
-export function getNavItems(locale: Locale = defaultLocale): ResolvedNavItem[] {
-  return [...navItems]
-    .sort((a, b) => a.order - b.order)
-    .map((item) => resolveNavItem(item, locale));
-}
+/** Defaults for <Footer />. */
+export const footerConfig: { extraLinks: NavItem[] } = {
+  extraLinks: [
+    { label: 'GitHub', href: 'https://github.com/hansmartensdev/Astro-Rocket', external: true, order: 100 },
+    { label: 'License', href: 'https://github.com/hansmartensdev/Astro-Rocket/blob/main/LICENSE', external: true, order: 101 },
+  ],
+};
 
-/**
- * Get footer navigation items sorted by order, localized for `locale`.
- * Configured independently from the header — edit `footerNavItems`
- * above to add/remove links in the footer only.
- */
-export function getFooterNavItems(locale: Locale = defaultLocale): ResolvedNavItem[] {
-  return [...footerNavItems]
-    .sort((a, b) => a.order - b.order)
-    .map((item) => resolveNavItem(item, locale));
-}
-
-/**
- * Get configured legal links (Privacy, Terms, etc.), localized for `locale`.
- * Returned in declaration order.
- */
-export function getLegalLinks(locale: Locale = defaultLocale): ResolvedNavItem[] {
-  return legalLinks.map((item) => resolveNavItem(item, locale));
-}
-
-/**
- * The site logo's link target for `locale` — the locale's home page
- * (`/` on the default locale, `/<locale>` elsewhere).
- */
-export function getLogoHref(locale: Locale = defaultLocale): string {
-  return localizedPath('/', locale);
+/** Navigation items sorted by order. */
+export function getNavItems(): NavItem[] {
+  return [...navItems].sort((a, b) => a.order - b.order);
 }

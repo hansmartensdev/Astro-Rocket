@@ -1,5 +1,9 @@
 ---
-import PageLayout from '@/layouts/PageLayout.astro';
+// velocity-allow-hardcoded velocity-single-language: the demo's component showcase is deliberately English-only.
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import registry from '../../component-registry.json';
+
+const componentCount = Object.keys(registry.components).length;
 // Form Components
 import Button from '@/components/ui/form/Button/Button.astro';
 import Input from '@/components/ui/form/Input/Input.astro';
@@ -10,7 +14,6 @@ import Radio from '@/components/ui/form/Radio/Radio.astro';
 import Switch from '@/components/ui/form/Switch/Switch.astro';
 // Data Display Components
 import Card from '@/components/ui/data-display/Card/Card.astro';
-import ProofTile from '@/components/ui/data-display/ProofTile/ProofTile.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
 import Avatar from '@/components/ui/data-display/Avatar/Avatar.astro';
 import AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';
@@ -34,32 +37,69 @@ import Separator from '@/components/ui/layout/Separator/Separator.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 // Marketing Components
 import CTA from '@/components/ui/marketing/CTA/CTA.astro';
-import CtaBand from '@/components/patterns/CtaBand.astro';
-import LetterGlitchBand from '@/components/patterns/LetterGlitchBand.astro';
 import SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro';
 // Other Components
 import { Hero } from '@/components/hero';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import SearchInput from '@/components/patterns/SearchInput.astro';
-import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
 import PasswordInput from '@/components/patterns/PasswordInput.astro';
 import StatCard from '@/components/patterns/StatCard.astro';
 import EmptyState from '@/components/patterns/EmptyState.astro';
-import YouTube from '@/components/patterns/YouTube.astro';
-// Landing Components
-import StackMarquee from '@/components/landing/StackMarquee.astro';
+// Sections
+import Band from '@/components/blocks/Band.astro';
+import CtaBand from '@/components/blocks/CtaBand.astro';
+import Faq from '@/components/blocks/Faq.astro';
+import Hours from '@/components/blocks/Hours.astro';
+import Steps from '@/components/blocks/Steps.astro';
+import Testimonials from '@/components/blocks/Testimonials.astro';
+import FeatureGrid from '@/components/blocks/FeatureGrid.astro';
+import FeatureSplit from '@/components/blocks/FeatureSplit.astro';
+import StatsBand from '@/components/blocks/StatsBand.astro';
+import Pricing from '@/components/blocks/Pricing.astro';
+import LogoCloud from '@/components/blocks/LogoCloud.astro';
+import ContactSection from '@/components/blocks/ContactSection.astro';
+import Timeline from '@/components/blocks/Timeline.astro';
+import Team from '@/components/blocks/Team.astro';
+import Kbd from '@/components/ui/content/Kbd/Kbd.astro';
+import Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+import Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';
+import Popover from '@/components/ui/overlay/Popover/Popover.astro';
+import Carousel from '@/components/ui/data-display/Carousel/Carousel.astro';
+import VideoEmbed from '@/components/ui/marketing/VideoEmbed/VideoEmbed.astro';
+import AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';
+
+// LogoCloud demo: wordmarks drawn as SVG, so the demo ships no logo files
+const wordmark = (name: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 15 + 8}' height='40'><text x='4' y='28' font-family='Arial, sans-serif' font-size='24' font-weight='700' fill='#71717a'>${name}</text></svg>`)}`;
+const demoLogos = ['Northline', 'Oakhaven', 'Plinth', 'Velocity Health'].map((name) => ({ name, src: wordmark(name) }));
+
+// Component categories for navigation
+const categories = [
+  { id: 'hero', label: 'Hero', icon: 'star' },
+  { id: 'layout', label: 'Layout', icon: 'layout' },
+  { id: 'buttons', label: 'Buttons', icon: 'box' },
+  { id: 'inputs', label: 'Form Inputs', icon: 'terminal' },
+  { id: 'feedback', label: 'Feedback', icon: 'alert-circle' },
+  { id: 'overlays', label: 'Overlays', icon: 'layers' },
+  { id: 'navigation', label: 'Navigation', icon: 'menu' },
+  { id: 'data', label: 'Data Display', icon: 'layers' },
+  { id: 'loading', label: 'Loading', icon: 'loader' },
+  { id: 'toggles', label: 'Toggles', icon: 'toggle-left' },
+  { id: 'patterns', label: 'Patterns', icon: 'layers' },
+  { id: 'sections', label: 'Sections', icon: 'layout' },
+];
 ---
 
-<PageLayout
-  title="Astro UI Component Library"
-  description="Every component in Astro Rocket on one page: buttons, forms, dialogs, navigation and data display, each one live and ready to copy."
-  footerBackground="secondary"
+<LandingLayout
+  title="Components"
+  description="Explore Velocity's comprehensive UI component library. Production-ready, accessible, and beautifully designed."
 >
 
   <!-- Hero Section -->
-  <Hero layout="split" size="lg">
-    <Badge slot="badge" variant="brand" pill>44 production components</Badge>
+  <Hero layout="split" size="lg" showGrid showBlob>
+    <Badge slot="badge" pill pulse>{componentCount} Production Components</Badge>
 
     <h1 slot="title">
       Component <span class="text-brand-500">Library</span>
@@ -71,25 +111,40 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
     </p>
 
     <Fragment slot="actions">
-      <Button href="#hero" class="hero-btn-brand">
+      <Button href="#hero">
         Browse Components
         <Icon name="arrow-right" size="sm" />
       </Button>
-      <Button href="https://github.com/hansmartensdev/Astro-Rocket" target="_blank" class="hero-btn-learn">
+      <Button variant="outline" href="https://github.com/southwellmedia/velocity" target="_blank">
         <Icon name="github" size="sm" />
         View Source
       </Button>
     </Fragment>
   </Hero>
 
-
+  <!-- Category Navigation -->
+  <nav class="sticky top-16 z-40 bg-background/95 backdrop-blur-md border-y border-border">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex items-center gap-1 py-3 overflow-x-auto scrollbar-hide">
+        {categories.map((cat) => (
+          <a
+            href={`#${cat.id}`}
+            class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-foreground-muted hover:text-foreground hover:bg-secondary rounded-md transition-all whitespace-nowrap group"
+          >
+            <Icon name={cat.icon} size="sm" class="text-foreground-subtle group-hover:text-brand-500 transition-colors" />
+            {cat.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </nav>
 
   <!-- Components Showcase -->
   <div class="mx-auto max-w-6xl px-6 py-20 space-y-32">
 
     <!-- Hero Section -->
-    <section id="hero" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="hero" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="star" size="lg" />
         </div>
@@ -107,15 +162,15 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             <span class="showcase-hint">Two-column with aside slot</span>
           </div>
           <div class="showcase-content !p-0 overflow-hidden rounded-b-xl">
-            <Hero layout="split" size="md" class="!pt-12 !pb-12">
-              <Badge slot="badge" variant="brand" pill>New release</Badge>
+            <Hero layout="split" size="md" showGrid class="!pt-12 !pb-12">
+              <Badge slot="badge" pill pulse>New Release</Badge>
 
               <h2 slot="title">
-                Build faster with <span class="text-brand-500">Astro Rocket</span>
+                Build faster with <span class="text-brand-500">Velocity</span>
               </h2>
 
               <p slot="description">
-                Astro 7 starter theme to build anything on.
+                A modern starter kit for production websites.
               </p>
 
               <Fragment slot="actions">
@@ -132,9 +187,9 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 class="mt-[var(--space-stack-lg)]"
                 text="Trusted by developers"
                 avatars={[
-                  '/demo/avatars/1.svg',
-                  '/demo/avatars/2.svg',
-                  '/demo/avatars/3.svg',
+                  'https://i.pravatar.cc/150?img=12',
+                  'https://i.pravatar.cc/150?img=33',
+                  'https://i.pravatar.cc/150?img=47',
                 ]}
               />
             </Hero>
@@ -149,7 +204,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           </div>
           <div class="showcase-content !p-0 overflow-hidden rounded-b-xl">
             <Hero layout="centered" size="md" class="!pt-12 !pb-12">
-              <Badge slot="badge" variant="brand" pill>About us</Badge>
+              <Badge slot="badge">About Us</Badge>
 
               <h2 slot="title">
                 We're on a <span class="text-brand-500">mission</span>
@@ -164,19 +219,6 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 <Button size="sm" variant="ghost">Our Story</Button>
               </Fragment>
             </Hero>
-          </div>
-        </div>
-
-        <!-- Stack Marquee (double row) -->
-        <div class="component-showcase">
-          <div class="showcase-header">
-            <span class="showcase-label">Stack Marquee</span>
-            <span class="showcase-hint">Two rows of stack cards scrolling opposite ways — driven by src/content/stack, themed for light &amp; dark</span>
-          </div>
-          <div class="showcase-content !p-0 overflow-hidden rounded-b-xl">
-            <div class="w-full py-[var(--space-stack-lg)]">
-              <StackMarquee />
-            </div>
           </div>
         </div>
 
@@ -236,9 +278,9 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 class="mt-[var(--space-stack-lg)]"
                 text="Join thousands of users"
                 avatars={[
-                  '/demo/avatars/4.svg',
-                  '/demo/avatars/5.svg',
-                  '/demo/avatars/6.svg',
+                  'https://i.pravatar.cc/150?img=5',
+                  'https://i.pravatar.cc/150?img=8',
+                  'https://i.pravatar.cc/150?img=11',
                 ]}
               />
             </Hero>
@@ -281,15 +323,17 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <div class="grid gap-4 sm:grid-cols-2 text-sm">
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Props</h3>
+                <h4 class="font-semibold text-foreground mb-2">Props</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">layout</code> centered | split</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">size</code> sm | md | lg | xl</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">showGrid</code> boolean</li>
+                  <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">showBlob</code> boolean</li>
+                  <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">blobPosition</code> left | right | center</li>
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Slots</h3>
+                <h4 class="font-semibold text-foreground mb-2">Slots</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">badge</code> Use Badge component</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">title</code> Use h1/h2 directly</li>
@@ -308,8 +352,8 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
     </section>
 
     <!-- Layout Section (Header & Footer) -->
-    <section id="layout" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="layout" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="layout" size="lg" />
         </div>
@@ -435,7 +479,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <div class="relative overflow-hidden">
                 <div
                   class="absolute inset-0 bg-cover bg-center grayscale brightness-150 opacity-60"
-                  style="background-image: url('/demo/banner-light.svg');"
+                  style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&h=200&fit=crop&q=80');"
                 ></div>
                 <div class="absolute inset-0 bg-white/20"></div>
                 <div class="relative">
@@ -457,7 +501,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <!-- Transparent on dark (inverted colors) -->
               <div
                 class="relative bg-cover bg-center"
-                style="background-image: url('/demo/banner-dark.svg');"
+                style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&h=200&fit=crop&q=80');"
               >
                 <div class="absolute inset-0 bg-black/40"></div>
                 <div class="relative">
@@ -491,7 +535,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Layout & Position</h3>
+                <h4 class="font-semibold text-foreground mb-2">Layout & Position</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">layout</code> default | centered | minimal</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">position</code> fixed | sticky | static</li>
@@ -501,7 +545,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Navigation</h3>
+                <h4 class="font-semibold text-foreground mb-2">Navigation</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">nav</code> NavItem[] (overrides routes)</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">extraNav</code> NavItem[] (adds to routes)</li>
@@ -510,7 +554,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Actions</h3>
+                <h4 class="font-semibold text-foreground mb-2">Actions</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">showCta</code> boolean</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">cta</code> {'{ label, href }'}</li>
@@ -587,7 +631,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             <Footer
               layout="columns"
               columns={4}
-              tagline="Astro 7 starter theme to build anything on"
+              tagline="Modern starter kit for production websites"
               socialLinks={[
                 { platform: 'github', href: '#' },
                 { platform: 'twitter', href: '#' },
@@ -625,109 +669,6 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           </div>
         </div>
 
-        <!--
-          Footer Columns Layout — large site
-
-          The same layout as above, arranged the way a medium or large site
-          uses it: a wide first column carrying a newsletter block, four link
-          groups beside it, and the social row moved down into the bottom bar.
-
-          Nothing here is a new component. `columns={2}` splits the row into
-          the wide column and the link area, and the four groups get their own
-          grid inside `slot="columns"` — that is what produces one wide column
-          beside four narrow ones rather than five equal ones. The `bottom`
-          slot is already `justify-between`, so the licence line and the icons
-          land at opposite ends of it.
-        -->
-        <div class="component-showcase">
-          <div class="showcase-header">
-            <span class="showcase-label">Columns Layout — large site</span>
-            <span class="showcase-hint">Newsletter block, four link groups, social row in the bottom bar</span>
-          </div>
-          <div class="showcase-content !p-0 overflow-hidden rounded-b-xl">
-            <Footer layout="columns" columns={2} hideLogo background="secondary">
-              <!--
-                One child spanning the whole row, holding its own asymmetric
-                grid. The layout's own grid is two equal halves, so capping the
-                signup block inside one of them leaves dead space rather than
-                giving the link groups room — the halves stay 50/50 whatever
-                the content does. Spanning it and splitting it here is the only
-                way to get a narrow signup column beside a wide link area, and
-                it is still slots and utility classes, with nothing changed in
-                the component.
-              -->
-              <div
-                slot="columns"
-                class="md:col-span-2 grid gap-y-[var(--space-stack-lg)] gap-x-12 md:grid-cols-[minmax(0,300px)_1fr] lg:grid-cols-[minmax(0,340px)_1fr]"
-              >
-                <NewsletterForm
-                  layout="stacked"
-                  size="sm"
-                  heading="Let's keep in touch"
-                  description="Get new components and releases in your inbox."
-                />
-
-                <!-- Four across only at `xl`. Below that each column falls
-                     under about 130px and labels like "Terms of Service" break
-                     across two lines. -->
-                <div class="grid grid-cols-2 xl:grid-cols-4 gap-y-[var(--space-stack-lg)] gap-x-8">
-                  {[
-                    {
-                      title: 'Product',
-                      links: ['Features', 'Pricing', 'Changelog', 'Roadmap', 'Status'],
-                    },
-                    {
-                      title: 'Resources',
-                      links: ['Documentation', 'Components', 'Blog', 'Guides', 'Showcase'],
-                    },
-                    {
-                      title: 'Company',
-                      links: ['About', 'Careers', 'Partners', 'Press'],
-                    },
-                    {
-                      title: 'Legal',
-                      links: ['Privacy Policy', 'Terms of Service', 'Cookies'],
-                    },
-                  ].map((group) => (
-                    <div class="space-y-[var(--space-stack-md)]">
-                      <h3 class="font-semibold text-sm text-foreground">{group.title}</h3>
-                      <ul class="space-y-2">
-                        {group.links.map((label) => (
-                          <li>
-                            <a
-                              href="#"
-                              class="text-sm transition-colors text-foreground-muted hover:text-foreground"
-                            >
-                              {label}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <Fragment slot="bottom">
-                <p class="text-sm text-foreground-muted">
-                  MIT License © 2026 &nbsp;·&nbsp; Astro Rocket
-                </p>
-                <div class="flex items-center gap-[var(--space-inline-lg)]">
-                  {['github', 'bluesky', 'linkedin', 'instagram', 'x-twitter'].map((platform) => (
-                    <a
-                      href="#"
-                      aria-label={platform}
-                      class="transition-colors text-foreground-muted hover:text-foreground"
-                    >
-                      <Icon name={platform} size="md" />
-                    </a>
-                  ))}
-                </div>
-              </Fragment>
-            </Footer>
-          </div>
-        </div>
-
         <!-- Footer Props Reference -->
         <div class="component-showcase">
           <div class="showcase-header">
@@ -737,15 +678,15 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Layout</h3>
+                <h4 class="font-semibold text-foreground mb-2">Layout</h4>
                 <ul class="space-y-1 text-foreground-muted">
-                  <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">layout</code> simple | columns | minimal | stacked | centered</li>
+                  <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">layout</code> simple | columns | minimal | stacked</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">columns</code> 2 | 3 | 4</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">background</code> default | secondary | invert</li>
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Content</h3>
+                <h4 class="font-semibold text-foreground mb-2">Content</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">nav</code> NavItem[]</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">linkGroups</code> FooterLinkGroup[]</li>
@@ -754,7 +695,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Copyright & Legal</h3>
+                <h4 class="font-semibold text-foreground mb-2">Copyright & Legal</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">showCopyright</code> boolean</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">copyright</code> string (supports {'{year}'}, {'{siteName}'})</li>
@@ -796,7 +737,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 Stop configuring. <span class="text-brand-500">Start building.</span>
               </h2>
               <p slot="description">
-                Join the developers building faster, better websites with Astro Rocket.
+                Join the developers building faster, better websites with Velocity.
               </p>
               <Fragment slot="actions">
                 <Button size="lg">Get Started</Button>
@@ -816,13 +757,12 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             <CTA variant="invert" size="md" maxWidth="md">
               <h2 slot="heading">Ready to build?</h2>
               <p slot="description">
-                These components are just the beginning. Clone Astro Rocket and start shipping faster.
+                These components are just the beginning. Clone Velocity and start shipping faster.
               </p>
               <Fragment slot="actions">
                 <Button>
                   <Icon name="github" size="sm" />
                   Clone Repository
-                  <Icon name="arrow-right" size="sm" />
                 </Button>
                 <Button variant="outline">Read Documentation</Button>
               </Fragment>
@@ -848,78 +788,12 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             </div>
           </div>
         </div>
-
-        <!-- CTA Band — the gradient pattern -->
-        <div class="component-showcase">
-          <div class="showcase-header">
-            <span class="showcase-label">CTA Band - Gradient</span>
-            <span class="showcase-hint">Brand gradient with a grid over it. Closes every page in this demo; works at any width</span>
-          </div>
-          <div class="showcase-content !p-0 overflow-hidden rounded-b-xl">
-            <div class="py-10">
-              <CtaBand>
-                <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
-                  Ready to build?
-                </h2>
-                <p class="text-lg text-foreground-muted mb-8 text-balance">
-                  Clone Astro Rocket and start shipping faster.
-                </p>
-                <div class="flex justify-center">
-                  <Button size="lg">
-                    <Icon name="github" size="sm" />
-                    Clone Repository
-                    <Icon name="arrow-right" size="sm" />
-                  </Button>
-                </div>
-              </CtaBand>
-            </div>
-          </div>
-        </div>
-
-        <!-- CTA Band — the LetterGlitch pattern -->
-        <div class="component-showcase">
-          <div class="showcase-header">
-            <span class="showcase-label">CTA Band - LetterGlitch</span>
-            <span class="showcase-hint">Animated canvas behind a glass card. Desktop only — see the note below</span>
-          </div>
-          <div class="showcase-content !p-0 overflow-hidden rounded-b-xl">
-            <div class="py-10">
-              {/* The band renders nothing below `glitch` — 1024px with a fine
-                  pointer — because the canvas is built for a mouse-shaped
-                  reading distance. Without a stand-in this slot would be an
-                  empty box on every phone, which reads as broken rather than
-                  as deliberate. The note is what the slot shows instead, and
-                  it is the constraint worth knowing when choosing between
-                  this band and the gradient one above. */}
-              <p class="glitch:hidden mx-auto max-w-md px-6 text-center text-sm text-foreground-muted">
-                This band runs only at 1024px and up, with a fine pointer. On
-                this screen it renders nothing — use the gradient band above
-                where a CTA has to work at every width.
-              </p>
-              <LetterGlitchBand>
-                <h2 class="font-display text-4xl font-bold text-foreground mb-4 text-balance">
-                  Ready to build?
-                </h2>
-                <p class="text-lg text-foreground-muted mb-8 text-balance">
-                  Clone Astro Rocket and start shipping faster.
-                </p>
-                <div class="flex justify-center">
-                  <Button size="lg" class="hero-btn-brand">
-                    <Icon name="github" size="sm" />
-                    Clone Repository
-                    <Icon name="arrow-right" size="sm" />
-                  </Button>
-                </div>
-              </LetterGlitchBand>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- Buttons Section -->
-    <section id="buttons" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="buttons" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="box" size="lg" />
         </div>
@@ -934,16 +808,18 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
         <div class="component-showcase">
           <div class="showcase-header">
             <span class="showcase-label">Variants</span>
-            <span class="showcase-hint">6 styles for different contexts</span>
+            <span class="showcase-hint">7 styles for different contexts</span>
           </div>
           <div class="showcase-content">
             <div class="flex flex-wrap items-center gap-3">
+              <Button variant="brand">Brand</Button>
               <Button variant="primary">Primary</Button>
               <Button variant="secondary">Secondary</Button>
               <Button variant="outline">Outline</Button>
               <Button variant="ghost">Ghost</Button>
               <Button variant="link">Link</Button>
               <Button variant="destructive">Destructive</Button>
+              <Button unstyled class="border-brand-500 text-brand-600 dark:text-brand-400 hover:bg-brand-500/10 h-10 rounded-full border border-dashed px-5 text-sm font-semibold transition-colors">Unstyled, your classes</Button>
             </div>
           </div>
         </div>
@@ -974,9 +850,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 <Button>Default</Button>
                 <Button loading>Loading</Button>
                 <Button disabled>Disabled</Button>
-                <!-- An icon-only button has no text to name it, so it needs an
-                     aria-label of its own — copy this pattern, not just the icon. -->
-                <Button icon aria-label="Add item"><Icon name="plus" /></Button>
+                <Button icon><Icon name="plus" /></Button>
               </div>
             </div>
           </div>
@@ -998,8 +872,8 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
     </section>
 
     <!-- Form Inputs Section -->
-    <section id="inputs" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="inputs" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="terminal" size="lg" />
         </div>
@@ -1077,6 +951,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <Checkbox label="Send me product updates" checked />
               <Checkbox label="Enable notifications" description="Receive alerts for important updates" />
               <Checkbox label="Disabled checkbox" disabled />
+              <Checkbox name="demo-terms">I agree to the <a href="#inputs" class="underline underline-offset-4">terms of service</a></Checkbox>
             </div>
           </div>
 
@@ -1103,8 +978,13 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <div class="grid gap-4 sm:grid-cols-3">
               <Radio variant="card" name="plan-cards" value="free" label="Free" description="Basic features for personal projects" checked />
-              <Radio variant="card" name="plan-cards" value="pro" label="Pro" description="Advanced tools for professionals" />
-              <Radio variant="card" name="plan-cards" value="team" label="Team" description="Collaboration features for teams" />
+              <Radio variant="card" name="plan-cards" value="pro" label="Pro" description="Advanced tools for professionals">
+                <Icon slot="media" name="rocket" size="md" />
+              </Radio>
+              <Radio variant="card" name="plan-cards" value="team" label="Team" description="Collaboration features for teams">
+                <Icon slot="media" name="users" size="md" />
+                <Badge variant="brand" size="sm" class="mt-1.5 w-fit">Most popular</Badge>
+              </Radio>
             </div>
           </div>
         </div>
@@ -1134,6 +1014,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <Switch size="lg" label="Large switch" checked />
               <Switch label="Disabled off" disabled />
               <Switch label="Disabled on" disabled checked />
+              <Switch aria-label="Dark mode (named with aria-label)" />
             </div>
           </div>
         </div>
@@ -1141,8 +1022,8 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
     </section>
 
     <!-- Feedback Section -->
-    <section id="feedback" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="feedback" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="alert-circle" size="lg" />
         </div>
@@ -1169,6 +1050,10 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <Badge variant="warning">
                 <Icon name="alert-triangle" size="xs" />
                 Warning
+              </Badge>
+              <Badge variant="error">
+                <Icon name="x-circle" size="xs" />
+                Error
               </Badge>
               <Badge variant="info">
                 <Icon name="info" size="xs" />
@@ -1210,12 +1095,23 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             <ToastDemo client:load />
           </div>
         </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Announcement bar</span>
+            <span class="showcase-hint">Dismissible strip above the header; remembered per id</span>
+          </div>
+          <div class="showcase-content">
+            <AnnouncementBar id="showcase-demo" href="#sections" linkLabel="See the sections" tone="brand" class="rounded-lg">
+              Velocity 2.6 is out: page sections and every Lucide icon.
+            </AnnouncementBar>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Overlays Section -->
-    <section id="overlays" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="overlays" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="layers" size="lg" />
         </div>
@@ -1233,18 +1129,18 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             <span class="showcase-hint">Modal overlay</span>
           </div>
           <div class="showcase-content">
-            <Button onclick="openDialog('demo-dialog')">
+            <Button data-dialog-open="demo-dialog">
               <Icon name="external-link" size="sm" />
               Open Dialog
             </Button>
 
             <Dialog id="demo-dialog" title="Delete project?" description="This action cannot be undone.">
               <p class="text-foreground-muted text-sm">
-                Are you sure you want to delete <strong class="text-foreground">astro-rocket-demo</strong>? All files, deployments, and analytics data will be permanently removed.
+                Are you sure you want to delete <strong class="text-foreground">velocity-demo</strong>? All files, deployments, and analytics data will be permanently removed.
               </p>
               <div class="flex justify-end gap-3 pt-6">
-                <Button variant="outline" onclick="closeDialog('demo-dialog')">Cancel</Button>
-                <Button variant="destructive" onclick="closeDialog('demo-dialog')">
+                <Button variant="outline" data-dialog-close="demo-dialog">Cancel</Button>
+                <Button variant="destructive" data-dialog-close="demo-dialog">
                   <Icon name="x" size="sm" />
                   Delete Project
                 </Button>
@@ -1328,12 +1224,44 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             </Tabs>
           </div>
         </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Sheet</span>
+            <span class="showcase-hint">Side or bottom panel on the native dialog element</span>
+          </div>
+          <div class="showcase-content">
+            <div class="flex flex-wrap gap-3">
+              <Button variant="outline" data-sheet-open="demo-sheet-right">Open from the right</Button>
+              <Button variant="outline" data-sheet-open="demo-sheet-bottom">Open from the bottom</Button>
+            </div>
+            <Sheet id="demo-sheet-right" title="Filters" description="A panel for filters, a cart or a menu." side="right">
+              <p class="text-foreground-secondary text-sm">Focus stays inside, Escape closes it, and the page behind is inert.</p>
+              <Button slot="footer" data-sheet-close fullWidth>Show results</Button>
+            </Sheet>
+            <Sheet id="demo-sheet-bottom" title="Share this page" side="bottom">
+              <p class="text-foreground-secondary text-sm">Bottom sheets suit short actions on phones.</p>
+            </Sheet>
+          </div>
+        </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Popover</span>
+            <span class="showcase-hint">Panel anchored to its button, on the native popover attribute</span>
+          </div>
+          <div class="showcase-content">
+            <Popover label="Plan details">
+              <Fragment slot="trigger"><Icon name="info" size="sm" /> Plan details</Fragment>
+              <p class="m-0 font-semibold">Pro plan</p>
+              <p class="text-foreground-secondary mt-1 mb-0">Billed yearly. Cancel any time from your account.</p>
+            </Popover>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Navigation Section -->
-    <section id="navigation" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="navigation" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="menu" size="lg" />
         </div>
@@ -1454,7 +1382,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 text-sm">
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Core Props</h3>
+                <h4 class="font-semibold text-foreground mb-2">Core Props</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">tabs</code> Tab[] (required)</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">defaultValue</code> string</li>
@@ -1463,7 +1391,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Tab Interface</h3>
+                <h4 class="font-semibold text-foreground mb-2">Tab Interface</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">id</code> string (required)</li>
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">label</code> string (required)</li>
@@ -1472,7 +1400,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 </ul>
               </div>
               <div>
-                <h3 class="font-semibold text-foreground mb-2">Content Panels</h3>
+                <h4 class="font-semibold text-foreground mb-2">Content Panels</h4>
                 <ul class="space-y-1 text-foreground-muted">
                   <li><code class="text-xs bg-secondary px-1.5 py-0.5 rounded">data-tab-content</code></li>
                   <li class="text-xs">Match tab id for each panel</li>
@@ -1531,8 +1459,8 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
     </section>
 
     <!-- Data Display Section -->
-    <section id="data" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="data" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="layout" size="lg" />
         </div>
@@ -1589,7 +1517,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                     <Icon name="zap" size="md" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base font-semibold text-foreground">Performance</h3>
+                    <h3 class="text-base font-bold text-foreground">Performance</h3>
                     <p class="text-xs text-foreground-subtle mt-0.5 font-medium">100/100 Lighthouse</p>
                   </div>
                 </div>
@@ -1604,7 +1532,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                     <Icon name="shield" size="md" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base font-semibold text-foreground">Type-Safe</h3>
+                    <h3 class="text-base font-bold text-foreground">Type-Safe</h3>
                     <p class="text-xs text-foreground-subtle mt-0.5 font-medium">Full TypeScript</p>
                   </div>
                 </div>
@@ -1619,7 +1547,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                     <Icon name="globe" size="md" />
                   </div>
                   <div class="flex-1 min-w-0">
-                    <h3 class="text-base font-semibold text-foreground">i18n Ready</h3>
+                    <h3 class="text-base font-bold text-foreground">i18n Ready</h3>
                     <p class="text-xs text-foreground-subtle mt-0.5 font-medium">Multi-language</p>
                   </div>
                 </div>
@@ -1627,58 +1555,6 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                   Built-in translation system with SEO-friendly URLs and automatic locale detection.
                 </p>
               </Card>
-            </div>
-          </div>
-        </div>
-
-        <!-- Proof Tiles -->
-        <div class="component-showcase">
-          <div class="showcase-header">
-            <span class="showcase-label">Proof Tiles</span>
-            <span class="showcase-hint">Centered tiles for facts, features, and process steps</span>
-          </div>
-          <div class="showcase-content">
-            <div class="flex flex-col gap-5">
-              <!-- Feature tiles: icon, title, description -->
-              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                <ProofTile icon="layout" title="Designed">
-                  Every piece speaks the same design language, so whatever you build looks right.
-                </ProofTile>
-                <ProofTile icon="zap" title="Fast">
-                  Zero JavaScript by default. Pages open instantly, on every device.
-                </ProofTile>
-                <ProofTile icon="shield-check" title="Accessible">
-                  Keyboard navigation, focus states, and semantic markup, built in from the start.
-                </ProofTile>
-              </div>
-              <!-- Compact proof tiles: icon and one bold line -->
-              <div class="grid grid-cols-2 gap-5 lg:grid-cols-4">
-                <ProofTile size="sm" icon="star" title="Loved on GitHub" />
-                <ProofTile size="sm" icon="award" title="Officially listed" href="#data" />
-                <ProofTile size="sm" icon="users" title="Built in the open" />
-                <ProofTile size="sm" icon="rocket" title="Production proven" />
-              </div>
-              <!-- Numbered step tiles: process walkthroughs -->
-              <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                <ProofTile number="1" title="First contact">
-                  Send a message and plan a first talk.
-                </ProofTile>
-                <ProofTile number="2" title="Proposal">
-                  One clear document: scope, timeline, price.
-                </ProofTile>
-                <ProofTile number="3" title="Design & build">
-                  Follow the progress on a staging link.
-                </ProofTile>
-                <ProofTile number="4" title="Launch">
-                  Live on your own domain, in your name.
-                </ProofTile>
-              </div>
-              <p class="text-xs text-foreground-subtle">
-                <code class="rounded bg-secondary px-1.5 py-0.5 text-xs">&lt;ProofTile icon="zap" title="Fast"&gt;Description&lt;/ProofTile&gt;</code>
-                {' '}— use <code class="rounded bg-secondary px-1.5 py-0.5 text-xs">size="sm"</code> for compact tiles,{' '}
-                <code class="rounded bg-secondary px-1.5 py-0.5 text-xs">number</code> for steps, and{' '}
-                <code class="rounded bg-secondary px-1.5 py-0.5 text-xs">href</code> to make a tile a link.
-              </p>
             </div>
           </div>
         </div>
@@ -1692,21 +1568,21 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <Card hover>
-                <h3 class="text-base font-semibold text-foreground">Getting Started</h3>
+                <h3 class="text-base font-bold text-foreground">Getting Started</h3>
                 <p class="text-sm text-foreground-muted leading-relaxed mt-2">
                   Quick setup guide to get your project running in minutes.
                 </p>
               </Card>
 
               <Card hover>
-                <h3 class="text-base font-semibold text-foreground">Documentation</h3>
+                <h3 class="text-base font-bold text-foreground">Documentation</h3>
                 <p class="text-sm text-foreground-muted leading-relaxed mt-2">
                   Comprehensive API reference and usage examples.
                 </p>
               </Card>
 
               <Card hover>
-                <h3 class="text-base font-semibold text-foreground">Community</h3>
+                <h3 class="text-base font-bold text-foreground">Community</h3>
                 <p class="text-sm text-foreground-muted leading-relaxed mt-2">
                   Join our Discord server and connect with other developers.
                 </p>
@@ -1728,7 +1604,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 <div class="text-center">
                   <p class="text-xs font-medium text-foreground-subtle uppercase tracking-wider">Total Revenue</p>
                   <p class="text-3xl font-bold text-foreground mt-1">$45,231</p>
-                  <p class="text-xs text-success-strong mt-2 flex items-center justify-center gap-1">
+                  <p class="text-xs text-success mt-2 flex items-center justify-center gap-1">
                     <Icon name="arrow-right" size="xs" class="rotate-[-45deg]" />
                     +12.5% from last month
                   </p>
@@ -1738,7 +1614,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <!-- User Profile Card -->
               <Card>
                 <div class="flex items-center gap-4">
-                  <Avatar size="lg" src="/demo/avatars/7.svg" alt="Sarah Chen" />
+                  <Avatar size="lg" src="https://i.pravatar.cc/150?img=32" alt="Sarah Chen" />
                   <div class="flex-1 min-w-0">
                     <h3 class="text-sm font-semibold text-foreground">Sarah Chen</h3>
                     <p class="text-xs text-foreground-muted">Product Designer</p>
@@ -1754,7 +1630,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <Card>
                 <div class="flex items-start justify-between gap-4">
                   <div>
-                    <h3 class="text-sm font-semibold text-foreground">astro-rocket-app</h3>
+                    <h3 class="text-sm font-semibold text-foreground">velocity-app</h3>
                     <p class="text-xs text-foreground-muted mt-0.5">Production deployment</p>
                   </div>
                   <Badge variant="success">Live</Badge>
@@ -1804,9 +1680,9 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               </div>
               <div class="pl-4 border-l border-border">
                 <div class="flex -space-x-3">
-                  <Avatar size="md" src="/demo/avatars/1.svg" alt="User 1" class="ring-2 ring-background" />
-                  <Avatar size="md" src="/demo/avatars/2.svg" alt="User 2" class="ring-2 ring-background" />
-                  <Avatar size="md" src="/demo/avatars/3.svg" alt="User 3" class="ring-2 ring-background" />
+                  <Avatar size="md" src="https://i.pravatar.cc/150?img=12" alt="User 1" class="ring-2 ring-background" />
+                  <Avatar size="md" src="https://i.pravatar.cc/150?img=33" alt="User 2" class="ring-2 ring-background" />
+                  <Avatar size="md" src="https://i.pravatar.cc/150?img=47" alt="User 3" class="ring-2 ring-background" />
                   <div class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-xs font-medium ring-2 ring-background">+5</div>
                 </div>
                 <span class="text-xs text-foreground-muted mt-2 block">Stacked</span>
@@ -1891,6 +1767,29 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
 
         <div class="component-showcase">
           <div class="showcase-header">
+            <span class="showcase-label">Table with row headers and icon cells</span>
+            <span class="showcase-hint">A caption for screen readers; an icon is read as its label</span>
+          </div>
+          <div class="showcase-content">
+            <Table
+              caption="What each plan includes"
+              hoverable={false}
+              columns={[
+                { key: 'feature', label: 'Feature', rowHeader: true },
+                { key: 'starter', label: 'Starter', align: 'center' },
+                { key: 'pro', label: 'Pro', align: 'center' },
+              ]}
+              rows={[
+                { feature: 'Projects', starter: '3', pro: 'Unlimited' },
+                { feature: 'Custom domain', starter: { icon: 'check', label: 'Included' }, pro: { icon: 'check', label: 'Included' } },
+                { feature: 'Priority support', starter: { text: '–', label: 'Not included', class: 'text-foreground-subtle' }, pro: { icon: 'check', label: 'Included' } },
+              ]}
+            />
+          </div>
+        </div>
+
+        <div class="component-showcase">
+          <div class="showcase-header">
             <span class="showcase-label">Striped & Compact Table</span>
             <span class="showcase-hint">Alternating rows with reduced padding</span>
           </div>
@@ -1905,10 +1804,10 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                 { key: 'stock', label: 'Stock', align: 'right' },
               ]}
               rows={[
-                { id: '001', product: 'Astro Rocket Pro', price: '$49', stock: '120' },
-                { id: '002', product: 'Astro Rocket Team', price: '$99', stock: '85' },
-                { id: '003', product: 'Astro Rocket Enterprise', price: '$249', stock: '42' },
-                { id: '004', product: 'Astro Rocket Theme', price: 'Free', stock: '∞' },
+                { id: '001', product: 'Velocity Pro', price: '$49', stock: '120' },
+                { id: '002', product: 'Velocity Team', price: '$99', stock: '85' },
+                { id: '003', product: 'Velocity Enterprise', price: '$249', stock: '42' },
+                { id: '004', product: 'Velocity Starter', price: 'Free', stock: '∞' },
               ]}
             />
           </div>
@@ -1926,12 +1825,12 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
               <AvatarGroup
                 max={4}
                 avatars={[
-                  { src: '/demo/avatars/1.svg', alt: 'User 1' },
-                  { src: '/demo/avatars/2.svg', alt: 'User 2' },
-                  { src: '/demo/avatars/3.svg', alt: 'User 3' },
-                  { src: '/demo/avatars/4.svg', alt: 'User 4' },
-                  { src: '/demo/avatars/5.svg', alt: 'User 5' },
-                  { src: '/demo/avatars/6.svg', alt: 'User 6' },
+                  { src: 'https://i.pravatar.cc/150?img=12', alt: 'User 1' },
+                  { src: 'https://i.pravatar.cc/150?img=33', alt: 'User 2' },
+                  { src: 'https://i.pravatar.cc/150?img=47', alt: 'User 3' },
+                  { src: 'https://i.pravatar.cc/150?img=5', alt: 'User 4' },
+                  { src: 'https://i.pravatar.cc/150?img=8', alt: 'User 5' },
+                  { src: 'https://i.pravatar.cc/150?img=11', alt: 'User 6' },
                 ]}
               />
             </div>
@@ -1943,10 +1842,10 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
                     size={size}
                     max={3}
                     avatars={[
-                      { src: '/demo/avatars/1.svg', alt: 'User 1' },
-                      { src: '/demo/avatars/2.svg', alt: 'User 2' },
-                      { src: '/demo/avatars/3.svg', alt: 'User 3' },
-                      { src: '/demo/avatars/4.svg', alt: 'User 4' },
+                      { src: 'https://i.pravatar.cc/150?img=12', alt: 'User 1' },
+                      { src: 'https://i.pravatar.cc/150?img=33', alt: 'User 2' },
+                      { src: 'https://i.pravatar.cc/150?img=47', alt: 'User 3' },
+                      { src: 'https://i.pravatar.cc/150?img=5', alt: 'User 4' },
                     ]}
                   />
                 </div>
@@ -1954,12 +1853,34 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             </div>
           </div>
         </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Carousel</span>
+            <span class="showcase-hint">Scroll-snap slides with previous / next</span>
+          </div>
+          <div class="showcase-content">
+            <Carousel label="Example slides" perView={3}>
+              {['One', 'Two', 'Three', 'Four', 'Five'].map((n) => (
+                <Card padding="lg" class="h-32"><p class="font-display text-2xl font-bold">{n}</p></Card>
+              ))}
+            </Carousel>
+          </div>
+        </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Video embed</span>
+            <span class="showcase-hint">Loads YouTube or Vimeo only on play</span>
+          </div>
+          <div class="showcase-content">
+            <VideoEmbed provider="youtube" videoId="dQw4w9WgXcQ" title="Example video" class="max-w-2xl" />
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Loading Section -->
-    <section id="loading" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="loading" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="loader" size="lg" />
         </div>
@@ -2076,12 +1997,25 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             </div>
           </div>
         </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Spinner</span>
+            <span class="showcase-hint">Inherits the text colour, labelled for screen readers</span>
+          </div>
+          <div class="showcase-content">
+            <div class="flex items-center gap-6">
+              <Spinner size="sm" />
+              <Spinner />
+              <Spinner size="lg" class="text-primary" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Toggles Section -->
-    <section id="toggles" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="toggles" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="toggle-left" size="lg" />
         </div>
@@ -2101,9 +2035,9 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
           <div class="showcase-content">
             <Accordion
               items={[
-                { title: 'What is Astro Rocket?', content: 'Astro Rocket is a modern Astro starter theme built with Tailwind CSS v4 and React islands. Its complete component library includes everything you need to build beautiful, production-ready websites.' },
-                { title: 'Is it free to use?', content: 'Yes! Astro Rocket is open source and completely free. You can use it for personal and commercial projects without any restrictions.' },
-                { title: 'How do I customize the theme?', content: 'Astro Rocket uses CSS custom properties (design tokens) for theming. Edit the token files in src/styles/tokens/ to customize colors, spacing, typography, and more.' },
+                { title: 'What is Velocity?', content: 'Velocity is a modern Astro starter template with Tailwind CSS v4, React islands, and a comprehensive component library. It includes everything you need to build production-ready websites.' },
+                { title: 'Is it free to use?', content: 'Yes! Velocity is open source and completely free. You can use it for personal and commercial projects without any restrictions.' },
+                { title: 'How do I customize the theme?', content: 'Velocity uses CSS custom properties (design tokens) for theming. Edit the token files in src/styles/tokens/ to customize colors, spacing, typography, and more.' },
               ]}
             />
           </div>
@@ -2146,18 +2080,40 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             </div>
           </div>
         </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Toggle group</span>
+            <span class="showcase-hint">Segmented control from native radio inputs</span>
+          </div>
+          <div class="showcase-content">
+            <div class="flex flex-wrap items-center gap-4">
+              <ToggleGroup name="demo-billing" label="Billing period" value="monthly" options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]} />
+              <ToggleGroup name="demo-view" label="View" size="sm" options={[{ value: 'grid', label: 'Grid', icon: 'layout-grid', iconOnly: true }, { value: 'list', label: 'List', icon: 'list', iconOnly: true }]} />
+              <ToggleGroup name="demo-size" label="Size" value="m" options={[{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L', disabled: true }]} />
+            </div>
+          </div>
+        </div>
+        <div class="component-showcase">
+          <div class="showcase-header">
+            <span class="showcase-label">Kbd</span>
+            <span class="showcase-hint">Keys and shortcuts</span>
+          </div>
+          <div class="showcase-content">
+            <p class="text-foreground-secondary text-sm">Press <Kbd keys={['⌘', 'K']} /> to search, or <Kbd>Esc</Kbd> to close.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- Patterns Section -->
-    <section id="patterns" class="scroll-mt-32 flex flex-col gap-10">
-      <div class="flex items-start gap-5">
+    <section id="patterns" class="scroll-mt-32">
+      <div class="flex items-start gap-5 mb-10">
         <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
           <Icon name="layers" size="lg" />
         </div>
         <div>
           <h2 class="font-display text-2xl font-bold text-foreground">Patterns</h2>
-          <p class="text-foreground-muted mt-1">Pre-composed component patterns for common UI needs — search, passwords, stats, empty states, and video embeds.</p>
+          <p class="text-foreground-muted mt-1">Pre-composed component patterns for common UI needs — search, passwords, stats, and empty states.</p>
         </div>
       </div>
 
@@ -2172,32 +2128,6 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             <SearchInput size="sm" placeholder="Search files..." />
             <SearchInput placeholder="Search components..." />
             <SearchInput size="lg" placeholder="Search documentation..." />
-          </div>
-        </div>
-
-        <!-- NewsletterForm -->
-        <div class="grid gap-6 lg:grid-cols-2">
-          <div class="component-showcase">
-            <div class="showcase-header">
-              <span class="showcase-label">Newsletter Form</span>
-              <span class="showcase-hint">Side by side from sm up</span>
-            </div>
-            <div class="showcase-content">
-              <NewsletterForm
-                heading="Subscribe to the newsletter"
-                description="Get the latest posts in your inbox."
-                note="No spam. Unsubscribe with one click."
-              />
-            </div>
-          </div>
-          <div class="component-showcase">
-            <div class="showcase-header">
-              <span class="showcase-label">Newsletter Form — stacked</span>
-              <span class="showcase-hint">For narrow columns and footers</span>
-            </div>
-            <div class="showcase-content">
-              <NewsletterForm layout="stacked" size="sm" />
-            </div>
           </div>
         </div>
 
@@ -2266,41 +2196,183 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
             </div>
           </div>
         </div>
-
-        <!-- YouTube -->
-        <div class="component-showcase">
-          <div class="showcase-header">
-            <span class="showcase-label">YouTube Embed</span>
-            <span class="showcase-hint">Click-to-play facade — zero YouTube bytes until the reader presses play</span>
-          </div>
-          <div class="showcase-content">
-            <div class="mx-auto max-w-2xl">
-              <YouTube id="QONgJurkigk" title="NASA" />
-              <p class="mt-4 text-sm text-foreground-muted">
-                Drop a video into any MDX post or page with
-                <code class="rounded bg-secondary px-1.5 py-0.5 text-xs">&lt;YouTube id="QONgJurkigk" title="…" /&gt;</code>
-                — the page ships only a thumbnail, and the player loads from privacy-friendly
-                <code class="rounded bg-secondary px-1.5 py-0.5 text-xs">youtube-nocookie.com</code> on click.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
+  </div>
+
+  <!-- Sections: full-width page bands, shown at full width -->
+  <div id="sections" class="scroll-mt-32">
+    <div class="mx-auto max-w-6xl px-6 pb-12">
+      <div class="flex items-start gap-5">
+        <div class="flex items-center justify-center w-12 h-12 rounded-xl bg-brand-500/10 text-brand-500 shrink-0">
+          <Icon name="layout" size="lg" />
+        </div>
+        <div>
+          <h2 class="font-display text-2xl font-bold text-foreground">Sections</h2>
+          <p class="text-foreground-muted mt-1">Full-width page sections built from the components above. Copy comes in as props, and every one takes a tone: default, secondary, invert or brand.</p>
+        </div>
+      </div>
+    </div>
+
+    <Steps
+      eyebrow="Steps"
+      title="How it works"
+      lead="A numbered process in columns or a list."
+      tone="secondary"
+      items={[
+        { title: 'Create the project', body: 'One command scaffolds a site with your choice of components.' },
+        { title: 'Make it yours', body: 'Set your brand colour, fonts and copy. Sections pick them up.' },
+        { title: 'Ship it', body: 'Deploy to Vercel, Netlify or Cloudflare with zero config.' },
+      ]}
+    />
+
+    <Testimonials
+      eyebrow="Testimonials"
+      title="What people say"
+      items={[
+        { quote: 'We launched a client site in two days, and it scored 100 on every Lighthouse metric.', name: 'Ana Ruiz', role: 'Studio lead', rating: 5 },
+        { quote: 'The sections saved us from rebuilding the same FAQ and CTA on every project.', name: 'Sam Lee', role: 'Freelance developer', rating: 5 },
+        { quote: 'Translations, dark mode and accessibility were already done. We just wrote copy.', name: 'Priya Shah', role: 'Product designer' },
+      ]}
+    />
+
+    <Band eyebrow="Band" title="An inverted band" lead="Text, borders and buttons recolour themselves inside invert and brand bands." tone="invert">
+      <div class="flex flex-wrap gap-3">
+        <Button>Primary</Button>
+        <Button variant="outline">Outline</Button>
+      </div>
+    </Band>
+
+    <Band eyebrow="Band" title="A brand band" lead="Filled with the brand colour, with dark ink text that passes contrast." tone="brand">
+      <div class="flex flex-wrap gap-3">
+        <Button>Primary</Button>
+        <Button variant="outline">Outline</Button>
+      </div>
+    </Band>
+
+    <Faq
+      eyebrow="FAQ"
+      title="Common questions"
+      schema={false}
+      items={[
+        { question: 'Do sections work without JavaScript?', answer: 'Yes. They render to HTML at build time, and the accordion uses native details elements.' },
+        { question: 'Can I change how a section looks?', answer: 'Pass a tone, or wrap the section in your own component and add classes. Upgrades replace the section files, so do not edit them directly.' },
+        { question: 'Are they translated?', answer: 'All copy comes in as props, so pass strings from your translations. Built-in labels are in English, Spanish and French.' },
+      ]}
+    />
+
+    <Band eyebrow="Hours" title="Opening hours" tone="secondary">
+      <Hours
+        bare
+        rows={[
+          { days: 'Monday–Friday', time: '8:00–18:00' },
+          { days: 'Saturday', time: '9:00–13:00' },
+          { days: 'Sunday', time: 'Closed' },
+        ]}
+        note="Closed on public holidays."
+      />
+    </Band>
+
+    <FeatureGrid
+      eyebrow="FeatureGrid"
+      title="Everything a site needs"
+      lead="Icon, title and a line each, in 2, 3 or 4 columns."
+      items={[
+        { icon: 'zap', title: 'Fast by default', body: 'Pages are static HTML. JavaScript loads only where a component needs it.' },
+        { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and a localized sitemap.' },
+        { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, tested in CI.' },
+        { icon: 'palette', title: 'One theme file', body: 'Semantic tokens feed every component, in light and dark.' },
+        { icon: 'bot', title: 'Agent-ready', body: 'Rules, skills and a check that catches agent mistakes.' },
+        { icon: 'accessibility', title: 'Accessible', body: 'Every page passes axe WCAG 2 A/AA in CI.' },
+      ]}
+    />
+
+    <FeatureSplit
+      eyebrow="FeatureSplit"
+      title="One feature beside a picture"
+      lead="Points and buttons on one side, a photo or a designed placeholder on the other."
+      points={['Alternate sides with reverse', 'MediaSlot or your own media', 'Buttons in the default slot']}
+      alt="Product screenshot"
+      tone="secondary"
+    >
+      <Button href="#sections">See the sections</Button>
+    </FeatureSplit>
+
+    <StatsBand
+      eyebrow="StatsBand"
+      title="Headline numbers"
+      stats={[
+        { value: '60', label: 'Components and sections' },
+        { value: '0 KB', label: 'JavaScript by default' },
+        { value: '3', label: 'Languages out of the box' },
+        { value: '2,000+', label: 'Lucide icons by name' },
+      ]}
+    />
+
+    <Pricing
+      eyebrow="Pricing"
+      title="Plans side by side"
+      tone="secondary"
+      plans={[
+        { name: 'Starter', price: '$0', period: '/ month', description: 'For a first site.', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '#sections' } },
+        { name: 'Pro', price: '$29', period: '/ month', description: 'For studios.', features: ['10 sites', 'Email support', 'Premium templates'], cta: { label: 'Go Pro', href: '#sections' }, highlighted: true, badge: 'Most popular' },
+        { name: 'Team', price: "Let's talk", description: 'For larger teams.', features: ['Unlimited sites', 'Priority support'], cta: { label: 'Contact us', href: '#sections' } },
+      ]}
+      note="Example plans. Prices are display text."
+    />
+
+    <LogoCloud label="LogoCloud: trusted by teams at" logos={demoLogos} />
+
+    <ContactSection
+      eyebrow="ContactSection"
+      title="Talk to a person"
+      lead="Ways to reach you beside Velocity's ContactForm."
+      details={[
+        { icon: 'mail', label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },
+        { icon: 'phone', label: 'Phone', value: '+1 555 0100', href: 'tel:+15550100' },
+        { icon: 'map-pin', label: 'Office', value: '12 Main St, Dallas, TX' },
+      ]}
+    />
+
+    <Timeline
+      eyebrow="Timeline"
+      title="Dated events down a line"
+      items={[
+        { date: 'February 2026', title: 'Velocity 1.0', body: 'Astro 6, design tokens and the first components.' },
+        { date: 'October 2026', title: 'Velocity 2.0', body: 'Rebuilt for Astro 7 with a strict CSP by default.' },
+        { date: 'November 2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },
+      ]}
+    />
+
+    <Team
+      eyebrow="Team"
+      title="The people behind it"
+      tone="secondary"
+      columns={4}
+      people={[
+        { name: 'Ana Ruiz', role: 'Founder', bio: 'Builds sites and the starter they run on.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }] },
+        { name: 'Sam Lee', role: 'Design', links: [{ label: 'Website', href: '#sections', icon: 'globe' }] },
+        { name: 'Priya Shah', role: 'Engineering' },
+        { name: 'Jon Park', role: 'Support' },
+      ]}
+    />
+
+    <CtaBand title="Ready to build?" lead="Every section on this page ships with Velocity." tone="brand">
+      <Button size="lg" href="#hero">Browse components</Button>
+    </CtaBand>
   </div>
 
   <!-- CTA Section -->
   <CTA variant="invert" size="md" maxWidth="md">
     <h2 slot="heading">Ready to build?</h2>
     <p slot="description">
-      These components are just the beginning. Clone Astro Rocket and start shipping faster.
+      These components are just the beginning. Clone Velocity and start shipping faster.
     </p>
     <Fragment slot="actions">
-      <Button href="https://github.com/hansmartensdev/Astro-Rocket" target="_blank" class="hero-btn-brand">
+      <Button href="https://github.com/southwellmedia/velocity" target="_blank">
         <Icon name="github" size="sm" />
         Clone Repository
-        <Icon name="arrow-right" size="sm" />
       </Button>
       <Button variant="outline" href="/blog">
         Read Documentation
@@ -2308,7 +2380,7 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
     </Fragment>
   </CTA>
 
-</PageLayout>
+</LandingLayout>
 
 <style>
   /* Showcase card styling */
@@ -2363,3 +2435,4 @@ import StackMarquee from '@/components/landing/StackMarquee.astro';
   }
 
 </style>
+

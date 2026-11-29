@@ -14,20 +14,21 @@ export const heroSectionVariants = cva('relative overflow-hidden bg-background',
   },
 });
 
-export type HeroSectionVariants = VariantProps<typeof heroSectionVariants>;
-
 export const heroBlobVariants = cva(
-  'pointer-events-none absolute rounded-full blur-[120px] hidden dark:block dark:opacity-[0.20]',
+  'bg-brand-200/20 pointer-events-none absolute h-64 w-64 rounded-full blur-3xl',
   {
     variants: {
       position: {
-        left:   'left-0 top-1/2 h-[500px] w-[500px] -translate-x-1/3 -translate-y-1/2',
-        right:  'right-0 top-1/2 h-[500px] w-[500px] translate-x-1/3 -translate-y-1/2',
-        center: 'left-1/2 top-1/2 h-[600px] w-[700px] -translate-x-1/2 -translate-y-1/2',
+        left: '-left-20 -top-20',
+        right: '-right-20 -top-20',
+        center: 'left-1/2 -translate-x-1/2 -top-20',
       },
     },
-    defaultVariants: { position: 'center' },
+    defaultVariants: {
+      position: 'right',
+    },
   }
 );
 
+export type HeroSectionVariants = VariantProps<typeof heroSectionVariants>;
 export type HeroBlobVariants = VariantProps<typeof heroBlobVariants>;

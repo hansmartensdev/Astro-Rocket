@@ -1,6 +1,6 @@
 {
-  "question": "What is Astro Rocket?",
-  "answer": "Astro Rocket is a free, open-source website theme built on Astro 7 and Tailwind CSS v4. It includes a full component library, a blog with MDX support, built-in dark mode, SEO, and everything else you need to ship a fast, modern website without starting from scratch.",
+  "question": "What is Velocity?",
+  "answer": "Velocity is a production-ready starter template built on Astro 7 and Tailwind CSS v4. It includes everything you need to build fast, beautiful, and accessible websites.",
   "category": "general",
   "order": 1,
   "locale": "en"

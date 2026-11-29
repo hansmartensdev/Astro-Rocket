@@ -1,6 +1,5 @@
 // Data Display Components
 export * from './Card';
-export * from './ProofTile';
 export * from './Badge';
 export * from './Avatar';
 export * from './AvatarGroup';
@@ -9,3 +8,4 @@ export * from './Pagination';
 export * from './Progress';
 export * from './Skeleton';
 export * from './GoogleMap';
+export * from './Carousel';

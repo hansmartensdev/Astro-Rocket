@@ -30,8 +30,8 @@ const {
 } = Astro.props;
 
 const trendColors = {
-  up: 'text-[var(--success-strong)]',
-  down: 'text-[var(--error-strong)]',
+  up: 'text-[var(--success)]',
+  down: 'text-[var(--error)]',
   neutral: 'text-foreground-muted',
 };
 
@@ -42,7 +42,7 @@ const trendIcons = {
 };
 ---
 
-<Card variant="default" padding="md" hover class={className}>
+<Card variant="default" padding="md" class={className}>
   <div class="flex items-start justify-between">
     <div>
       <p class="text-sm text-foreground-muted">{label}</p>

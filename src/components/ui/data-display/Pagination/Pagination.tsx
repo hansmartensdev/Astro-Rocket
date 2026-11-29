@@ -5,15 +5,8 @@
 import type { HTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
 import { paginationItemVariants } from './pagination.variants';
-import { t, defaultLocale, type Locale } from '@/i18n';
 
 interface PaginationProps extends HTMLAttributes<HTMLElement> {
-  /**
-   * Locale for the component's own screen-reader labels. A React island is
-   * rendered in isolation and cannot see the page's locale, so a multi-locale
-   * site passes it in; a single-locale site needs nothing.
-   */
-  locale?: Locale;
   /** Current active page (1-indexed) */
   currentPage: number;
   /** Total number of pages */
@@ -70,7 +63,7 @@ function getPageRange(current: number, total: number, max: number): (number | '.
   return pages;
 }
 
-export function Pagination({ locale = defaultLocale,
+export function Pagination({
   currentPage,
   totalPages,
   onPageChange,
@@ -84,13 +77,13 @@ export function Pagination({ locale = defaultLocale,
   const hasNext = currentPage < totalPages;
 
   return (
-    <nav className={cn('flex items-center gap-1', className)} aria-label={t('pagination.label', locale)} {...attrs}>
+    <nav className={cn('flex items-center gap-1', className)} aria-label="Pagination" {...attrs}>
       {/* Previous */}
       {hasPrev ? (
         <button
           type="button"
           className={cn(paginationItemVariants({ variant: 'default', size }))}
-          aria-label={t('pagination.previousPage', locale)}
+          aria-label="Previous page"
           onClick={() => onPageChange(currentPage - 1)}
         >
           <svg
@@ -140,7 +133,7 @@ export function Pagination({ locale = defaultLocale,
               'cursor-default hover:bg-transparent',
             )}
             role="separator"
-            aria-label={t('pagination.morePages', locale)}
+            aria-label="More pages"
           >
             <span aria-hidden="true">...</span>
           </span>
@@ -169,7 +162,7 @@ export function Pagination({ locale = defaultLocale,
         <button
           type="button"
           className={cn(paginationItemVariants({ variant: 'default', size }))}
-          aria-label={t('pagination.nextPage', locale)}
+          aria-label="Next page"
           onClick={() => onPageChange(currentPage + 1)}
         >
           <svg

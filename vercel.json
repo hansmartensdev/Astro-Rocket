@@ -1,5 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "claude/eloquent-wozniak-e1cfy3": false,
+      "claude/*": false
+    }
+  },
+  "buildCommand": "pnpm run build",
+  "framework": "astro",
   "headers": [
     {
       "source": "/(.*)",

@@ -1,75 +1,92 @@
 ---
+/**
+ * ContactForm — submits to the `contact` Astro Action (or a custom endpoint).
+ * Labels, status messages and validation errors follow the page's locale.
+ */
 import Input from '@/components/ui/form/Input/Input.astro';
 import Textarea from '@/components/ui/form/Textarea/Textarea.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { cn } from '@/lib/cn';
-import { t, getLocaleFromPath } from '@/i18n';
-import { contactConfigured } from '@/lib/email';
+import { actions, getActionPath } from 'astro:actions';
+import { getLocale, useTranslations } from '@/i18n';
+import { formErrorKeys } from '@/lib/forms';
+
+type Field = 'name' | 'email' | 'subject' | 'message';
 
 interface Props {
+  /** External endpoint (e.g. Formspree). Defaults to the `contact` Astro Action. */
   action?: string;
   successMessage?: string;
+  submitLabel?: string;
+  labels?: Partial<Record<Field, string>>;
+  placeholders?: Partial<Record<Field, string>>;
   class?: string;
 }
 
-const locale = getLocaleFromPath(Astro.url.pathname);
-
-/**
- * The endpoint returns "Email service is not configured" with a 500 — but only
- * after a visitor has typed a name, an address and a message. Reading the same
- * state at render time lets the form say so before anyone starts writing, and
- * the notice itself is for whoever is building the site, so it shows in dev
- * only. Visitors get a disabled submit and one plain line instead.
- */
-const unconfigured = !contactConfigured;
-const showDevNotice = unconfigured && import.meta.env.DEV;
+const t = useTranslations(getLocale(Astro));
 
 const {
-  action = '/api/contact',
-  successMessage = t('contact.success', locale),
+  action,
+  successMessage = t('form.sent'),
+  submitLabel = t('form.submit'),
+  labels = {},
+  placeholders = {},
   class: className,
 } = Astro.props;
+
+// Strings the client script needs, in this page's language
+const messages = JSON.stringify({
+  success: successMessage,
+  sending: t('form.sending'),
+  failed: t('form.sendFailed'),
+  generic: t('form.genericError'),
+  errors: Object.fromEntries(formErrorKeys.map((key) => [key, t(key)])),
+});
 ---
 
 <form
   id="contact-form"
-  action={action}
+  action={action ?? getActionPath(actions.contact)}
   method="POST"
   class={cn('space-y-6', className)}
-  data-success-message={successMessage}
-  data-sending={t('contact.sending', locale)}
-  data-generic-error={t('contact.genericError', locale)}
-  data-error-message={t('contact.error', locale)}
+  data-endpoint={action}
+  data-messages={messages}
 >
-  <!-- Name + Email side by side on sm+ -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-    <Input
-      label={t('contact.name', locale)}
-      name="name"
-      type="text"
-      required
-      autocomplete="name"
-    />
-    <Input
-      label={t('contact.email', locale)}
-      name="email"
-      type="email"
-      required
-      autocomplete="email"
-    />
-  </div>
+  <Input
+    label={labels.name ?? t('form.name')}
+    name="name"
+    type="text"
+    placeholder={placeholders.name}
+    required
+    minlength={2}
+    maxlength={100}
+    autocomplete="name"
+  />
 
   <Input
-    label={t('contact.subject', locale)}
+    label={labels.email ?? t('form.email')}
+    name="email"
+    type="email"
+    placeholder={placeholders.email}
+    required
+    autocomplete="email"
+  />
+
+  <Input
+    label={labels.subject ?? t('form.subject')}
     name="subject"
     type="text"
+    placeholder={placeholders.subject}
+    maxlength={200}
   />
 
   <Textarea
-    label={t('contact.message', locale)}
+    label={labels.message ?? t('form.message')}
     name="message"
+    placeholder={placeholders.message}
     required
+    minlength={10}
+    maxlength={5000}
     rows={5}
   />
 
@@ -78,82 +95,85 @@ const {
     <input type="text" name="honeypot" tabindex="-1" autocomplete="off" />
   </div>
 
-  <div id="form-message" class="hidden text-sm"></div>
+  <div id="form-message" class="hidden text-sm" role="status" aria-live="polite"></div>
 
-  {showDevNotice && (
-    <p class="text-center text-xs text-foreground-subtle text-balance">
-      {t('contact.notConfigured', locale)}
-    </p>
-  )}
-
-  {unconfigured && !import.meta.env.DEV && (
-    <p class="text-center text-xs text-foreground-subtle text-balance">
-      {t('contact.unavailable', locale)}
-    </p>
-  )}
-
-  <div class="flex justify-center">
-    <Button
-      type="submit"
-      id="submit-button"
-      disabled={unconfigured && !import.meta.env.DEV}
-      class="gap-2 cta-btn-brand"
-    >
-      {t('contact.send', locale)}
-      <Icon name="arrow-right" size="sm" />
-    </Button>
-  </div>
+  <Button type="submit" fullWidth id="submit-button">
+    <slot name="icon" />
+    <span data-label>{submitLabel}</span>
+  </Button>
 </form>
 
 <script>
+  import { actions, isInputError } from 'astro:actions';
+
+  type Messages = {
+    success: string;
+    sending: string;
+    failed: string;
+    generic: string;
+    errors: Record<string, string>;
+  };
+
   function initContactForm() {
-    const form = document.getElementById('contact-form') as HTMLFormElement;
-    const button = document.getElementById('submit-button') as HTMLButtonElement;
-    const message = document.getElementById('form-message') as HTMLDivElement;
+    const form = document.getElementById('contact-form') as HTMLFormElement | null;
+    const button = document.getElementById('submit-button') as HTMLButtonElement | null;
+    const message = document.getElementById('form-message') as HTMLDivElement | null;
 
-    if (!form || !button || !message) return;
+    if (!form || !button || !message || form.dataset.init) return;
+    form.dataset.init = 'true';
 
-    const successMessage = form.dataset.successMessage || 'Message sent successfully!';
-    const originalButtonHTML = button.innerHTML;
+    const msg = JSON.parse(form.dataset.messages ?? '{}') as Messages;
+    const translate = (text: string) => msg.errors[text] ?? text;
+    const label = button.querySelector<HTMLElement>('[data-label]') ?? button;
+    const submitLabel = label.textContent;
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       button.disabled = true;
-      button.textContent = form.dataset.sending || 'Sending…';
+      label.textContent = msg.sending;
       message.classList.add('hidden');
 
       try {
         const formData = new FormData(form);
-        const response = await fetch(form.action, {
-          method: 'POST',
-          body: formData,
-        });
+        let errorText: string | null = null;
 
-        const data = await response.json();
+        if (form.dataset.endpoint) {
+          // Custom endpoint: expects JSON { success, errors? }
+          const response = await fetch(form.dataset.endpoint, { method: 'POST', body: formData });
+          const data = await response.json();
+          if (!data.success) {
+            errorText = data.errors ? Object.values(data.errors).flat().join(', ') : msg.generic;
+          }
+        } else {
+          const { error } = await actions.contact(formData);
+          if (error) {
+            errorText = isInputError(error)
+              ? Object.values(error.fields).flat().map((m) => translate(String(m))).join(', ')
+              : msg.generic;
+          }
+        }
 
-        if (data.success) {
-          message.textContent = successMessage;
-          message.className = 'text-sm text-success-strong';
+        if (!errorText) {
+          message.textContent = msg.success;
+          message.className = 'text-sm text-success';
           form.reset();
         } else {
-          const errors = data.errors
-            ? Object.values(data.errors).flat().join(', ')
-            : (form.dataset.genericError || 'Something went wrong');
-          message.textContent = errors as string;
+          message.textContent = errorText;
           message.className = 'text-sm text-destructive';
         }
       } catch {
-        message.textContent = form.dataset.errorMessage || 'Failed to send message. Please try again.';
+        message.textContent = msg.failed;
         message.className = 'text-sm text-destructive';
       } finally {
         button.disabled = false;
-        button.innerHTML = originalButtonHTML;
+        label.textContent = submitLabel;
         message.classList.remove('hidden');
       }
     });
   }
 
   initContactForm();
+  // Guarded against double init; keeps working if <ClientRouter /> is added back.
   document.addEventListener('astro:after-swap', initContactForm);
 </script>

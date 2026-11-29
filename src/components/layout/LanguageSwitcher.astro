@@ -2,277 +2,96 @@
 /**
  * LanguageSwitcher
  *
- * Pill dropdown that lists every configured locale and links to the
- * "same page, other language" URL for each. The default locale lives
- * at the site root (no prefix); additional locales live under `/<locale>/`.
+ * Links to the current page in every enabled locale, or to that locale's home
+ * page when the page has no translation. Pages whose translations aren't known
+ * routes, such as blog posts, pass their own `alternates`. No JavaScript: the dropdown is a native
+ * <details> element, so it works under strict CSP and without hydration.
  *
- * Renders nothing when i18n is disabled or only one locale is
- * configured, so it has zero cost on single-locale sites.
- *
- * Pure HTML <a> links — no JS framework, no client-side routing.
- * The only script is for opening/closing the dropdown panel.
+ * Rendered automatically by <Header /> when more than one locale is enabled.
  */
 import { cn } from '@/lib/cn';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import {
-  isEnabled as i18nIsEnabled,
-  getLocales,
+  getAlternates,
+  getLocale,
   getLocaleName,
-  getLocaleFromPath,
-  swapLocaleInPath,
-  t,
+  getLocaleTag,
+  localizeRoute,
+  locales,
+  useTranslations,
+  type Locale,
 } from '@/i18n';
 
 interface Props {
+  /** 'dropdown' for the desktop header, 'list' for the mobile menu */
+  variant?: 'dropdown' | 'list';
+  /** Translations of this page. Defaults to the matching route in every locale. */
+  alternates?: { locale: Locale; href: string }[];
   class?: string;
-  /** Render compact (icon-only trigger). Defaults to false. */
-  compact?: boolean;
-  /**
-   * Optional map of `locale -> URL` for "same content, other language" links.
-   * When provided (e.g. by a blog post that knows its real per-locale URLs),
-   * it overrides the default behaviour of swapping the locale segment of the
-   * current path — which is wrong when a translation lives at a different slug.
-   * Locales missing from the map fall back to the path swap.
-   */
-  alternates?: Record<string, string>;
 }
 
-const { class: className, compact = false, alternates } = Astro.props;
+const { variant = 'dropdown', alternates = getAlternates(Astro.url.pathname), class: className } = Astro.props;
 
-const enabled = i18nIsEnabled();
-const currentPath = Astro.url.pathname;
-const currentLocale = getLocaleFromPath(currentPath);
-const locales = enabled ? getLocales() : [];
+const current = getLocale(Astro);
+const t = useTranslations(current);
 
-const triggerLabel = t('nav.selectLanguage', currentLocale);
-const currentLanguageLabel = t('nav.currentLanguage', currentLocale);
+const options = locales.map((locale) => ({
+  locale,
+  name: getLocaleName(locale),
+  href: alternates.find((a) => a.locale === locale)?.href ?? localizeRoute('home', locale),
+  active: locale === current,
+}));
 ---
 
 {
-  enabled && (
-    <div class={cn('relative lang-wrapper', className)}>
-      <button
-        type="button"
-        class={cn(
-          'lang-trigger inline-flex items-center gap-1.5 rounded-full border border-border-strong px-2.5 py-1.5',
-          'text-foreground-muted hover:text-foreground hover:bg-secondary',
-          'transition-colors duration-(--transition-fast)',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
-        )}
-        aria-haspopup="menu"
-        aria-expanded="false"
-        aria-label={`${currentLanguageLabel}: ${getLocaleName(currentLocale)}. ${triggerLabel}.`}
-      >
-        <svg
-          class="h-4 w-4"
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          stroke-width="2"
-          aria-hidden="true"
+  variant === 'list' ? (
+    <nav aria-label={t('a11y.languageSwitcher')} class={cn('flex flex-wrap gap-2', className)}>
+      {options.map((o) => (
+        <a
+          href={o.href}
+          hreflang={getLocaleTag(o.locale)}
+          lang={getLocaleTag(o.locale)}
+          aria-current={o.active ? 'true' : undefined}
+          class={cn(
+            'rounded-md px-3 py-1.5 text-sm transition-colors',
+            o.active
+              ? 'bg-secondary text-foreground font-semibold'
+              : 'text-foreground-muted hover:bg-secondary/70 hover:text-foreground'
+          )}
         >
-          <circle cx="12" cy="12" r="9" />
-          <path stroke-linecap="round" d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
-        </svg>
-        {!compact && (
-          <span class="text-xs font-semibold uppercase tracking-wide">{currentLocale}</span>
-        )}
-        <svg
-          class="lang-chevron h-3 w-3 flex-shrink-0 transition-transform duration-200"
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </button>
-
-      <div
-        class={cn(
-          'lang-panel absolute right-0 top-full mt-2 z-50',
-          'w-48 rounded-xl border border-border bg-background shadow-lg',
-          'p-1.5 hidden'
-        )}
-        role="menu"
-        aria-label={triggerLabel}
+          {o.name}
+        </a>
+      ))}
+    </nav>
+  ) : (
+    <details class={cn('lang-switcher relative', className)}>
+      <summary
+        class="text-foreground-muted hover:text-foreground hover:bg-secondary inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-medium transition-colors [&::-webkit-details-marker]:hidden"
+        aria-label={t('a11y.languageSwitcher')}
       >
-        {locales.map((locale) => {
-          const href = alternates?.[locale] ?? swapLocaleInPath(currentPath, locale);
-          const isActive = locale === currentLocale;
-          return (
+        <Icon name="globe" size="sm" />
+        <span class="uppercase">{current}</span>
+        <Icon name="chevron-down" size="xs" />
+      </summary>
+      <ul class="border-border bg-background absolute right-0 z-50 mt-2 min-w-40 rounded-lg border p-1 shadow-lg">
+        {options.map((o) => (
+          <li>
             <a
-              href={href}
-              hreflang={locale}
-              lang={locale}
-              class="lang-row"
-              role="menuitemradio"
-              aria-checked={isActive ? 'true' : 'false'}
-              data-locale={locale}
+              href={o.href}
+              hreflang={getLocaleTag(o.locale)}
+              lang={getLocaleTag(o.locale)}
+              aria-current={o.active ? 'true' : undefined}
+              class={cn(
+                'flex items-center justify-between gap-4 rounded-md px-3 py-2 text-sm transition-colors',
+                o.active ? 'bg-secondary text-foreground font-semibold' : 'text-foreground-muted hover:bg-secondary hover:text-foreground'
+              )}
             >
-              <span class="lang-row-code">{locale.toUpperCase()}</span>
-              <span class="lang-row-name">{getLocaleName(locale)}</span>
-              <svg
-                class="lang-check h-4 w-4"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="3"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M20 6L9 17l-5-5" />
-              </svg>
+              {o.name}
+              <span class="text-foreground-subtle text-xs uppercase">{o.locale}</span>
             </a>
-          );
-        })}
-      </div>
-    </div>
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
-
-<style>
-  .lang-row {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: 0.625rem;
-    width: 100%;
-    text-align: left;
-    padding: 0.5rem 0.625rem;
-    border-radius: 0.5rem;
-    color: var(--color-foreground-muted);
-    cursor: pointer;
-    text-decoration: none;
-    transition:
-      background-color var(--transition-fast),
-      color var(--transition-fast);
-  }
-
-  .lang-row:hover {
-    background-color: var(--color-secondary);
-    color: var(--color-foreground);
-  }
-
-  .lang-row:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: -2px;
-  }
-
-  .lang-row[aria-checked='true'] {
-    background-color: var(--color-secondary);
-    color: var(--color-foreground);
-  }
-
-  .lang-row-code {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    color: var(--color-foreground-subtle);
-    min-width: 1.75rem;
-  }
-
-  .lang-row[aria-checked='true'] .lang-row-code {
-    color: var(--color-brand-500);
-  }
-
-  .lang-row-name {
-    font-size: 0.875rem;
-    font-weight: 500;
-  }
-
-  .lang-check {
-    display: none;
-    color: var(--color-brand-500);
-  }
-
-  .lang-row[aria-checked='true'] .lang-check {
-    display: block;
-  }
-</style>
-
-<script>
-  function closeAllLangPanels(): void {
-    document.querySelectorAll<HTMLElement>('.lang-panel').forEach((p) => p.classList.add('hidden'));
-    document.querySelectorAll<HTMLButtonElement>('.lang-trigger').forEach((t) => {
-      t.setAttribute('aria-expanded', 'false');
-      t.querySelector('.lang-chevron')?.classList.remove('rotate-180');
-    });
-  }
-
-  function initLanguageSwitcher(): void {
-    const wrappers = document.querySelectorAll<HTMLElement>('.lang-wrapper');
-    if (!wrappers.length) return;
-
-    wrappers.forEach((wrapper) => {
-      if (wrapper.dataset.langInit) return;
-      wrapper.dataset.langInit = 'true';
-
-      const trigger = wrapper.querySelector<HTMLButtonElement>('.lang-trigger');
-      const panel = wrapper.querySelector<HTMLElement>('.lang-panel');
-      const rows = wrapper.querySelectorAll<HTMLAnchorElement>('.lang-row');
-      if (!trigger || !panel) return;
-
-      trigger.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const willOpen = panel.classList.contains('hidden');
-        closeAllLangPanels();
-        if (willOpen) {
-          panel.classList.remove('hidden');
-          trigger.setAttribute('aria-expanded', 'true');
-          trigger.querySelector('.lang-chevron')?.classList.add('rotate-180');
-          // WAI-ARIA menu pattern: focus the first item when the menu opens.
-          rows[0]?.focus();
-        }
-      });
-
-      // role="menu" commits to the ARIA menu keyboard pattern: ArrowUp/
-      // ArrowDown move through the items (wrapping), Home/End jump to the
-      // first/last item.
-      panel.addEventListener('keydown', (e: KeyboardEvent) => {
-        if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Home' && e.key !== 'End') return;
-        const items = Array.from(rows);
-        if (!items.length) return;
-        e.preventDefault();
-        if (e.key === 'Home') { items[0].focus(); return; }
-        if (e.key === 'End') { items[items.length - 1].focus(); return; }
-        const index = items.indexOf(document.activeElement as HTMLAnchorElement);
-        const delta = e.key === 'ArrowDown' ? 1 : -1;
-        const next = index === -1 ? 0 : (index + delta + items.length) % items.length;
-        items[next].focus();
-      });
-    });
-
-    if (!(window as unknown as { __langGlobalInit?: boolean }).__langGlobalInit) {
-      (window as unknown as { __langGlobalInit?: boolean }).__langGlobalInit = true;
-
-      document.addEventListener('click', (e) => {
-        const open = document.querySelector<HTMLElement>('.lang-panel:not(.hidden)');
-        if (!open) return;
-        const wrapper = open.closest('.lang-wrapper');
-        if (wrapper && !wrapper.contains(e.target as Node)) closeAllLangPanels();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        // Return focus to the trigger of the panel that was open, so Escape
-        // doesn't strand keyboard focus inside a hidden menu.
-        const openPanel = document.querySelector<HTMLElement>('.lang-panel:not(.hidden)');
-        closeAllLangPanels();
-        if (openPanel) {
-          openPanel.closest('.lang-wrapper')?.querySelector<HTMLButtonElement>('.lang-trigger')?.focus();
-        }
-      });
-    }
-  }
-
-  initLanguageSwitcher();
-  document.addEventListener('astro:page-load', initLanguageSwitcher);
-  document.addEventListener('astro:after-swap', initLanguageSwitcher);
-</script>

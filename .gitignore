@@ -3,9 +3,12 @@ node_modules/
 
 # Build output
 dist/
+
+# Files saved by `create-velocity-astro upgrade`
+.velocity-backup/
+.matrix/
 .vercel/
 .netlify/
-.wrangler/
 
 # Astro
 .astro/
@@ -40,13 +43,24 @@ pnpm-debug.log*
 
 # Testing
 coverage/
+playwright-report/
+test-results/
 
 # Misc
 *.local
 *.tsbuildinfo
 
-# Claude Code
-.claude/
+# Pagefind
+public/pagefind/
+
+# Claude Code (local state only; project skills are committed)
+.claude/*
+!.claude/skills/
+
 
 # npm lockfile (pnpm only)
 package-lock.json
+
+# Internal docs
+southwell-astro-boilerplate-docs.md
+southwell-astro-boilerplate-prd.md

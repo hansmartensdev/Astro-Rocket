@@ -5,6 +5,11 @@
  * Cookie consent UI with Google Consent Mode v2 integration.
  * Shows a banner with Accept/Decline + Customize settings panel using Dialog.
  * Only renders when PUBLIC_CONSENT_ENABLED is true.
+ *
+ * In `opt_out` mode the banner is skipped and the floating button (the opt-out
+ * control) shows straight away, except for visitors whose time zone is in
+ * Europe: they get the banner, since Analytics.astro starts them denied.
+ * Call `window.openConsentSettings()` to open the panel from your own link.
  */
 import { PUBLIC_CONSENT_ENABLED, PUBLIC_PRIVACY_POLICY_URL } from 'astro:env/client';
 import consentConfig from '@/config/consent.config';
@@ -34,8 +39,6 @@ const privacyPolicyUrl = PUBLIC_PRIVACY_POLICY_URL;
 const ui = { ...consentConfig.ui, ...uiOverrides };
 const alwaysOnLabel = alwaysOnLabelProp ?? ui.alwaysOnLabel ?? 'Always on';
 const privacyPolicyLabel = ui.privacyPolicyLabel ?? 'Privacy Policy';
-const bannerAriaLabel = ui.bannerAriaLabel ?? 'Cookie consent';
-const reopenerAriaLabel = ui.reopenerAriaLabel ?? 'Open cookie settings';
 
 const isTop = position === 'top';
 
@@ -62,7 +65,7 @@ const configJson = JSON.stringify(consentConfig);
       ]}
       role="dialog"
       aria-modal="false"
-      aria-label={bannerAriaLabel}
+      aria-label="Cookie consent"
     >
       <div class="consent-banner-inner">
         <div class="consent-banner-content">
@@ -133,7 +136,7 @@ const configJson = JSON.stringify(consentConfig);
         'consent-reopener',
         isTop ? 'consent-reopener--top' : 'consent-reopener--bottom',
       ]}
-      aria-label={reopenerAriaLabel}
+      aria-label="Open cookie settings"
     >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -169,7 +172,6 @@ const configJson = JSON.stringify(consentConfig);
         const MODE = config.mode;
         const DELAY = config.showDelay;
         let hideBannerTimeout: ReturnType<typeof setTimeout> | null = null;
-        let currentDialogObserver: MutationObserver | null = null;
         let bindController: AbortController | null = null;
 
         // ── Storage helpers ──
@@ -198,7 +200,8 @@ const configJson = JSON.stringify(consentConfig);
           if (typeof w.gtag !== 'function') {
             w.dataLayer = w.dataLayer || [];
             if (typeof w.gtag !== 'function') {
-              w.gtag = function(...args: unknown[]) { w.dataLayer.push(args as unknown as Record<string, unknown>); };
+              // eslint-disable-next-line prefer-rest-params -- GA4 requires Arguments object
+              w.gtag = function() { w.dataLayer.push(arguments as unknown as Record<string, unknown>); };
             }
           }
 
@@ -296,13 +299,42 @@ const configJson = JSON.stringify(consentConfig);
           if (btn) btn.classList.remove('consent-reopener--visible');
         }
 
+        // ── opt_out mode ──
+        // Analytics.astro denies opt-in regions by IP. The browser can't see the
+        // IP, so the banner uses the time zone to find the same visitors.
+        function inOptInRegion() {
+          try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            return tz.indexOf('Europe/') === 0 || tz === 'Atlantic/Reykjavik' || tz === 'Atlantic/Canary' ||
+              tz === 'Atlantic/Madeira' || tz === 'Atlantic/Azores' || tz === 'Atlantic/Faroe';
+          } catch { return false; }
+        }
+
+        /** Whether an undecided visitor should see the banner */
+        function needsBanner() {
+          return MODE !== 'opt_out' || inOptInRegion();
+        }
+
+        /** The toggles' state before the visitor has chosen */
+        function undecidedCategories(): Record<string, boolean> {
+          const state = w.__consentState;
+          if (state && state.decided) return state.categories;
+          if (MODE === 'opt_out' && inOptInRegion()) return buildAllDenied();
+          const cats: Record<string, boolean> = {};
+          Object.keys(config.categories).forEach(function(key: string) {
+            cats[key] = config.categories[key].required || config.categories[key].defaultEnabled;
+          });
+          return cats;
+        }
+
         // ── Settings panel (via Dialog API) ──
         function openSettings() {
           const stored = getStored();
+          const current = stored ? stored.categories : undecidedCategories();
           Object.keys(config.categories).forEach(function(key: string) {
             const cb = document.getElementById('consent-' + key) as HTMLInputElement | null;
             if (cb && !config.categories[key].required) {
-              cb.checked = stored ? !!stored.categories[key] : config.categories[key].defaultEnabled;
+              cb.checked = !!current[key];
               cb.setAttribute('aria-checked', cb.checked ? 'true' : 'false');
             }
           });
@@ -364,7 +396,7 @@ const configJson = JSON.stringify(consentConfig);
           }
 
           const state = w.__consentState;
-          if (state && state.decided) {
+          if ((state && state.decided) || !needsBanner()) {
             showReopener();
             return;
           }
@@ -373,30 +405,20 @@ const configJson = JSON.stringify(consentConfig);
         }
 
         // ── Re-show banner when Dialog closes without saving ──
-        function watchDialogClose() {
+        function watchDialogClose(signal: AbortSignal) {
           const dialogEl = document.getElementById('consent-settings');
           if (!dialogEl) return;
 
-          if (currentDialogObserver) {
-            currentDialogObserver.disconnect();
-            currentDialogObserver = null;
-          }
-
-          currentDialogObserver = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-              if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-                if (dialogEl.classList.contains('hidden')) {
-                  const state = w.__consentState;
-                  if (!state || !state.decided) {
-                    showBanner();
-                  } else {
-                    showReopener();
-                  }
-                }
-              }
-            });
-          });
-          currentDialogObserver.observe(dialogEl, { attributes: true, attributeFilter: ['class'] });
+          // The native <dialog> fires `close` however it was dismissed:
+          // Escape, the backdrop, a close button or applyConsent().
+          dialogEl.addEventListener('close', function() {
+            const state = w.__consentState;
+            if ((!state || !state.decided) && needsBanner()) {
+              showBanner();
+            } else {
+              showReopener();
+            }
+          }, { signal: signal });
         }
 
         // ── Bind event listeners ──
@@ -435,7 +457,7 @@ const configJson = JSON.stringify(consentConfig);
             openSettings();
           }, { signal: signal });
 
-          watchDialogClose();
+          watchDialogClose(signal);
         }
 
         // Run on page load and view transitions

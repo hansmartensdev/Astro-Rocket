@@ -1,57 +1,31 @@
 ---
 import { cn } from '@/lib/cn';
-import { t, getLocaleFromPath } from '@/i18n';
+import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
-
-const locale = getLocaleFromPath(Astro.url.pathname);
-// The script below rebuilds these on every click, so it needs the
-// translated templates rather than the rendered strings. Same approach as
-// ThemeModeDropdown: hand them over as data attributes and let the script
-// substitute {mode}.
-const labelTemplate = t('common.themeMode', locale, { mode: '{mode}' });
-const titleTemplate = t('common.themeModeTitle', locale, { mode: '{mode}' });
+const t = useTranslations(getLocale(Astro));
 ---
 
-<!-- 3-state colour-mode cycler. Click cycles: system → light → dark → system.
-     The visible icon is driven by <html data-theme-mode="…"> so it stays in
-     sync with the inline bootstrap (no FOUC of the wrong icon). -->
 <button
   type="button"
   id="theme-toggle"
   class={cn(
-    'theme-toggle inline-flex items-center justify-center rounded-md p-2',
+    'inline-flex items-center justify-center rounded-md p-2',
     'text-muted-foreground hover:text-foreground hover:bg-secondary',
     'transition-colors duration-(--transition-fast)',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
     className
   )}
-  aria-label={labelTemplate.replace('{mode}', 'system')}
-  title={titleTemplate.replace('{mode}', 'system')}
-  data-i18n-label={labelTemplate}
-  data-i18n-title={titleTemplate}
+  aria-label={t('a11y.toggleTheme')}
+  data-theme-toggle
 >
-  <!-- Monitor icon — shown when mode === 'system' -->
+  <!-- Sun icon (shown in dark mode) -->
   <svg
-    class="theme-toggle__icon theme-toggle__icon--system h-5 w-5"
-    xmlns="http://www.w3.org/2000/svg"
-    fill="none"
-    viewBox="0 0 24 24"
-    stroke="currentColor"
-    stroke-width="2"
-    aria-hidden="true"
-  >
-    <rect x="2.75" y="3.75" width="18.5" height="13" rx="2" />
-    <path stroke-linecap="round" d="M8 20.25h8M12 16.75v3.5" />
-  </svg>
-
-  <!-- Sun icon — shown when mode === 'light' -->
-  <svg
-    class="theme-toggle__icon theme-toggle__icon--light h-5 w-5"
+    class="h-5 w-5 hidden dark:block"
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
@@ -66,9 +40,9 @@ const titleTemplate = t('common.themeModeTitle', locale, { mode: '{mode}' });
     />
   </svg>
 
-  <!-- Moon icon — shown when mode === 'dark' -->
+  <!-- Moon icon (shown in light mode) -->
   <svg
-    class="theme-toggle__icon theme-toggle__icon--dark h-5 w-5"
+    class="h-5 w-5 block dark:hidden"
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
@@ -84,70 +58,69 @@ const titleTemplate = t('common.themeModeTitle', locale, { mode: '{mode}' });
   </svg>
 </button>
 
-<style>
-  /* Show exactly one icon based on the saved colour-mode. The bootstrap
-     sets data-theme-mode synchronously before paint, so the right icon is
-     visible from frame 0 (no flash). */
-  .theme-toggle__icon { display: none; }
-  :global(html[data-theme-mode='system']) .theme-toggle .theme-toggle__icon--system,
-  :global(html[data-theme-mode='light'])  .theme-toggle .theme-toggle__icon--light,
-  :global(html[data-theme-mode='dark'])   .theme-toggle .theme-toggle__icon--dark {
-    display: block;
-  }
-</style>
-
 <script>
-  type Mode = 'system' | 'light' | 'dark';
-  const MODES: readonly Mode[] = ['system', 'light', 'dark'] as const;
+  // Two states, per the site default: follow the default (nothing stored), or
+  // the opposite of it (stored literally). Toggling back to what the default
+  // would show removes the stored value instead of pinning it, so a visitor who
+  // undoes their change keeps following the system from then on.
+  const KEY = 'theme';
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
 
-  function readMode(): Mode {
+  // Used when storage is blocked, so the choice still holds for this page.
+  let memory: string | null = null;
+  let storageWorks = true;
+
+  function read(): string | null {
+    if (!storageWorks) return memory;
     try {
-      const stored = localStorage.getItem('theme');
-      if (stored === 'system' || stored === 'light' || stored === 'dark') return stored;
+      return localStorage.getItem(KEY);
     } catch {
-      /* private mode */
+      storageWorks = false;
+      return memory;
     }
-    return 'system';
   }
 
-  function applyMode(mode: Mode): void {
-    const root = document.documentElement;
-    root.setAttribute('data-theme-mode', mode);
-    const isDark =
-      mode === 'dark' ||
-      (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    root.classList.toggle('dark', isDark);
+  function write(value: string | null) {
+    memory = value;
+    try {
+      if (value) localStorage.setItem(KEY, value);
+      else localStorage.removeItem(KEY);
+    } catch {
+      storageWorks = false;
+    }
   }
 
-  function syncLabel(button: HTMLElement, mode: Mode): void {
-    const label = button.dataset.i18nLabel ?? 'Theme: {mode}';
-    const title = button.dataset.i18nTitle ?? 'Theme: {mode} (click to cycle)';
-    button.setAttribute('aria-label', label.replace('{mode}', mode));
-    button.setAttribute('title', title.replace('{mode}', mode));
+  function defaultIsDark() {
+    const fallback = root.dataset.defaultTheme || 'system';
+    return fallback === 'dark' || (fallback === 'system' && media.matches);
   }
 
-  function initThemeToggle(): void {
-    const toggle = document.getElementById('theme-toggle');
-    if (!toggle || toggle.dataset.themeInit) return;
-    toggle.dataset.themeInit = 'true';
+  function render() {
+    const stored = read();
+    const dark = stored === 'dark' || (stored !== 'light' && defaultIsDark());
+    root.classList.toggle('dark', dark);
+  }
 
-    syncLabel(toggle, readMode());
+  function initThemeToggle() {
+    render();
+    if (root.dataset.themeToggleInit) return;
+    root.dataset.themeToggleInit = 'true';
 
-    toggle.addEventListener('click', () => {
-      const current = readMode();
-      const next = MODES[(MODES.indexOf(current) + 1) % MODES.length];
+    document.addEventListener('click', (event) => {
+      if (!(event.target as Element).closest('[data-theme-toggle]')) return;
+      const targetDark = !root.classList.contains('dark');
+      write(targetDark === defaultIsDark() ? null : targetDark ? 'dark' : 'light');
+      render();
+    });
 
-      try {
-        localStorage.setItem('theme', next);
-      } catch {
-        /* private mode */
-      }
-      applyMode(next);
-      syncLabel(toggle, next);
+    // Follow the OS live while nothing is stored, and keep other tabs in step.
+    media.addEventListener('change', render);
+    window.addEventListener('storage', (event) => {
+      if (event.key === KEY || event.key === null) render();
     });
   }
 
-  // Run on initial load and after every view-transition swap
   initThemeToggle();
   document.addEventListener('astro:after-swap', initThemeToggle);
 </script>

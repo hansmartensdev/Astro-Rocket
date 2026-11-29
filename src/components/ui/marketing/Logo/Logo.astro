@@ -2,82 +2,65 @@
 /**
  * Logo Component
  *
- * By default renders a brand-coloured square badge with the first letter of
- * the site name (used in the navbar, footer, and blog post bylines).
+ * To customize: Replace the SVG files in src/assets/branding/
+ * - logomark.svg       → Icon for light backgrounds
+ * - logomark-dark.svg  → Icon for dark backgrounds
+ * - logo-full.svg      → Full logo for light backgrounds
+ * - logo-full-dark.svg → Full logo for dark backgrounds
  *
- * When `branding.logo.image` is set in site.config, a custom <img> logo is
- * rendered instead — everywhere <Logo> is used, with no layout edits. The
- * per-author `letter` override (byline avatars) always keeps the monogram, so
- * author initials are unaffected by a configured brand image.
+ * The files render inline, so they can use currentColor and CSS variables such as
+ * var(--logo-accent) to follow the theme.
  */
-import { cn } from '@/lib/cn';
 import siteConfig from '@/config/site.config';
+
+import logomark from '@/assets/branding/logomark.svg?raw';
+import logomarkDark from '@/assets/branding/logomark-dark.svg?raw';
+import logoFull from '@/assets/branding/logo-full.svg?raw';
+import logoFullDark from '@/assets/branding/logo-full-dark.svg?raw';
 
 interface Props {
   /** Size preset */
   size?: 'sm' | 'md' | 'lg' | 'xl' | '2xl';
-  /** Force dark mode logo (for dark backgrounds) — no-op here, kept for API compat */
+  /** Force dark mode logo (for dark backgrounds) */
   forceDark?: boolean;
-  /** Use full logo instead of logomark — no-op here, kept for API compat */
+  /** Use full logo instead of logomark */
   variant?: 'logomark' | 'full';
+  /** Hide from screen readers. Use when the site name is shown next to the logo. */
+  decorative?: boolean;
   /** Additional CSS classes */
   class?: string;
-  /** Override the displayed letter (e.g. for author avatars). Defaults to first letter of site name. */
-  letter?: string;
 }
 
 const {
   size = 'md',
+  forceDark = false,
+  variant = 'logomark',
+  decorative = false,
   class: className,
-  letter: letterProp,
 } = Astro.props;
 
-const sizeClasses: Record<string, { box: string; text: string; radius: string; img: string; px: number }> = {
-  sm:    { box: 'w-5 h-5',   text: 'text-[14px]', radius: 'rounded-[4px]',  img: 'h-5 w-auto',  px: 20 },
-  md:    { box: 'w-6 h-6',   text: 'text-[16px]', radius: 'rounded-[5px]',  img: 'h-6 w-auto',  px: 24 },
-  lg:    { box: 'w-8 h-8',   text: 'text-[22px]', radius: 'rounded-[6px]',  img: 'h-8 w-auto',  px: 32 },
-  xl:    { box: 'w-12 h-12', text: 'text-[34px]', radius: 'rounded-[8px]',  img: 'h-12 w-auto', px: 48 },
-  '2xl': { box: 'w-24 h-24', text: 'text-[68px]', radius: 'rounded-[14px]', img: 'h-24 w-auto', px: 96 },
+const lightLogo = variant === 'full' ? logoFull : logomark;
+const darkLogo = variant === 'full' ? logoFullDark : logomarkDark;
+
+const sizeClasses: Record<string, string> = {
+  sm: 'h-5 w-5',
+  md: 'h-6 w-6',
+  lg: 'h-8 w-8',
+  xl: 'h-12 w-12',
+  '2xl': 'h-24 w-24',
 };
 
-const { box, text, radius, img, px } = sizeClasses[size] ?? sizeClasses.md;
-
-// A custom image logo (site.config → branding.logo.image) replaces the
-// monogram everywhere, except when a specific `letter` is requested (byline
-// author avatars), which always keep their initial badge.
-const logoImage = siteConfig.branding.logo.image;
-const useImage = Boolean(logoImage) && !letterProp;
-const letter = letterProp ?? siteConfig.name.charAt(0).toUpperCase();
+const sizeClass = sizeClasses[size] || sizeClasses.md;
+const alt = decorative ? '' : siteConfig.branding.logo.alt;
 ---
 
-{useImage ? (
-  <img
-    src={logoImage}
-    alt={siteConfig.branding.logo.alt}
-    height={px}
-    class={cn(
-      'inline-block shrink-0 object-contain',
-      img,
-      // Neutralise the brand-tint background the call sites pass for the
-      // monogram badge (e.g. `bg-brand-600`) — a custom logo shouldn't sit on
-      // a coloured square. The trailing class wins via tailwind-merge, while
-      // non-background utilities (e.g. `mx-auto`) are preserved.
-      className,
-      'bg-transparent'
-    )}
-  />
-) : (
-  <span
-    class={cn(
-      'inline-flex items-center justify-center shrink-0',
-      'bg-brand-500 text-white',
-      'font-display font-bold leading-none select-none',
-      box, text, radius,
-      className
-    )}
-    aria-label={siteConfig.branding.logo.alt}
-    role="img"
-  >
-    {letter}
-  </span>
-)}
+<span class:list={['inline-block', className]} role={decorative ? undefined : 'img'} aria-label={alt || undefined} aria-hidden={decorative ? 'true' : undefined}>
+  {forceDark ? (
+    <span class:list={[sizeClass, 'block [&>svg]:size-full']} set:html={darkLogo} />
+  ) : (
+    <Fragment>
+      <span class:list={[sizeClass, 'block dark:hidden [&>svg]:size-full']} set:html={lightLogo} />
+      <span class:list={[sizeClass, 'hidden dark:block [&>svg]:size-full']} set:html={darkLogo} />
+    </Fragment>
+  )}
+</span>

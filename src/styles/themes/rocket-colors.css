@@ -1,0 +1,189 @@
+/* =============================================================================
+   Astro Rocket: the eight colour themes
+   =============================================================================
+   Tailwind's palettes, 50 to 950, as the brand scale (blue keeps Rocket's
+   #316fff as its 500). <html data-color="…"> picks one: BaseLayout writes the
+   default from rocket.config.mjs, and the theme script the visitor's choice.
+
+   --brand-fill is the first shade where white text reaches 4.5:1 (WCAG AA);
+   --brand-text is the shade for brand-coloured text on the page: the fill on
+   light backgrounds, the 400 on dark ones. Ratios are noted per theme.
+   Generated; edit the palettes, then measure again.
+   ============================================================================= */
+
+:root,
+[data-color='blue'] {
+  --brand-50: #eff6ff;
+  --brand-100: #dbeafe;
+  --brand-200: #bfdbfe;
+  --brand-300: #93c5fd;
+  --brand-400: #60a5fa;
+  --brand-500: #316fff;
+  --brand-600: #2563eb;
+  --brand-700: #1d4ed8;
+  --brand-800: #1e40af;
+  --brand-900: #1e3a8a;
+  --brand-950: #172554;
+  --brand-fill: #2563eb; /* white text 5.2:1 */
+  --brand-fill-hover: #1d4ed8;
+  --brand-ink: #ffffff;
+  --brand-text: #2563eb; /* 4.8:1 on the page */
+}
+
+.dark[data-color='blue'], .dark:not([data-color]) {
+  --brand-text: #60a5fa; /* 7.8:1 on the dark page */
+}
+
+[data-color='sky'] {
+  --brand-50: #f0f9ff;
+  --brand-100: #e0f2fe;
+  --brand-200: #bae6fd;
+  --brand-300: #7dd3fc;
+  --brand-400: #38bdf8;
+  --brand-500: #0ea5e9;
+  --brand-600: #0284c7;
+  --brand-700: #0369a1;
+  --brand-800: #075985;
+  --brand-900: #0c4a6e;
+  --brand-950: #082f49;
+  --brand-fill: #0369a1; /* white text 5.9:1 */
+  --brand-fill-hover: #075985;
+  --brand-ink: #ffffff;
+  --brand-text: #0369a1; /* 5.5:1 on the page */
+}
+
+.dark[data-color='sky'] {
+  --brand-text: #38bdf8; /* 9.2:1 on the dark page */
+}
+
+[data-color='cyan'] {
+  --brand-50: #ecfeff;
+  --brand-100: #cffafe;
+  --brand-200: #a5f3fc;
+  --brand-300: #67e8f9;
+  --brand-400: #22d3ee;
+  --brand-500: #06b6d4;
+  --brand-600: #0891b2;
+  --brand-700: #0e7490;
+  --brand-800: #155e75;
+  --brand-900: #164e63;
+  --brand-950: #083344;
+  --brand-fill: #0e7490; /* white text 5.4:1 */
+  --brand-fill-hover: #155e75;
+  --brand-ink: #ffffff;
+  --brand-text: #0e7490; /* 5.0:1 on the page */
+}
+
+.dark[data-color='cyan'] {
+  --brand-text: #22d3ee; /* 11.0:1 on the dark page */
+}
+
+[data-color='teal'] {
+  --brand-50: #f0fdfa;
+  --brand-100: #ccfbf1;
+  --brand-200: #99f6e4;
+  --brand-300: #5eead4;
+  --brand-400: #2dd4bf;
+  --brand-500: #14b8a6;
+  --brand-600: #0d9488;
+  --brand-700: #0f766e;
+  --brand-800: #115e59;
+  --brand-900: #134e4a;
+  --brand-950: #042f2e;
+  --brand-fill: #0f766e; /* white text 5.5:1 */
+  --brand-fill-hover: #115e59;
+  --brand-ink: #ffffff;
+  --brand-text: #0f766e; /* 5.1:1 on the page */
+}
+
+.dark[data-color='teal'] {
+  --brand-text: #2dd4bf; /* 10.6:1 on the dark page */
+}
+
+[data-color='emerald'] {
+  --brand-50: #ecfdf5;
+  --brand-100: #d1fae5;
+  --brand-200: #a7f3d0;
+  --brand-300: #6ee7b7;
+  --brand-400: #34d399;
+  --brand-500: #10b981;
+  --brand-600: #059669;
+  --brand-700: #047857;
+  --brand-800: #065f46;
+  --brand-900: #064e3b;
+  --brand-950: #022c22;
+  --brand-fill: #047857; /* white text 5.5:1 */
+  --brand-fill-hover: #065f46;
+  --brand-ink: #ffffff;
+  --brand-text: #047857; /* 5.1:1 on the page */
+}
+
+.dark[data-color='emerald'] {
+  --brand-text: #34d399; /* 10.3:1 on the dark page */
+}
+
+[data-color='indigo'] {
+  --brand-50: #eef2ff;
+  --brand-100: #e0e7ff;
+  --brand-200: #c7d2fe;
+  --brand-300: #a5b4fc;
+  --brand-400: #818cf8;
+  --brand-500: #6366f1;
+  --brand-600: #4f46e5;
+  --brand-700: #4338ca;
+  --brand-800: #3730a3;
+  --brand-900: #312e81;
+  --brand-950: #1e1b4b;
+  --brand-fill: #4f46e5; /* white text 6.3:1 */
+  --brand-fill-hover: #4338ca;
+  --brand-ink: #ffffff;
+  --brand-text: #4f46e5; /* 5.9:1 on the page */
+}
+
+.dark[data-color='indigo'] {
+  --brand-text: #818cf8; /* 6.6:1 on the dark page */
+}
+
+[data-color='violet'] {
+  --brand-50: #f5f3ff;
+  --brand-100: #ede9fe;
+  --brand-200: #ddd6fe;
+  --brand-300: #c4b5fd;
+  --brand-400: #a78bfa;
+  --brand-500: #8b5cf6;
+  --brand-600: #7c3aed;
+  --brand-700: #6d28d9;
+  --brand-800: #5b21b6;
+  --brand-900: #4c1d95;
+  --brand-950: #2e1065;
+  --brand-fill: #7c3aed; /* white text 5.7:1 */
+  --brand-fill-hover: #6d28d9;
+  --brand-ink: #ffffff;
+  --brand-text: #7c3aed; /* 5.3:1 on the page */
+}
+
+.dark[data-color='violet'] {
+  --brand-text: #a78bfa; /* 7.3:1 on the dark page */
+}
+
+[data-color='purple'] {
+  --brand-50: #faf5ff;
+  --brand-100: #f3e8ff;
+  --brand-200: #e9d5ff;
+  --brand-300: #d8b4fe;
+  --brand-400: #c084fc;
+  --brand-500: #a855f7;
+  --brand-600: #9333ea;
+  --brand-700: #7e22ce;
+  --brand-800: #6b21a8;
+  --brand-900: #581c87;
+  --brand-950: #3b0764;
+  --brand-fill: #9333ea; /* white text 5.4:1 */
+  --brand-fill-hover: #7e22ce;
+  --brand-ink: #ffffff;
+  --brand-text: #9333ea; /* 5.0:1 on the page */
+}
+
+.dark[data-color='purple'] {
+  --brand-text: #c084fc; /* 7.5:1 on the dark page */
+}
