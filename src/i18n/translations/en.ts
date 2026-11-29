@@ -53,6 +53,11 @@ const en = {
     confirmSent: 'Almost done: check your inbox and click the link in the email to confirm.',
   },
 
+  /** A YouTube video in a post (patterns/YouTube.astro), shown without JavaScript. */
+  video: {
+    watchOn: 'Watch on YouTube',
+  },
+
   /** Comments under a post (site/Comments.astro, rocket.config.mjs → comments). */
   comments: {
     title: 'Comments',

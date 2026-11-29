@@ -42,3 +42,15 @@ The `##` and `###` headings make the table of contents beside the post. On a wid
 ## In MDX
 
 An `.mdx` post can use the theme's components: import them below the frontmatter. The [components page](/components/) shows each one with its code.
+
+## Videos
+
+A YouTube video goes in with the `YouTube` component: its `id` is what follows `watch?v=` in the video's address, and `title` names the play button for screen readers.
+
+```mdx
+import YouTube from '@/components/patterns/YouTube.astro';
+
+<YouTube id="dQw4w9WgXcQ" title="Product tour" />
+```
+
+Until the reader presses play, the post shows a frame with the title and a play button and makes no request to YouTube. The player then loads from youtube-nocookie.com, YouTube's privacy-enhanced mode. For a Vimeo video, use Velocity's `VideoEmbed` with `provider="vimeo"`.
