@@ -1,0 +1,793 @@
+---
+// velocity-allow-hardcoded: the components page is for developers and English in every site language, like the docs.
+/**
+ * Components: /components
+ *
+ * Every design-system component that comes with Astro Rocket, live, with its
+ * description and example from component-registry.json (Specimen), then
+ * the page sections from src/components/blocks/.
+ *
+ * Built when rocket.config.mjs → showcase is on, and always in `pnpm dev`,
+ * so a site with showcase off still has the page while it's being built.
+ * The groups and their order are in src/lib/showcase.ts.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Specimen from '@/components/site/Specimen.astro';
+import { rocket } from '@/config/rocket.config.mjs';
+import { showcaseGroups, showcaseCount } from '@/lib/showcase';
+
+// Form
+import Button from '@/components/ui/form/Button/Button.astro';
+import Input from '@/components/ui/form/Input/Input.astro';
+import Textarea from '@/components/ui/form/Textarea/Textarea.astro';
+import Select from '@/components/ui/form/Select/Select.astro';
+import Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';
+import Radio from '@/components/ui/form/Radio/Radio.astro';
+import Switch from '@/components/ui/form/Switch/Switch.astro';
+import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+// Data display
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Avatar from '@/components/ui/data-display/Avatar/Avatar.astro';
+import AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';
+import Table from '@/components/ui/data-display/Table/Table.astro';
+import Pagination from '@/components/ui/data-display/Pagination/Pagination.astro';
+import Progress from '@/components/ui/data-display/Progress/Progress.astro';
+import Skeleton from '@/components/ui/data-display/Skeleton/Skeleton.astro';
+import Carousel from '@/components/ui/data-display/Carousel/Carousel.astro';
+import GoogleMap from '@/components/ui/data-display/GoogleMap/GoogleMap.astro';
+// Feedback
+import Alert from '@/components/ui/feedback/Alert/Alert.astro';
+import ToastSample from '@/components/site/ToastSample';
+import Tooltip from '@/components/ui/feedback/Tooltip/Tooltip.astro';
+import Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';
+// Overlay
+import Dialog from '@/components/ui/overlay/Dialog/Dialog.astro';
+import Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';
+import Dropdown from '@/components/ui/overlay/Dropdown/Dropdown.astro';
+import Popover from '@/components/ui/overlay/Popover/Popover.astro';
+import Tabs from '@/components/ui/overlay/Tabs/Tabs.astro';
+import VerticalTabs from '@/components/ui/overlay/VerticalTabs/VerticalTabs.astro';
+import Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';
+// Content and layout
+import CodeBlock from '@/components/ui/content/CodeBlock/CodeBlock.astro';
+import Kbd from '@/components/ui/content/Kbd/Kbd.astro';
+import Separator from '@/components/ui/layout/Separator/Separator.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+// Marketing
+import CTA from '@/components/ui/marketing/CTA/CTA.astro';
+import NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';
+import SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro';
+import TerminalDemo from '@/components/ui/marketing/TerminalDemo/TerminalDemo';
+import VideoEmbed from '@/components/ui/marketing/VideoEmbed/VideoEmbed.astro';
+import AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';
+// Patterns
+import FormField from '@/components/patterns/FormField.astro';
+import SearchInput from '@/components/patterns/SearchInput.astro';
+import PasswordInput from '@/components/patterns/PasswordInput.astro';
+import StatCard from '@/components/patterns/StatCard.astro';
+import EmptyState from '@/components/patterns/EmptyState.astro';
+import MediaSlot from '@/components/patterns/MediaSlot.astro';
+// Sections
+import Band from '@/components/blocks/Band.astro';
+import Faq from '@/components/blocks/Faq.astro';
+import Hours from '@/components/blocks/Hours.astro';
+import Steps from '@/components/blocks/Steps.astro';
+import Testimonials from '@/components/blocks/Testimonials.astro';
+import FeatureGrid from '@/components/blocks/FeatureGrid.astro';
+import FeatureSplit from '@/components/blocks/FeatureSplit.astro';
+import StatsBand from '@/components/blocks/StatsBand.astro';
+import Pricing from '@/components/blocks/Pricing.astro';
+import LogoCloud from '@/components/blocks/LogoCloud.astro';
+import ContactSection from '@/components/blocks/ContactSection.astro';
+import Timeline from '@/components/blocks/Timeline.astro';
+import Team from '@/components/blocks/Team.astro';
+
+export function getStaticPaths() {
+  return rocket.showcase || import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
+}
+
+// LogoCloud's example: wordmarks drawn as SVG, so the demo ships no logo files.
+const wordmark = (name: string) =>
+  `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 15 + 8}' height='40'><text x='4' y='28' font-family='Arial, sans-serif' font-size='24' font-weight='700' fill='#71717a'>${name}</text></svg>`)}`;
+const demoLogos = ['Northline', 'Oakhaven', 'Plinth', 'Velocity Health'].map((name) => ({ name, src: wordmark(name) }));
+
+const groups = showcaseGroups;
+const count = showcaseCount;
+const head = (id: string) => {
+  const i = groups.findIndex((g) => g.id === id);
+  return { number: String(i + 1).padStart(2, '0'), size: groups[i].keys.length, title: groups[i].title };
+};
+---
+
+<LandingLayout
+  title="Components"
+  description={`The ${count} design-system components and the page sections in Astro Rocket, from Velocity 2, each one live with its code.`}
+>
+  <header class="cmp-hero">
+    <div class="cmp-hero__glow" aria-hidden="true"></div>
+    <div class="rk-wrap rk-head cmp-hero__head">
+      <p class="rk-pill">Velocity 2 · Astro Rocket</p>
+      <h1 class="cmp-hero__title">The <em class="rk-accent">components</em></h1>
+      <p class="rk-lead">
+        The {count} design-system components that come with Astro Rocket, from Velocity 2, in the colour and fonts you pick, and the page sections built from them. Each one is live here, with its code.
+      </p>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-6xl px-6 cmp">
+    <nav class="cmp__index" aria-label="Component groups">
+      <span class="cmp__index-label">Groups</span>
+      <ul>
+        {
+          groups.map((g) => (
+            <li>
+              <a href={`#${g.id}`} data-cmp-link={g.id}>
+                {g.title}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href="#sections" data-cmp-link="sections">Sections</a></li>
+      </ul>
+    </nav>
+
+    <div class="cmp__body">
+      {/* ---------------------------------------------------------------- */}
+      <section id="form" class="cmp__group" data-cmp-group aria-labelledby="form-title">
+        <p class="cmp__count">{head('form').number} · {head('form').size} components</p>
+        <h2 class="cmp__title" id="form-title">{head('form').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="button">
+            <Button variant="brand" trailingIcon="arrow-right" href="/contact">Get in touch</Button>
+            <Button variant="outline">Outline</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="outline" loading>Saving</Button>
+          </Specimen>
+          <Specimen id="input" wide>
+            <Input name="demo-email" type="email" label="Email" hint="We never share it." leadingIcon="mail" />
+          </Specimen>
+          <Specimen id="textarea" wide>
+            <Textarea name="demo-message" label="Message" rows={3} error="Please enter a message." />
+          </Specimen>
+          <Specimen id="select" wide>
+            <Select
+              name="demo-plan"
+              label="Plan"
+              placeholder="Choose a plan"
+              options={[
+                { value: 'starter', label: 'Starter' },
+                { value: 'pro', label: 'Pro' },
+              ]}
+            />
+          </Specimen>
+          <Specimen id="checkbox" wide>
+            <Checkbox name="demo-updates" label="Send me updates" description="You can unsubscribe at any time." />
+          </Specimen>
+          <Specimen id="radio" wide>
+            <fieldset class="space-y-3">
+              <legend class="text-sm font-medium">Billing</legend>
+              <Radio name="demo-billing" value="monthly" label="Monthly" checked />
+              <Radio name="demo-billing" value="yearly" label="Yearly" description="Two months free" variant="card">
+                <Icon slot="media" name="calendar" />
+              </Radio>
+            </fieldset>
+          </Specimen>
+          <Specimen id="switch" wide>
+            <Switch name="demo-switch" label="Product updates" description="One email a month." checked />
+          </Specimen>
+          <Specimen id="toggle-group">
+            <ToggleGroup
+              name="demo-period"
+              label="Billing period"
+              value="monthly"
+              options={[
+                { value: 'monthly', label: 'Monthly' },
+                { value: 'yearly', label: 'Yearly' },
+              ]}
+            />
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="data-display" class="cmp__group" data-cmp-group aria-labelledby="data-display-title">
+        <p class="cmp__count">{head('data-display').number} · {head('data-display').size} components</p>
+        <h2 class="cmp__title" id="data-display-title">{head('data-display').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="card" wide>
+            <Card variant="elevated" padding="lg" hover href="/blog">
+              <h3 class="text-foreground font-semibold">Read the blog</h3>
+              <p class="text-foreground-muted text-sm">Guides and notes.</p>
+            </Card>
+          </Specimen>
+          <Specimen id="badge">
+            <Badge variant="brand" pill pulse>New release</Badge>
+            <Badge variant="success" size="sm">Live</Badge>
+            <Badge variant="default">Draft</Badge>
+          </Specimen>
+          <Specimen id="avatar" note="On this page the avatars show initials: the example's pictures aren't part of the theme.">
+            <Avatar alt="Ada Lovelace" size="lg" />
+            <Avatar fallback="GH" size="sm" />
+          </Specimen>
+          <Specimen id="avatar-group">
+            <AvatarGroup max={3} avatars={[{ alt: 'Ada Lovelace' }, { alt: 'Grace Hopper' }, { fallback: 'AT' }, { alt: 'Alan Kay' }]} />
+          </Specimen>
+          <Specimen id="table" wide>
+            <Table
+              caption="What each plan includes"
+              columns={[
+                { key: 'feature', label: 'Feature', rowHeader: true },
+                { key: 'starter', label: 'Starter', align: 'center' },
+                { key: 'pro', label: 'Pro', align: 'center' },
+              ]}
+              rows={[
+                { feature: 'Projects', starter: '3', pro: 'Unlimited' },
+                { feature: 'Priority support', starter: { text: '–', label: 'Not included' }, pro: { icon: 'check', label: 'Included' } },
+              ]}
+            />
+          </Specimen>
+          <Specimen id="pagination">
+            <Pagination currentPage={2} totalPages={8} baseUrl="/components/?page=" />
+          </Specimen>
+          <Specimen id="progress" wide>
+            <Progress value={64} variant="brand" showLabel aria-label="Upload progress" />
+          </Specimen>
+          <Specimen id="skeleton" wide>
+            <div class="flex items-center gap-3">
+              <Skeleton variant="circular" width="40px" height="40px" />
+              <Skeleton variant="text" width="60%" />
+            </div>
+          </Specimen>
+          <Specimen id="carousel" wide>
+            <Carousel label="Example slides" perView={2}>
+              <Card>One</Card>
+              <Card>Two</Card>
+              <Card>Three</Card>
+              <Card>Four</Card>
+            </Carousel>
+          </Specimen>
+          <Specimen id="google-map" wide note="The demo has no Google Maps API key, so the map shows what it shows without one. With PUBLIC_GOOGLE_MAPS_API_KEY set, it shows the map.">
+            <GoogleMap address="Dam, Amsterdam" zoom={14} size="sm" ariaLabel="Map of the Dam in Amsterdam" />
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="feedback" class="cmp__group" data-cmp-group aria-labelledby="feedback-title">
+        <p class="cmp__count">{head('feedback').number} · {head('feedback').size} components</p>
+        <h2 class="cmp__title" id="feedback-title">{head('feedback').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="alert" wide>
+            <Alert variant="warning" title="Scheduled maintenance" dismissible>
+              The site is read-only on Sunday from 02:00 to 04:00 UTC.
+            </Alert>
+          </Specimen>
+          <Specimen id="toast">
+            <ToastSample client:visible />
+          </Specimen>
+          <Specimen id="tooltip">
+            <Tooltip content="Copy to clipboard" position="bottom">
+              <Button variant="outline" size="sm" icon leadingIcon="copy" aria-label="Copy" />
+            </Tooltip>
+          </Specimen>
+          <Specimen id="spinner">
+            <Spinner size="sm" label="Loading results" />
+            <Spinner label="Loading results" />
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="overlay" class="cmp__group" data-cmp-group aria-labelledby="overlay-title">
+        <p class="cmp__count">{head('overlay').number} · {head('overlay').size} components</p>
+        <h2 class="cmp__title" id="overlay-title">{head('overlay').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="dialog">
+            <Button variant="destructive" data-dialog-open="demo-dialog">Delete project</Button>
+            <Dialog id="demo-dialog" title="Delete project?" description="This can't be undone." size="sm">
+              <p class="text-foreground-muted text-sm">All deployments will be removed.</p>
+              <div slot="footer" class="flex justify-end gap-3 px-6 pb-6">
+                <Button variant="outline" data-dialog-close="demo-dialog">Cancel</Button>
+                <Button variant="destructive" data-dialog-close="demo-dialog">Delete</Button>
+              </div>
+            </Dialog>
+          </Specimen>
+          <Specimen id="sheet">
+            <Button variant="outline" data-sheet-open="demo-sheet-right">Filters</Button>
+            <Sheet id="demo-sheet-right" title="Filters" side="right">
+              <p>Filter controls go here.</p>
+              <Button slot="footer" data-sheet-close fullWidth>Show results</Button>
+            </Sheet>
+          </Specimen>
+          <Specimen id="dropdown">
+            <Dropdown
+              align="end"
+              items={[
+                { label: 'Edit', href: '/components/#dropdown', icon: 'pencil' },
+                { label: 'Duplicate', href: '/components/#dropdown', icon: 'copy' },
+                { label: '', separator: true },
+                { label: 'Archive', href: '/components/#dropdown', icon: 'archive', disabled: true },
+              ]}
+            >
+              <Button slot="trigger" variant="outline" trailingIcon="chevron-down">Actions</Button>
+            </Dropdown>
+          </Specimen>
+          <Specimen id="popover">
+            <Popover label="Plan details">
+              <Fragment slot="trigger">Details</Fragment>
+              <p>Billed yearly. Cancel any time.</p>
+            </Popover>
+          </Specimen>
+          <Specimen id="tabs" wide>
+            <Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }]}>
+              <div data-tab-content="overview" class="text-foreground-secondary pt-4 text-sm">The first tab's content.</div>
+              <div data-tab-content="pricing" class="text-foreground-secondary pt-4 text-sm">The second tab's content.</div>
+            </Tabs>
+          </Specimen>
+          <Specimen id="vertical-tabs" wide>
+            <VerticalTabs
+              mobileVariant="sheet"
+              tabs={[
+                { id: 'account', label: 'Account', description: 'Profile and email', icon: 'settings' },
+                { id: 'security', label: 'Security', description: 'Password and 2FA', icon: 'shield' },
+              ]}
+            >
+              <div data-tab-content="account">Account settings</div>
+              <div data-tab-content="security">Security settings</div>
+            </VerticalTabs>
+          </Specimen>
+          <Specimen id="accordion" wide>
+            <Accordion
+              variant="card"
+              exclusive
+              items={[
+                { title: 'Is it free?', content: 'Yes, Astro Rocket is MIT-licensed.', defaultOpen: true },
+                { title: 'Can I use React?', content: 'Yes, as islands.' },
+              ]}
+            />
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="content" class="cmp__group" data-cmp-group aria-labelledby="content-title">
+        <p class="cmp__count">{head('content').number} · {head('content').size} components</p>
+        <h2 class="cmp__title" id="content-title">{head('content').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="code-block" wide>
+            <CodeBlock filename="astro.config.mjs" code={`export default defineConfig({\n  site: 'https://example.com',\n});`} />
+          </Specimen>
+          <Specimen id="kbd">
+            <p class="text-sm">Press <Kbd keys={['⌘', 'K']} /> to search, or <Kbd>Esc</Kbd> to close.</p>
+          </Specimen>
+          <Specimen id="separator" wide>
+            <Separator label="or" />
+            <div class="flex h-6 items-center gap-3 text-sm">Docs <Separator orientation="vertical" /> Blog</div>
+          </Specimen>
+          <Specimen id="icon">
+            <Icon name="calendar-check" size="sm" />
+            <Icon name="rocket" />
+            <Icon name="sparkles" size="lg" />
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="marketing" class="cmp__group" data-cmp-group aria-labelledby="marketing-title">
+        <p class="cmp__count">{head('marketing').number} · {head('marketing').size} components</p>
+        <h2 class="cmp__title" id="marketing-title">{head('marketing').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="cta" wide>
+            <CTA variant="invert" size="md">
+              <h2 slot="heading">Ready to launch?</h2>
+              <p slot="description">Start from a site that is fast, accessible and translated.</p>
+              <Button slot="actions" size="lg" href="/contact">Get in touch</Button>
+            </CTA>
+          </Specimen>
+          <Specimen id="npm-copy-button">
+            <NpmCopyButton command="pnpm create astro@latest" size="md" />
+          </Specimen>
+          <Specimen id="social-proof">
+            <SocialProof text="Used by people who build with Astro" avatarCount={4} size="md" />
+          </Specimen>
+          <Specimen id="terminal-demo" wide note="The animation is Velocity's own: it types the commands that start a Velocity project.">
+            <TerminalDemo client:visible />
+          </Specimen>
+          <Specimen id="video-embed" wide note="Nothing loads from YouTube until you press play.">
+            <VideoEmbed provider="youtube" videoId="dQw4w9WgXcQ" title="Product tour" />
+          </Specimen>
+          <Specimen id="announcement-bar" wide>
+            <AnnouncementBar id="demo-announcement" href="/blog/" linkLabel="Read the blog" tone="brand">
+              Astro Rocket is a free Astro theme.
+            </AnnouncementBar>
+          </Specimen>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------------- */}
+      <section id="patterns" class="cmp__group" data-cmp-group aria-labelledby="patterns-title">
+        <p class="cmp__count">{head('patterns').number} · {head('patterns').size} components</p>
+        <h2 class="cmp__title" id="patterns-title">{head('patterns').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="form-field" wide>
+            <FormField id="demo-colour" label="Favourite colour" hint="Pick any colour.">
+              <input slot="input" id="demo-colour" type="color" name="demo-colour" class="border-border h-10 w-16 rounded-md border" />
+            </FormField>
+          </Specimen>
+          <Specimen id="search-input" wide>
+            <form action="/components/" role="search">
+              <SearchInput name="demo-q" placeholder="Search the docs" aria-label="Search" />
+            </form>
+          </Specimen>
+          <Specimen id="password-input" wide>
+            <PasswordInput name="demo-password" label="Password" autocomplete="new-password" hint="At least 12 characters." />
+          </Specimen>
+          <Specimen id="stat-card" wide>
+            <StatCard label="Monthly visitors" value="48.2k" trend="up" trendText="+12% from last month" icon="users" />
+          </Specimen>
+          <Specimen id="empty-state" wide>
+            <EmptyState icon="search" title="No results" description="Try a different search term." actionLabel="Clear search" actionHref="/components/#empty-state" />
+          </Specimen>
+          <Specimen id="media-slot" wide note="Without a photo in src/assets/photos/, the slot holds its place with a placeholder, as here.">
+            <MediaSlot photo="team" alt="The team outside the office" label="Team photo" ratio="4/3" />
+          </Specimen>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="sections" class="cmp__sections" data-cmp-group>
+    <div class="mx-auto max-w-6xl px-6 pb-12">
+      <p class="cmp__count">08 · Sections</p>
+      <h2 class="cmp__title">Sections</h2>
+      <p class="text-foreground-secondary max-w-2xl text-lg">Full-width page sections built from the components above, in <code>src/components/blocks/</code>. The copy comes in as props, and each one takes a tone: default, secondary, invert or brand.</p>
+    </div>
+
+    <Steps
+      eyebrow="Steps"
+      title="How it works"
+      lead="A numbered process in columns or a list."
+      tone="secondary"
+      items={[
+        { title: 'Create the project', body: 'One command scaffolds a site with your choice of components.' },
+        { title: 'Make it yours', body: 'Set your brand colour, fonts and copy. Sections pick them up.' },
+        { title: 'Ship it', body: 'Deploy to Vercel, Netlify or Cloudflare with zero config.' },
+      ]}
+    />
+
+    <Testimonials
+      eyebrow="Testimonials"
+      title="What people say"
+      items={[
+        { quote: 'We launched a client site in two days, and it scored 100 on every Lighthouse metric.', name: 'Ana Ruiz', role: 'Studio lead', rating: 5 },
+        { quote: 'The sections saved us from rebuilding the same FAQ and CTA on every project.', name: 'Sam Lee', role: 'Freelance developer', rating: 5 },
+        { quote: 'Translations, dark mode and accessibility were already done. We just wrote copy.', name: 'Priya Shah', role: 'Product designer' },
+      ]}
+    />
+
+    <Band eyebrow="Band" title="An inverted band" lead="Text, borders and buttons recolour themselves inside invert and brand bands." tone="invert">
+      <div class="flex flex-wrap gap-3">
+        <Button>Primary</Button>
+        <Button variant="outline">Outline</Button>
+      </div>
+    </Band>
+
+    <Band eyebrow="Band" title="A brand band" lead="Filled with the brand colour, with dark ink text that passes contrast." tone="brand">
+      <div class="flex flex-wrap gap-3">
+        <Button>Primary</Button>
+        <Button variant="outline">Outline</Button>
+      </div>
+    </Band>
+
+    <Faq
+      eyebrow="FAQ"
+      title="Common questions"
+      schema={false}
+      items={[
+        { question: 'Do sections work without JavaScript?', answer: 'Yes. They render to HTML at build time, and the accordion uses native details elements.' },
+        { question: 'Can I change how a section looks?', answer: 'Pass a tone, or wrap the section in your own component and add classes. Upgrades replace the section files, so do not edit them directly.' },
+        { question: 'Are they translated?', answer: 'All copy comes in as props, so pass strings from your translations. Built-in labels are in English, Spanish and French.' },
+      ]}
+    />
+
+    <Band eyebrow="Hours" title="Opening hours" tone="secondary">
+      <Hours
+        bare
+        rows={[
+          { days: 'Monday–Friday', time: '8:00–18:00' },
+          { days: 'Saturday', time: '9:00–13:00' },
+          { days: 'Sunday', time: 'Closed' },
+        ]}
+        note="Closed on public holidays."
+      />
+    </Band>
+
+    <FeatureGrid
+      eyebrow="FeatureGrid"
+      title="Everything a site needs"
+      lead="Icon, title and a line each, in 2, 3 or 4 columns."
+      items={[
+        { icon: 'zap', title: 'Fast by default', body: 'Pages are static HTML. JavaScript loads only where a component needs it.' },
+        { icon: 'globe', title: 'Every language', body: 'Translated URLs, hreflang and a localized sitemap.' },
+        { icon: 'shield-check', title: 'Strict CSP', body: 'A hash-based script policy on every page, tested in CI.' },
+        { icon: 'palette', title: 'One theme file', body: 'Semantic tokens feed every component, in light and dark.' },
+        { icon: 'bot', title: 'Agent-ready', body: 'Rules, skills and a check that catches agent mistakes.' },
+        { icon: 'accessibility', title: 'Accessible', body: 'Every page passes axe WCAG 2 A/AA in CI.' },
+      ]}
+    />
+
+    <FeatureSplit
+      eyebrow="FeatureSplit"
+      title="One feature beside a picture"
+      lead="Points and buttons on one side, a photo or a designed placeholder on the other."
+      points={['Alternate sides with reverse', 'MediaSlot or your own media', 'Buttons in the default slot']}
+      alt="Product screenshot"
+      tone="secondary"
+    >
+      <Button href="#sections">See the sections</Button>
+    </FeatureSplit>
+
+    <StatsBand
+      eyebrow="StatsBand"
+      title="Headline numbers"
+      stats={[
+        { value: '60', label: 'Components and sections' },
+        { value: '0 KB', label: 'JavaScript by default' },
+        { value: '3', label: 'Languages out of the box' },
+        { value: '2,000+', label: 'Lucide icons by name' },
+      ]}
+    />
+
+    <Pricing
+      eyebrow="Pricing"
+      title="Plans side by side"
+      tone="secondary"
+      plans={[
+        { name: 'Starter', price: '$0', period: '/ month', description: 'For a first site.', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '#sections' } },
+        { name: 'Pro', price: '$29', period: '/ month', description: 'For studios.', features: ['10 sites', 'Email support', 'Premium templates'], cta: { label: 'Go Pro', href: '#sections' }, highlighted: true, badge: 'Most popular' },
+        { name: 'Team', price: "Let's talk", description: 'For larger teams.', features: ['Unlimited sites', 'Priority support'], cta: { label: 'Contact us', href: '#sections' } },
+      ]}
+      note="Example plans. Prices are display text."
+    />
+
+    <LogoCloud label="LogoCloud: trusted by teams at" logos={demoLogos} />
+
+    <ContactSection
+      eyebrow="ContactSection"
+      title="Talk to a person"
+      lead="Ways to reach you beside Velocity's ContactForm."
+      details={[
+        { icon: 'mail', label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },
+        { icon: 'phone', label: 'Phone', value: '+1 555 0100', href: 'tel:+15550100' },
+        { icon: 'map-pin', label: 'Office', value: '12 Main St, Dallas, TX' },
+      ]}
+    />
+
+    <Timeline
+      eyebrow="Timeline"
+      title="Dated events down a line"
+      items={[
+        { date: 'February 2026', title: 'Velocity 1.0', body: 'Astro 6, design tokens and the first components.' },
+        { date: 'October 2026', title: 'Velocity 2.0', body: 'Rebuilt for Astro 7 with a strict CSP by default.' },
+        { date: 'November 2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },
+      ]}
+    />
+
+    <Team
+      eyebrow="Team"
+      title="The people behind it"
+      tone="secondary"
+      columns={4}
+      people={[
+        { name: 'Ana Ruiz', role: 'Founder', bio: 'Builds sites and the starter they run on.', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }] },
+        { name: 'Sam Lee', role: 'Design', links: [{ label: 'Website', href: '#sections', icon: 'globe' }] },
+        { name: 'Priya Shah', role: 'Engineering' },
+        { name: 'Jon Park', role: 'Support' },
+      ]}
+    />
+  </div>
+</LandingLayout>
+
+<script>
+  // The group in view is the current one in the index.
+  function initIndex() {
+    const links = new Map(
+      [...document.querySelectorAll<HTMLAnchorElement>('[data-cmp-link]')].map((a) => [a.dataset.cmpLink, a])
+    );
+    if (links.size === 0) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const a of links.values()) a.removeAttribute('aria-current');
+          links.get(entry.target.id)?.setAttribute('aria-current', 'true');
+        }
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    );
+    document.querySelectorAll('[data-cmp-group]').forEach((group) => observer.observe(group));
+  }
+  initIndex();
+</script>
+
+<style>
+  .cmp-hero {
+    position: relative;
+    overflow-x: clip;
+    padding-top: 6rem;
+  }
+  .cmp-hero__glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    left: 50%;
+    top: -520px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 66%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  :global(.dark) .cmp-hero__glow {
+    opacity: 0.7;
+  }
+  .cmp-hero__head {
+    position: relative;
+    margin-bottom: 64px;
+  }
+  .cmp-hero__title {
+    margin: 22px auto 0;
+    font-size: clamp(2.8rem, 7vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+  @media (max-width: 639px) {
+    .cmp-hero {
+      padding-top: 3rem;
+    }
+  }
+
+  .cmp {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 64px;
+    margin-top: 72px;
+  }
+
+  .cmp__index {
+    position: sticky;
+    top: 120px;
+    align-self: start;
+  }
+
+  .cmp__index-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    color: var(--color-foreground-muted);
+  }
+
+  .cmp__index ul {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cmp__index a {
+    font-size: 15px;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+  }
+
+  .cmp__index a:hover,
+  .cmp__index a[aria-current] {
+    color: var(--color-foreground);
+  }
+
+  .cmp__index a[aria-current] {
+    font-weight: 600;
+  }
+
+  .cmp__index a:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .cmp__group,
+  .cmp__sections {
+    scroll-margin-top: 110px;
+  }
+
+  .cmp__sections {
+    margin-top: 120px;
+    padding-bottom: var(--space-section);
+  }
+
+  .cmp__sections > div:first-child .cmp__title {
+    margin-bottom: 16px;
+  }
+
+  .cmp__group + .cmp__group {
+    margin-top: 96px;
+  }
+
+  /* Small text in the brand colour: --brand-text keeps 4.5:1 in every colour and mode. */
+  .cmp__count {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-text);
+  }
+
+  .cmp__title {
+    margin: 0 0 32px;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+  }
+
+  .cmp__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 1100px) {
+    .cmp__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .cmp {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .cmp__index {
+      position: static;
+      margin-inline: -24px;
+      padding-inline: 24px;
+      overflow-x: auto;
+    }
+
+    .cmp__index-label {
+      display: none;
+    }
+
+    .cmp__index ul {
+      display: flex;
+      gap: 8px;
+      width: max-content;
+    }
+
+    .cmp__index a {
+      display: block;
+      padding: 8px 14px;
+      border: 1px solid var(--color-border-strong);
+      border-radius: 999px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .cmp__index a[aria-current] {
+      border-color: transparent;
+      background: var(--brand-fill);
+      color: var(--brand-ink);
+    }
+  }
+</style>

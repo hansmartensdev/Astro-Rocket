@@ -44,7 +44,7 @@ const linkGroups = [
   {
     title: t('footer.theme'),
     links: [
-      { label: t('footer.components'), href: localizeRoute('components', locale) },
+      ...(rocket.showcase ? [{ label: t('footer.components'), href: localizeRoute('components', locale) }] : []),
       { label: 'GitHub', href: repo, external: true },
       { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },
     ],

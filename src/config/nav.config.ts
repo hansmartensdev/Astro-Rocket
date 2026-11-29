@@ -9,6 +9,7 @@
  * Labels may be translation keys ('nav.blog') or plain text ('Pricing').
  * Astro still routes from the filesystem. This file only controls links and menus.
  */
+import { rocket } from './rocket.config.mjs';
 
 export interface RouteDefinition {
   /** URL path for the default locale, without slashes ('' = home). */
@@ -30,7 +31,8 @@ export const routes = {
   about: { path: 'about', slugs: { es: 'sobre-nosotros', fr: 'a-propos' } },
   contact: { path: 'contact', slugs: { es: 'contacto' } },
   search: { path: 'search', slugs: { es: 'buscar', fr: 'recherche' } },
-  components: { path: 'components', localized: false },
+  // The components page, when rocket.config.mjs → showcase is on. English only.
+  ...(rocket.showcase ? { components: { path: 'components', localized: false } } : {}),
 } satisfies Record<string, RouteDefinition>;
 
 export type RouteId = keyof typeof routes;
