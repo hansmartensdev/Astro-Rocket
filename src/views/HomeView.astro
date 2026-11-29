@@ -32,6 +32,10 @@ const repo = headerConfig.actions.find((a) => a.icon === 'github')?.href;
 const projects = (await getProjects(locale)).slice(0, 3);
 // The number of entries in the English copy; other languages have the same.
 const typingWords = en.home.hero.typing.map((_, i) => t(`home.hero.typing.${i}` as never));
+// The words around the accent word; either can be empty, as the word order of
+// a language needs ("Web designer", "Diseñador web", "Webdesigner").
+const heroBefore = t('home.hero.title');
+const heroAfter = t('home.hero.typingEnd');
 const stackItems = en.home.stack.items.map((_, i) => t(`home.stack.items.${i}` as never));
 const services = [
   { key: 'design', icon: 'layout-template' },
@@ -49,14 +53,17 @@ const services = [
         {
           rocket.effects.typing ? (
             <>
-              {t('home.hero.title')}{' '}
+              {heroBefore && <>{heroBefore} </>}
               <em class="rk-accent">
                 <TypingWords words={typingWords} />
               </em>
+              {heroAfter && <> {heroAfter}</>}
             </>
           ) : (
             <>
-              {t('home.hero.title')} <em class="rk-accent">{t('home.hero.titleAccent')}</em> {t('home.hero.titleEnd')}
+              {heroBefore && <>{heroBefore} </>}
+              <em class="rk-accent">{t('home.hero.titleAccent')}</em>
+              {t('home.hero.titleEnd') && <> {t('home.hero.titleEnd')}</>}
             </>
           )
         }

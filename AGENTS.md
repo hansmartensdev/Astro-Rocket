@@ -14,9 +14,15 @@ This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `RE
 
 ### Settings
 
-- The theme's switches are in `src/config/rocket.config.mjs`: `font`, `color`, `colorSwitch`, `announcement`, `comments`, `effects` and `showcase`, each explained there. It's plain JavaScript because `astro.config.mjs` reads it (the fonts depend on `font`); keep it that way, with the JSDoc type above `rocket` in step.
+- The theme's switches are in `src/config/rocket.config.mjs`: `language`, `font`, `color`, `colorSwitch`, `announcement`, `comments`, `effects` and `showcase`, each explained there. It's plain JavaScript because `astro.config.mjs` reads it (the fonts depend on `font`); keep it that way, with the JSDoc type above `rocket` in step.
 - A setting that turns a page off removes its route from `routes` in `nav.config.ts` and its links, and the page builds nothing (`getStaticPaths` returns `[]`), as `showcase` does. Follow that for a new switch.
 - Old addresses go in `src/config/redirects.mjs`; `tests/e2e/redirects.spec.ts` checks each one lands on a page that exists.
+
+### Languages
+
+- A site has one language, `rocket.language`; `src/i18n/locales.mjs` reads it. The words are in `src/i18n/translations/<language>.ts` (en, fr, es, nl). A new key goes in all four files; `nl.ts` also carries Velocity's `ui.ts` strings, which ship for en, es and fr only. Arrays keep the English length: views map over `en`'s arrays by index.
+- Headings built from parts (`title` + accent word, the hero's `title` + typed word + `typingEnd`) may have an empty part, so each language can keep its own word order. Render the parts so an empty one leaves no stray space.
+- Content schemas accept all four languages (`languages` in `locales.mjs`), so English demo files don't break a build in another language; each language shows only its own folder.
 
 ### Colour and contrast
 
@@ -41,4 +47,4 @@ This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `RE
 
 ### Velocity's files
 
-Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.
+Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `content.config.ts` (content in any of the four languages), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.
