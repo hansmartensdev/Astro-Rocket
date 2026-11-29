@@ -5,8 +5,10 @@
  * A gradient in the site's colour with one or two announcements side by side,
  * divided by a thin line. Each is one link: an optional label ("New"), a bold
  * title, a short line and an arrow. On a phone only the label and title show,
- * and only the first announcement. A close button hides the bar, and it stays
- * closed for this `id` (localStorage); give each new announcement a new id.
+ * and only the first announcement, centred like the rest. With `closable`, a
+ * close button hides the bar, and it stays closed for this `id`
+ * (localStorage); give each new announcement a new id. Without it there's no
+ * button, the bar always shows and nothing is kept in the browser.
  *
  * Set in aurora.config.mjs → announcement; the text is `announcement` in the
  * translations. Rendered by SiteHeader, which keeps the fixed header below it.
@@ -26,17 +28,19 @@ interface Item {
 interface Props {
   id: string;
   items: Item[];
+  /** A close button that hides the bar for this `id`. Default true. */
+  closable?: boolean;
   class?: string;
 }
 
-const { id, items, class: className } = Astro.props;
+const { id, items, closable = true, class: className } = Astro.props;
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
 const has = (k: string) => t(k) !== k;
 const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href, locale));
 ---
 
-<aside class:list={['fx-announce', className]} aria-label={t('announcement.label')} data-announce={id}>
+<aside class:list={['fx-announce', !closable && 'fx-announce--fixed', className]} aria-label={t('announcement.label')} data-announce={id}>
   <div class="fx-announce__inner">
     {
       items.slice(0, 2).map((item, i) => (
@@ -58,9 +62,11 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
       ))
     }
   </div>
-  <button type="button" class="fx-announce__close" aria-label={t('a11y.dismiss')} data-announce-close>
-    <Icon name="x" size="sm" />
-  </button>
+  {closable && (
+    <button type="button" class="fx-announce__close" aria-label={t('a11y.dismiss')} data-announce-close>
+      <Icon name="x" size="sm" />
+    </button>
+  )}
 </aside>
 
 <style>
@@ -83,6 +89,10 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     max-width: 72rem;
     margin: 0 auto;
     padding: 9px 52px;
+  }
+  /* No close button: the same space on both sides. */
+  .fx-announce--fixed .fx-announce__inner {
+    padding-inline: 16px;
   }
   .fx-announce__link {
     display: inline-flex;
@@ -150,9 +160,13 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     .fx-announce__second {
       display: none;
     }
+    /* Centred on a phone too; the close button's space is kept on both
+       sides, so the text stays in the middle. */
     .fx-announce__inner {
-      justify-content: flex-start;
-      padding: 9px 50px 9px 16px;
+      padding: 9px 50px;
+    }
+    .fx-announce--fixed .fx-announce__inner {
+      padding: 9px 16px;
     }
   }
 </style>
@@ -165,6 +179,9 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
       if (bar.dataset.announceInit) return;
       bar.dataset.announceInit = 'true';
       const id = bar.dataset.announce ?? '';
+      const close = bar.querySelector('[data-announce-close]');
+      // Without a close button the bar always shows: nothing to read or keep.
+      if (!close) return;
       try {
         if (localStorage.getItem(key(id))) {
           bar.hidden = true;
@@ -173,7 +190,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
       } catch {
         // Storage can be blocked; the bar then simply shows.
       }
-      bar.querySelector('[data-announce-close]')?.addEventListener('click', () => {
+      close.addEventListener('click', () => {
         bar.hidden = true;
         try {
           localStorage.setItem(key(id), '1');

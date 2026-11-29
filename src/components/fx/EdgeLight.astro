@@ -1,0 +1,129 @@
+---
+/**
+ * EdgeLight: a lit line along an edge, with a flash of light that runs over
+ * it, after the section borders on deployvelocity.com.
+ *
+ * The line is 1px, in the site's colour, brightest in the middle (or at
+ * `at`) where it turns almost white, with a soft glow. Over it a short white
+ * streak runs from left to right in about four seconds, rests for three and
+ * runs again. The streak moves with a transform, so the browser doesn't
+ * repaint the page for it, and under reduced motion it isn't shown: the line
+ * stands still.
+ *
+ * Put it inside an element that is position: relative. Decorative only.
+ */
+interface Props {
+  /** The edge it sits on. */
+  side?: 'top' | 'bottom';
+  /** Where the line is brightest, as a CSS length, e.g. '50%' (the default). */
+  at?: string;
+  /** Seconds to wait before the first flash, so lines on one page don't flash together. */
+  delay?: number;
+  /** Just inside the edge, for a parent that clips what's outside it. */
+  inside?: boolean;
+  class?: string;
+}
+
+const { side = 'bottom', at, delay, inside = false, class: className } = Astro.props;
+const vars = [at && `--edge-at: ${at}`, delay !== undefined && `--edge-delay: ${-delay}s`].filter(Boolean).join('; ');
+---
+
+<span
+  class:list={['fx-edge', `fx-edge--${side}`, inside && 'fx-edge--inside', className]}
+  style={vars || undefined}
+  aria-hidden="true"
+>
+  <span class="fx-edge__line"></span>
+  <span class="fx-edge__track"><span class="fx-edge__flash"></span></span>
+</span>
+
+<style>
+  .fx-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 1px;
+    pointer-events: none;
+  }
+  .fx-edge--bottom {
+    bottom: -1px;
+  }
+  .fx-edge--top {
+    top: -1px;
+  }
+  .fx-edge--inside.fx-edge--top {
+    top: 0;
+  }
+  .fx-edge--inside.fx-edge--bottom {
+    bottom: 0;
+  }
+  .fx-edge--inside .fx-edge__track {
+    top: 0;
+    height: 2px;
+  }
+  .fx-edge__line {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 60% 100% at var(--edge-at, 50%) 50%,
+      oklch(96% 0.03 260),
+      color-mix(in oklch, var(--brand-400) 85%, transparent) 30%,
+      color-mix(in oklch, var(--brand-500) 35%, transparent) 100%
+    );
+    box-shadow: 0 0 18px color-mix(in oklch, var(--brand-500) 55%, transparent);
+  }
+  /* The flash: a short white streak on a strip as wide as the line. The strip
+     moves, the streak sits in its first eighth, so a transform carries it
+     from the left edge to the right one. */
+  .fx-edge__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 3px;
+    overflow: hidden;
+  }
+  .fx-edge__flash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0, rgb(255 255 255 / 0.95) 6%, transparent 12%, transparent 100%);
+    filter: blur(0.6px);
+    transform: translateX(-12%);
+  }
+  /* On a light ground (light mode, outside the hero and the closing band,
+     which stay dark) a white spot and flash would vanish: there they're in
+     the site's colour. */
+  :global(:root:not(.dark)) .fx-edge:not(:global(.dark) *, :global(.fx-band) *) .fx-edge__line {
+    background: radial-gradient(
+      ellipse 60% 100% at var(--edge-at, 50%) 50%,
+      var(--brand-600),
+      color-mix(in oklch, var(--brand-500) 80%, transparent) 30%,
+      color-mix(in oklch, var(--brand-400) 40%, transparent) 100%
+    );
+    box-shadow: 0 0 14px color-mix(in oklch, var(--brand-500) 35%, transparent);
+  }
+  :global(:root:not(.dark)) .fx-edge:not(:global(.dark) *, :global(.fx-band) *) .fx-edge__flash {
+    background: linear-gradient(90deg, transparent 0, var(--brand-500) 6%, transparent 12%, transparent 100%);
+    filter: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .fx-edge__flash {
+      animation: fx-edge-flash 7s cubic-bezier(0.4, 0, 0.6, 1) var(--edge-delay, 0s) infinite;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-edge__track {
+      display: none;
+    }
+  }
+  @keyframes fx-edge-flash {
+    0% {
+      transform: translateX(-12%);
+    }
+    55%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+</style>

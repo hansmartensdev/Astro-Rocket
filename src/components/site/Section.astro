@@ -11,6 +11,7 @@
  * the site's colour), so the light shows across the whole page.
  */
 import type { HTMLAttributes } from 'astro/types';
+import EdgeLight from '@/components/fx/EdgeLight.astro';
 import { cn } from '@/lib/cn';
 
 interface Props extends HTMLAttributes<'section'> {
@@ -18,9 +19,13 @@ interface Props extends HTMLAttributes<'section'> {
   tone?: 'default' | 'secondary';
   /** Classes for the inner column. */
   inner?: string;
+  /** The lit line with its running flash (fx/EdgeLight) on the top border.
+   *  On by default: sections take turns on where it's brightest and when it
+   *  flashes. Or give `at` and `delay`, or false for none. */
+  edge?: boolean | { at?: string; delay?: number };
 }
 
-const { tone = 'default', inner = 'flex flex-col gap-8', class: className, ...attrs } = Astro.props;
+const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: className, ...attrs } = Astro.props;
 ---
 
 <section
@@ -31,7 +36,34 @@ const { tone = 'default', inner = 'flex flex-col gap-8', class: className, ...at
   )}
   {...attrs}
 >
+  {edge && <EdgeLight side="top" class="rk-edge" {...(edge === true ? {} : edge)} />}
   <div class={cn('mx-auto max-w-6xl px-6', inner)}>
     <slot />
   </div>
 </section>
+
+<style is:global>
+  /* Sections take turns, as on deployvelocity.com: the line brightest in
+     the middle, then on the right, then on the left, each flashing at its
+     own moment. The first section under the hero draws the hero's edge: its
+     line sits above the section's see-through background, where the hero's
+     own would be covered (RocketHero hides its own line then), so it starts
+     the turns in the middle. The closing band and the footer carry on with
+     the left and the right. */
+  main > section:nth-of-type(3n + 2) > .rk-edge:not([style]) {
+    --edge-at: 50%;
+    --edge-delay: 0s;
+  }
+  main > section:nth-of-type(3n) > .rk-edge:not([style]) {
+    --edge-at: 74%;
+    --edge-delay: -4.6s;
+  }
+  main > section:nth-of-type(3n + 1) > .rk-edge:not([style]) {
+    --edge-at: 26%;
+    --edge-delay: -2.3s;
+  }
+  main > .rk-hero + section > .rk-edge:not([style]) {
+    --edge-at: 50%;
+    --edge-delay: 0s;
+  }
+</style>

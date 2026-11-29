@@ -11,7 +11,8 @@
  *   another, 90ms apart (RocketHero's `.rk-hero__inner > *`). The heading
  *   only rises and doesn't fade, so the largest paint isn't held back.
  * - The header drops in from above at the same time, 150ms after the hero
- *   starts.
+ *   starts, when a visitor arrives from elsewhere; between this site's own
+ *   pages it stays where it is.
  * - Below the hero, as they scroll into view, once:
  *     [data-reveal]           slides up 96px and fades in. ="left"/"right"
  *                             come in from the side (from below on a phone),
@@ -25,8 +26,10 @@
  *   choose a direction, with the attributes; [data-no-reveal] keeps a part
  *   still.
  *
- * Only what starts below the first screen waits; what's on screen at load
- * is there at once. A link to a #section shows that section straight away
+ * Only what starts below the first screen waits. Cards in a row that's on
+ * screen at load rise into place one after another just after the hero,
+ * without fading, so the largest paint never waits; anything else on screen
+ * at load is there at once. A link to a #section shows that section straight away
  * instead of animating it mid-jump. Without JavaScript, without
  * IntersectionObserver, or under reduced motion, everything just shows.
  */
@@ -39,6 +42,8 @@
   function mark(main: HTMLElement) {
     // Section headings, with their eyebrow and lead when those sit with them.
     for (const h of main.querySelectorAll<HTMLElement>('section h2')) {
+      // A card's own title moves with its card, never on its own.
+      if (h.closest('[data-spot]')) continue;
       const parent = h.parentElement;
       const textOnly =
         parent &&
@@ -51,7 +56,7 @@
     // Rows of cards or steps: their items in a cascade.
     for (const list of main.querySelectorAll<HTMLElement>('ul, ol')) {
       const items = [...list.children].filter((c) => c.tagName === 'LI');
-      if (items.length < 2 || list.closest('nav, details, form, .prose, [data-reveal-children]')) continue;
+      if (items.length < 2 || list.closest('nav, details, form, .prose, .fx-ticker, [data-reveal-children]')) continue;
       if (list.hasAttribute('data-reveal-children')) continue;
       list.setAttribute('data-reveal-children', '');
     }
@@ -96,7 +101,31 @@
 
     for (const el of main.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-children]')) {
       if (el.hasAttribute('data-reveal-children')) {
-        [...el.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--rv-i', String(Math.min(i, 11))));
+        const items = [...el.children] as HTMLElement[];
+        items.forEach((child, i) => child.style.setProperty('--rv-i', String(Math.min(i, 11))));
+        // A row of cards that starts on the first screen: the cards on it
+        // rise into place one after another just after the hero, without
+        // fading, so the page's largest paint never waits. Each card further
+        // down comes in by itself as it's scrolled to, those side by side
+        // 100ms after one another.
+        if (!el.closest(SKIP) && !el.parentElement?.closest('.rv') && el.getBoundingClientRect().top < fold) {
+          const rows = new Map<number, number>();
+          let onScreen = 0;
+          for (const child of items) {
+            const top = Math.round(child.getBoundingClientRect().top);
+            if (top < fold) {
+              child.style.setProperty('--rv-i', String(Math.min(onScreen++, 11)));
+              child.classList.add('rv-rise');
+              continue;
+            }
+            const col = rows.get(top) ?? 0;
+            rows.set(top, col + 1);
+            child.style.transitionDelay = `${Math.min(col, 4) * 100}ms`;
+            child.classList.add('rv');
+            io.observe(child);
+          }
+          continue;
+        }
       }
       wait(el);
     }
@@ -157,9 +186,14 @@
     .rk-hero__inner > .rk-hero__title {
       animation-name: rk-hero-rise;
     }
-    /* The header drops in from above, just after the hero starts. */
+    /* The header drops in from above, just after the hero starts, when a
+       visitor arrives; moving between this site's own pages it stays put
+       (.nav-within, set by the layout's theme script). */
     .aurora-top .aurora-header {
       animation: rk-header-drop 0.8s var(--rv-ease) 150ms both;
+    }
+    .nav-within .aurora-top .aurora-header {
+      animation: none;
     }
   }
   @keyframes rk-hero-up {
@@ -243,6 +277,15 @@
     transition:
       opacity 0.8s var(--rv-ease) calc(var(--rv-i, 0) * var(--reveal-stagger, 100ms)),
       translate 1.1s var(--rv-ease) calc(var(--rv-i, 0) * var(--reveal-stagger, 100ms));
+  }
+
+  /* Cards on the first screen: they rise one after another just after the
+     hero, without fading, so the largest paint never waits. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv-rise {
+      animation: rk-hero-rise 1.1s var(--rv-ease) both;
+      animation-delay: calc(300ms + var(--rv-i, 0) * 100ms);
+    }
   }
 
   /* The text of posts and projects: shorter and lighter. */
