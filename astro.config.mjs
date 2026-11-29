@@ -8,6 +8,7 @@ import pagefind from './integrations/pagefind.mjs';
 import localized404 from './integrations/localized-404.mjs';
 import { resolveDeployTarget } from './integrations/deploy-target.mjs';
 import { defaultLocale, locales } from './src/i18n/locales.mjs';
+import { redirects } from './src/config/redirects.mjs';
 import { routes } from './src/config/nav.config.ts';
 import { rocket } from './src/config/rocket.config.mjs';
 
@@ -128,6 +129,9 @@ export default defineConfig({
   // (e.g. `<a>Docs</a> <a>Blog</a>` renders as "DocsBlog"). Velocity's components
   // are authored with HTML whitespace semantics, so we keep the Astro 6 behavior.
   compressHTML: true,
+
+  // Old addresses, among them Astro Rocket 2.7's posts (src/config/redirects.mjs).
+  redirects,
 
   env: {
     schema: {
