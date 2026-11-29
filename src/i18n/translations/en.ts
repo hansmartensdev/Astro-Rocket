@@ -47,6 +47,7 @@ const en = {
   },
 
   footer: {
+    backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Rocket by Hans Martens".
      *  It links to the theme and to its maker; MIT lets you remove it. */
     creditWith: 'Built with',

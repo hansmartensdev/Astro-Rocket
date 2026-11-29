@@ -16,6 +16,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one has a comme
 | `motion` | `false` turns the animations off. See [The light and the animations](/docs/light/). |
 | `newsletter` | `false` removes the newsletter signup above the footer. |
 | `readingProgress` | `false` removes the reading bar from blog posts. |
+| `backToTop` | `false` removes the round button in the bottom-right corner that goes back to the top, with a ring that fills as the page scrolls. |
 | `comments` | Comments under posts, from Giscus or Artalk. See [Posts](/docs/posts/). |
 | `showcase` | `false` removes the [components page](/components/) and the footer's "The theme" links from the built site. `pnpm dev` still shows the page. |
 | `announcement` | The bar above the header. See [The header and the bar](/docs/header-and-bar/). |

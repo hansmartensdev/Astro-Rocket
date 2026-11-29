@@ -49,6 +49,7 @@ const nl: SiteStrings & UIStrings = {
     docs: 'Documentatie',
   },
   footer: {
+    backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',
     work: 'Werk',

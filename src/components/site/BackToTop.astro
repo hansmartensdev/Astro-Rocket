@@ -1,0 +1,171 @@
+---
+/**
+ * BackToTop: a round button in the bottom-right corner with a ring around it
+ * that fills in the brand colour as the reader scrolls down the page (from
+ * Rocket 2.7, by way of Astro Orbit). It slides in once the page has scrolled
+ * 400px, and a click goes back to the top (straight there under reduced
+ * motion). Rendered by SiteFooter, so it is on every page;
+ * aurora.config.mjs → backToTop turns it off.
+ *
+ * The scroll position and page height come from scroll events and a
+ * ResizeObserver, never from a layout read before first paint. The ring is
+ * the brand's 600 shade in light mode and 400 in dark mode, which keep the
+ * 3:1 a graphic needs against the page in all four colours.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { getLocale, useTranslations } from '@/i18n';
+
+const t = useTranslations(getLocale(Astro));
+---
+
+<button type="button" class="btt" id="back-to-top" aria-label={t('footer.backToTop')}>
+  {/* The ring, turned so the arc starts at 12 o'clock. */}
+  <svg class="btt__ring" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="btt__track" cx="24" cy="24" r="21"></circle>
+    <circle class="btt__progress" id="back-to-top-ring" cx="24" cy="24" r="21"></circle>
+  </svg>
+  <span class="btt__face" aria-hidden="true">
+    <Icon name="chevron-up" size="sm" />
+  </span>
+</button>
+
+<style>
+  .btt {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 40;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0;
+    translate: 0 2rem;
+    pointer-events: none;
+    transition:
+      opacity 300ms cubic-bezier(0.4, 0, 1, 1),
+      translate 300ms cubic-bezier(0.4, 0, 1, 1);
+  }
+  .btt.is-visible {
+    opacity: 1;
+    translate: 0 0;
+    pointer-events: auto;
+    transition:
+      opacity 250ms cubic-bezier(0, 0, 0.2, 1),
+      translate 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .btt:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+  .btt__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+  }
+  .btt__track,
+  .btt__progress {
+    fill: none;
+  }
+  .btt__track {
+    stroke: var(--color-border-strong);
+    stroke-width: 2;
+  }
+  /* 2 x pi x 21: the full ring, emptied at the top of the page. */
+  .btt__progress {
+    stroke: var(--brand-600);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 131.95;
+    stroke-dashoffset: 131.95;
+  }
+  :global(.dark) .btt__progress {
+    stroke: var(--brand-400);
+  }
+  .btt__face {
+    position: absolute;
+    inset: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-background);
+    color: var(--color-foreground-muted);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+    transition: color 150ms ease;
+  }
+  .btt:hover .btt__face {
+    color: var(--color-foreground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btt,
+    .btt.is-visible {
+      transition: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .btt {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+</style>
+
+<script>
+  const THRESHOLD = 400;
+  const CIRCUMFERENCE = 131.95;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let maxScroll = 0;
+  let ticking = false;
+
+  const measure = () => {
+    maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  };
+
+  const update = () => {
+    ticking = false;
+    const btn = document.getElementById('back-to-top');
+    if (!btn) return;
+    const y = window.scrollY;
+    const pct = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+    const ring = document.getElementById('back-to-top-ring');
+    if (ring) ring.style.strokeDashoffset = String(CIRCUMFERENCE * (1 - pct));
+    btn.classList.toggle('is-visible', y > THRESHOLD);
+  };
+
+  // Set once: they look the button up afresh, so they outlive a page swap.
+  window.addEventListener('resize', measure, { passive: true });
+  new ResizeObserver(measure).observe(document.documentElement);
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true }
+  );
+
+  function initBackToTop() {
+    const btn = document.getElementById('back-to-top');
+    if (btn && !btn.dataset.bttInit) {
+      btn.dataset.bttInit = 'true';
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
+    }
+    // The first reading after first paint, and after each page change.
+    requestAnimationFrame(() => {
+      measure();
+      update();
+    });
+  }
+
+  initBackToTop();
+  document.addEventListener('astro:after-swap', initBackToTop);
+</script>

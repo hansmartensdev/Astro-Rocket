@@ -9,7 +9,7 @@ Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/h
 ## What's in it
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
-- **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own and rounded corners. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
+- **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
 - **Four colours:** Blue, Indigo, Violet and Teal, set in one file. The logo and the favicon are the first letter of the site's name in a badge in that colour, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
@@ -59,6 +59,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | `motion` | `false` turns the animations off |
 | `newsletter` | `false` removes the newsletter signup from the footer |
 | `readingProgress` | `false` removes the reading bar from blog posts |
+| `backToTop` | `false` removes the back-to-top button with its progress ring |
 | `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings. A post with `comments: false` has none |
 | `showcase` | `false` leaves the components page out of the built site; `pnpm dev` still shows it |
 | `announcement` | The bar above the header: `show`, `mobile` (`false` hides it on a phone), an `id`, and its `items`, each with a link and the key of its words in the translations. Give a new announcement a new `id`, so visitors who closed the last one see it |

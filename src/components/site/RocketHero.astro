@@ -6,7 +6,8 @@
  * The `dark` class gives everything inside it the dark-mode colours, also
  * when the rest of the page is light. In both modes it brings its own dark
  * ground with Aurora's moving light (its own canvas, drawn by
- * fx/LightField as in dark mode) and the dots, and ends in rounded corners.
+ * fx/LightField as in dark mode) and the dots, and ends in a straight edge
+ * with a fine rim.
  * It looks the same in dark and light mode. Without a graphics chip, and in
  * Lighthouse, the two glows under the canvas are the light; they stand still,
  * since repainting them costs a phone without a chip too much.
@@ -38,8 +39,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 <section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`]} data-light-rise aria-labelledby={id}>
   {/* Aurora's moving light, inside the hero (fx/LightField draws it). */}
   <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>
-  {/* The rim along the hero's rounded bottom edge, so the edge shows on a
-      dark page as it does on a light one. */}
+  {/* The rim along the hero's bottom edge, so the edge shows on a dark page
+      as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
   <div class="rk-hero__inner">
     {badge && <p class="rk-badge">{badge}</p>}
@@ -88,16 +89,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     content: '';
     position: absolute;
     inset: -100px 0 0;
-    border-radius: 0 0 40px 40px;
     z-index: -1;
     pointer-events: none;
   }
-  /* The rim: a fine line in the site's colour along the bottom and up the
-     rounded corners, with a soft glow under it. The same in both modes. */
+  /* The rim: a fine line in the site's colour along the bottom edge, with a
+     soft glow under it. The same in both modes. */
   .rk-hero__rim {
     position: absolute;
     inset: -100px 0 0;
-    border-radius: 0 0 40px 40px;
     z-index: -1;
     pointer-events: none;
     border-bottom: 1px solid color-mix(in oklch, var(--brand-400) 55%, transparent);

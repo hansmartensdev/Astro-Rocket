@@ -9,9 +9,14 @@
  * With site.config.ts → branding.logo.letter set to false, it shows your own
  * logo instead (Velocity's Logo: the files in src/assets/branding/), and the
  * favicon is your own public/favicon.svg.
+ *
+ * Either way it's a link to the homepage, in the header and the footer: the
+ * header's and the footer's logo slots render it as it is, without a link of
+ * their own.
  */
 import siteConfig from '@/config/site.config';
 import Logo from '@/components/ui/marketing/Logo/Logo.astro';
+import { getLocale, localizeRoute } from '@/i18n';
 
 interface Props {
   class?: string;
@@ -19,15 +24,18 @@ interface Props {
 
 const { class: className } = Astro.props;
 const letter = siteConfig.name.charAt(0).toUpperCase();
+const home = localizeRoute('home', getLocale(Astro));
 ---
 
 {siteConfig.branding.logo.letter ? (
-  <span class:list={['rk-mono', className]} data-letter-logo>
+  <a href={home} class:list={['rk-mono', className]} data-letter-logo>
     <span class="rk-mono__badge" aria-hidden="true">{letter}</span>
     <span class="rk-mono__name">{siteConfig.name}</span>
-  </span>
+  </a>
 ) : (
-  <Logo variant="full" size="lg" class={className} />
+  <a href={home} class:list={['rk-mono-link', className]}>
+    <Logo variant="full" size="lg" />
+  </a>
 )}
 
 <style>
@@ -41,6 +49,17 @@ const letter = siteConfig.name.charAt(0).toUpperCase();
     letter-spacing: -0.02em;
     white-space: nowrap;
     color: var(--color-foreground);
+    text-decoration: none;
+    border-radius: 8px;
+  }
+  .rk-mono-link {
+    display: inline-flex;
+    border-radius: 8px;
+  }
+  .rk-mono:focus-visible,
+  .rk-mono-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 4px;
   }
   .rk-mono__badge {
     flex: none;
