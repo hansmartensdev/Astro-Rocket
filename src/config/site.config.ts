@@ -1,9 +1,6 @@
-/**
- * Site configuration — this file is yours. Velocity upgrades never overwrite it.
- *
- * Built with Velocity by Southwell Media: https://github.com/southwellmedia/velocity
- */
 import { SITE_URL, GOOGLE_SITE_VERIFICATION, BING_SITE_VERIFICATION } from 'astro:env/server';
+import { aurora } from './aurora.config.mjs';
+import { colorHex } from './colors.mjs';
 
 export interface SiteConfig {
   name: string;
@@ -53,6 +50,10 @@ export interface SiteConfig {
     /** Logo alt text for accessibility */
     logo: {
       alt: string;
+      /** true: the first letter of `name` in a badge (logo and favicon).
+       *  false: your own logo files from src/assets/branding/ and your own
+       *  public/favicon.svg. */
+      letter: boolean;
     };
     /** Favicon path (lives in public/) */
     favicon: {
@@ -69,25 +70,17 @@ export interface SiteConfig {
 }
 
 const siteConfig: SiteConfig = {
-  // Your site's identity. Used in page titles, metadata, structured data,
-  // the web manifest and share images.
   name: 'Astro Rocket',
-  description:
-    "A free, fast Astro 7 theme for a web designer's or a studio's website: services, projects, a blog, 8 colour themes and dark mode.",
+  description: 'A free, lightning-fast Astro 7 starter theme to build anything on.',
   url: SITE_URL || 'https://astrorocket.dev',
+  // The demo opens in dark mode; visitors can still switch with the toggle
+  defaultTheme: 'dark',
   author: 'Hans Martens',
+  // The demo's fictive contact address; replace it with your own
   email: 'hello@hansmartens.dev',
-  // Optional business details, used in structured data and the GoogleMap component:
-  // phone: '+1 (555) 123-4567',
-  // address: {
-  //   street: '123 Main St',
-  //   city: 'Your City',
-  //   state: 'ST',
-  //   zip: '00000',
-  //   country: 'US',
-  // },
-  // Your profiles (GitHub, LinkedIn, X...). Listed as `sameAs` in structured data.
-  socialLinks: ['https://github.com/hansmartensdev', 'https://www.linkedin.com/in/hansmartensdev'],
+  // Your profiles (GitHub, LinkedIn, …): used for schema.org sameAs and the contact page
+  socialLinks: ['https://github.com/hansmartensdev', 'https://www.linkedin.com/in/hansmartensdev/'],
+  // Twitter metadata - update with your actual handles or remove
   // twitter: {
   //   site: '@yourhandle',
   //   creator: '@yourhandle',
@@ -96,17 +89,22 @@ const siteConfig: SiteConfig = {
     google: GOOGLE_SITE_VERIFICATION,
     bing: BING_SITE_VERIFICATION,
   },
-  // Branding: logo files live in src/assets/branding/.
-  // Replace the SVG files there with your own.
+  // Branding. The logo is the first letter of `name` in a badge in the
+  // site's colour, and so is the favicon (drawn when the site builds). For
+  // your own logo: set `letter` to false, put your SVG files in
+  // src/assets/branding/ (logo-full.svg and logo-full-dark.svg, with the
+  // name in them) and your own icon in public/favicon.svg.
   branding: {
     logo: {
       alt: 'Astro Rocket',
+      letter: true,
     },
     favicon: {
       svg: '/favicon.svg',
     },
     colors: {
-      themeColor: '#316fff',
+      // The site's colour (aurora.config.mjs → color), for the browser and the share images.
+      themeColor: colorHex[aurora.color][600],
       backgroundColor: '#ffffff',
     },
   },

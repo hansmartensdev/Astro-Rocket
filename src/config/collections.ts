@@ -1,86 +1,87 @@
 /**
- * Project-specific content, merged into src/content.config.ts.
- *
- * Add collections here rather than in content.config.ts, which upgrades replace.
- * Upgrades never overwrite this file.
- *
- *   siteCollections  your own collections, by name
- *   blogFields       extra frontmatter fields for Velocity's blog
+ * The project's own content collections, merged into src/content.config.ts.
+ * This file is yours: upgrades leave it alone.
  */
-import type { SchemaContext } from 'astro:content';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { defaultLocale } from '../i18n/locales.mjs';
 
 /**
- * Projects for the portfolio: one file per project in
- * src/content/projects/<locale>/; the file name is the address.
+ * Projects for the portfolio (aurora.config.mjs → projects). One file per
+ * project in src/content/projects/<locale>/; the file name is the URL slug.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
-      title: z.string(),
-      /** One sentence for the card, the page and search engines. */
-      description: z.string(),
-      /**
-       * The Lucide icon on the project's cover, e.g. "rocket", "book-open",
-       * "shopping-bag". Give each project its own. Falls back to "layers".
-       */
-      icon: z.string().optional(),
+      title: z.string().max(100),
+      /** One sentence for the card, the page and the meta description. */
+      description: z.string().max(200),
+      /** The filter it falls under on the overview. */
+      category: z.enum(['website', 'product', 'open-source']),
+      year: z.number().int(),
+      /** The colour of the cover the theme draws when there's no `cover`. */
+      tone: z.enum(['violet', 'magenta', 'emerald']).default('violet'),
+      /** Optional: a picture for the cover, in src/assets/. */
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      /** Optional: a wider picture for the project page's hero (about 2.4:1),
+       *  with the subject in the middle and room above and below. The hero is
+       *  much wider than a card, so a 16:10 cover loses its top and bottom
+       *  there. Without it the hero uses `cover`. Its alt is `coverAlt`. */
+      hero: image().optional(),
+      /** Optional: the client or owner, shown in the facts. */
+      client: z.string().optional(),
+      /** What was done, shown in the project's facts. */
+      services: z.array(z.string()).default([]),
+      /** Topics; each has its own page, /projects/tag/<tag>/. */
+      tags: z.array(z.string()).default([]),
+      /** Optional: the live site and the code. */
       url: z.url().optional(),
       repo: z.url().optional(),
-      /** A picture for the cover, in src/assets/; without it the theme draws one. */
-      image: image().optional(),
-      imageAlt: z.string().optional(),
-      /**
-       * Several pictures for the project page: a swipeable carousel in place
-       * of `image`. A slide is an image (`src` + `alt`) or a self-hosted video
-       * (`video`, a path under public/, + `poster` + `alt`).
-       */
-      gallery: z
-        .array(
-          z.union([
-            z.object({ src: image(), alt: z.string() }),
-            z.object({
-              video: z.string().regex(/^\/.+/, 'video must be a root-relative path to a file in public/, e.g. "/videos/demo.mp4"'),
-              poster: image(),
-              alt: z.string(),
-            }),
-          ])
-        )
-        .default([]),
-      tags: z.array(z.string()).default([]),
-      /** Featured projects come first. */
+      /** The project shown large at the top of the overview. */
       featured: z.boolean().default(false),
-      /** Lower comes first after the featured ones. */
-      order: z.number().default(99),
-      year: z.number().optional(),
-      client: z.string().optional(),
-      role: z.string().optional(),
-      services: z.array(z.string()).default([]),
-      /** Short facts shown as one line under the project page's description. */
-      meta: z.array(z.string()).default([]),
+      /** Lower comes first. */
+      order: z.number().default(0),
       draft: z.boolean().default(false),
-      /** A demo entry whose text still asks to be replaced: shown as a card only. */
-      placeholder: z.boolean().default(false),
-      /** Hide the table of contents on this project's page. */
-      toc: z.boolean().optional(),
-      locale: z.string().default(defaultLocale),
+      locale: z.enum(['en', 'es', 'fr', 'nl']).default(defaultLocale),
     }),
 });
 
-export const siteCollections = { projects };
+/**
+ * The theme's docs (aurora.config.mjs → docs): one file per page in
+ * src/content/docs/, in English; the file name is the address under /docs/,
+ * and `index` is /docs/ itself. The sidebar lists them by `group`, then
+ * `order`.
+ */
+const docs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/docs' }),
+  schema: z.object({
+    title: z.string().max(80),
+    /** One sentence under the title and for the meta description. */
+    description: z.string().max(200),
+    /** The sidebar group it sits in. */
+    group: z.enum(['Start', 'Make it yours', 'Content', 'The theme']),
+    /** Lower comes first within its group. */
+    order: z.number().default(0),
+  }),
+});
+
+export const siteCollections = { projects, docs };
 
 /**
- * Extra blog fields: the cover the theme draws for a post without an
- * `image` (site/PostCover.astro). `cover` is the word on it, `icon` the
- * Lucide icon above the word. `comments: false` hides the comments.
+ * Extra blog fields. `category` sets the filter a post falls under on the
+ * blog and the colour of the cover the theme draws for it: product is in
+ * the site's colour, engineering emerald, writing magenta. `cover` is the word on that
+ * drawn cover; without it the category's name is used.
  */
-export const blogFields = (_context: SchemaContext) => ({
+export const blogFields = () => ({
+  category: z.enum(['product', 'engineering', 'writing']).default('product'),
   cover: z.string().max(30).optional(),
+  /** The icon above that word: a Lucide name (lucide.dev/icons) or a brand
+   *  mark such as brand-astro. Without it the category's icon is used. */
   icon: z.string().optional(),
-  /** false hides the comments on this post (rocket.config.mjs → comments). */
+  /** false hides the comments on this post (aurora.config.mjs → comments). */
   comments: z.boolean().optional(),
 });

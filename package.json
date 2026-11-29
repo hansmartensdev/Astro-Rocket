@@ -1,9 +1,9 @@
 {
   "name": "astro-rocket",
   "version": "3.0.0",
-  "description": "A production-ready starter built on Astro 7 and Tailwind CSS v4",
+  "description": "Astro Rocket: a free Astro 7 theme, a ready-made website for a freelance web designer or developer, built on Astro Aurora and Velocity by Southwell Media",
   "type": "module",
-  "author": "Southwell Media",
+  "author": "Hans Martens",
   "license": "MIT",
   "keywords": [
     "astro",
@@ -13,17 +13,19 @@
     "tailwindcss",
     "typescript",
     "blog",
+    "portfolio",
+    "freelancer",
     "starter",
     "starter-kit",
     "seo"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/southwellmedia/velocity"
+    "url": "git+https://github.com/hansmartensdev/Astro-Rocket.git"
   },
-  "homepage": "https://github.com/southwellmedia/velocity#readme",
+  "homepage": "https://github.com/hansmartensdev/Astro-Rocket#readme",
   "bugs": {
-    "url": "https://github.com/southwellmedia/velocity/issues"
+    "url": "https://github.com/hansmartensdev/Astro-Rocket/issues"
   },
   "scripts": {
     "dev": "astro dev",
@@ -39,7 +41,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "validate": "eslint . && astro check && vitest run && astro build && node scripts/check-agent.mjs",
-    "check:agent": "node scripts/check-agent.mjs"
+    "check:agent": "node scripts/check-agent.mjs",
+    "check:registry": "node scripts/check-registry.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "8.1.2",
@@ -48,17 +51,13 @@
     "@astrojs/react": "7.1.2",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/vercel": "11.0.18",
-    "@fontsource-variable/fraunces": "^5.3.0",
-    "@fontsource-variable/geist": "^5.3.0",
-    "@fontsource-variable/inter-tight": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource-variable/outfit": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
-    "@fontsource/instrument-serif": "^5.3.0",
     "astro": "7.4.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "fontkit": "^2.0.4",
     "lucide": "^1.70.0",
     "lucide-react": "^1.67.0",
     "react": "^19.3.1",

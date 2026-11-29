@@ -11,6 +11,7 @@
  * `newsletterPage` in the translations.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 
@@ -23,9 +24,7 @@ const t = useTranslations(locale);
 ---
 
 <LandingLayout title={t('meta.newsletter.title')} description={t('meta.newsletter.description')} noindex>
-  <section
-    class="rk-nl"
-    aria-labelledby="rk-nl-title"
+  <div
     data-newsletter-confirm
     data-title={t('newsletterPage.title')}
     data-done={t('newsletterPage.done')}
@@ -34,22 +33,17 @@ const t = useTranslations(locale);
     data-failed={t('newsletterPage.failed')}
     data-busy={t('newsletterPage.busy')}
   >
-    <div class="rk-nl__glow" aria-hidden="true"></div>
-    <div class="rk-wrap rk-head rk-nl__body">
-      <p class="rk-pill">{t('newsletterPage.eyebrow')}</p>
-      <h1 id="rk-nl-title" class="rk-nl__title" data-confirm-title>{t('newsletterPage.title')}</h1>
-      <p class="rk-lead" data-confirm-text role="status" aria-live="polite">{t('newsletterPage.text')}</p>
-
+    <RocketHero size="page" id="rk-nl-title" badge={t('newsletterPage.eyebrow')} lines={[t('newsletterPage.title')]}>
+      <p class="rk-nl__text" data-confirm-text role="status" aria-live="polite">{t('newsletterPage.text')}</p>
       <form class="rk-nl__form" action="/api/newsletter" method="POST" data-confirm-form>
         <input type="hidden" name="token" value="" />
-        <Button type="submit" variant="brand" size="lg" leadingIcon="check">{t('newsletterPage.button')}</Button>
+        <Button type="submit" size="lg" leadingIcon="check">{t('newsletterPage.button')}</Button>
       </form>
-
-      <p class="rk-nl__back" data-confirm-back hidden>
-        <Button href={localizeRoute('blog', locale)} variant="outline" trailingIcon="arrow-right">{t('newsletterPage.back')}</Button>
+      <p class="rk-nl__form" data-confirm-back hidden>
+        <Button href={localizeRoute('blog', locale)} variant="secondary" trailingIcon="arrow-right">{t('newsletterPage.back')}</Button>
       </p>
-    </div>
-  </section>
+    </RocketHero>
+  </div>
 </LandingLayout>
 
 <script>
@@ -58,7 +52,7 @@ const t = useTranslations(locale);
     if (!root || root.dataset.ready) return;
     root.dataset.ready = 'true';
 
-    const title = root.querySelector<HTMLElement>('[data-confirm-title]');
+    const title = root.querySelector<HTMLElement>('h1');
     const text = root.querySelector<HTMLElement>('[data-confirm-text]');
     const form = root.querySelector<HTMLFormElement>('[data-confirm-form]');
     const back = root.querySelector<HTMLElement>('[data-confirm-back]');
@@ -113,49 +107,14 @@ const t = useTranslations(locale);
 </script>
 
 <style>
-  .rk-nl {
-    position: relative;
-    overflow-x: clip;
-    padding: 6rem 0 clamp(80px, 10vw, 128px);
+  .rk-nl__text {
+    max-width: 40rem;
+    margin: 24px auto 0;
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-foreground-secondary);
   }
-  .rk-nl__glow {
-    position: absolute;
-    width: 760px;
-    height: 760px;
-    left: 50%;
-    top: -500px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 66%);
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  :global(.dark) .rk-nl__glow {
-    opacity: 0.7;
-  }
-  .rk-nl__body {
-    position: relative;
-    max-width: 760px;
-    margin-bottom: 0;
-  }
-  .rk-nl__title {
-    margin: 22px auto 0;
-    font-size: clamp(2.4rem, 6vw, 4.4rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-  }
-  .rk-nl__form,
-  .rk-nl__back {
-    margin: 32px 0 0;
-  }
-  .rk-nl__form[hidden],
-  .rk-nl__back[hidden] {
-    display: none;
-  }
-  @media (max-width: 639px) {
-    .rk-nl {
-      padding-top: 3rem;
-    }
+  .rk-nl__form {
+    margin-top: 32px;
   }
 </style>

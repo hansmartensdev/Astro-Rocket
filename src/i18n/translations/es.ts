@@ -6,72 +6,64 @@ import type { SiteStrings } from './en';
 
 const es: SiteStrings = {
   site: {
-    tagline: 'Un tema gratuito de Astro para la web de un diseñador o de un estudio.',
+    tagline: 'Changelogs y roadmaps para equipos de software',
   },
-
   meta: {
+    portfolio: {
+      title: 'Tema gratuito y de código abierto para Astro 7',
+      description:
+        'Un tema de inicio para Astro 7, gratuito y ultrarrápido, para construir cualquier cosa.',
+    },
     newsletter: {
       title: 'Confirma tu suscripción',
       description: 'Confirma que quieres recibir los nuevos artículos por email.',
     },
-    blog: { title: 'Blog', description: 'Cómo configurar Astro Rocket y hacerlo tuyo.' },
-    services: {
-      title: 'Servicios — Diseño, desarrollo y optimización web',
-      description:
-        'Diseño, desarrollo y optimización web freelance: webs de Astro a medida, elegantes y ultrarrápidas. Una primera charla gratuita, una propuesta clara y un precio cerrado.',
-    },
-    projects: {
-      title: 'Proyectos',
-      description: 'Trabajos seleccionados: sitios web, herramientas y proyectos de código abierto.',
-    },
-    home: {
-      title: 'Tema gratuito de Astro 7 para diseñadores y estudios',
-      description:
-        'Astro Rocket: un tema gratuito de Astro 7 para la web de un diseñador o de un estudio, con servicios, proyectos, un blog, 8 temas de color y modo oscuro.',
-    },
-    about: {
-      title: 'Acerca de Astro Rocket',
-      description:
-        'Qué es Astro Rocket y cómo está hecho: un tema gratuito de Astro 7 sobre Velocity 2, con 8 temas de color, 4 combinaciones de fuentes y modo oscuro.',
-    },
     contact: {
       title: 'Contacto',
-      description: '¿Empiezas algo nuevo? Cuéntame tu proyecto y te responderé.',
+      description: '¿Empiezas algo nuevo? Cuéntame tu proyecto y te respondo en un día laborable.',
     },
   },
-
+  announcement: {
+    label: 'Anuncio',
+    first: {
+      tag: 'Demo',
+      title: 'Astro Rocket',
+      text: 'Esta es la demo de un tema gratuito para Astro. Consíguelo en GitHub.',
+    },
+    docs: { title: 'Docs', text: 'Cómo configurar Astro Rocket y hacerlo tuyo.' },
+  },
+  nav: {
+    docs: 'Documentación',
+    about: 'Sobre mí',
+    navigate: 'Navegar',
+    getInTouch: 'Contáctame',
+    projects: 'Proyectos',
+    services: 'Servicios',
+    github: 'Astro Rocket en GitHub',
+  },
+  footer: {
+    creditWith: 'Hecho con',
+    creditBy: 'de',
+    work: 'Trabajo',
+    more: 'Más',
+    theme: 'El tema',
+    license: 'Licencia',
+  },
   form: {
     tooMany: 'Demasiados intentos desde tu conexión. Inténtalo de nuevo en un minuto.',
-    confirmSent: 'Ya casi está: revisa tu bandeja de entrada y haz clic en el enlace del email para confirmar.',
+    confirmSent:
+      'Ya casi está: revisa tu bandeja de entrada y haz clic en el enlace del email para confirmar.',
   },
-
-  a11y: {
-    pauseMotion: 'Pausar la fila en movimiento',
-    playMotion: 'Reanudar la fila en movimiento',
-  },
-
-  video: {
-    watchOn: 'Ver en YouTube',
-  },
-
-  comments: {
-    title: 'Comentarios',
-    requiresJs: 'Los comentarios necesitan JavaScript para cargarse.',
-    loadError: 'No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.',
-  },
-
   contactMail: {
     subject: 'Mensaje de {name} a través de {site}',
     via: 'Enviado con el formulario de contacto de {site}. Responde a este email para contestar.',
   },
-
   newsletterMail: {
     subject: 'Confirma tu suscripción a {site}',
     intro: 'Confirma que quieres recibir un email de {site} cuando se publique un artículo nuevo.',
     button: 'Confirmar mi suscripción',
     ignore: '¿No lo has pedido? Ignora este email: no se añadirá tu dirección.',
   },
-
   newsletterPage: {
     eyebrow: 'Newsletter',
     title: 'Confirma tu suscripción',
@@ -79,137 +71,49 @@ const es: SiteStrings = {
     button: 'Confirmar',
     done: 'Suscripción confirmada',
     doneText: 'Gracias. Recibirás un email cuando se publique un artículo nuevo.',
-    expired: 'Este enlace ha caducado o no es válido. Vuelve a suscribirte en el blog para recibir un enlace nuevo.',
+    expired:
+      'Este enlace ha caducado o no es válido. Suscríbete de nuevo en el pie de cualquier página para recibir un enlace nuevo.',
     failed: 'Algo ha salido mal. Inténtalo de nuevo más tarde.',
     busy: 'Demasiados intentos desde tu conexión. Inténtalo de nuevo en un minuto.',
     back: 'Ir al blog',
   },
-
-  announcement: {
-    label: 'Anuncio',
-    first: {
-      tag: 'Nuevo',
-      title: 'Astro Rocket 3.0',
-      text: 'Un diseño nuevo sobre Velocity 2, con 8 temas de color y 4 combinaciones de fuentes.',
+  privacy: {
+    badge: 'Privacidad',
+    title: 'Privacidad',
+    description: 'Qué hace este sitio con tus datos personales, y tus derechos.',
+    lead: 'Qué recoge este sitio, por qué y qué ocurre con ello.',
+    updated: 'Última actualización: {date}',
+    link: 'Privacidad',
+  },
+  comments: {
+    title: 'Comentarios',
+    requiresJs: 'Los comentarios necesitan JavaScript para cargarse.',
+    loadError: 'No se pudieron cargar los comentarios. Inténtalo de nuevo más tarde.',
+  },
+  servicesPage: {
+    meta: {
+      title: 'Servicios — Diseño, desarrollo y optimización web',
+      description:
+        'Diseño, desarrollo y optimización web freelance: webs de Astro a medida, elegantes y ultrarrápidas. Una primera charla gratuita, una propuesta clara y un precio cerrado.',
     },
-  },
-
-  footer: {
-    pages: 'Páginas',
-    theme: 'El tema',
-    components: 'Componentes',
-    license: 'Licencia',
-    /** "Hecho con Astro Rocket de Hans Martens". */
-    creditWith: 'Hecho con',
-    creditBy: 'de',
-    backToTop: 'Volver arriba',
-  },
-
-  blog: {
-    toc: 'En esta página',
-  },
-
-  nav: {
-    home: 'Inicio',
-    navigate: 'Navegar',
-    services: 'Servicios',
-    projects: 'Proyectos',
-    letsTalk: 'Hablemos',
-    github: 'Astro Rocket en GitHub',
-  },
-
-  colors: {
-    label: 'Tema de color',
-    blue: 'Azul',
-    sky: 'Celeste',
-    cyan: 'Cian',
-    teal: 'Verde azulado',
-    emerald: 'Esmeralda',
-    indigo: 'Índigo',
-    violet: 'Violeta',
-    purple: 'Morado',
-  },
-
-  home: {
+    includedLabel: 'Lo que obtienes',
     hero: {
-      badge: 'Disponible para nuevos proyectos',
-      /** "Diseñador y desarrollador web"; with typing: "Desarrollador web", "Estudio web", "Diseñador web". */
-      title: 'Astro Rocket —',
-      titleAccent: 'Diseñador y desarrollador web',
-      titleEnd: '',
-      typing: ['Desarrollador web', 'Diseñador web', 'Diseñador y desarrollador web'],
-      typingEnd: '',
-      lead: 'Un tema de Astro 7 gratuito y rápido para la web de un diseñador o de un estudio: servicios, proyectos, un blog y 8 temas de color que tus visitantes pueden cambiar.',
-      primary: 'Consíguelo en GitHub',
-      secondary: 'Ver los proyectos',
+      badge: 'Servicios',
+      titleLead: 'Diseño, desarrollo',
+      titleHighlight: 'y optimización web',
+      description:
+        'Tres servicios, un solo producto: una web de Astro a medida, elegante y ultrarrápida, que puedes firmar con orgullo.',
+      jumpNav: 'Los tres servicios',
+      jumpLabels: ['Diseño web', 'Desarrollo web', 'Optimización web'],
     },
-    stack: {
-      label: 'Hecho con',
-      items: [
-        'Astro 7',
-        'Velocity 2.7',
-        'Tailwind CSS 4',
-        'TypeScript',
-        'MDX',
-        'islas React 19',
-        'iconos Lucide',
-        'búsqueda Pagefind',
-        'tests con Playwright y axe',
-      ],
-    },
-    services: {
-      eyebrow: 'Lo que hago',
-      title: 'Diseñar, construir,',
-      titleAccent: 'optimizar.',
-      lead: 'Cada proyecto incluye los tres servicios.',
-      design: {
-        title: 'Diseño web',
-        text: 'Interfaces que se entienden solas. Diseños pensados para tu contenido, tu marca y la forma en que la gente lee en pantalla.',
-      },
-      development: {
-        title: 'Desarrollo web',
-        text: 'Sitios hechos para durar. Astro, Tailwind y una arquitectura limpia: rápidos el primer día, fáciles de mantener el día 500.',
-      },
-      optimisation: {
-        title: 'Optimización web',
-        text: 'SEO, Core Web Vitals y accesibilidad, integrados desde el primer día para que tu sitio se posicione, cargue bien y funcione para todos.',
-      },
-      colors: {
-        label: 'Temas de color',
-        value: '8',
-        text: 'Elige uno con las muestras de color del encabezado.',
-      },
-    },
-    work: {
-      eyebrow: 'Trabajos seleccionados',
-      title: 'Proyectos que he',
-      titleAccent: 'construido',
-    },
-    quote: {
-      text: 'El nuevo sitio se lanzó a tiempo y cumplió todos los objetivos que nos habíamos marcado. El rendimiento mejoró enormemente: los tiempos de carga bajaron y la respuesta de nuestros clientes ha sido abrumadoramente positiva.',
-      name: 'Alex Morgan',
-      role: 'Fundador, Bright Studio',
-    },
-    cta: {
-      title: 'Hablemos de',
-      titleAccent: 'lo que necesitas',
-      lead: 'La primera charla es gratuita e informativa, sin compromiso. Y desde la primera conversación hasta la entrega final, trabajas conmigo.',
-      primary: 'Enviar un mensaje',
-    },
-  },
-
-  services: {
-    eyebrow: 'Servicios',
-    title: 'Diseño, desarrollo',
-    titleAccent: 'y optimización web',
-    lead: 'Tres servicios, un solo producto: una web de Astro a medida, elegante y ultrarrápida, que puedes firmar con orgullo.',
-    included: 'Lo que obtienes',
     design: {
-      eyebrow: 'Diseño',
-      title: 'Diseño web',
-      p1: 'El diseño web es cómo se ve y se siente tu sitio: la estructura, los colores, las imágenes y la forma en que los visitantes se orientan en él.',
-      p2: 'Diseño cada sitio web en torno a tu negocio —tu marca, tu contenido y los clientes a los que quieres llegar— para que cause una buena primera impresión y lleve a la gente directamente a lo importante. Limpio, moderno y pensado para funcionar en cualquier pantalla, desde un monitor de escritorio hasta un móvil.',
-      items: [
+      badge: 'Diseño',
+      heading: 'Diseño web',
+      paragraphs: [
+        'El diseño web es cómo se ve y se siente tu sitio: la estructura, los colores, las imágenes y la forma en que los visitantes se orientan en él.',
+        'Diseño cada sitio web en torno a tu negocio —tu marca, tu contenido y los clientes a los que quieres llegar— para que cause una buena primera impresión y lleve a la gente directamente a lo importante. Limpio, moderno y pensado para funcionar en cualquier pantalla, desde un monitor de escritorio hasta un móvil.',
+      ],
+      included: [
         {
           lead: 'Un diseño que es tuyo',
           text: 'pensado en torno a tu negocio, tu marca y los clientes a los que quieres llegar.',
@@ -231,14 +135,16 @@ const es: SiteStrings = {
           text: 'tus textos e imágenes en una maquetación que los hace fáciles de leer y agradables de ver.',
         },
       ],
-      cta: 'Hablemos de un proyecto de diseño',
+      ctaLabel: 'Hablemos de un proyecto de diseño',
     },
     development: {
-      eyebrow: 'Desarrollo',
-      title: 'Desarrollo web',
-      p1: 'El desarrollo web es la construcción de tu sitio: convertir el diseño en el código que se ejecuta en el navegador de tus visitantes.',
-      p2: 'Trabajo con Astro, un framework moderno con el que se hacen algunos de los sitios web más rápidos. Así tu sitio carga rápido, es seguro y es fácil de mantener durante años. Y es tuyo desde el primer día, con el código, el dominio y el hosting a tu nombre.',
-      items: [
+      badge: 'Desarrollo',
+      heading: 'Desarrollo web',
+      paragraphs: [
+        'El desarrollo web es la construcción de tu sitio: convertir el diseño en el código que se ejecuta en el navegador de tus visitantes.',
+        'Trabajo con Astro, un framework moderno con el que se hacen algunos de los sitios web más rápidos. Así tu sitio carga rápido, es seguro y es fácil de mantener durante años. Y es tuyo desde el primer día, con el código, el dominio y el hosting a tu nombre.',
+      ],
+      included: [
         {
           lead: 'Un sitio web rapidísimo',
           text: 'hecho con Astro, el framework detrás de algunos de los sitios web más rápidos.',
@@ -260,14 +166,16 @@ const es: SiteStrings = {
           text: 'margen para añadir páginas y funciones nuevas cuando tu negocio las necesite.',
         },
       ],
-      cta: 'Ver proyectos recientes',
+      ctaLabel: 'Ver proyectos recientes',
     },
-    optimisation: {
-      eyebrow: 'Optimización',
-      title: 'Optimización web',
-      p1: 'La optimización web es el trabajo que hace que tu sitio rinda: que cargue rápido, se posicione bien en los buscadores y funcione para todos.',
-      p2: 'Integro la velocidad, el SEO y la accesibilidad desde la primera línea, no como un añadido posterior. Así tu sitio es fácil de encontrar y entender para Google, se abre rápido para cada visitante y lo puede usar cualquiera que llegue a él.',
-      items: [
+    performance: {
+      badge: 'Optimización',
+      heading: 'Optimización web',
+      paragraphs: [
+        'La optimización web es el trabajo que hace que tu sitio rinda: que cargue rápido, se posicione bien en los buscadores y funcione para todos.',
+        'Integro la velocidad, el SEO y la accesibilidad desde la primera línea, no como un añadido posterior. Así tu sitio es fácil de encontrar y entender para Google, se abre rápido para cada visitante y lo puede usar cualquiera que llegue a él.',
+      ],
+      included: [
         {
           lead: 'Un sitio que Google y la IA pueden encontrar',
           text: 'hecho para que los buscadores y los asistentes de IA puedan leer, entender y recomendar tus páginas.',
@@ -289,288 +197,387 @@ const es: SiteStrings = {
           text: 'velocidad, SEO y accesibilidad integrados desde la primera línea.',
         },
       ],
-      cta: 'Empezar un proyecto',
+      ctaLabel: 'Empezar un proyecto',
     },
     process: {
-      eyebrow: 'Cómo funciona',
-      title: 'Cómo se desarrolla un proyecto',
+      badge: 'Cómo funciona',
+      heading: 'Cómo se desarrolla un proyecto',
       lead: 'Desde tu primer mensaje hasta un sitio web publicado.',
       steps: [
         {
           title: 'Primer contacto',
-          body: 'Me envías un mensaje con el formulario de contacto. Respondo en un día laborable y acordamos una charla informativa gratuita sobre lo que necesitas. Sin compromiso.',
+          description:
+            'Me envías un mensaje con el formulario de contacto. Respondo en un día laborable y acordamos una charla informativa gratuita sobre lo que necesitas. Sin compromiso.',
         },
         {
           title: 'Propuesta',
-          body: 'Después de la charla recibes un único documento claro: qué voy a construir, cuándo estará listo y el precio cerrado. Decides con toda la información sobre la mesa.',
+          description:
+            'Después de la charla recibes un único documento claro: qué voy a construir, cuándo estará listo y el precio cerrado. Decides con toda la información sobre la mesa.',
         },
         {
           title: 'Diseño y desarrollo',
-          body: 'Trabajo en ciclos cortos. Sigues el avance en un enlace de pruebas y ves cómo tu sitio web va tomando forma.',
+          description:
+            'Trabajo en ciclos cortos. Sigues el avance en un enlace de pruebas y ves cómo tu sitio web va tomando forma.',
         },
         {
           title: 'Lanzamiento y soporte',
-          body: 'Tu sitio web se publica en tu propio dominio y hosting, a tu nombre. Después sigo disponible, y hay un plan de mantenimiento mensual si quieres actualizaciones periódicas.',
+          description:
+            'Tu sitio web se publica en tu propio dominio y hosting, a tu nombre. Después sigo disponible, y hay un plan de mantenimiento mensual si quieres actualizaciones periódicas.',
         },
       ],
     },
     faq: {
-      eyebrow: 'Preguntas',
-      title: 'Preguntas y respuestas',
+      badge: 'Preguntas',
+      heading: 'Preguntas y respuestas',
       lead: 'Lo que preguntan los clientes antes de empezar.',
-      items: [
+      cards: [
         {
-          question: '¿Cuánto cuesta un sitio web?',
-          answer:
-            'Cada proyecto tiene un precio cerrado, acordado antes de empezar. Sin facturar por horas y sin sorpresas después. La charla gratuita —y la revisión gratuita, si ya tienes un sitio web— me dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara.',
+          icon: 'tag',
+          title: 'Antes de empezar',
+          items: [
+            {
+              question: '¿Cuánto cuesta un sitio web?',
+              answer:
+                'Cada proyecto tiene un precio cerrado, acordado antes de empezar. Sin facturar por horas y sin sorpresas después. La charla gratuita —y la revisión gratuita, si ya tienes un sitio web— me dice lo que necesita tu proyecto, y recibes el precio en una propuesta clara.',
+            },
+            {
+              question: '¿Cuánto dura un proyecto?',
+              answer:
+                'Depende del tamaño del sitio web. La propuesta indica el plazo junto con el precio, así que conoces ambos antes de empezar.',
+            },
+            {
+              question: '¿Qué pasa con mi sitio web actual?',
+              answer:
+                'Sigue en línea hasta que el nuevo esté listo. Tu contenido, tu dirección web y tu posicionamiento en Google se mantienen. Reviso tu sitio actual antes de nuestra primera charla, para que tengas respuestas claras desde el principio.',
+            },
+            {
+              question: '¿Tengo que encargarme del hosting o del dominio?',
+              answer:
+                'No. Configuro el hosting y el dominio por ti, a tu nombre. Si ya tienes un dominio, lo conservamos.',
+            },
+            {
+              question: '¿Tenemos que vernos en persona?',
+              answer:
+                'No hace falta. La mayoría de los proyectos se hacen por completo por teléfono, videollamada y email. Trabajo con clientes de todo el mundo, y las zonas horarias casi nunca son un problema.',
+            },
+          ],
         },
         {
-          question: '¿Cuánto dura un proyecto?',
-          answer:
-            'Depende del tamaño del sitio web. La propuesta indica el plazo junto con el precio, así que conoces ambos antes de empezar.',
-        },
-        {
-          question: '¿Qué pasa con mi sitio web actual?',
-          answer:
-            'Sigue en línea hasta que el nuevo esté listo. Tu contenido, tu dirección web y tu posicionamiento en Google se mantienen. Reviso tu sitio actual antes de nuestra primera charla, para que tengas respuestas claras desde el principio.',
-        },
-        {
-          question: '¿Tengo que encargarme del hosting o del dominio?',
-          answer:
-            'No. Configuro el hosting y el dominio por ti, a tu nombre. Si ya tienes un dominio, lo conservamos.',
-        },
-        {
-          question: '¿Tenemos que vernos en persona?',
-          answer:
-            'No hace falta. La mayoría de los proyectos se hacen por completo por teléfono, videollamada y email. Trabajo con clientes de todo el mundo, y las zonas horarias casi nunca son un problema.',
-        },
-        {
-          question: '¿Eres una empresa o una agencia?',
-          answer:
-            'Trabajo por mi cuenta: soy freelance, no una agencia. Tratas directamente con la persona que hace el trabajo, desde la primera charla hasta el sitio terminado. Sin equipo comercial, sin gestores de cuenta, sin traspasos.',
-        },
-        {
-          question: '¿Puedo modificar el sitio web yo mismo después del lanzamiento?',
-          answer:
-            'Puedes enviarme tus cambios, y para eso existe el plan de mantenimiento mensual. Si quieres editar el sitio tú mismo, dilo en la primera charla y lo preparo para ello.',
-        },
-        {
-          question: '¿También haces tiendas online?',
-          answer:
-            'No. Las tiendas online grandes son lo único que no hago. Todo lo demás que necesite un sitio web de Astro a medida, lo construyo: cuéntame en la primera charla lo que tienes en mente y te diré con sinceridad si soy la persona adecuada para hacerlo.',
-        },
-        {
-          question: '¿El sitio web es realmente mío?',
-          answer:
-            'Por completo. El dominio, el hosting y el código están a tu nombre desde el primer día. Si algún día quieres cambiar, te lo llevas todo: nunca quedas atado.',
-        },
-        {
-          question: '¿Qué pasa si algo falla después del lanzamiento?',
-          answer:
-            'Hay muy poco que pueda fallar: el sitio no tiene plugins ni base de datos que puedan romperse. Y sigo disponible después del lanzamiento; para actualizaciones periódicas y monitorización está el plan de mantenimiento mensual.',
+          icon: 'user',
+          title: 'Trabajar conmigo',
+          items: [
+            {
+              question: '¿Eres una empresa o una agencia?',
+              answer:
+                'Trabajo por mi cuenta: soy freelance, no una agencia. Tratas directamente con la persona que hace el trabajo, desde la primera charla hasta el sitio terminado. Sin equipo comercial, sin gestores de cuenta, sin traspasos.',
+            },
+            {
+              question: '¿Puedo modificar el sitio web yo mismo después del lanzamiento?',
+              answer:
+                'Puedes enviarme tus cambios, y para eso existe el plan de mantenimiento mensual. Si quieres editar el sitio tú mismo, dilo en la primera charla y lo preparo para ello.',
+            },
+            {
+              question: '¿También haces tiendas online?',
+              answer:
+                'No. Las tiendas online grandes son lo único que no hago. Todo lo demás que necesite un sitio web de Astro a medida, lo construyo: cuéntame en la primera charla lo que tienes en mente y te diré con sinceridad si soy la persona adecuada para hacerlo.',
+            },
+            {
+              question: '¿El sitio web es realmente mío?',
+              answer:
+                'Por completo. El dominio, el hosting y el código están a tu nombre desde el primer día. Si algún día quieres cambiar, te lo llevas todo: nunca quedas atado.',
+            },
+            {
+              question: '¿Qué pasa si algo falla después del lanzamiento?',
+              answer:
+                'Hay muy poco que pueda fallar: el sitio no tiene plugins ni base de datos que puedan romperse. Y sigo disponible después del lanzamiento; para actualizaciones periódicas y monitorización está el plan de mantenimiento mensual.',
+            },
+          ],
         },
       ],
     },
+    cta: {
+      badge: 'Hablemos',
+      heading: 'Hablemos de lo que necesitas',
+      description:
+        'La primera charla es gratuita e informativa, sin compromiso: por teléfono, videollamada o email. Recibes respuestas sinceras y, después de la charla, una propuesta clara con plazos y un precio cerrado.',
+      primary: 'Enviar un mensaje',
+      secondary: 'Más sobre mí',
+    },
   },
-
-  projects: {
-    eyebrow: 'Trabajos seleccionados',
-    title: 'Proyectos que he',
-    titleAccent: 'construido',
-    lead: 'Los trabajos de los que más orgulloso estoy.',
-    view: 'Ver proyecto',
-    source: 'Ver el código',
-    live: 'Visitar el sitio',
-    back: 'Volver a Proyectos',
-    more: 'Más proyectos',
-    all: 'Todos los proyectos',
-    year: 'Año',
-    role: 'Rol',
-    client: 'Cliente',
-    services: 'Servicios',
-    empty: 'No se encontraron proyectos.',
-  },
-
-  closing: {
-    title: 'Hablemos de',
-    titleAccent: 'lo que necesitas',
+  closingContact: {
+    eyebrow: 'Hablemos',
+    title: 'Hablemos de lo que necesitas',
     lead: 'La primera charla es gratuita e informativa, sin compromiso. Y desde la primera conversación hasta la entrega final, trabajas conmigo.',
     primary: 'Enviar un mensaje',
+    secondary: 'Ver los proyectos',
+    blog: 'Leer el blog',
   },
-
-  blogPage: {
-    eyebrow: 'Blog',
-    title: 'Notas y',
-    titleAccent: 'guías',
-    lead: 'Cómo configurar Astro Rocket y hacerlo tuyo.',
-    tags: 'Etiquetas',
-    all: 'Todos los artículos',
-    tagTitle: 'Artículos con la etiqueta',
-    keepReading: 'Sigue leyendo',
-  },
-
-  about: {
-    eyebrow: 'Acerca de',
-    title: 'Astro Rocket,',
-    titleAccent: 'construido sobre Velocity',
-    lead: 'Un tema de Astro 7 gratuito y de código abierto para la web de un diseñador o de un estudio.',
-    get: {
-      eyebrow: 'Lo que obtienes',
-      title: 'Todo lo que necesita un sitio web',
-      lead: 'Las páginas, los componentes y los ajustes ya están ahí. Tú pones los textos y las imágenes.',
+  portfolio: {
+    hero: {
+      badge: 'Disponible para nuevos proyectos',
+      role: 'Diseñador y desarrollador web',
+      lead: 'Diseño y construyo sitios web rápidos y accesibles con Astro, desde el primer boceto hasta el día en que el sitio sale en línea.',
+      primary: 'Ver mi trabajo',
+      secondary: 'Contáctame',
+    },
+    ticker: {
+      p1: 'Astro',
+      p2: 'Tailwind CSS',
+      p3: 'TypeScript',
+      p4: 'React',
+      p5: 'GitHub',
+      p6: 'Vercel',
+      p7: 'Claude',
+    },
+    services: {
+      eyebrow: 'Lo que hago',
+      title: 'Diseñar, construir, optimizar',
+      lead: 'Cada proyecto incluye los tres servicios.',
+      learnMore: 'Más información',
       items: [
         {
-          icon: 'component',
-          title: '70 componentes y secciones',
-          text: 'Los componentes del sistema de diseño y las secciones de página de Velocity, cada uno en vivo con su código en la página de componentes.',
+          icon: 'layout',
+          title: 'Diseño web',
+          body: 'Interfaces que se entienden solas. Diseños pensados para tu contenido, tu marca y la forma en que la gente lee en una pantalla.',
         },
         {
-          icon: 'layout-template',
-          title: 'Páginas de partida',
-          text: 'Inicio, servicios, proyectos, blog, acerca de, contacto, búsqueda y 404, ya diseñadas y adaptadas a cualquier pantalla.',
+          icon: 'code',
+          title: 'Desarrollo web',
+          body: 'Sitios hechos para durar. Astro, Tailwind y una arquitectura limpia: rápidos el primer día, fáciles de mantener el día 500.',
         },
+        {
+          icon: 'trending-up',
+          title: 'Optimización web',
+          body: 'SEO, Core Web Vitals y accesibilidad, integrados desde el primer día para que tu sitio posicione, cargue bien y funcione para cada visitante.',
+        },
+      ],
+    },
+    workWithMe: {
+      eyebrow: 'Trabaja conmigo',
+      title: 'Construyamos tu sitio web',
+      lead: 'Lo que obtienes cuando trabajamos juntos.',
+      cta: 'Lee mi página de servicios',
+      items: [
         {
           icon: 'palette',
-          title: '8 temas de color',
-          text: 'Los visitantes cambian el color desde el encabezado y todo el sitio lo sigue. Incluye modo claro y oscuro.',
+          title: 'Diseño a medida',
+          body: 'Diseñado en torno a tu negocio, tu contenido y tus clientes.',
         },
         {
-          icon: 'type',
-          title: '4 combinaciones de fuentes',
-          text: 'Elige una en un solo ajuste. Solo las fuentes elegidas se incluyen en el sitio, servidas desde el propio sitio.',
-        },
-        {
-          icon: 'book-open',
-          title: 'Un blog',
-          text: 'Artículos en Markdown o MDX, un feed RSS y artículos relacionados al pie de cada uno.',
-        },
-        {
-          icon: 'image',
-          title: 'Proyectos con galerías',
-          text: 'Una tarjeta por proyecto y una página con sus imágenes o una galería, los datos y su historia.',
+          icon: 'zap',
+          title: 'Un sitio web rapidísimo',
+          body: 'Páginas que se abren al instante, en cualquier teléfono y con cualquier conexión.',
         },
         {
           icon: 'search',
-          title: 'Búsqueda en el sitio',
-          text: 'Un índice de búsqueda estático que se genera al compilar el sitio, sin servidor de búsqueda.',
+          title: 'Encontrado por Google y la IA',
+          body: 'Cada página está construida para que los buscadores y los asistentes de IA la lean bien y tus clientes te encuentren.',
         },
         {
           icon: 'shield-check',
-          title: 'Seguro y accesible',
-          text: 'Una política de seguridad de contenido (CSP) estricta y tests de accesibilidad en cada página, en modo claro y oscuro.',
-        },
-        {
-          icon: 'server',
-          title: 'Formularios y despliegues',
-          text: 'Formularios de contacto y de newsletter con Astro Actions, y despliegue en Vercel, Netlify, Cloudflare o un servidor Node.',
+          title: 'Cero mantenimiento',
+          body: 'Actualizado y seguro con el plan de mantenimiento, para que te centres en tu negocio.',
         },
       ],
     },
-    principles: {
-      eyebrow: 'Principios de diseño',
-      title: 'Hecho con intención',
-      lead: 'Cada decisión en Astro Rocket parte de los mismos tres principios.',
+    work: {
+      eyebrow: 'Trabajos seleccionados',
+      title: 'Proyectos que he hecho',
+      all: 'Ver todos los proyectos',
+    },
+    quotes: {
+      eyebrow: 'Testimonios',
+      title: 'Lo que dicen los clientes',
+      items: [
+        {
+          quote:
+            'El nuevo sitio se lanzó a tiempo y cumplió todos los objetivos que nos habíamos marcado. El rendimiento mejoró enormemente: los tiempos de carga bajaron y la respuesta de nuestros clientes ha sido abrumadoramente positiva.',
+          name: 'Alex Morgan',
+          role: 'Fundador, Bright Studio',
+          label: 'Bright Studio',
+        },
+        {
+          quote:
+            'Sencillo desde la primera conversación hasta la entrega final. Se hicieron las preguntas adecuadas, nos mantuvieron informados en todo momento y el resultado superó lo que imaginábamos. Lo recomendaría sin dudarlo.',
+          name: 'Sarah Chen',
+          role: 'CEO, Luma Agency',
+          label: 'Luma Agency',
+        },
+      ],
+    },
+    about: {
+      eyebrow: 'Sobre mí',
+      title: 'Diseñador, desarrollador',
+      titleHighlight: 'y bloguero.',
+      body: 'Dieciséis años de experiencia práctica, con base en Ámsterdam y disponible para clientes de todo el mundo. Construyo con Astro porque encaja con mi forma de entender la web: ligera, con propósito y hecha para durar.',
+      body2: 'En el blog comparto las ideas y decisiones que dan forma a mi trabajo.',
+      more: 'Más sobre mí',
+      statsIntro: 'Algunas cosas sobre mí.',
+      years: '16',
+      yearsLabel: 'años de experiencia',
+      astro: 'Construyo con Astro',
+      worldwide: 'Trabajo en todo el mundo',
+      basedIn: 'Con base en Ámsterdam',
+    },
+    posts: {
+      eyebrow: 'Del blog',
+      title: 'Destacados',
+      all: 'Ver todas las entradas',
+    },
+  },
+  projectsPage: {
+    title: 'Proyectos',
+    description:
+      'Trabajo seleccionado: sitios web, herramientas y proyectos de código abierto hechos por Astro Rocket.',
+    heroBadge: 'Trabajos seleccionados',
+    heroDescription: 'Los trabajos de los que más orgulloso estoy.',
+    tags: 'Proyectos por tema',
+    pageTitle: 'Proyectos — Página {page}',
+    pageDescription:
+      'Página {page} de {total} — trabajo seleccionado, herramientas y proyectos de código abierto de Astro Rocket.',
+    pageBadge: 'Página {page} de {total}',
+    pagination: 'Más páginas de proyectos',
+    tagTitle: '#{tag} — Proyectos',
+    tagDescription: 'Proyectos con la etiqueta «{tag}».',
+    tagBadge: 'Etiqueta',
+    tagCountOne: '{count} proyecto con la etiqueta «{tag}».',
+    tagCountOther: '{count} proyectos con la etiqueta «{tag}».',
+    tagBackToAll: 'Volver a todos los proyectos',
+    empty: 'No se encontraron proyectos.',
+    back: 'Volver a Proyectos',
+    more: 'Más proyectos',
+    allProjects: 'Todos los proyectos',
+    facts: 'Sobre el proyecto',
+    client: 'Cliente',
+    category: 'Categoría',
+    year: 'Año',
+    services: 'Servicios',
+    visit: 'Visitar el sitio',
+    code: 'Ver el código',
+    cta: {
+      badge: 'Hablemos',
+      heading: 'Hablemos de lo que necesitas',
+      lead: 'Cada sitio que construyo es un diseño a medida, hecho con el cuidado que ves aquí. Cuéntame lo que tienes en mente.',
+      primary: 'Enviar un mensaje',
+      secondary: 'Más sobre mí',
+    },
+    closing: {
+      heading: '¿Tienes un proyecto en mente?',
+      lead: 'Tanto si es un proyecto nuevo como algo que necesita una mirada fresca, me encantará escucharte.',
+    },
+    categories: {
+      all: 'Todos',
+      website: 'Sitio web',
+      product: 'Producto',
+      'open-source': 'Código abierto',
+    },
+  },
+  blogPage: {
+    description:
+      'El blog de Astro Rocket: guías prácticas para instalar, configurar y construir con el tema.',
+    heroBadge: 'Todos los artículos',
+    heroDescription:
+      'Todo lo que necesitas saber sobre Astro Rocket, explicado en guías prácticas.',
+    featured: 'Destacados',
+    allPosts: 'Todos los artículos',
+    newestPosts: 'Entradas más recientes',
+    pageTitle: 'Blog — Página {page}',
+    pageDescription:
+      'Página {page} de {total} — guías prácticas para instalar, configurar y construir con Astro Rocket.',
+    pageBadge: 'Página {page} de {total}',
+    pagination: 'Más páginas de entradas',
+    tags: 'Entradas por tema',
+    tagTitle: '#{tag} — Blog',
+    tagDescription: 'Entradas con la etiqueta «{tag}».',
+    tagBadge: 'Etiqueta',
+    tagCountOne: '{count} entrada con la etiqueta «{tag}».',
+    tagCountOther: '{count} entradas con la etiqueta «{tag}».',
+    tagBackToAll: 'Volver a todas las entradas',
+    empty: 'No se encontraron entradas.',
+    toc: 'En esta página',
+    cta: {
+      badge: 'Primeros pasos',
+      heading: '¿Listo para construir?',
+      lead: 'Clona Astro Rocket, elige un tema y lanza tu próximo proyecto en minutos.',
+      button: 'Empezar',
+    },
+    categories: {
+      all: 'Todos',
+      product: 'Producto',
+      engineering: 'Ingeniería',
+      writing: 'Escritura',
+    },
+  },
+  about: {
+    title: 'Sobre mí',
+    description: 'Quién soy, cómo trabajo y las herramientas que uso.',
+    hero: {
+      badge: 'Sobre mí',
+      lead: 'Diseño y construyo sitios web para pequeñas empresas y profesionales independientes, desde Ámsterdam, para clientes de cualquier lugar.',
+    },
+    who: {
+      eyebrow: 'Quién soy',
+      title: 'Dieciséis años construyendo para la web',
+      body: [
+        'Llevo dieciséis años diseñando y construyendo sitios web. Hoy los construyo con Astro, Tailwind CSS y TypeScript, las herramientas con las que está hecho este sitio.',
+        'Trabajo por mi cuenta, así que hablas con la persona que hace el trabajo, desde la primera conversación hasta el día en que tu sitio sale en línea.',
+        'Tengo mi base en Ámsterdam y trabajo con clientes de todo el mundo, por email, teléfono y videollamada.',
+      ],
+    },
+    how: {
+      eyebrow: 'Cómo trabajo',
+      title: 'Lo que tiene cada sitio que construyo',
       items: [
         {
           icon: 'zap',
-          title: 'Rendimiento primero',
-          text: 'Las páginas son HTML estático. JavaScript solo se carga donde un componente lo necesita.',
+          title: 'Páginas rápidas',
+          body: 'Las páginas cargan rápido en cualquier teléfono y conexión. Dejo fuera los scripts salvo que una página los necesite, y reviso cada sitio con Lighthouse.',
         },
         {
-          icon: 'award',
-          title: 'Experiencia de desarrollo',
-          text: 'TypeScript en todo el código, los ajustes en un solo archivo y componentes que puedes colocar en cualquier página.',
+          icon: 'accessibility',
+          title: 'Hecho para todos',
+          body: 'Texto que se puede leer, botones que se pueden alcanzar y páginas que funcionan con teclado o con un lector de pantalla.',
         },
         {
-          icon: 'rocket',
-          title: 'Moderno desde la base',
-          text: 'Astro 7, Tailwind CSS 4 y Velocity 2, con una estructura limpia y fácil de ampliar.',
+          icon: 'wrench',
+          title: 'Fácil de mantener',
+          body: 'Código limpio sobre Astro 7 y Tailwind CSS 4, para que el sitio sea fácil de cambiar y de mantener al día.',
         },
       ],
     },
-    faq: {
-      eyebrow: 'Bueno saberlo',
-      title: 'Preguntas y respuestas',
-      lead: 'Lo que pregunta la gente antes de empezar.',
-      items: [
-        {
-          question: '¿Es gratis?',
-          answer: 'Sí. Astro Rocket tiene licencia MIT: úsalo en proyectos personales y comerciales.',
-        },
-        {
-          question: '¿Qué puedo construir con Astro Rocket?',
-          answer:
-            'La web de un diseñador o de un estudio: servicios, proyectos y un blog. Los componentes y las secciones también sirven para muchos otros sitios basados en contenido.',
-        },
-        {
-          question: '¿Cómo cambio el color?',
-          answer:
-            'Da a color, en src/config/rocket.config.mjs, el nombre de uno de los ocho temas. Con colorSwitch activado, los visitantes pueden elegir otro en el encabezado.',
-        },
-        {
-          question: '¿Cómo cambio las fuentes?',
-          answer:
-            'Da a font, en src/config/rocket.config.mjs, el valor studio, editorial, grotesk o geometric.',
-        },
-        {
-          question: '¿Qué es Velocity?',
-          answer:
-            'El starter de Astro de Southwell Media sobre el que está construido Astro Rocket. Aporta los componentes, la política de seguridad de contenido, los formularios y los tests.',
-        },
-        {
-          question: '¿Dónde informo de errores o sugiero funciones?',
-          answer: 'En los issues de GitHub.',
-        },
-      ],
-    },
-    open: {
-      eyebrow: 'Código abierto',
-      title: 'Hecho en abierto',
-      lead: 'Astro Rocket es gratuito, de código abierto y con licencia MIT. Explora el código, abre un issue, o clónalo y empieza a construir.',
-      button: 'Ver en GitHub',
-      cards: [
-        {
-          title: 'Hecho por Hans Martens',
-          text: 'Diseñado y desarrollado por Hans Martens, sobre Velocity de Southwell Media.',
-        },
-        {
-          title: 'Licencia MIT',
-          text: 'Libre para usar en proyectos personales y comerciales.',
-        },
-        {
-          title: 'Mantenido',
-          text: 'Al día con las nuevas versiones de Astro.',
-        },
-      ],
-    },
-    closing: {
-      title: '¿Listo para',
-      titleAccent: 'construir?',
-      lead: 'Clona Astro Rocket, elige un color y una combinación de fuentes, y hazlo tuyo.',
-      button: 'Consíguelo en GitHub',
+    tools: {
+      eyebrow: 'Herramientas que uso',
+      title: 'Las herramientas detrás de mi trabajo',
     },
   },
-
   contact: {
-    eyebrow: 'Empieza un proyecto',
-    title: 'Cuéntame tu',
-    titleAccent: 'nuevo proyecto',
-    lead: 'Me encantará saber de ti. Envía un mensaje con el formulario o usa uno de los otros canales.',
+    hero: {
+      badge: 'Empezar un proyecto',
+      title: 'Cuéntame tu nuevo proyecto',
+      description:
+        'Me encantará saber de ti. Envía un mensaje con el formulario de abajo, o escríbeme por uno de los otros canales.',
+    },
     form: {
       title: 'Detalles del proyecto',
       submit: 'Enviar mensaje',
-      success: '¡Gracias por tu mensaje! Te responderé pronto.',
+      success: 'Gracias, tu mensaje está en camino. Te respondo en un día laborable.',
       nameLabel: 'Tu nombre',
       emailLabel: 'Dirección de email',
-      namePlaceholder: 'Tu nombre',
-      emailPlaceholder: 'you@example.com',
-      subjectPlaceholder: '¿De qué se trata?',
+      namePlaceholder: 'Ana García',
+      emailPlaceholder: 'ana@ejemplo.com',
+      subjectPlaceholder: 'Un sitio web nuevo',
       messagePlaceholder: 'Cuéntame tu proyecto…',
     },
-    channels: {
+    map: {
+      ariaLabel: 'Mapa con la ubicación de {name}',
+      placeholderTitle: 'Dónde estamos',
+    },
+    other: {
       title: 'Otros canales',
       lead: '¿Prefieres un canal directo? Elige el que mejor te venga.',
       email: 'Email',
+      emailNote: 'Escríbeme',
+      socialNote: 'Sígueme',
       github: 'GitHub',
       linkedin: 'LinkedIn',
     },

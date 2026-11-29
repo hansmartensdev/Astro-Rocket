@@ -61,8 +61,8 @@ const example = (entry.example ?? '').split('---').pop()?.trim() ?? '';
     scroll-margin-top: 120px;
   }
 
-  /* The stage is a shade apart from the card, so the sample reads as sitting
-     on something: the zebra's second background colour. */
+  /* The stage is a shade apart from the glass card, so the sample reads as
+     sitting on something. */
   .spec__stage {
     display: flex;
     flex-wrap: wrap;
@@ -71,7 +71,7 @@ const example = (entry.example ?? '').split('---').pop()?.trim() ?? '';
     gap: 12px;
     min-height: 200px;
     padding: 40px 32px;
-    background: var(--color-background-secondary);
+    background: color-mix(in oklch, var(--color-background) 55%, transparent);
     border-bottom: 1px solid var(--color-card-border);
   }
 

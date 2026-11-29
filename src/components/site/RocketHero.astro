@@ -1,0 +1,195 @@
+---
+/**
+ * RocketHero: the hero at the top of Astro Rocket's pages.
+ *
+ * One hero for dark and light mode: it is always dark, in the site's colour.
+ * The `dark` class gives everything inside it the dark-mode colours, also
+ * when the rest of the page is light. In both modes it brings its own dark
+ * ground with Aurora's moving light (its own canvas, drawn by
+ * fx/LightField as in dark mode) and the dots, and ends in rounded corners.
+ * It looks the same in dark and light mode. Without a graphics chip, and in
+ * Lighthouse, the two glows under the canvas are the light; they stand still,
+ * since repainting them costs a phone without a chip too much.
+ *
+ * Its parts slide up one after another when the page opens (fx/Motion.astro,
+ * with aurora.config.mjs → motion on). Scrolling away, the hero sinks back.
+ *
+ * size 'full' fills the first screen (the homepage); 'page' is lower, for
+ * the other pages. Buttons go in the `actions` slot; anything else, such as
+ * links to the sections of the page, in the default slot.
+ */
+interface Props {
+  /** The small pill above the heading. */
+  badge?: string;
+  /** The heading's lines, one under the other. */
+  lines: string[];
+  /** The line under the heading. */
+  lead?: string;
+  size?: 'full' | 'page';
+  /** The heading's id, for the section's aria-labelledby. */
+  id?: string;
+}
+
+const { badge, lines, lead, size = 'full', id = 'rk-hero-title' } = Astro.props;
+let n = 0;
+const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
+---
+
+<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`]} data-light-rise aria-labelledby={id}>
+  {/* Aurora's moving light, inside the hero (fx/LightField draws it). */}
+  <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>
+  {/* The rim along the hero's rounded bottom edge, so the edge shows on a
+      dark page as it does on a light one. */}
+  <span class="rk-hero__rim" aria-hidden="true"></span>
+  <div class="rk-hero__inner">
+    {badge && <p class="rk-badge">{badge}</p>}
+    <h1 id={id} class="rk-hero__title">
+      {words.map((line) => (
+        <span class="rk-hero__line">
+          {line.map((x) => (
+            <>
+              <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
+            </>
+          ))}
+        </span>
+      ))}
+    </h1>
+    {lead && <p class="rk-hero__lead">{lead}</p>}
+    {Astro.slots.has('actions') && (
+      <div class="rk-hero__actions">
+        <slot name="actions" />
+      </div>
+    )}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .rk-hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: calc(100svh - 88px);
+    padding: 72px 24px 120px;
+    text-align: center;
+  }
+  .rk-hero__inner {
+    max-width: 76rem;
+  }
+  /* The hero's own ground, in both modes: dark in the theme colour,
+     reaching up behind the header, two glows that drift slowly upwards, and
+     the dots. */
+  .rk-hero {
+    isolation: isolate;
+  }
+  .rk-hero::before,
+  .rk-hero::after,
+  .rk-hero__light {
+    content: '';
+    position: absolute;
+    inset: -100px 0 0;
+    border-radius: 0 0 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+  }
+  /* The rim: a fine line in the site's colour along the bottom and up the
+     rounded corners, with a soft glow under it. The same in both modes. */
+  .rk-hero__rim {
+    position: absolute;
+    inset: -100px 0 0;
+    border-radius: 0 0 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+    border-bottom: 1px solid color-mix(in oklch, var(--brand-400) 55%, transparent);
+    box-shadow: 0 18px 40px -24px color-mix(in oklch, var(--brand-500) 70%, transparent);
+  }
+  /* A canvas is a replaced element: give it the box outright. */
+  .rk-hero__light {
+    top: -100px;
+    left: 0;
+    width: 100%;
+    height: calc(100% + 100px);
+  }
+  .rk-hero::before {
+    background:
+      radial-gradient(48% 52% at 70% 95%, color-mix(in oklch, var(--brand-500) 62%, transparent), transparent 70%),
+      radial-gradient(42% 46% at 22% 100%, color-mix(in oklch, var(--brand-700) 70%, transparent), transparent 72%),
+      linear-gradient(to bottom, color-mix(in oklch, var(--brand-900) 70%, oklch(10% 0.02 260)), oklch(11% 0.02 260));
+  }
+  .rk-hero::after {
+    background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 25%, #000, rgb(0 0 0 / 0.4) 50%, transparent 90%);
+    mask-image: radial-gradient(70% 60% at 50% 25%, #000, rgb(0 0 0 / 0.4) 50%, transparent 90%);
+  }
+  .rk-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 28px;
+    padding: 7px 16px 7px 12px;
+    border: 1px solid color-mix(in oklch, var(--brand-400) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+  .rk-hero__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    font-weight: 700;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    color: var(--color-foreground);
+  }
+  .rk-hero__line {
+    display: block;
+  }
+  .rk-word {
+    display: inline-block;
+  }
+  .rk-hero__lead {
+    max-width: 40rem;
+    margin: 28px auto 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--color-foreground-secondary);
+  }
+  .rk-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 40px;
+  }
+  /* Scrolling away: the hero sinks back and blurs while the page comes up. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rk-hero__inner {
+        animation: rk-hero-out linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 90%;
+      }
+    }
+  }
+  @keyframes rk-hero-out {
+    to {
+      transform: translateY(-8vh) scale(0.9);
+      opacity: 0;
+      filter: blur(8px);
+    }
+  }
+
+  /* The other pages: lower, with a smaller heading. */
+  .rk-hero--page {
+    min-height: 0;
+    padding: 120px 24px 104px;
+  }
+  .rk-hero--page .rk-hero__title {
+    font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  }
+</style>

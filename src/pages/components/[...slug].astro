@@ -7,13 +7,13 @@
  * description and example from component-registry.json (Specimen), then
  * the page sections from src/components/blocks/.
  *
- * Built when rocket.config.mjs → showcase is on, and always in `pnpm dev`,
+ * Built when aurora.config.mjs → showcase is on, and always in `pnpm dev`,
  * so a site with showcase off still has the page while it's being built.
  * The groups and their order are in src/lib/showcase.ts.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import Specimen from '@/components/site/Specimen.astro';
-import { rocket } from '@/config/rocket.config.mjs';
+import { aurora } from '@/config/aurora.config.mjs';
 import { showcaseGroups, showcaseCount } from '@/lib/showcase';
 
 // Form
@@ -84,7 +84,7 @@ import Timeline from '@/components/blocks/Timeline.astro';
 import Team from '@/components/blocks/Team.astro';
 
 export function getStaticPaths() {
-  return rocket.showcase || import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
+  return aurora.showcase || import.meta.env.DEV ? [{ params: { slug: undefined } }] : [];
 }
 
 // LogoCloud's example: wordmarks drawn as SVG, so the demo ships no logo files.
@@ -104,15 +104,12 @@ const head = (id: string) => {
   title="Components"
   description={`The ${count} design-system components and the page sections in Astro Rocket, from Velocity 2, each one live with its code.`}
 >
-  <header class="cmp-hero">
-    <div class="cmp-hero__glow" aria-hidden="true"></div>
-    <div class="rk-wrap rk-head cmp-hero__head">
-      <p class="rk-pill">Velocity 2 · Astro Rocket</p>
-      <h1 class="cmp-hero__title">The <em class="rk-accent">components</em></h1>
-      <p class="rk-lead">
-        The {count} design-system components that come with Astro Rocket, from Velocity 2, in the colour and fonts you pick, and the page sections built from them. Each one is live here, with its code.
-      </p>
-    </div>
+  <header class="mx-auto max-w-3xl px-6 pt-24 text-center max-sm:pt-16">
+    <p class="text-foreground-muted text-xs font-semibold tracking-[0.1em] uppercase">Velocity 2 · Astro Rocket</p>
+    <h1 class="font-display text-foreground mt-4 text-5xl leading-[1.02] font-bold tracking-[-0.03em] text-balance md:text-7xl">Components</h1>
+    <p class="text-foreground-secondary mx-auto mt-6 max-w-2xl text-lg">
+      The {count} design-system components that come with Astro Rocket, from Velocity 2, in the site's colour, and the page sections built from them. Each one is live here, with its code.
+    </p>
   </header>
 
   <div class="mx-auto max-w-6xl px-6 cmp">
@@ -612,42 +609,6 @@ const head = (id: string) => {
 </script>
 
 <style>
-  .cmp-hero {
-    position: relative;
-    overflow-x: clip;
-    padding-top: 6rem;
-  }
-  .cmp-hero__glow {
-    position: absolute;
-    width: 800px;
-    height: 800px;
-    left: 50%;
-    top: -520px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 66%);
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  :global(.dark) .cmp-hero__glow {
-    opacity: 0.7;
-  }
-  .cmp-hero__head {
-    position: relative;
-    margin-bottom: 64px;
-  }
-  .cmp-hero__title {
-    margin: 22px auto 0;
-    font-size: clamp(2.8rem, 7vw, 5.8rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
-  }
-  @media (max-width: 639px) {
-    .cmp-hero {
-      padding-top: 3rem;
-    }
-  }
-
   .cmp {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);
@@ -718,14 +679,18 @@ const head = (id: string) => {
     margin-top: 96px;
   }
 
-  /* Small text in the brand colour: --brand-text keeps 4.5:1 in every colour and mode. */
+  /* Small text in violet: brand-600 on light, brand-300 on dark. */
   .cmp__count {
     margin: 0 0 12px;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--brand-text);
+    color: var(--brand-600);
+  }
+
+  :global(.dark) .cmp__count {
+    color: var(--brand-300);
   }
 
   .cmp__title {
@@ -786,8 +751,8 @@ const head = (id: string) => {
 
     .cmp__index a[aria-current] {
       border-color: transparent;
-      background: var(--brand-fill);
-      color: var(--brand-ink);
+      background: var(--brand-600);
+      color: white;
     }
   }
 </style>

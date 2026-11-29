@@ -1,14 +1,31 @@
 ---
+/**
+ * The blog for the default locale, besides /blog itself (index.astro):
+ * /blog/page/<n> the overview's further pages, /blog/tag/<tag> the posts with
+ * a tag, and /blog/<slug> a post.
+ */
+import BlogIndexView from '@/views/BlogIndexView.astro';
 import BlogPostView from '@/views/BlogPostView.astro';
 import { defaultLocale } from '@/i18n';
-import { getPosts, getPostSlug } from '@/lib/blog';
+import { getBlogPaths, type BlogRoute } from '@/lib/blog';
 
 export async function getStaticPaths() {
-  const posts = await getPosts(defaultLocale);
-  return posts.map((post) => ({ params: { slug: getPostSlug(post) }, props: { post } }));
+  return (await getBlogPaths(defaultLocale))
+    .filter(({ slug }) => slug !== undefined)
+    .map(({ slug, route }) => ({ params: { slug }, props: { route } }));
 }
 
-const { post } = Astro.props;
+const { route } = Astro.props as { route: BlogRoute };
 ---
 
-<BlogPostView post={post} />
+{
+  route.view === 'post' ? (
+    <BlogPostView post={route.post} />
+  ) : (
+    <BlogIndexView
+      locale={defaultLocale}
+      page={route.view === 'index' ? route.page : 1}
+      tag={route.view === 'tag' ? route.tag : undefined}
+    />
+  )
+}

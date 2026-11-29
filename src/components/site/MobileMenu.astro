@@ -5,14 +5,12 @@
  *
  * Top to bottom: a search field that opens the search page with the words,
  * "Navigate" with Home and the menu items (an icon in a rounded square, the
- * label and an arrow; the current page in the brand colour), the colour
- * swatches, and the header's button.
+ * label and an arrow; the current page in violet), and the header's button.
  * The icons are `icon` on the items in nav.config.ts. The header's own
  * script opens and closes it, and closes it when a link is clicked.
  */
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import ColorSwitch from '@/components/site/ColorSwitch.astro';
 import { getNavItems, headerConfig } from '@/config/nav.config';
 import { getLocale, localizePath, localizeRoute, useTranslations } from '@/i18n';
 
@@ -59,11 +57,6 @@ const search = localizeRoute('search', locale);
       ))
     }
   </ul>
-
-  <div class="mm-colors">
-    <p class="mm-label">{t('colors.label')}</p>
-    <ColorSwitch />
-  </div>
 
   {
     cta && (
@@ -174,7 +167,7 @@ const search = localizeRoute('search', locale);
     color: var(--color-foreground-muted);
   }
 
-  /* The current page: a row in the brand colour. */
+  /* The current page: a violet glass row. */
   .mm-link.is-active {
     border-color: color-mix(in oklch, var(--brand-500) 35%, transparent);
     background: color-mix(in oklch, var(--brand-500) 12%, transparent);
@@ -183,24 +176,16 @@ const search = localizeRoute('search', locale);
   }
   .mm-link.is-active .mm-link__icon {
     border-color: transparent;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
+    background: var(--brand-600);
+    color: white;
   }
   .mm-link.is-active :global(.mm-link__go) {
-    color: var(--brand-text);
+    color: var(--brand-600);
+  }
+  :global(.dark) .mm-link.is-active :global(.mm-link__go) {
+    color: var(--brand-300);
   }
 
-  .mm-colors {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-top: 14px;
-    border-top: 1px solid var(--color-border);
-  }
-  .mm-colors .mm-label {
-    margin: 0;
-  }
   .mm-cta {
     padding-top: 14px;
     border-top: 1px solid var(--color-border);

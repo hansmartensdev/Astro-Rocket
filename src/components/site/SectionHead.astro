@@ -1,0 +1,32 @@
+---
+/**
+ * SectionHead: Astro Rocket 2.7's section heading, the same on every page.
+ * Centred: a brand pill with an icon, the heading, and one line under it.
+ */
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props {
+  /** The pill above the heading; leave both out for a heading on its own. */
+  icon?: string;
+  badge?: string;
+  title: string;
+  lead?: string;
+  id?: string;
+}
+
+const { icon, badge, title, lead, id } = Astro.props;
+---
+
+<div class="flex flex-col items-center gap-4 text-center" data-reveal>
+  <div class="flex flex-col items-center gap-6">
+    {badge && (
+      <Badge variant="brand" pill>
+        {icon && <Icon name={icon} size="sm" />}
+        {badge}
+      </Badge>
+    )}
+    <h2 id={id} class="font-display text-3xl font-bold text-balance text-foreground md:text-4xl">{title}</h2>
+  </div>
+  {lead && <p class="mx-auto max-w-2xl text-lg text-balance text-foreground-muted">{lead}</p>}
+</div>

@@ -1,6 +1,6 @@
 ---
 /**
- * Comments under a blog post, from the provider chosen in rocket.config.mjs →
+ * Comments under a blog post, from the provider chosen in aurora.config.mjs →
  * comments: Giscus (site/CommentsGiscus.astro) or Artalk
  * (site/CommentsArtalk.astro). Rendered by BlogLayout under the share
  * buttons, unless the post says `comments: false`.
@@ -10,7 +10,7 @@
  * when the reader scrolls near the comments. The heading is under `comments`
  * in the translations.
  */
-import { rocket } from '@/config/rocket.config.mjs';
+import { aurora } from '@/config/aurora.config.mjs';
 import { getLocale, useTranslations } from '@/i18n';
 import CommentsGiscus from './CommentsGiscus.astro';
 import CommentsArtalk from './CommentsArtalk.astro';
@@ -22,7 +22,7 @@ interface Props {
 
 const { title } = Astro.props;
 const t = useTranslations(getLocale(Astro));
-const { enabled, provider, giscus, artalk } = rocket.comments;
+const { enabled, provider, giscus, artalk } = aurora.comments;
 
 const giscusReady = provider === 'giscus' && !!(giscus.repo && giscus.repoId && giscus.category && giscus.categoryId);
 const artalkReady = provider === 'artalk' && !!(artalk.server?.trim() && artalk.site?.trim());

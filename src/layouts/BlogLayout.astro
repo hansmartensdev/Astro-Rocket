@@ -5,16 +5,23 @@ import SiteHeader from '@/components/site/SiteHeader.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
-import ShareButtons from '@/components/blog/ShareButtons.astro';
-import Comments from '@/components/site/Comments.astro';
+import LightField from '@/components/fx/LightField.astro';
+import Spotlight from '@/components/fx/Spotlight.astro';
+import ProjectCover from '@/components/fx/ProjectCover.astro';
+import PostToc from '@/components/fx/PostToc.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
 import ReadingProgress from '@/components/site/ReadingProgress.astro';
-import { rocket } from '@/config/rocket.config.mjs';
-import PostCover from '@/components/site/PostCover.astro';
-import PostToc from '@/components/site/PostToc.astro';
-import ClosingBand from '@/components/site/ClosingBand.astro';
-import { getPosts, getPostSlug, getPostUrl, getPostReadingTime } from '@/lib/blog';
-import { tagSlug } from '@/lib/tags';
+import Motion from '@/components/fx/Motion.astro';
+import Comments from '@/components/site/Comments.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { getPostTagUrl } from '@/lib/blog';
+import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
+import ShareButtons from '@/components/blog/ShareButtons.astro';
+import RelatedPosts from '@/components/blog/RelatedPosts.astro';
 import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { createBlogPostSchema } from '@/lib/schema';
 
 interface Props {
@@ -28,15 +35,18 @@ interface Props {
   tags?: string[];
   slug?: string;
   readingTime?: number;
-  /** Astro Rocket: the drawn cover's word and icon (blogFields), and the
-   *  post's headings for the table of contents. */
-  cover?: string;
-  icon?: string;
-  headings?: { depth: number; slug: string; text: string }[];
-  /** false hides the comments on this post (rocket.config.mjs → comments). */
-  comments?: boolean;
   /** hreflang alternates (translations of this post) */
   alternates?: { locale: Locale; href: string }[];
+  /** The post's category (blogFields): its colour and the cover's word. */
+  category?: PostCategory;
+  /** The word on the cover the theme draws. */
+  cover?: string;
+  /** The icon above that word (iconFor in post-tone.ts). */
+  icon?: string;
+  /** The post's headings, for the table of contents. */
+  headings?: { depth: number; slug: string; text: string }[];
+  /** false hides the comments on this post. */
+  comments?: boolean;
 }
 
 const {
@@ -50,11 +60,12 @@ const {
   imageAlt,
   tags = [],
   slug = '',
+  alternates,
+  category = 'product',
   cover,
   icon,
   headings = [],
   comments = true,
-  alternates,
 } = Astro.props;
 
 const locale = getLocale(Astro);
@@ -69,20 +80,6 @@ const breadcrumbs = [
   { label: t('nav.blog'), href: blogHref },
   { label: title },
 ];
-
-// Related posts: the others sharing the most tags, then the newest.
-const related = (await getPosts(locale))
-  .filter((p) => getPostSlug(p) !== slug)
-  .map((p) => ({ p, shared: p.data.tags.filter((tag) => tags.includes(tag)).length }))
-  .sort((a, b) => b.shared - a.shared)
-  .slice(0, 3)
-  .map(({ p }) => p);
-const date = (d: Date) => d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-const initials = author
-  .split(/\s+/)
-  .map((w) => w[0])
-  .slice(0, 2)
-  .join('');
 
 // Get full URL for sharing
 const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
@@ -118,287 +115,181 @@ const postSchema = createBlogPostSchema({
 
   <JsonLd schema={postSchema} />
 
-  <header class="rk-post-head rk-wrap">
-    <div class="rk-post-head__glow" aria-hidden="true"></div>
-    <Breadcrumbs items={breadcrumbs} class="rk-post-crumbs" />
-    {
-      tags.length > 0 && (
-        <ul class="rk-post-tags" role="list">
-          {tags.map((tag) => (
-            <li>
-              <a href={localizePath(`/blog/tag/${tagSlug(tag)}/`, locale)}>{tag}</a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <h1 class="rk-post-title">{title}</h1>
-    <p class="rk-lead">{description}</p>
-    <p class="rk-post-byline">
-      <span class="rk-post-avatar" aria-hidden="true">{initials}</span>
-      <span>
-        <strong>{author}</strong>
-        <span class="rk-post-date">
-          <time datetime={publishedAt.toISOString()}>{date(publishedAt)}</time>
-          {readingTime && <> · {t('blog.minRead', { minutes: readingTime })}</>}
-          {updatedAt && <> · {t('blog.updated', { date: date(updatedAt) })}</>}
-        </span>
-      </span>
+  <LightField />
+  <Spotlight />
+  {aurora.motion && <Motion />}
+
+  {aurora.readingProgress && <ReadingProgress target="[data-pagefind-body]" />}
+
+  {/* The dark hero in the site's colour, as on every page; the post's cover
+      under its title. */}
+  <RocketHero
+    size="page"
+    id="post-title"
+    badge={t(`blogPage.categories.${category}`)}
+    lines={[title]}
+    lead={description}
+  >
+    <p class="post-meta">
+      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
+      <span>{author}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+      {readingTime && <><span aria-hidden="true">·</span><span>{t('blog.minRead', { minutes: readingTime })}</span></>}
     </p>
-  </header>
+    <div class="post-cover-frame">
+      <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
+    </div>
+  </RocketHero>
 
-  <div class="rk-wrap rk-post-cover">
-    <PostCover image={image} alt={imageAlt} word={cover} icon={icon} size="hero" />
-  </div>
-
-  {rocket.effects.readingProgress && <ReadingProgress target=".rk-post-main [data-pagefind-body]" />}
-
-  <article class="rk-wrap rk-post-grid">
-    <div class="rk-post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
-    <div class="rk-post-main">
+  <Section tone="secondary" aria-labelledby="post-title" inner="">
+  <article>
+    <Breadcrumbs items={breadcrumbs} class="mb-8" />
+    <div class="post-grid">
+      <div class="post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
+      <div class="min-w-0">
       <!-- Article Content (indexed by Pagefind) -->
       <div
         data-pagefind-body
         data-pagefind-meta={`title:${title}`}
-        class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-700 hover:prose-a:text-brand-600 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-800 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-300 dark:hover:prose-a:text-brand-200 dark:[&_:not(pre)>code]:bg-brand-900/40 dark:[&_:not(pre)>code]:text-brand-200 max-w-none"
+        class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-700 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 dark:[&_:not(pre)>code]:bg-brand-900/30 dark:[&_:not(pre)>code]:text-brand-300 max-w-none"
       >
         <slot />
       </div>
 
-      <footer class="rk-post-foot">
-        <a href={blogHref} class="rk-post-back">← {t('blog.backToBlog')}</a>
-        <ShareButtons title={title} url={fullUrl} />
-      </footer>
-      {comments && <Comments title={title} />}
-    </div>
-    <aside class="rk-post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
-  </article>
-
-  {
-    related.length > 0 && (
-      <section class="rk-section rk-zebra" aria-labelledby="rk-post-related">
-        <div class="rk-wrap">
-          <div class="rk-head">
-            <h2 id="rk-post-related" class="rk-h2">
-              {t('blogPage.keepReading')}
-            </h2>
-          </div>
-          <ul class="rk-post-related" role="list">
-            {related.map((p, i) => (
-              <li>
-                <a href={getPostUrl(p)} class="rk-post-card" data-spot>
-                  <PostCover image={p.data.image} alt={p.data.imageAlt} word={p.data.cover} icon={p.data.icon} tone={((i % 3) + 1) as 1 | 2 | 3} class="rk-post-card__cover" />
-                  <span class="rk-post-card__text">
-                    <span class="rk-post-card__meta">
-                      {date(p.data.publishedAt)} · {t('blog.minRead', { minutes: getPostReadingTime(p) })}
-                    </span>
-                    <span class="rk-post-card__title">{p.data.title}</span>
-                  </span>
-                </a>
-              </li>
+      <!-- Article Footer: tags, sharing and the way back -->
+      <footer class="border-border mt-12 border-t pt-8">
+        {tags.length > 0 && (
+          <ul class="post-tags" role="list" aria-label={t('blogPage.tags')}>
+            {tags.map((tag) => (
+              <li><a href={getPostTagUrl(tag, locale)}>#{tag}</a></li>
             ))}
           </ul>
+        )}
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href={blogHref}
+            class="text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300 inline-flex items-center gap-2 text-sm font-medium transition-colors"
+          >
+            <Icon name="arrow-left" size="sm" />
+            {t('blog.backToBlog')}
+          </a>
+          <ShareButtons title={title} url={fullUrl} />
         </div>
-      </section>
+      </footer>
+      </div>
+      <aside class="post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
+    </div>
+  </article>
+  {comments && (
+    <div class="mt-16">
+      <Comments title={title} />
+    </div>
+  )}
+  </Section>
+
+  <!-- Related Posts -->
+  {
+    tags.length > 0 && (
+      <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
     )
   }
 
-  <ClosingBand />
+  <ClosingCta
+    eyebrow={t('blogPage.cta.badge')}
+    title={t('blogPage.cta.heading')}
+    lead={t('blogPage.cta.lead')}
+    primary={{ label: t('blogPage.cta.button'), href: localizePath('/blog/getting-started-with-astro-rocket/', locale) }}
+    secondary={false}
+  />
 
-  <SiteFooter slot="footer" background="secondary" showCopyright={false} />
+  <SiteFooter slot="footer" />
 </BaseLayout>
 
 <style>
-  .rk-post-head {
-    position: relative;
-    padding-top: 3.5rem;
-    text-align: center;
-  }
-  .rk-post-head > :not(.rk-post-head__glow) {
-    position: relative;
-  }
-  .rk-post-head__glow {
-    position: absolute;
-    width: 760px;
-    height: 760px;
-    left: 50%;
-    top: -520px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 38%, transparent), transparent 66%);
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  :global(.dark) .rk-post-head__glow {
-    opacity: 0.7;
-  }
-  .rk-post-head :global(.rk-post-crumbs) {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 24px;
-  }
-  .rk-post-tags {
+  .post-meta {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 6px;
-    margin: 0;
+    gap: 10px;
+    margin: 28px 0 0;
+    font-size: 15px;
+    color: var(--color-foreground-secondary);
+  }
+  .post-cover-frame {
+    max-width: 64rem;
+    margin: 48px auto 0;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
     padding: 0;
     list-style: none;
   }
-  .rk-post-tags a {
+  .post-tags a {
     display: inline-block;
-    padding: 5px 12px;
-    border: 1px solid var(--color-border);
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-strong);
     border-radius: 999px;
-    background: var(--color-card);
     font-size: 13px;
-    font-weight: 600;
-    color: var(--color-foreground-muted);
+    color: var(--color-foreground-secondary);
     text-decoration: none;
   }
-  .rk-post-tags a:hover {
-    color: var(--color-foreground);
+  .post-tags a:hover {
     border-color: var(--brand-500);
+    color: var(--color-foreground);
   }
-  .rk-post-tags a:focus-visible,
-  .rk-post-back:focus-visible,
-  .rk-post-card:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
+  :global(.post-cover) {
+    height: clamp(220px, 34vw, 400px);
+    border: 1px solid var(--color-card-border);
+    border-radius: 22px;
   }
-  .rk-post-title {
-    max-width: 980px;
-    margin: 20px auto 0;
-    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-  }
-  .rk-post-byline {
-    display: inline-flex;
+  .post-author {
+    display: flex;
     align-items: center;
     gap: 12px;
-    margin: 28px 0 0;
-    text-align: left;
+    margin-top: 24px;
     font-size: 15px;
-  }
-  .rk-post-byline strong {
-    display: block;
+    font-weight: 600;
     color: var(--color-foreground);
   }
-  .rk-post-date {
-    color: var(--color-foreground-muted);
-  }
-  .rk-post-avatar {
+  .post-author__avatar {
     display: grid;
     place-items: center;
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
+    background: var(--brand-600);
+    color: #fff;
     font-size: 13px;
     font-weight: 700;
   }
-  .rk-post-cover {
-    margin-top: 48px;
-  }
-
-  .rk-post-grid {
+  .post-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 240px;
-    gap: 64px;
-    margin-top: 56px;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 56px;
+    align-items: start;
   }
-  .rk-post-main {
-    max-width: 760px;
-    min-width: 0;
+  /* The column as tall as the text, so the list inside can stay in view. */
+  .post-toc-aside {
+    align-self: stretch;
   }
-  .rk-post-toc-inline {
+  .post-toc-inline {
     display: none;
   }
-  .rk-post-toc-aside {
-    position: relative;
-  }
-  .rk-post-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--color-border);
-  }
-  .rk-post-back {
-    font-weight: 600;
-    color: var(--brand-text);
-    text-decoration: none;
-  }
-
-  .rk-post-related {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rk-post-card {
-    display: grid;
-    height: 100%;
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--theme-radius-xl);
-    background: var(--color-card);
-    color: inherit;
-    text-decoration: none;
-  }
-  .rk-post-card :global(.rk-post-card__cover) {
-    margin: 10px;
-    width: auto;
-    height: 180px;
-  }
-  .rk-post-card__text {
-    display: grid;
-    gap: 6px;
-    padding: 6px 20px 22px;
-  }
-  .rk-post-card__meta {
-    font-size: 14px;
-    color: var(--color-foreground-muted);
-  }
-  .rk-post-card__title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: var(--theme-heading-weight);
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-
   @media (max-width: 1100px) {
-    .rk-post-grid {
+    .post-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
-    .rk-post-toc-aside {
+    .post-toc-aside {
       display: none;
     }
-    .rk-post-toc-inline {
+    .post-toc-inline {
       display: block;
-    }
-    .rk-post-main {
-      max-width: none;
-    }
-  }
-  @media (max-width: 900px) {
-    .rk-post-related {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 639px) {
-    .rk-post-head {
-      padding-top: 2rem;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 # Velocity project rules
 
-Maintained by Velocity and replaced on upgrade. Put project-specific rules in `AGENTS.md`.
+Velocity's rules for this project. Put project-specific rules in `AGENTS.md`.
 
 ## Stack
 
@@ -46,16 +46,11 @@ A lockfile prevents duplicate dev servers. Use `astro dev --ignore-lock` only if
 
 If `.agents/site.md` exists, read it before changing pages, copy or styles: it records what the site is, the look the user asked for, the facts the user gave, and what's still a placeholder. When you change the site, update its Sitemap, Placeholders and Decisions log. It's the project's file; upgrades never touch it. The `velocity-start-site` skill creates it.
 
-## Who owns which files
+## Velocity's files
 
-`create-velocity-astro upgrade` follows `velocity-manifest.json → files`. Check it before making a change you want to keep.
+Astro Rocket is built on Velocity, through Astro Aurora, but isn't upgraded with `create-velocity-astro`, so nothing here is overwritten. These folders hold Velocity's code, which the theme uses as it is: `src/components/ui/`, `src/components/blocks/`, `src/components/layout/`, `src/layouts/`, `src/lib/`, `src/styles/tokens/`, `src/styles/themes/`, `src/styles/global.css`, `src/i18n/ui.ts`, `src/content.config.ts` and `integrations/`. Change them when you need to; `npm run check:agent` leaves hardcoded text in them to Velocity.
 
-- **Yours, never overwritten:** `src/components/site/`, `src/styles/theme.css`, `src/config/collections.ts`, `src/views/`, `src/pages/`, `src/content/`, `src/assets/`, `src/config/nav.config.ts`, `src/config/site.config.ts`, `src/components/patterns/`, `src/i18n/translations/`, `src/i18n/locales.mjs`, `src/actions/`, `tests/`, `astro.config.mjs`.
-- **Velocity's, overwritten on upgrade:** `src/components/ui/`, `src/components/blocks/`, `src/components/layout/`, `src/layouts/`, `src/lib/`, `src/styles/tokens/`, `src/styles/themes/`, `src/styles/global.css`, `src/i18n/ui.ts`, `src/content.config.ts`, `integrations/`. Edited files are saved to `.velocity-backup/` first, but the edits must then be reapplied by hand.
-
-`npm run check:agent` warns when a Velocity-owned file differs from `.velocity/baseline.json`, which records those files as scaffolded or last upgraded.
-
-New files you add inside Velocity's folders stay in place. Only files Velocity ships are replaced. The same applies to skills: `velocity-*` skills are replaced on upgrade, so add project-specific skills under a different name. If a task requires editing a Velocity-owned file, tell the user that upgrades will replace the edit.
+The theme's own work is in `src/components/fx/` (the light effects), `src/views/`, `src/i18n/translations/` and `src/styles/theme.css`.
 
 ## If this site uses Velocity CMS
 

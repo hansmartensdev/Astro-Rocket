@@ -2,49 +2,67 @@
 
 Instructions for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this project.
 
-This project is built on [Velocity](https://github.com/southwellmedia/velocity). Read and follow @.agents/velocity.md before changing code. Velocity upgrades keep that file current, so put your own rules here instead.
+This project is Astro Rocket, a theme by Hans Martens: a ready-made website for a freelance web designer or developer. It's built on Astro Aurora, Hans's other theme, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Read and follow @.agents/velocity.md before changing code: Velocity's rules apply here too.
+
+Don't run `create-velocity-astro upgrade` on this project: it would replace files the theme has changed.
 
 Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-site` (set up or rebuild the whole site from a brief), `velocity-add-page`, `velocity-add-component`, `velocity-add-content`, `velocity-add-locale`, `velocity-connect-forms` and `velocity-rebrand`. If your tool doesn't load skills automatically, read the matching `SKILL.md` before starting the task.
 
 ## Project notes
 
-<!-- This file is yours. Upgrades won't change it. Add project-specific rules here. -->
+### What the site is
 
-This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `README.md` describes it for people; these notes are the rules that keep a change in line with it.
+- The demo is a freelancer's website under the name "Astro Rocket". A user puts their own name in `site.config.ts` and changes the text. Demo text states plain facts about a freelancer's work; it doesn't sell the theme, and it has no playful extras. Keep it that way.
 
 ### Settings
 
-- The theme's switches are in `src/config/rocket.config.mjs`: `language`, `font`, `color`, `colorSwitch`, `announcement`, `comments`, `effects` and `showcase`, each explained there. It's plain JavaScript because `astro.config.mjs` reads it (the fonts depend on `font`); keep it that way, with the JSDoc type above `rocket` in step.
-- A setting that turns a page off removes its route from `routes` in `nav.config.ts` and its links, and the page builds nothing (`getStaticPaths` returns `[]`), as `showcase` does. Follow that for a new switch.
-- Old addresses go in `src/config/redirects.mjs`; `tests/e2e/redirects.spec.ts` checks each one lands on a page that exists.
+- The theme's switches are in `src/config/aurora.config.mjs`: `language`, `color`, `projects`, `docs`, `motion`, `newsletter`, `readingProgress`, `comments`, `showcase` and `announcement`. It's plain JavaScript because `astro.config.mjs` reads it through `nav.config.ts`; keep it that way.
+- A setting that turns a page off removes its route from `routes` in `nav.config.ts`, its menu and footer links, and its pages build nothing (`getStaticPaths` returns `[]`). Follow the same pattern for a new switch, and never call `localizeRoute` for a route that may be off without checking the setting first.
+
+### Colour, logo and favicon
+
+- `color` is `'blue'`, `'indigo'`, `'violet'` or `'teal'`. `BaseLayout` puts it on `<html data-color>`, and `src/styles/theme.css` holds a brand scale for each. There's no colour switch for visitors; don't add one.
+- `src/config/colors.mjs` holds the 600 and 800 shades of each colour as hex, for what can't read CSS: the browser's `theme-color`, the share images and the favicon. Change them with the scale in `theme.css`.
+- With `branding.logo.letter: true` in `site.config.ts`, the logo is the first letter of `name` in a badge (`src/components/site/Monogram.astro`), and `integrations/favicon.mjs` writes `favicon.svg` with the same letter and colour when the site builds. With `false`, the logo is the user's SVG files in `src/assets/branding/` and the favicon is their own `public/favicon.svg`, which the build leaves alone.
 
 ### Languages
 
-- A site has one language, `rocket.language`; `src/i18n/locales.mjs` reads it. The words are in `src/i18n/translations/<language>.ts` (en, fr, es, nl). A new key goes in all four files; `nl.ts` also carries Velocity's `ui.ts` strings, which ship for en, es and fr only. Arrays keep the English length: views map over `en`'s arrays by index.
-- Headings built from parts (`title` + accent word, the hero's `title` + typed word + `typingEnd`) may have an empty part, so each language can keep its own word order. Render the parts so an empty one leaves no stray space.
-- Content schemas accept all four languages (`languages` in `locales.mjs`), so English demo files don't break a build in another language; each language shows only its own folder.
+- A site has one language, `aurora.language`; `src/i18n/locales.mjs` reads it. The words are in `src/i18n/translations/<language>.ts`, and the privacy page's text in `src/i18n/privacy/<language>.astro`. A new key goes in all four files (en, es, fr, nl); `nl.ts` also carries the strings of Velocity's `ui.ts`, which only translates en, es and fr.
+- The site speaks as one person: "Get in touch", "See my work", never "we" or "us", in every language.
+- A site's pages are built at the English paths (`/services/`, `/about/`) in every language: `nav.config.ts` drops the site's own language from each route's `slugs`, so the menu never links to a translated address that isn't built. The slugs apply only with several languages listed in `locales.mjs`.
+- Posts and projects are read from the folder for the language (`src/content/blog/<language>/`, `src/content/projects/<language>/`). The demo's content is English only.
 
-### Colour and contrast
+### Pages
 
-- Never write a brand shade for text or a fill whose text sits on it. Use the roles in `src/styles/themes/rocket-colors.css`, which hold for all eight colours in both modes: `--brand-text` for brand-coloured text (4.5:1 on the page and on `--background-secondary`), `--brand-fill` and `--brand-fill-hover` for a filled surface, `--brand-ink` for the text on it. A fixed shade such as `brand-600` fails in sky, cyan, teal or emerald.
-- Sections take turns on the page colour and `--background-secondary` (the zebra): give a section `rk-zebra`, or Velocity's `tone="secondary"` for Steps and Faq. In dark mode, cards on a zebra band are a step lighter (`rocket.css`).
-- Check a visual change in all eight colours and both modes: axe in every colour, not only the default blue.
-
-### Pages and posts
-
-- Posts render after the page's Content Security Policy is made (`deferRender` in `src/content.config.ts`), so a component used inside a post can't have a `<style>` block: its styles would be blocked. Use Tailwind classes or a global stylesheet (`YouTube.astro` and Velocity's `VideoEmbed` do).
-- A component that loads from another host adds that host to the policy with `Astro.csp.insertScriptResource()`, and stylesheets with `Astro.csp.insertStyleResource({ resource, kind: 'element' })`: this site's policy reads stylesheets from `style-src-elem`, so a resource without `kind: 'element'` doesn't let them in. The comment components (`site/CommentsGiscus.astro`, `site/CommentsArtalk.astro`) do both.
-- The homepage hero's heading must stay one `<h1>`: "Astro Rocket —" on the first line, the accent on the second. When typing is on, its phrases (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), end on the same words as `titleAccent`, and reach screen readers as a list.
-
-### Motion
-
-- Every effect has a switch in `rocket.config.mjs` → `effects` and stands still under reduced motion. Keep both for a new one. Motion that runs longer than five seconds needs a pause button, as the running row of tools (`site/Ticker.astro`) has.
+- `src/views/PortfolioHomeView.astro` is the homepage; its copy is under `portfolio`. Services, About, Contact, Privacy and the newsletter confirmation are views too, with their copy under `servicesPage`, `about`, `contact`, `privacy` and `newsletterPage`.
+- Every page opens with `RocketHero` (`src/components/site/RocketHero.astro`): the same dark hero in the site's colour in light and dark mode, with its own moving light, the dots and a rim along its rounded bottom edge. Its first line on the homepage and About is `siteConfig.name`.
+- Below the hero, a page is built only from the shared parts, as Astro Rocket 2.7 was: `Section` (`tone` 'default' or 'secondary'; sections take turns, starting with 'secondary'), `SectionHead` (centred pill, heading and line), `ProofTile` (2.7's tile) and Velocity's `Card` with `data-spot`. One width: `max-w-6xl`. Don't give a page its own section styles, widths or cards; dark and light mode stay the same layout.
+- The second background, `--rk-alt` in `theme.css`, is a see-through tint of the site's colour, so the moving light shows across the whole page.
+- The blog and the projects each use one catch-all page (`src/pages/blog/[...slug].astro`, `src/pages/projects/[...slug].astro`) for the list in pages of twelve, the tag pages and the single entry; `getBlogPaths` and `getProjectsPaths` in `src/lib/` build the paths.
+- The docs are the `docs` collection (`src/config/collections.ts`): one Markdown file per page in `src/content/docs/`, English only, listed by `group` and `order` (`src/lib/docs.ts`); `index` is /docs/. `src/views/DocsView.astro` draws them with RocketHero and a Section. They're linked from the footer and the announcement bar, not the header's menu. They describe the theme, so check every claim in them against the code, and update the page when you change what it describes.
+- `/components` is `src/pages/components/[...slug].astro`: each component in a `Specimen`, whose name, description and code come from `component-registry.json`, then the page sections. The groups are in `src/lib/showcase.ts`.
 
 ### Forms
 
-- The contact form and the newsletter send through Resend from the Actions in `src/actions/index.ts` (`src/lib/resend.ts`), after the rate limit in `src/lib/rate-limit.ts`. The newsletter is double opt-in: `src/pages/api/newsletter.ts` takes the click on `/newsletter/`. Keep it that way.
-- Without a way to deliver, production refuses a submission. The end-to-end tests start a stand-in endpoint (`playwright.config.ts`) so the forms deliver there.
+- The contact form and the newsletter are Astro Actions in `src/actions/index.ts`. With `RESEND_API_KEY` they send through Resend (`src/lib/resend.ts`); with an endpoint set they forward JSON there; with neither, production refuses the submission. Keep the refusal: a form that drops a message without saying so is worse than one that shows an error.
+- The newsletter is double opt-in: the signup mails a signed link, and `src/pages/api/newsletter.ts` adds the address to Resend only after the click. Keep it that way, and keep `src/i18n/privacy/` in step with what the site does with personal data.
+- `src/lib/rate-limit.ts` allows five submissions a minute per address, per server instance.
 
-### Velocity's files
+### The light and the animations
 
-Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `content.config.ts` (content in any of the four languages), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches; `ignoreCommand: "exit 1"` so every other push builds, whatever the Vercel dashboard's Ignored Build Step says), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.
+- The theme's effects are in `src/components/fx/`: the moving light (`LightField`), the pointer light on cards (`Spotlight`, elements with `data-spot`), the `Ticker`, the `ProjectCover`, the post's table of contents (`PostToc`), `CountUp`, the `AnnounceBar`, `ClosingCta` and `Motion`. Each explains itself at the top of its file.
+- The moving light runs only on a device with a graphics chip (`src/scripts/gpu.ts`) and stands still under reduced motion. Keep both. The hero's still glows under its canvas don't animate: repainting them costs a phone without a chip seconds of blocking time (Lighthouse).
+- The light's thin bright band uses the brand's 500 shade, like the main band. Don't give it a paler shade (300 or lighter): there the colour turns greyer and reads as a green beam.
+- In dark mode the light never gets brighter than `MAX_LUM` in `LightField.astro`, so grey text keeps 4.5:1 over it. If you make the light brighter, lighten `--foreground-muted` and `--foreground-subtle` in the theme to match, and measure again.
+- The light is softened as one colour (by its brightest channel), so it keeps its hue.
+- `Motion` (`motion` in the settings) slides the hero's parts up one after another, drops the header in, and reveals sections and cards below the hero as they scroll into view (`data-reveal`, `data-reveal-children`, `data-no-reveal`). It hides nothing under reduced motion, and a jump to an anchor shows the section at once. Keep both.
+
+### The header and the announcement bar
+
+- The bar and the floating header are one sticky block: the bar scrolls away with the page, and the block sticks once the header reaches the top (`top` is minus the bar's height, `--announce-h`, which a ResizeObserver measures). The browser moves both, so they stay joined; don't move the header with a script, which lags on a phone.
+- At the top of the page the header has no background at all; its capsule comes in as soon as the page scrolls. Over the hero it is dark in both modes (`dark rk-dark-scope`); in light mode it turns light once the hero has scrolled away under it. SiteHeader's script only toggles these classes.
+- The header shows its menu from 1024px (`breakpoint: 'lg'` in `headerConfig`), with Home first. Its GitHub icon is the GitHub link in `siteConfig.socialLinks`; without one there's no icon.
+
+### Post covers
+
+- `ProjectCover` draws a post's cover from its `cover` word and `icon` (a Lucide name or a brand mark such as `brand-astro`); without an `icon` the category's comes from `src/lib/post-tone.ts`. Product posts are in the site's colour, engineering emerald, writing magenta. The icon and the word scale with the cover's width (container query units).

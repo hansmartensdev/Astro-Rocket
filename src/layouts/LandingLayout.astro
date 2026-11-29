@@ -10,6 +10,10 @@
 import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
+import LightField from '@/components/fx/LightField.astro';
+import Spotlight from '@/components/fx/Spotlight.astro';
+import Motion from '@/components/fx/Motion.astro';
+import { aurora } from '@/config/aurora.config.mjs';
 
 interface Props {
   title?: string;
@@ -42,6 +46,12 @@ const {
   includeOrgSchema={includeOrgSchema}
 >
   <SiteHeader slot="header" />
+
+  {/* The moving light behind the page, the pointer light on cards, and
+      sections that rise into view (aurora.config.mjs → motion). */}
+  <LightField />
+  <Spotlight />
+  {aurora.motion && <Motion />}
 
   <slot />
 

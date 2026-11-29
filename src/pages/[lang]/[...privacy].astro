@@ -1,0 +1,16 @@
+---
+/**
+ * Privacy page for non-default locales. Generates nothing while only one
+ * locale is enabled in src/i18n/locales.mjs.
+ */
+import PrivacyView from '@/views/PrivacyView.astro';
+import { getLocalizedStaticPaths, type Locale } from '@/i18n';
+
+export function getStaticPaths() {
+  return getLocalizedStaticPaths('privacy', 'privacy');
+}
+
+const { locale } = Astro.props as { locale: Locale };
+---
+
+<PrivacyView locale={locale} />

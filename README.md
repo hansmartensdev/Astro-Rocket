@@ -1,20 +1,26 @@
 # Astro Rocket
 
-A free Astro theme for a web designer's or a studio's website: services, projects, a blog and a contact page, in eight colour themes a visitor can switch between, with four font pairs to choose from, in English, French, Spanish or Dutch. Built on [Velocity](https://deployvelocity.com) 2.7 by Southwell Media.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of four colours and one of four languages. Put your own name in place of "Astro Rocket" and change the text.
 
-Astro Rocket 3.0 is a new theme: a new design on a current Velocity. It keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
+**Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
+
+Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
 ## What's in it
 
-- **Pages:** home, services, projects with a page per project, about, contact, a blog with tag pages, search, and a components page.
-- **Design:** a light page with a floating pill header, accent words in italic, and cards in a bento grid; a dark mode beside it. Sections take turns on two background colours.
-- **Eight colour themes** (blue, sky, cyan, teal, emerald, indigo, violet, purple), which visitors can switch with the swatches in the header. Text keeps 4.5:1 contrast in every one, light and dark.
-- **Four font pairs** (Studio, Editorial, Grotesk, Geometric), served from the site itself. Only the chosen pair is built in.
-- **Blog:** a featured post, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside the text, share buttons, related posts, tag pages, a reading-progress bar, and comments from Giscus or Artalk.
-- **Forms:** the contact form and a double opt-in newsletter, through Resend, with a rate limit.
-- **Effects,** each on its own switch: a running row of tools, a pointer light on cards, a back-to-top button with a progress ring, and a hero heading that types its second line (off in the demo). All of them stand still under reduced motion.
-- **Velocity's 70 components** (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json`. The components page shows them live, with their code.
-- **Checked:** unit tests, end-to-end tests with axe accessibility checks on each page in the menu, a Content Security Policy, and Velocity's `check:agent`.
+- **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
+- **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own and rounded corners. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
+- **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
+- **Four colours:** Blue, Indigo, Violet and Teal, set in one file. The logo and the favicon are the first letter of the site's name in a badge in that colour, or your own logo.
+- **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
+- **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
+- **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
+- **Projects:** tags, pages of twelve projects, and a page per project with its facts, its links and a table of contents.
+- **Forms:** a contact form and a newsletter with double opt-in in the footer, both through Resend, with a limit of five submissions a minute per address.
+- **2.7's animations:** the hero's parts slide up one after another and the header drops in; sections, tiles and cards rise into view as they're scrolled to, tiles in a row one after another. Under reduced motion everything shows at once.
+- **An announcement bar** above the header, which visitors can close.
+- **70 components** from Velocity (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
+- From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, light and dark mode, search with Pagefind, share images made at build time, structured data and a sitemap.
 
 ## Getting started
 
@@ -28,36 +34,56 @@ cp .env.example .env
 pnpm dev
 ```
 
-The site runs at http://localhost:4321. Set `SITE_URL` in `.env` (and on your host) to your site's address: the sitemap, canonical links, share images and the newsletter's confirmation link use it.
+The site runs at http://localhost:4321. Set `SITE_URL` in `.env` and on your host to your site's address: the canonical links, the sitemap, the share images and the newsletter's confirmation link use it.
+
+## Make it yours
+
+1. **Your name and details:** `name`, `description`, `email` and `socialLinks` in `src/config/site.config.ts`. The name is the logo, the favicon's letter and the first line of the hero. The GitHub link in `socialLinks` is the GitHub icon in the header.
+2. **Your colour:** `color` in `src/config/aurora.config.mjs`.
+3. **Your words:** every word on the pages is in `src/i18n/translations/<language>.ts`, grouped by page: `portfolio` for the homepage, `servicesPage`, `about`, `contact` and so on.
+4. **Your projects and posts:** replace the demo's files in `src/content/projects/en/` and `src/content/blog/en/`.
+5. **Your own logo,** if you have one: set `letter` to `false` under `branding.logo` in `site.config.ts`, put `logo-full.svg` and `logo-full-dark.svg` in `src/assets/branding/`, and your icon in `public/favicon.svg`.
+
+The demo post "Make Astro Rocket yours" goes through the same steps.
 
 ## Settings
 
-The theme's switches are in `src/config/rocket.config.mjs`. Each one is explained in the file.
+The theme's switches are in `src/config/aurora.config.mjs`. Each one is explained in the file.
 
 | Setting | What it does |
 |---|---|
-| `language` | The site's language: `en`, `fr`, `es` or `nl` |
-| `font` | The font pair: `studio`, `editorial`, `grotesk` or `geometric` |
-| `color` | The colour theme visitors see first |
-| `colorSwitch` | The swatches in the header; `false` fixes the site on `color` |
-| `announcement` | The bar above the header: its links, its id, and whether it shows on a phone |
-| `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings |
-| `effects` | `typing`, `stack`, `spotlight`, `readingProgress` and `backToTop`, each `true` or `false` |
-| `showcase` | The components page; `false` leaves it out of the live site |
+| `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
+| `color` | The site's colour: `'blue'`, `'indigo'`, `'violet'` or `'teal'` |
+| `projects` | `false` removes the projects pages and their menu item |
+| `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
+| `motion` | `false` turns the animations off |
+| `newsletter` | `false` removes the newsletter signup from the footer |
+| `readingProgress` | `false` removes the reading bar from blog posts |
+| `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings. A post with `comments: false` has none |
+| `showcase` | `false` leaves the components page out of the built site; `pnpm dev` still shows it |
+| `announcement` | The bar above the header: `show`, `mobile` (`false` hides it on a phone), an `id`, and its `items`, each with a link and the key of its words in the translations. Give a new announcement a new `id`, so visitors who closed the last one see it |
 
 The rest is where Velocity puts it:
 
-- **Your name, email, links and the site's description:** `src/config/site.config.ts`. `defaultTheme` there sets light, dark or the visitor's system setting.
-- **The menu, the header button and the footer:** `src/config/nav.config.ts`.
-- **Every word on the pages:** `src/i18n/translations/en.ts`, grouped by page.
-- **Colours and type:** `src/styles/themes/rocket.css` and `rocket-colors.css`.
+- **The menu, the routes and the header button:** `src/config/nav.config.ts`.
+- **The footer:** `src/components/site/SiteFooter.astro`.
+- **Light or dark on a first visit:** `defaultTheme` in `site.config.ts`: `'dark'` (the demo), `'light'` or `'system'`.
+- **The colour scales:** `src/styles/theme.css`.
 
 ## Content
 
-- **Blog posts:** `src/content/blog/en/`, one `.md` or `.mdx` file per post. The file name is the address. Besides Velocity's fields (`title`, `description`, `publishedAt`, `tags`, `image`, `featured`, `draft`…), a post takes `cover` and `icon` for the drawn cover, and `comments: false` to hide its comments. The demo post "Writing posts" shows them all.
-- **Projects:** `src/content/projects/en/`, one file per project. `placeholder: true` marks a demo entry: it shows as a card, without a page. The demo post "Adding your projects" lists the fields.
-- **YouTube videos** in a post: `<YouTube id="…" title="…" />` from `@/components/patterns/YouTube.astro`. Nothing loads from YouTube until the reader presses play.
-- **Old addresses:** `src/config/redirects.mjs` sends addresses your site no longer has to ones it does. It holds 2.7's old posts, tags and demo projects; remove those lines if your site never ran 2.7.
+**Posts** are `.md` or `.mdx` files in `src/content/blog/<language>/`; the file name is the address. Besides Velocity's fields (`title`, `description`, `publishedAt`, `author`, `tags`, `image`, `featured`, `draft`), a post takes:
+
+- `category`: `product`, `engineering` or `writing`. It sets the colour of the drawn cover: product in the site's colour, engineering emerald, writing magenta.
+- `cover`: the word on the drawn cover.
+- `icon`: the icon above that word, a [Lucide](https://lucide.dev/icons) name or a brand mark such as `brand-astro`.
+- `comments: false` to hide the comments on that post.
+
+**Projects** are files in `src/content/projects/<language>/`; the file name is the address. The fields are described in `src/config/collections.ts`: `title`, `description`, `category` (`website`, `product` or `open-source`), `year`, `tone`, `tags`, an optional `cover` picture with `coverAlt`, a wider `hero` picture for the project's own page, `client`, `services`, `url`, `repo`, `featured` and `order`.
+
+The demo post "Writing posts and adding projects" shows both.
+
+**Old addresses** go in `src/config/redirects.mjs`, as `'/old/': '/new/'`. It holds the 25 posts of Astro Rocket 2.7, which go to the blog; a site that never ran 2.7 can empty it.
 
 ## Forms
 
@@ -66,18 +92,22 @@ The contact form and the newsletter send through [Resend](https://resend.com). S
 | Variable | |
 |---|---|
 | `RESEND_API_KEY` | Your Resend key |
-| `RESEND_FROM_EMAIL` | The sender, on a domain you verified in Resend; defaults to `email` in `site.config.ts` |
+| `RESEND_FROM_EMAIL` | The sender, on a domain you verified in Resend |
 | `RESEND_SEGMENT_ID` | Optional: the segment confirmed subscribers go into |
 
-Contact messages go to `email` in `site.config.ts`, with the sender as reply-to. The newsletter is double opt-in: a signup gets an email with a link to `/newsletter/`, and the address goes into Resend's contacts only after the click. Each address can send five submissions a minute.
+Contact messages go to `email` in `site.config.ts`. The newsletter is double opt-in: a signup gets an email with a link to `/newsletter/`, and the address goes into Resend's contacts only after the click.
 
-Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each submission as JSON to your own endpoint. With neither, a live site refuses submissions rather than losing them, and `pnpm dev` logs them.
+Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each submission as JSON to your own endpoint. With neither, a live site refuses a submission instead of losing it, and the form shows an error.
+
+## Languages
+
+A site has one language, `language` in `aurora.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. Posts and projects come from the folder for the language. The demo's posts and projects are in English only, so a site in another language starts with an empty blog and projects page.
+
+For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill in `.agents/skills/` walks through it.
 
 ## Deploying
 
-The forms run on a server, so the site needs a host that runs one. The adapter is picked from the host: Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. Set `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) to choose. Cloudflare needs its adapter first: `pnpm add @astrojs/cloudflare`.
-
-The Docker files build the site and serve it with nginx, for a local preview of the pages: `docker compose up --build`, on http://localhost:4321. That container has no server, so the forms don't send from it.
+The forms run on a server, so the site needs a host that runs one. The build picks its adapter from the host: Vercel, Netlify and Cloudflare are detected, and anything else gets Astro's Node server. `DEPLOY_TARGET` (`node`, `vercel`, `netlify` or `cloudflare`) overrides it. Cloudflare needs its adapter first: `pnpm add @astrojs/cloudflare`.
 
 ## Commands
 
@@ -92,16 +122,12 @@ The Docker files build the site and serve it with nginx, for a local preview of 
 | `pnpm test:e2e` | End-to-end and accessibility tests, after `pnpm build` |
 | `pnpm validate` | Lint, check, unit tests, build and `check:agent` |
 
-## Languages
-
-A site has one language, `language` in `rocket.config.mjs`: English, French, Spanish or Dutch. Every word on the pages, the forms and their emails comes from `src/i18n/translations/<language>.ts`. Posts and projects come from the folder for the language (`src/content/blog/<language>/`, `src/content/projects/<language>/`); the demo's posts and projects are in English, so another language starts with an empty blog and projects page.
-
-For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill (in `.agents/skills/`) walks through it.
-
 ## Working with AI assistants
 
 `AGENTS.md` and `.agents/velocity.md` tell an AI coding assistant (Claude Code, Codex, Cursor and others) where things are and which rules keep a change in line with the theme. The skills in `.agents/skills/` walk it through common tasks: a new page, a component, content, a language, the forms, a new brand.
 
 ## Credits and licence
 
-Astro Rocket is made by [Hans Martens](https://hansmartens.dev). It's built on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com). MIT-licensed: see [LICENSE](LICENSE).
+Astro Rocket is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora) and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+
+MIT licence, see [LICENSE](LICENSE).

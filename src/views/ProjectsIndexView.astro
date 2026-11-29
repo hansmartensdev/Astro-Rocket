@@ -1,89 +1,181 @@
 ---
 /**
- * Projects view: /projects. Rendered by src/pages/projects/index.astro and
- * src/pages/[lang]/projects/index.astro.
+ * The projects overview: Rocket 2.7's page in the homepage's design.
+ * Rendered by src/pages/projects/[...slug].astro and its localized twin for
+ * /projects, its further pages (/projects/page/<n>, after
+ * PROJECTS_PER_PAGE projects) and a page per tag (/projects/tag/<tag>).
  *
- * The heading and every project as a card (ProjectCard), featured first,
- * then by `order`. Copy under `projects` in the translations.
+ * Top to bottom: the hero, the tags, the projects in two columns, the page
+ * links, and the closing band. Copy is under `projectsPage` in the
+ * translations.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
-import ProjectCard from '@/components/site/ProjectCard.astro';
-import ClosingBand from '@/components/site/ClosingBand.astro';
-import { useTranslations, type Locale } from '@/i18n';
-import { getProjects } from '@/lib/projects';
+import RocketHero from '@/components/site/RocketHero.astro';
+import RocketProjectCard from '@/components/site/RocketProjectCard.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+import {
+  getProjects,
+  getProjectsPageUrl,
+  getProjectTags,
+  getTagSlug,
+  getTagUrl,
+  PROJECTS_PER_PAGE,
+} from '@/lib/projects';
 
 interface Props {
   locale: Locale;
+  page?: number;
+  totalPages?: number;
+  /** On a tag's page: the tag. */
+  tag?: { name: string; slug: string };
 }
 
-const { locale } = Astro.props;
+const { locale, page = 1, totalPages = 1, tag } = Astro.props;
 const t = useTranslations(locale);
-const projects = await getProjects(locale);
+const k = (key: string, vars?: Record<string, string | number>) => t(`projectsPage.${key}` as never, vars as never);
+
+const all = await getProjects(locale);
+const tags = getProjectTags(all);
+const shown = tag
+  ? all.filter((p) => p.data.tags.some((name) => getTagSlug(name) === tag.slug))
+  : all.slice((page - 1) * PROJECTS_PER_PAGE, page * PROJECTS_PER_PAGE);
+
+const title = tag ? k('tagTitle', { tag: tag.name }) : page > 1 ? k('pageTitle', { page }) : k('title');
+const description = tag
+  ? k('tagDescription', { tag: tag.name })
+  : page > 1
+    ? k('pageDescription', { page, total: totalPages })
+    : k('description');
+const badge = tag ? k('tagBadge') : page > 1 ? k('pageBadge', { page, total: totalPages }) : k('heroBadge');
+const heading = tag ? `#${tag.name}` : k('title');
+const lead = tag
+  ? k(shown.length === 1 ? 'tagCountOne' : 'tagCountOther', { count: shown.length, tag: tag.name })
+  : k('heroDescription');
 ---
 
-<LandingLayout title={t('meta.projects.title')} description={t('meta.projects.description')}>
-  <section class="rk-pj-hero" aria-labelledby="rk-pj-title">
-    <div class="rk-wrap rk-head">
-      <p class="rk-pill">{t('projects.eyebrow')}</p>
-      <h1 id="rk-pj-title" class="rk-pj-title">
-        {t('projects.title')} <em class="rk-accent">{t('projects.titleAccent')}</em>
-      </h1>
-      <p class="rk-lead">{t('projects.lead')}</p>
-    </div>
-  </section>
-
-  <section class="rk-section rk-zebra rk-pj-band" aria-labelledby="rk-pj-title">
-  <div class="rk-wrap rk-pj">
+<LandingLayout title={title} description={description}>
+  <RocketHero size="page" id="pj-title" badge={badge} lines={[heading]} lead={lead}>
     {
-      projects.length > 0 ? (
-        <ul class="rk-pj-grid" role="list">
-          {projects.map((p, i) => (
-            <ProjectCard project={p} tone={((i % 3) + 1) as 1 | 2 | 3} level={2} />
+      tags.length > 0 && (
+        <nav class="pj-tags" aria-label={k('tags')}>
+          {tag && (
+            <a href={localizeRoute('projects', locale)} class="pj-tag">
+              <Icon name="arrow-left" size="sm" />
+              {k('tagBackToAll')}
+            </a>
+          )}
+          {tags.map((tg) => (
+            <a href={getTagUrl(tg.name, locale)} class="pj-tag" aria-current={tag?.slug === tg.slug ? 'page' : undefined}>
+              {tg.name}
+              <span class="pj-tag__count">{tg.count}</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </RocketHero>
+
+  <Section tone="secondary" aria-labelledby="pj-title">
+    {
+      shown.length > 0 ? (
+        <ul class="pj-grid grid gap-6 md:grid-cols-2" role="list">
+          {shown.map((project) => (
+            <li>
+              <RocketProjectCard project={project} level={2} />
+            </li>
           ))}
         </ul>
       ) : (
-        <p class="rk-lead">{t('projects.empty')}</p>
+        <p class="pj-empty">{k('empty')}</p>
       )
     }
-  </div>
-  </section>
 
-  <ClosingBand />
+    {
+      !tag && totalPages > 1 && (
+        <nav class="pj-pages" aria-label={k('pagination')}>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+            <a href={getProjectsPageUrl(n, locale)} class="pj-page" aria-current={n === page ? 'page' : undefined}>
+              {n}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </Section>
+
+  <ClosingCta
+    eyebrow={k('cta.badge')}
+    title={k('cta.heading')}
+    lead={k('cta.lead')}
+    primary={{ label: k('cta.primary'), href: localizeRoute('contact', locale) }}
+    secondary={{ label: k('cta.secondary'), href: localizeRoute('about', locale) }}
+  />
 </LandingLayout>
 
 <style>
-  .rk-pj-hero {
-    padding-top: calc(var(--header-offset, 5rem) + 6rem);
+  .pj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 36px;
   }
-  .rk-pj-title {
-    margin: 22px 0 0;
-    font-size: clamp(2.8rem, 7vw, 5.8rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
+  .pj-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid color-mix(in oklch, var(--brand-400) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: border-color 0.2s;
   }
-  .rk-pj-band {
-    margin-top: 64px;
-    padding-top: 64px;
+  .pj-tag:hover,
+  .pj-tag[aria-current='page'] {
+    border-color: var(--brand-400);
   }
-  .rk-pj-grid {
+  .pj-tag[aria-current='page'] {
+    background: color-mix(in oklch, var(--brand-500) 30%, transparent);
+  }
+  .pj-tag:focus-visible,
+  .pj-page:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .pj-tag__count {
+    font-size: 12px;
+    color: var(--color-foreground-muted);
+  }
+  .pj-empty {
+    text-align: center;
+    color: var(--color-foreground-secondary);
+  }
+  .pj-pages {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 48px;
+  }
+  .pj-page {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--color-foreground);
+    text-decoration: none;
   }
-  @media (max-width: 1023px) {
-    .rk-pj-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  @media (max-width: 639px) {
-    .rk-pj-hero {
-      padding-top: calc(var(--header-offset, 5rem) + 3rem);
-    }
-    .rk-pj-grid {
-      grid-template-columns: 1fr;
-    }
+  .pj-page[aria-current='page'] {
+    border-color: var(--brand-500);
+    background: color-mix(in oklch, var(--brand-500) 18%, transparent);
   }
 </style>

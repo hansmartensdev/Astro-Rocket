@@ -1,7 +1,7 @@
 ---
 /**
  * Giscus comments (https://giscus.app): the thread lives in the GitHub
- * Discussions of the repository in rocket.config.mjs → comments.giscus.
+ * Discussions of the repository in aurora.config.mjs → comments.giscus.
  * Rendered by site/Comments.astro.
  *
  * The server renders an empty box with room reserved for the thread, so the
@@ -14,7 +14,7 @@
  * client script adds Giscus's stylesheet); the thread itself is an iframe
  * from giscus.app.
  */
-import { rocket } from '@/config/rocket.config.mjs';
+import { aurora } from '@/config/aurora.config.mjs';
 import { getLocale, useTranslations } from '@/i18n';
 
 const GISCUS = 'https://giscus.app';
@@ -24,7 +24,7 @@ Astro.csp?.insertStyleResource({ resource: GISCUS, kind: 'element' });
 
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
-const g = rocket.comments.giscus;
+const g = aurora.comments.giscus;
 const adaptive = !g.theme;
 ---
 

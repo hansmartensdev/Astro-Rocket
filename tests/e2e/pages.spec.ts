@@ -97,9 +97,19 @@ test('component showcase dialog opens and closes under the CSP', async ({ page }
   await expect(cancel).toBeHidden();
 });
 
-test('only the Latin font is preloaded, and other scripts have a font', async ({ page }) => {
+test('only the Latin faces of the body and heading fonts are preloaded, and other scripts have a font', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('link[rel="preload"][as="font"]')).toHaveCount(1);
+  const preloads = page.locator('link[rel="preload"][as="font"]');
+  await expect(preloads).toHaveCount(2);
+  // BaseLayout preloads the first face of the first two families, which the
+  // config sorts Latin first: each preloaded file is a face whose range
+  // starts with Latin (U+0000).
+  const preloadRanges = await page.evaluate(() => {
+    const files = [...document.querySelectorAll<HTMLLinkElement>('link[rel="preload"][as="font"]')].map((l) => new URL(l.href).pathname);
+    const faces = [...document.styleSheets].flatMap((sheet) => [...sheet.cssRules]).filter((r): r is CSSFontFaceRule => r instanceof CSSFontFaceRule);
+    return files.map((file) => faces.find((f) => f.style.getPropertyValue('src').includes(file))?.style.getPropertyValue('unicode-range') ?? '');
+  });
+  for (const range of preloadRanges) expect(range).toMatch(/^U\+0+-/i);
   const ranges = await page.evaluate(() => {
     const unquote = (name: string) => name.replace(/["']/g, '').trim();
     const body = unquote(getComputedStyle(document.body).fontFamily.split(',')[0]);

@@ -560,12 +560,20 @@ export function checkFormStubs(root) {
 // ---------------------------------------------------------------------------
 // Ownership
 
-/** Files Velocity ships and replaces on upgrade (velocity-manifest.json → files.safe). */
+/**
+ * The files that came from Velocity unchanged in purpose (its files.safe list
+ * at 2.7.4). Astro Rocket (like Astro Aurora) has no velocity-manifest.json, so this list stands in
+ * for it: the hardcoded-text rule leaves these to Velocity, as before.
+ */
+const VELOCITY_FILES = ["src/components/ui/", "src/components/seo/", "src/components/layout/", "src/layouts/", "src/lib/", "src/styles/tokens/", "src/styles/themes/", "src/styles/global.css", "src/content.config.ts", "tsconfig.json", "eslint.config.js", ".prettierrc", ".prettierignore", ".gitignore", "vercel.json", "netlify.toml", "wrangler.toml", "integrations/", "src/lib/forms.ts", "vitest.config.ts", "playwright.config.ts", ".nvmrc", ".github/workflows/deploy.yml", "src/i18n/ui.ts", "src/i18n/config.ts", "src/i18n/index.ts", "src/i18n/paths.ts", "src/components/layout/LanguageSwitcher.astro", "src/pages/og/", "src/pages/rss.xml.ts", "src/pages/404.astro", "tests/e2e/site.ts", "src/components/hero/", ".agents/velocity.md", ".agents/components.md", ".agents/skills/", ".claude/skills/", "scripts/check-agent.mjs", "src/components/blocks/"];
+
+/** Files Velocity ships (velocity-manifest.json → files.safe, else VELOCITY_FILES). */
 export function velocityOwnedFiles(root) {
   const manifestPath = path.join(root, 'velocity-manifest.json');
-  if (!fs.existsSync(manifestPath)) return [];
-  const { files } = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
-  return [...new Set((files?.safe ?? []).flatMap((entry) => walk(root, entry.replace(/\/$/, ''))))].sort();
+  const safe = fs.existsSync(manifestPath)
+    ? (JSON.parse(fs.readFileSync(manifestPath, 'utf8')).files?.safe ?? [])
+    : VELOCITY_FILES;
+  return [...new Set(safe.flatMap((entry) => walk(root, entry.replace(/\/$/, ''))))].sort();
 }
 
 export function writeBaseline(root) {

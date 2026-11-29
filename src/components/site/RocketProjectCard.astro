@@ -1,0 +1,95 @@
+---
+/**
+ * A project as a card: the cover (the project's picture, or the cover the
+ * theme draws in the site's colour), category · year, the title and the
+ * description, all one link to the project's page. Used on the projects
+ * overview and under a project, in a list (`<li>` around it).
+ *
+ * The cover carries a view-transition name, so in browsers with view
+ * transitions it moves into the project page's hero when the card is opened.
+ */
+import ProjectCover from '@/components/fx/ProjectCover.astro';
+import { getProjectLocale, getProjectSlug, getProjectUrl, type Project } from '@/lib/projects';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  project: Project;
+  /** The heading level of the title: 3 under a section heading, 2 on a page with only an h1 above. */
+  level?: 2 | 3;
+}
+
+const { project, level = 3 } = Astro.props;
+const { data } = project;
+const t = useTranslations(getProjectLocale(project) as Locale);
+const Title = level === 2 ? 'h2' : 'h3';
+---
+
+<a href={getProjectUrl(project)} class="rpc" data-spot>
+  <span class="rpc__cover" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
+    <ProjectCover
+      tone={data.tone}
+      cover={data.cover}
+      coverAlt={data.coverAlt}
+      label={data.cover ? undefined : data.title}
+    />
+  </span>
+  <span class="rpc__meta">
+    <span class="rpc__eyebrow">{t(`projectsPage.categories.${data.category}`)} · {data.year}</span>
+    <Title class="rpc__title">{data.title}</Title>
+    <span class="rpc__desc">{data.description}</span>
+  </span>
+</a>
+
+<style>
+  .rpc {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-card-border);
+    border-radius: 22px;
+    background: var(--color-card);
+    color: inherit;
+    text-decoration: none;
+  }
+  .rpc:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+  .rpc__cover {
+    display: block;
+    overflow: hidden;
+    height: 280px;
+  }
+  .rpc__cover :global(.fx-cover) {
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rpc:hover .rpc__cover :global(.fx-cover) {
+      transform: scale(1.05);
+    }
+  }
+  .rpc__meta {
+    display: block;
+    padding: 20px 22px 24px;
+  }
+  .rpc__eyebrow {
+    display: block;
+    font-size: 13px;
+    color: var(--color-foreground-muted);
+  }
+  .rpc__title {
+    margin: 6px 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--color-foreground);
+  }
+  .rpc__desc {
+    display: block;
+    margin-top: 8px;
+    line-height: 1.6;
+    color: var(--color-foreground-secondary);
+  }
+</style>

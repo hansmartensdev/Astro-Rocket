@@ -11,7 +11,9 @@
  *
  * Rendered by src/pages/search.astro and src/pages/[lang]/[...search].astro.
  */
-import PageLayout from '@/layouts/PageLayout.astro';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
 import SearchInput from '@/components/patterns/SearchInput.astro';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 
@@ -34,24 +36,18 @@ const messages = JSON.stringify({
 Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 ---
 
-<PageLayout
-  title={t('search.title')}
-  description={t('search.description')}
-  noindex
-  searchable={false}
->
-  <section class="mx-auto max-w-3xl px-6 py-16">
-    <h1 class="font-display text-4xl font-bold tracking-tight text-foreground">{t('search.title')}</h1>
-
-    <form id="search-form" role="search" class="mt-8" action={localizeRoute('search', locale)} method="get" data-messages={messages}>
+<LandingLayout title={t('search.title')} description={t('search.description')} noindex>
+  <RocketHero size="page" id="search-title" lines={[t('search.title')]}>
+    <form id="search-form" role="search" class="mx-auto mt-8 max-w-2xl" action={localizeRoute('search', locale)} method="get" data-messages={messages}>
       <label for="search-query" class="sr-only">{t('search.label')}</label>
       <SearchInput id="search-query" name="q" placeholder={t('search.placeholder')} size="lg" autocomplete="off" />
     </form>
-
-    <p id="search-status" class="mt-6 text-sm text-foreground-muted" aria-live="polite"></p>
+  </RocketHero>
+  <Section tone="secondary" inner="max-w-3xl">
+    <p id="search-status" class="text-sm text-foreground-muted" aria-live="polite"></p>
     <ol id="search-results" class="mt-4 space-y-4"></ol>
-  </section>
-</PageLayout>
+  </Section>
+</LandingLayout>
 
 <script>
   type PagefindResult = {

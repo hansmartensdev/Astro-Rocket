@@ -43,11 +43,12 @@ const alternates =
   tags={post.data.tags}
   slug={slug}
   readingTime={getPostReadingTime(post)}
-  cover={post.data.cover}
-  icon={post.data.icon}
-  headings={headings}
-  comments={post.data.comments}
   alternates={alternates.length > 1 ? alternates : undefined}
+  category={post.data.category}
+  icon={post.data.icon}
+  cover={post.data.cover}
+  headings={headings}
+  comments={post.data.comments !== false}
 >
   <Content />
 </BlogLayout>

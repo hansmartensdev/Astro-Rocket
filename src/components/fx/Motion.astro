@@ -1,0 +1,272 @@
+---
+/**
+ * Motion: Astro Rocket's animation system, brought back from Rocket 2.7.
+ * LandingLayout and BlogLayout render it when aurora.config.mjs → motion is
+ * on; with it off, nothing on the page moves except the light.
+ *
+ * One easing curve for everything: cubic-bezier(0.16, 1, 0.3, 1), a strong
+ * ease-out that comes to rest without overshoot.
+ *
+ * - The hero: its badge, heading, line and buttons slide up 80px one after
+ *   another, 90ms apart (RocketHero's `.rk-hero__inner > *`). The heading
+ *   only rises and doesn't fade, so the largest paint isn't held back.
+ * - The header drops in from above at the same time, 150ms after the hero
+ *   starts.
+ * - Below the hero, as they scroll into view, once:
+ *     [data-reveal]           slides up 96px and fades in. ="left"/"right"
+ *                             come in from the side (from below on a phone),
+ *                             ="down" from above, ="scale" grows a little.
+ *     [data-reveal-children]  its children one after another, 100ms apart
+ *                             (--reveal-stagger, --reveal-distance).
+ *     [data-reveal-content]   each child on its own, a shorter, lighter
+ *                             movement: the text of posts and projects.
+ *   The script marks most of this itself: section headings, cards
+ *   ([data-spot]), rows of list items and `.prose`. Mark anything else, or
+ *   choose a direction, with the attributes; [data-no-reveal] keeps a part
+ *   still.
+ *
+ * Only what starts below the first screen waits; what's on screen at load
+ * is there at once. A link to a #section shows that section straight away
+ * instead of animating it mid-jump. Without JavaScript, without
+ * IntersectionObserver, or under reduced motion, everything just shows.
+ */
+---
+
+<script>
+  /** Parts that move by themselves and are left to their own animation. */
+  const SKIP = '.rk-hero, .rk-gal, [data-no-reveal]';
+
+  function mark(main: HTMLElement) {
+    // Section headings, with their eyebrow and lead when those sit with them.
+    for (const h of main.querySelectorAll<HTMLElement>('section h2')) {
+      const parent = h.parentElement;
+      const textOnly =
+        parent &&
+        parent.tagName !== 'SECTION' &&
+        parent.children.length <= 4 &&
+        [...parent.children].every((c) => /^(P|H2|SPAN|BR)$/.test(c.tagName));
+      const block = textOnly ? parent! : h;
+      if (!block.closest('[data-reveal], [data-reveal-children]')) block.setAttribute('data-reveal', block.dataset.reveal ?? '');
+    }
+    // Rows of cards or steps: their items in a cascade.
+    for (const list of main.querySelectorAll<HTMLElement>('ul, ol')) {
+      const items = [...list.children].filter((c) => c.tagName === 'LI');
+      if (items.length < 2 || list.closest('nav, details, form, .prose, [data-reveal-children]')) continue;
+      if (list.hasAttribute('data-reveal-children')) continue;
+      list.setAttribute('data-reveal-children', '');
+    }
+    // Single cards.
+    for (const card of main.querySelectorAll<HTMLElement>('[data-spot]')) {
+      if (!card.parentElement?.closest('[data-reveal], [data-reveal-children]') && !card.hasAttribute('data-reveal')) {
+        card.setAttribute('data-reveal', '');
+      }
+    }
+    // The text of posts and projects, piece by piece.
+    for (const prose of main.querySelectorAll<HTMLElement>('.prose')) prose.setAttribute('data-reveal-content', '');
+    // The closing band's content.
+    main.querySelector<HTMLElement>('section[aria-labelledby="closing-heading"]')?.setAttribute('data-reveal', '');
+  }
+
+  function initMotion() {
+    const main = document.querySelector<HTMLElement>('main');
+    if (!main || main.dataset.motion) return;
+    main.dataset.motion = '';
+    if (!('IntersectionObserver' in window)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    mark(main);
+    const fold = innerHeight;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(entry.target);
+          entry.target.classList.add('rv-in');
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+    const wait = (el: HTMLElement) => {
+      if (el.closest(SKIP)) return;
+      if (el.parentElement?.closest('.rv')) return;
+      if (el.getBoundingClientRect().top < fold) return;
+      el.classList.add('rv');
+      io.observe(el);
+    };
+
+    for (const el of main.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-children]')) {
+      if (el.hasAttribute('data-reveal-children')) {
+        [...el.children].forEach((child, i) => (child as HTMLElement).style.setProperty('--rv-i', String(Math.min(i, 11))));
+      }
+      wait(el);
+    }
+    for (const prose of main.querySelectorAll<HTMLElement>('[data-reveal-content]')) {
+      for (const child of prose.children) wait(child as HTMLElement);
+    }
+
+    // A jump to a #section: that section, and everything above it, is shown
+    // at once instead of moving in mid-jump.
+    const showUpTo = (target: Element | null) => {
+      if (!target) return;
+      const bottom = target.getBoundingClientRect().bottom + scrollY;
+      for (const el of document.querySelectorAll<HTMLElement>('.rv:not(.rv-in)')) {
+        if (el.getBoundingClientRect().top + scrollY <= bottom + innerHeight) {
+          el.classList.add('rv-now', 'rv-in');
+          io.unobserve(el);
+        }
+      }
+    };
+    const byHash = (hash: string) => (hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null);
+    showUpTo(byHash(location.hash));
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
+      if (!a || a.pathname !== location.pathname) return;
+      showUpTo(byHash(a.hash));
+    });
+  }
+
+  initMotion();
+  document.addEventListener('astro:after-swap', initMotion);
+</script>
+
+<style is:global>
+  :root {
+    --rv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* The hero: its parts slide up one after another. The heading only rises. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rk-hero__inner > * {
+      animation: rk-hero-up 1s var(--rv-ease) both;
+    }
+    .rk-hero__inner > :nth-child(2) {
+      animation-delay: 90ms;
+    }
+    .rk-hero__inner > :nth-child(3) {
+      animation-delay: 180ms;
+    }
+    .rk-hero__inner > :nth-child(4) {
+      animation-delay: 270ms;
+    }
+    .rk-hero__inner > :nth-child(5) {
+      animation-delay: 360ms;
+    }
+    .rk-hero__inner > :nth-child(n + 6) {
+      animation-delay: 450ms;
+    }
+    .rk-hero__inner > .rk-hero__title {
+      animation-name: rk-hero-rise;
+    }
+    /* The header drops in from above, just after the hero starts. */
+    .aurora-top .aurora-header {
+      animation: rk-header-drop 0.8s var(--rv-ease) 150ms both;
+    }
+  }
+  @keyframes rk-hero-up {
+    from {
+      opacity: 0.01;
+      transform: translateY(80px);
+    }
+  }
+  @keyframes rk-hero-rise {
+    from {
+      transform: translateY(80px);
+    }
+  }
+  @keyframes rk-header-drop {
+    from {
+      opacity: 0;
+      translate: 0 calc(-100% - 1.5rem);
+    }
+  }
+
+  /* Scroll reveal: waiting below the screen, then into place. */
+  .rv {
+    opacity: 0;
+    translate: 0 96px;
+  }
+  .rv[data-reveal='down'] {
+    translate: 0 -96px;
+  }
+  .rv[data-reveal='left'] {
+    translate: 96px 0;
+  }
+  .rv[data-reveal='right'] {
+    translate: -96px 0;
+  }
+  .rv[data-reveal='scale'] {
+    translate: none;
+    scale: 0.88;
+  }
+  /* One direction on a phone: side entrances come up from below too. */
+  @media (max-width: 1023.98px) {
+    .rv[data-reveal='left'],
+    .rv[data-reveal='right'] {
+      translate: 0 96px;
+    }
+  }
+  .rv.rv-in {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity 0.8s var(--rv-ease),
+      translate 1.1s var(--rv-ease),
+      scale 1.1s var(--rv-ease);
+  }
+  /* Two-column sections: the movement glides on a little after the fade. */
+  .rv.rv-in[data-reveal-ease='smooth'] {
+    transition:
+      opacity 0.8s var(--rv-ease),
+      translate 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* As in 2.7: tiles in a row marked data-reveal-delay="1".."4" come in
+     100ms after one another. */
+  .rv.rv-in[data-reveal-delay='1'] { transition-delay: 100ms; }
+  .rv.rv-in[data-reveal-delay='2'] { transition-delay: 200ms; }
+  .rv.rv-in[data-reveal-delay='3'] { transition-delay: 300ms; }
+  .rv.rv-in[data-reveal-delay='4'] { transition-delay: 400ms; }
+
+  /* Rows of cards: the row stays, its items come in one after another. */
+  .rv[data-reveal-children] {
+    opacity: 1;
+    translate: none;
+  }
+  .rv[data-reveal-children] > * {
+    opacity: 0;
+    translate: 0 var(--reveal-distance, 80px);
+  }
+  .rv[data-reveal-children].rv-in > * {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.8s var(--rv-ease) calc(var(--rv-i, 0) * var(--reveal-stagger, 100ms)),
+      translate 1.1s var(--rv-ease) calc(var(--rv-i, 0) * var(--reveal-stagger, 100ms));
+  }
+
+  /* The text of posts and projects: shorter and lighter. */
+  [data-reveal-content] > .rv {
+    translate: 0 56px;
+  }
+  [data-reveal-content] > .rv.rv-in {
+    transition:
+      opacity 0.7s var(--rv-ease),
+      translate 0.9s var(--rv-ease);
+  }
+
+  /* Shown at once after a jump to a #section. */
+  .rv-now,
+  .rv-now > * {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv,
+    .rv > * {
+      opacity: 1 !important;
+      translate: none !important;
+      scale: none !important;
+    }
+  }
+</style>

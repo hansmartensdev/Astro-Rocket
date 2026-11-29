@@ -1,22 +1,34 @@
 ---
 /**
- * Services view: /services. Rendered by src/pages/services.astro and
- * src/pages/[lang]/[...services].astro.
+ * The Services page: Rocket 2.7's page, built from the theme's shared parts
+ * (Section, SectionHead, ProofTile, Card). Rendered by
+ * src/pages/services.astro and src/pages/[lang]/[...services].astro.
  *
- * The hero with links to the three services; each service as a card with
- * its text beside "What you get"; how a project runs (Velocity's Steps); the
- * questions (Velocity's Faq, with FAQPage data for search engines); and the
- * closing band. Copy under `services` in the translations, from Rocket 2.7's
- * demo.
+ * Top to bottom: the hero (lower than the homepage's, with links to the three
+ * services), the three services (text beside a "What you get" card, the
+ * sides alternating), how a project runs (four steps), the questions in two
+ * groups, and the closing band.
+ *
+ * All copy is in src/i18n/translations/<locale>.ts under `servicesPage`. A
+ * service, a point in a card, a step or a question added there or taken out
+ * shows here without a change to this file.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import Steps from '@/components/blocks/Steps.astro';
 import Faq from '@/components/blocks/Faq.astro';
-import ClosingBand from '@/components/site/ClosingBand.astro';
-import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
 import en from '@/i18n/translations/en';
+import { aurora } from '@/config/aurora.config.mjs';
+import { createFAQSchema } from '@/lib/schema';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 
 interface Props {
   locale: Locale;
@@ -24,266 +36,148 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const sp = en.servicesPage;
+const k = (path: string) => t(`servicesPage.${path}` as never);
 
-// The number of items in the English copy; other languages have the same.
-const services = [
-  { key: 'design', icon: 'layout-template', href: localizeRoute('contact', locale) },
-  { key: 'development', icon: 'code', href: localizeRoute('projects', locale) },
-  { key: 'optimisation', icon: 'trending-up', href: localizeRoute('contact', locale) },
-] as const;
-const included = (key: (typeof services)[number]['key']) =>
-  en.services[key].items.map((_, i) => ({
-    lead: t(`services.${key}.items.${i}.lead` as never),
-    text: t(`services.${key}.items.${i}.text` as never),
-  }));
-const steps = en.services.process.steps.map((_, i) => ({
-  title: t(`services.process.steps.${i}.title` as never),
-  body: t(`services.process.steps.${i}.body` as never),
+// The three services, in the order of the page. Each button leads where
+// 2.7's did: design and optimisation to contact, development to the projects.
+const contact = localizeRoute('contact', locale);
+const services = (
+  [
+    { key: 'design', icon: 'layout', href: contact },
+    { key: 'development', icon: 'code', href: aurora.projects ? localizeRoute('projects', locale) : contact },
+    { key: 'performance', icon: 'trending-up', href: contact },
+  ] as const
+).map((s, i) => ({
+  ...s,
+  label: k(`hero.jumpLabels.${i}`),
+  badge: k(`${s.key}.badge`),
+  heading: k(`${s.key}.heading`),
+  paragraphs: sp[s.key].paragraphs.map((_, j) => k(`${s.key}.paragraphs.${j}`)),
+  included: sp[s.key].included.map((_, j) => ({
+    lead: k(`${s.key}.included.${j}.lead`),
+    text: k(`${s.key}.included.${j}.text`),
+  })),
+  cta: k(`${s.key}.ctaLabel`),
 }));
-const questions = en.services.faq.items.map((_, i) => ({
-  question: t(`services.faq.items.${i}.question` as never),
-  answer: t(`services.faq.items.${i}.answer` as never),
+
+const steps = sp.process.steps.map((_, i) => ({
+  title: k(`process.steps.${i}.title`),
+  body: k(`process.steps.${i}.description`),
+}));
+
+const faqGroups = sp.faq.cards.map((card, c) => ({
+  icon: card.icon,
+  title: k(`faq.cards.${c}.title`),
+  items: card.items.map((_, i) => ({
+    question: k(`faq.cards.${c}.items.${i}.question`),
+    answer: k(`faq.cards.${c}.items.${i}.answer`),
+  })),
 }));
 ---
 
-<LandingLayout title={t('meta.services.title')} description={t('meta.services.description')}>
-  <section class="rk-sv-hero" aria-labelledby="rk-sv-title">
-    <div class="rk-sv-hero__glow" aria-hidden="true"></div>
-    <div class="rk-wrap rk-sv-hero__copy">
-      <p class="rk-pill">{t('services.eyebrow')}</p>
-      <h1 id="rk-sv-title" class="rk-sv-hero__title">
-        {t('services.title')} <em class="rk-accent">{t('services.titleAccent')}</em>
-      </h1>
-      <p class="rk-lead">{t('services.lead')}</p>
-      <nav class="rk-sv-jump" aria-label={t('services.eyebrow')}>
-        {
-          services.map((s) => (
-            <a href={`#${s.key}`} class="rk-sv-jump__link">
-              <Icon name={s.icon} size="sm" />
-              {t(`services.${s.key}.title`)}
-            </a>
-          ))
-        }
-      </nav>
-    </div>
-  </section>
+<LandingLayout title={k('meta.title')} description={k('meta.description')}>
+  <RocketHero
+    size="page"
+    id="sv-title"
+    badge={k('hero.badge')}
+    lines={[k('hero.titleLead'), k('hero.titleHighlight')]}
+    lead={k('hero.description')}
+  >
+    <nav class="sv-jump" aria-label={k('hero.jumpNav')}>
+      {services.map((s) => (
+        <a href={`#${s.key}`} class="sv-jump__link">
+          <Icon name={s.icon} size="sm" />
+          {s.label}
+        </a>
+      ))}
+    </nav>
+  </RocketHero>
 
-  {
-    services.map((s, i) => (
-      <section id={s.key} class:list={['rk-section rk-sv', i % 2 === 1 && 'rk-zebra']} aria-labelledby={`rk-sv-${s.key}`}>
-        <div class:list={['rk-wrap rk-sv__card', i % 2 === 1 && 'rk-sv__card--flip']}>
-          <div class="rk-sv__text">
-            <p class="rk-sv__eyebrow">
-              <span class="rk-sv__icon" aria-hidden="true">
-                <Icon name={s.icon} />
-              </span>
-              {t(`services.${s.key}.eyebrow`)}
-            </p>
-            <h2 id={`rk-sv-${s.key}`} class="rk-h2">
-              {t(`services.${s.key}.title`)}
-            </h2>
-            <p>{t(`services.${s.key}.p1`)}</p>
-            <p>{t(`services.${s.key}.p2`)}</p>
-            <Button variant="brand" href={s.href} trailingIcon="arrow-right" class="rk-sv__cta">
-              {t(`services.${s.key}.cta`)}
-            </Button>
-          </div>
-          <div class="rk-sv__list">
-            <h3>{t('services.included')}</h3>
-            <ul role="list">
-              {included(s.key).map((item) => (
-                <li>
-                  <span class="rk-sv__check" aria-hidden="true">
-                    <Icon name="check" size="sm" />
-                  </span>
-                  <span>
-                    <strong>{item.lead}</strong>: {item.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
+  {services.map((s, i) => (
+    <Section id={s.key} tone={i % 2 === 0 ? 'secondary' : 'default'} aria-labelledby={`sv-${s.key}`} class="scroll-mt-24" inner="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
+      <div class:list={['flex flex-col gap-4', i % 2 === 1 && 'lg:order-2']} data-reveal>
+        <div class="flex flex-col items-start gap-6">
+          <Badge variant="brand" pill><Icon name={s.icon} size="sm" />{s.badge}</Badge>
+          <h2 id={`sv-${s.key}`} class="font-display text-3xl font-bold text-foreground md:text-4xl">{s.heading}</h2>
         </div>
-      </section>
-    ))
-  }
+        {s.paragraphs.map((para) => <p class="text-lg leading-relaxed text-foreground-muted">{para}</p>)}
+        <Button href={s.href} variant="outline" trailingIcon="arrow-right" class="mt-2 self-start">{s.cta}</Button>
+      </div>
+      <Card variant="elevated" padding="lg" class:list={['flex h-full flex-col justify-center', i % 2 === 1 && 'lg:order-1']} data-spot data-reveal data-reveal-delay="1">
+        <div class="mb-4 flex items-center gap-3 border-b border-border pb-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true"><Icon name={s.icon} size="md" /></span>
+          <h3 class="font-display text-base font-semibold text-foreground">{k('includedLabel')}</h3>
+        </div>
+        <ul class="flex flex-col gap-3" role="list">
+          {s.included.map((item) => (
+            <li class="flex items-start gap-3">
+              <Icon name="check" size="sm" class="mt-1 shrink-0 text-brand-500" />
+              <p class="text-sm leading-relaxed text-foreground-muted"><span class="font-semibold text-foreground">{item.lead}</span> — {item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </Section>
+  ))}
 
-  <Steps
-      eyebrow={t('services.process.eyebrow')}
-      title={t('services.process.title')}
-      lead={t('services.process.lead')}
-      items={steps}
-      layout="row"
-      tone="secondary"
-    />
+  <Section tone={services.length % 2 === 0 ? 'secondary' : 'default'} aria-labelledby="sv-process">
+    <SectionHead id="sv-process" icon="list-checks" badge={k('process.badge')} title={k('process.heading')} lead={k('process.lead')} />
+    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" role="list">
+      {steps.map((step, i) => (
+        <li><ProofTile number={i + 1} title={step.title} data-reveal data-reveal-delay={i || undefined}>{step.body}</ProofTile></li>
+      ))}
+    </ol>
+  </Section>
 
-  <Faq
-    eyebrow={t('services.faq.eyebrow')}
-    title={t('services.faq.title')}
-    lead={t('services.faq.lead')}
-    items={questions}
-    layout="split"
-    exclusive
+  <Section id="faq" tone={services.length % 2 === 0 ? 'default' : 'secondary'} aria-labelledby="sv-faq">
+    <SectionHead id="sv-faq" icon="info" badge={k('faq.badge')} title={k('faq.heading')} lead={k('faq.lead')} />
+    <div class="grid gap-6 lg:grid-cols-2">
+      {faqGroups.map((group) => (
+        <Card variant="elevated" padding="lg" data-spot data-reveal>
+          <div class="mb-2 flex items-center gap-3 border-b border-border pb-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true"><Icon name={group.icon} size="md" /></span>
+            <h3 class="font-display text-base font-semibold text-foreground">{group.title}</h3>
+          </div>
+          <Faq items={group.items} bare exclusive openFirst={false} schema={false} size="sm" />
+        </Card>
+      ))}
+    </div>
+    {/* One FAQPage for both groups. */}
+    <JsonLd schema={createFAQSchema(faqGroups.flatMap((g) => g.items))} />
+  </Section>
+
+  <ClosingCta
+    eyebrow={k('cta.badge')}
+    title={k('cta.heading')}
+    lead={k('cta.description')}
+    primary={{ label: k('cta.primary'), href: contact }}
+    secondary={{ label: k('cta.secondary'), href: localizeRoute('about', locale) }}
   />
-
-  <ClosingBand />
 </LandingLayout>
 
 <style>
-  .rk-sv-hero {
-    position: relative;
-    /* Clipped sideways only, so the glow reaches up behind the header. */
-    overflow-x: clip;
-    padding-top: calc(var(--header-offset, 5rem) + 6rem);
-  }
-  .rk-sv-hero__glow {
-    position: absolute;
-    width: 800px;
-    height: 800px;
-    left: -260px;
-    top: -380px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 60% 60%, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 68%);
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  :global(.dark) .rk-sv-hero__glow {
-    opacity: 0.7;
-  }
-  .rk-sv-hero__copy {
-    position: relative;
-    text-align: center;
-  }
-  .rk-sv-hero__title {
-    max-width: 1000px;
-    margin: 24px auto 0;
-    font-size: clamp(2.8rem, 7vw, 5.8rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
-    text-wrap: balance;
-  }
-  .rk-sv-jump {
+  /* The links to the three services under the hero's heading. */
+  .sv-jump {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
-    margin-top: 36px;
+    margin-top: 32px;
   }
-  .rk-sv-jump__link {
+  .sv-jump__link {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 18px;
-    border: 1px solid var(--color-border);
+    padding: 9px 16px;
+    border: 1px solid var(--color-border-strong);
     border-radius: 999px;
-    background: var(--color-card);
-    font-weight: 600;
-    font-size: 15px;
+    font-size: 14px;
+    font-weight: 500;
     color: var(--color-foreground);
     text-decoration: none;
   }
-  .rk-sv-jump__link:hover {
-    border-color: var(--brand-500);
-  }
-  .rk-sv-jump__link:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
-  }
-
-  .rk-sv:first-of-type {
-    padding-top: 80px;
-  }
-  .rk-sv__card {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 16px;
-  }
-  .rk-sv__card--flip .rk-sv__text {
-    order: 2;
-  }
-  .rk-sv__text,
-  .rk-sv__list {
-    padding: clamp(28px, 4vw, 48px);
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--theme-radius-xl);
-    background: var(--color-card);
-  }
-  .rk-sv__text p {
-    margin: 18px 0 0;
-    line-height: 1.65;
-    color: var(--color-foreground-muted);
-  }
-  .rk-sv__eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 !important;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-foreground-muted);
-  }
-  .rk-sv__icon {
-    display: grid;
-    place-items: center;
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
-  }
-  .rk-sv__text :global(.rk-sv__cta) {
-    margin-top: 28px;
-  }
-  .rk-sv__list {
-    background: color-mix(in oklch, var(--brand-500) 6%, var(--color-card));
-  }
-  .rk-sv__list h3 {
-    margin: 0;
-    font-size: 1.2rem;
-    letter-spacing: -0.02em;
-  }
-  .rk-sv__list ul {
-    display: grid;
-    gap: 16px;
-    margin: 22px 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rk-sv__list li {
-    display: flex;
-    gap: 12px;
-    line-height: 1.55;
-    color: var(--color-foreground-muted);
-  }
-  .rk-sv__list strong {
-    color: var(--color-foreground);
-  }
-  .rk-sv__check {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    margin-top: 1px;
-    border-radius: 999px;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
-  }
-
-
-  @media (max-width: 900px) {
-    .rk-sv__card {
-      grid-template-columns: 1fr;
-    }
-    .rk-sv__card--flip .rk-sv__text {
-      order: 0;
-    }
-  }
-  @media (max-width: 639px) {
-    .rk-sv-hero {
-      padding-top: calc(var(--header-offset, 5rem) + 3rem);
-    }
+  .sv-jump__link:hover {
+    border-color: var(--brand-400);
   }
 </style>

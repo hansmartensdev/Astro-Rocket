@@ -1,0 +1,59 @@
+---
+/**
+ * ProofTile: Astro Rocket 2.7's tile, the one card the homepage, Services
+ * and About use for services, what you get, facts and steps. A brand icon (or
+ * a step number) above a bold title and a short line, centred, on the
+ * tertiary background with a brand border and a small lift on hover. The
+ * same in dark and light mode: only the colour tokens differ. Over Aurora's
+ * light it is glass (`data-spot`: fx/LightField makes it see-through and
+ * blurs the light behind it; fx/Spotlight adds the light that follows the
+ * pointer).
+ *
+ * size 'md' (default): icon, title and text. 'sm': icon and one bold line.
+ * Pass `href` to make the whole tile a link.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props extends HTMLAttributes<'div'> {
+  icon?: string;
+  number?: string | number;
+  title?: string;
+  titleTag?: 'h3' | 'h4' | 'p';
+  href?: string;
+  size?: 'sm' | 'md';
+}
+
+const { icon, number, title, titleTag = 'h3', href, size = 'md', class: className, ...attrs } = Astro.props;
+const Element = href ? 'a' : 'div';
+const TitleTag = titleTag;
+const hasBody = Astro.slots.has('default');
+---
+
+<Element
+  class={cn(
+    'bg-background-tertiary flex h-full flex-col items-center rounded-xl border border-brand-500/40 text-center shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/80 hover:shadow-xl',
+    size === 'sm' ? 'justify-center gap-2 p-5' : 'gap-3 p-6',
+    !href && 'cursor-default',
+    className,
+  )}
+  href={href}
+  data-spot
+  {...attrs}
+>
+  {icon && <Icon name={icon} class="h-10 w-10 text-brand-500" />}
+  {number !== undefined && <span class="font-display text-3xl leading-none font-bold text-brand-500">{number}</span>}
+  {
+    (title || hasBody) && (
+      <div>
+        {title && <TitleTag class={cn('font-semibold text-foreground', size === 'sm' ? 'text-sm' : 'text-base')}>{title}</TitleTag>}
+        {hasBody && (
+          <p class={cn('text-sm leading-relaxed text-foreground-muted', title && 'mt-1.5')}>
+            <slot />
+          </p>
+        )}
+      </div>
+    )
+  }
+</Element>

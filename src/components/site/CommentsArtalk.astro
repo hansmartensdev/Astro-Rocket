@@ -1,7 +1,7 @@
 ---
 /**
  * Artalk comments (https://artalk.js.org): a comment server you run
- * yourself, set in rocket.config.mjs → comments.artalk. Rendered by
+ * yourself, set in aurora.config.mjs → comments.artalk. Rendered by
  * site/Comments.astro.
  *
  * The server renders an empty box with room reserved for the thread. Artalk's
@@ -13,7 +13,7 @@
  * Security policy: the page lets in scripts and styles from the address of
  * the script and the stylesheet only.
  */
-import { rocket } from '@/config/rocket.config.mjs';
+import { aurora } from '@/config/aurora.config.mjs';
 import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
@@ -23,7 +23,7 @@ interface Props {
 const { title } = Astro.props;
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
-const a = rocket.comments.artalk;
+const a = aurora.comments.artalk;
 const server = a.server.trim().replace(/\/$/, '');
 const jsUrl = a.jsUrl?.trim() || `${server}/dist/Artalk.js`;
 const cssUrl = a.cssUrl?.trim() || `${server}/dist/Artalk.css`;

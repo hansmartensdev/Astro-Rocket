@@ -1,19 +1,35 @@
 ---
+/**
+ * The blog for non-default locales, with the same addresses as
+ * src/pages/blog/[...slug].astro. Generates nothing while only one locale is
+ * enabled.
+ */
+import BlogIndexView from '@/views/BlogIndexView.astro';
 import BlogPostView from '@/views/BlogPostView.astro';
-import { defaultLocale, locales } from '@/i18n';
-import { getPosts, getPostSlug } from '@/lib/blog';
+import { defaultLocale, locales, type Locale } from '@/i18n';
+import { getBlogPaths, type BlogRoute } from '@/lib/blog';
 
 export async function getStaticPaths() {
   const paths = [];
   for (const lang of locales.filter((l) => l !== defaultLocale)) {
-    for (const post of await getPosts(lang)) {
-      paths.push({ params: { lang, slug: getPostSlug(post) }, props: { post } });
+    for (const { slug, route } of await getBlogPaths(lang)) {
+      if (slug !== undefined) paths.push({ params: { lang, slug }, props: { locale: lang, route } });
     }
   }
   return paths;
 }
 
-const { post } = Astro.props;
+const { route, locale } = Astro.props as { route: BlogRoute; locale: Locale };
 ---
 
-<BlogPostView post={post} />
+{
+  route.view === 'post' ? (
+    <BlogPostView post={route.post} />
+  ) : (
+    <BlogIndexView
+      locale={locale}
+      page={route.view === 'index' ? route.page : 1}
+      tag={route.view === 'tag' ? route.tag : undefined}
+    />
+  )
+}

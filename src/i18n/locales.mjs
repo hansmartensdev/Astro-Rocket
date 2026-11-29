@@ -4,19 +4,23 @@
  *
  * Plain JS (not TS) so astro.config.mjs can import it too.
  *
- * Astro Rocket: one language per site, `language` in
- * src/config/rocket.config.mjs ('en', 'fr', 'es' or 'nl'). The words are in
- * src/i18n/translations/<language>.ts. For several languages at once, list
- * them here instead (Velocity's multilingual routing) and give each its
- * translations file.
+ * To add a language, list it here. Routes, the language switcher, hreflang,
+ * search and content `locale` values all follow from this list. Translate it by
+ * adding src/i18n/translations/<locale>.ts: built-in UI strings ship for en, es
+ * and fr, and anything untranslated falls back to the default locale.
+ * `npm create velocity-astro@latest -- --i18n` sets up es and fr for you.
  */
-import { rocket } from '../config/rocket.config.mjs';
 
-/** @type {'en' | 'fr' | 'es' | 'nl'} */
-export const defaultLocale = rocket.language;
+import { aurora } from '../config/aurora.config.mjs';
 
-/** @type {readonly ('en' | 'fr' | 'es' | 'nl')[]} */
-export const locales = /** @type {const} */ ([rocket.language]);
+/**
+ * Astro Rocket: one language per site, set by `language` in
+ * src/config/aurora.config.mjs. To run several languages at once, replace
+ * these two lines with a list such as ['en', 'nl'] and a default.
+ */
 
-/** Every language the theme has words for; content may be in any of them. */
-export const languages = /** @type {const} */ (['en', 'fr', 'es', 'nl']);
+/** @type {'en' | 'es' | 'fr' | 'nl'} */
+export const defaultLocale = aurora.language;
+
+/** @type {readonly ('en' | 'es' | 'fr' | 'nl')[]} */
+export const locales = /** @type {const} */ ([aurora.language]);

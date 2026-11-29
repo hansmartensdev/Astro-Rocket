@@ -1,264 +1,178 @@
 ---
 /**
- * Blog view: /blog, and /blog/tag/<tag> with `tag` set. Rendered by
- * src/pages/blog/index.astro, src/pages/blog/tag/[tag].astro and
- * src/pages/[lang]/blog/index.astro.
+ * The blog overview: Rocket 2.7's page in the homepage's design. Rendered by
+ * src/pages/blog/index.astro for /blog and by src/pages/blog/[...slug].astro
+ * for its further pages (/blog/page/<n>, after POSTS_PER_PAGE posts) and a
+ * page per tag (/blog/tag/<tag>), with their localized twins.
  *
- * The heading, the tags (each a link to its own page), the newest featured
- * post large, and the other posts as cards. A post without an `image` gets a
- * cover the theme draws (site/PostCover.astro) from its `cover` word and
- * `icon`. Below the posts, the newsletter signup (Velocity's NewsletterForm,
- * which sends through the `newsletter` Astro Action). Copy under `blogPage`
- * in the translations.
+ * Top to bottom: the hero with the tags, the featured posts (on the first
+ * page), all other posts in three columns, the page links, and the closing
+ * band. Copy is under `blogPage` in the translations.
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
-import PostCover from '@/components/site/PostCover.astro';
-import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import RocketPostCard from '@/components/site/RocketPostCard.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
-import { getPosts, getPostUrl, getPostReadingTime, type BlogPost } from '@/lib/blog';
-import { tagSlug } from '@/lib/tags';
+import { getBlogPageUrl, getPosts, getPostTags, getPostTagSlug, getPostTagUrl, POSTS_PER_PAGE } from '@/lib/blog';
 
 interface Props {
   locale: Locale;
-  /** Show only the posts with this tag. */
-  tag?: string;
+  page?: number;
+  /** On a tag's page: the tag. */
+  tag?: { name: string; slug: string };
 }
 
-const { locale, tag } = Astro.props;
+const { locale, page = 1, tag } = Astro.props;
 const t = useTranslations(locale);
-const all = await getPosts(locale);
-const posts = tag ? all.filter((p) => p.data.tags.includes(tag)) : all;
-const featured = tag ? undefined : (posts.find((p) => p.data.featured) ?? posts[0]);
-const rest = posts.filter((p) => p !== featured);
-const tags = [...new Set(all.flatMap((p) => p.data.tags))].sort();
-const blogHref = localizeRoute('blog', locale);
-const tagHref = (name: string) => localizePath(`/blog/tag/${tagSlug(name)}/`, locale);
-const date = (d: Date) => d.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
-const meta = (p: BlogPost) => `${date(p.data.publishedAt)} · ${t('blog.minRead', { minutes: getPostReadingTime(p) })}`;
-const title = tag ? `${t('blogPage.tagTitle')} “${tag}”` : t('meta.blog.title');
+const k = (key: string, vars?: Record<string, string | number>) => t(`blogPage.${key}` as never, vars as never);
+
+const posts = await getPosts(locale);
+const tags = getPostTags(posts);
+const featured = tag ? [] : posts.filter((p) => p.data.featured);
+const listed = posts.filter((p) => !p.data.featured);
+const totalPages = Math.max(1, Math.ceil(listed.length / POSTS_PER_PAGE));
+const shown = tag
+  ? posts.filter((p) => p.data.tags.some((name) => getPostTagSlug(name) === tag.slug))
+  : listed.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+
+const title = tag ? k('tagTitle', { tag: tag.name }) : page > 1 ? k('pageTitle', { page }) : t('blog.title');
+const description = tag
+  ? k('tagDescription', { tag: tag.name })
+  : page > 1
+    ? k('pageDescription', { page, total: totalPages })
+    : k('description');
+const badge = tag ? k('tagBadge') : page > 1 ? k('pageBadge', { page, total: totalPages }) : k('heroBadge');
+const heading = tag ? `#${tag.name}` : t('blog.title');
+const lead = tag
+  ? k(shown.length === 1 ? 'tagCountOne' : 'tagCountOther', { count: shown.length, tag: tag.name })
+  : k('heroDescription');
+const showFeatured = !tag && page === 1 && featured.length > 0;
 ---
 
-<LandingLayout title={title} description={t('blogPage.lead')}>
-  <section class="rk-bl-hero" aria-labelledby="rk-bl-title">
-    <div class="rk-bl-hero__glow" aria-hidden="true"></div>
-    <div class="rk-wrap rk-head">
-      <p class="rk-pill">{t('blogPage.eyebrow')}</p>
-      <h1 id="rk-bl-title" class="rk-bl-title">
-        {
-          tag ? (
-            <>
-              {t('blogPage.tagTitle')} <em class="rk-accent">{tag}</em>
-            </>
-          ) : (
-            <>
-              {t('blogPage.title')} <em class="rk-accent">{t('blogPage.titleAccent')}</em>
-            </>
-          )
-        }
-      </h1>
-      {!tag && <p class="rk-lead">{t('blogPage.lead')}</p>}
-      {
-        tags.length > 0 && (
-          <nav class="rk-bl-tags" aria-label={t('blogPage.tags')}>
-            <a href={blogHref} aria-current={tag ? undefined : 'page'}>
-              {t('blogPage.all')}
+<LandingLayout title={title} description={description}>
+  <RocketHero size="page" id="bl-title" badge={badge} lines={[heading]} lead={lead}>
+    {
+      tags.length > 0 && (
+        <nav class="bl-tags" aria-label={k('tags')}>
+          {tag && (
+            <a href={localizeRoute('blog', locale)} class="bl-tag">
+              <Icon name="arrow-left" size="sm" />
+              {k('tagBackToAll')}
             </a>
-            {tags.map((name) => (
-              <a href={tagHref(name)} aria-current={name === tag ? 'page' : undefined}>
-                {name}
-              </a>
-            ))}
-          </nav>
-        )
-      }
-    </div>
-  </section>
+          )}
+          {tags.map((tg) => (
+            <a href={getPostTagUrl(tg.name, locale)} class="bl-tag" aria-current={tag?.slug === tg.slug ? 'page' : undefined}>
+              {tg.name}
+              <span class="bl-tag__count">{tg.count}</span>
+            </a>
+          ))}
+        </nav>
+      )
+    }
+  </RocketHero>
 
-  <section class="rk-section rk-zebra rk-bl" aria-label={t('blog.allPosts')}>
-    <div class="rk-wrap">
-      {
-        featured && (
-          <a href={getPostUrl(featured)} class="rk-bl-featured" data-spot>
-            <PostCover image={featured.data.image} alt={featured.data.imageAlt} word={featured.data.cover} icon={featured.data.icon} class="rk-bl-featured__cover" />
-            <div class="rk-bl-featured__text">
-              <p class="rk-bl-meta">
-                <span class="rk-bl-flag">{t('blog.featured')}</span> {meta(featured)}
-              </p>
-              <h2>{featured.data.title}</h2>
-              <p>{featured.data.description}</p>
-              <span class="rk-bl-more">{t('blog.readMore')} →</span>
-            </div>
-          </a>
-        )
-      }
-      {
-        rest.length > 0 && (
-          <ul class="rk-bl-grid" role="list">
-            {rest.map((p, i) => (
+  {
+    showFeatured && (
+      <Section tone="secondary" aria-labelledby="bl-featured">
+        <SectionHead id="bl-featured" title={k('featured')} />
+        <ul class="bl-featured" role="list">
+          {featured.map((post) => (
+            <li>
+              <RocketPostCard post={post} featured />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  {
+    (shown.length > 0 || posts.length === 0) && (
+      <Section tone={showFeatured ? 'default' : 'secondary'} aria-labelledby={showFeatured ? 'bl-all' : 'bl-title'}>
+        {showFeatured && <SectionHead id="bl-all" title={k('allPosts')} />}
+        {shown.length > 0 ? (
+          <ul class="bl-grid" role="list">
+            {shown.map((post) => (
               <li>
-                <a href={getPostUrl(p)} class="rk-bl-card" data-spot>
-                  <PostCover image={p.data.image} alt={p.data.imageAlt} word={p.data.cover} icon={p.data.icon} tone={((i % 3) + 1) as 1 | 2 | 3} class="rk-bl-card__cover" />
-                  <div class="rk-bl-card__text">
-                    <p class="rk-bl-meta">{meta(p)}</p>
-                    <h2>{p.data.title}</h2>
-                    <p>{p.data.description}</p>
-                  </div>
-                </a>
+                <RocketPostCard post={post} level={showFeatured ? 3 : 2} />
               </li>
             ))}
           </ul>
-        )
-      }
-      {posts.length === 0 && <p class="rk-lead">{t('blog.noPosts')}</p>}
-    </div>
-  </section>
+        ) : (
+          <p class="bl-empty">{k('empty')}</p>
+        )}
+        {!tag && totalPages > 1 && (
+          <nav class="bl-pages" aria-label={k('pagination')}>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
+              <a href={getBlogPageUrl(n, locale)} class="bl-page" aria-current={n === page ? 'page' : undefined}>
+                {n}
+              </a>
+            ))}
+          </nav>
+        )}
+      </Section>
+    )
+  }
 
-  <section class="rk-section rk-section--last" aria-labelledby="rk-bl-subscribe">
-    <div class="rk-wrap">
-      <div class="rk-bl-subscribe" data-spot>
-        <div>
-          <h2 id="rk-bl-subscribe">{t('blog.subscribeTitle')}</h2>
-          <p>{t('blog.subscribeText')}</p>
-        </div>
-        <NewsletterForm class="rk-bl-subscribe__form" />
-      </div>
-    </div>
-  </section>
+  <ClosingCta
+    eyebrow={k('cta.badge')}
+    title={k('cta.heading')}
+    lead={k('cta.lead')}
+    primary={{ label: k('cta.button'), href: localizePath('/blog/getting-started-with-astro-rocket/', locale) }}
+    secondary={false}
+  />
 </LandingLayout>
 
 <style>
-  .rk-bl-hero {
-    position: relative;
-    overflow-x: clip;
-    padding-top: 6rem;
-  }
-  .rk-bl-hero__glow {
-    position: absolute;
-    width: 800px;
-    height: 800px;
-    left: -260px;
-    top: -420px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 60% 60%, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 66%);
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  :global(.dark) .rk-bl-hero__glow {
-    opacity: 0.7;
-  }
-  .rk-bl-hero .rk-head {
-    position: relative;
-    margin-bottom: 0;
-  }
-  .rk-bl-title {
-    margin: 22px auto 0;
-    font-size: clamp(2.8rem, 7vw, 5.8rem);
-    line-height: 0.98;
-    letter-spacing: -0.05em;
-    text-wrap: balance;
-  }
-  .rk-bl-tags {
+  .bl-tags {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    gap: 10px;
+    margin-top: 36px;
+  }
+  .bl-tag {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    margin-top: 32px;
-  }
-  .rk-bl-tags a {
-    padding: 7px 14px;
-    border: 1px solid var(--color-border);
+    padding: 8px 14px;
+    border: 1px solid color-mix(in oklch, var(--brand-400) 35%, transparent);
     border-radius: 999px;
-    background: var(--color-card);
+    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
     font-size: 14px;
-    font-weight: 600;
-    color: var(--color-foreground-muted);
-    text-decoration: none;
-  }
-  .rk-bl-tags a:hover {
+    font-weight: 500;
     color: var(--color-foreground);
-    border-color: var(--brand-500);
-  }
-  .rk-bl-tags a[aria-current] {
-    border-color: transparent;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
-  }
-  .rk-bl-tags a:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
-  }
-
-  .rk-bl {
-    margin-top: 64px;
-    padding-top: 64px;
-  }
-  .rk-bl-featured,
-  .rk-bl-card {
-    display: grid;
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--theme-radius-xl);
-    background: var(--color-card);
-    color: inherit;
     text-decoration: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: border-color 0.2s;
   }
-  .rk-bl-featured:hover,
-  .rk-bl-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--theme-shadow-lg);
+  .bl-tag:hover,
+  .bl-tag[aria-current='page'] {
+    border-color: var(--brand-400);
   }
-  .rk-bl-featured:focus-visible,
-  .rk-bl-card:focus-visible {
+  .bl-tag[aria-current='page'] {
+    background: color-mix(in oklch, var(--brand-500) 30%, transparent);
+  }
+  .bl-tag:focus-visible,
+  .bl-page:focus-visible {
     outline: 2px solid var(--color-ring);
     outline-offset: 2px;
   }
-  .rk-bl-featured {
-    grid-template-columns: 1.15fr 1fr;
-    gap: 8px;
-    padding: 10px;
-    margin-bottom: 20px;
-  }
-  .rk-bl-featured :global(.rk-bl-featured__cover) {
-    height: 340px;
-  }
-  .rk-bl-featured__text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 24px 32px;
-  }
-  .rk-bl-featured h2 {
-    margin: 14px 0 0;
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    line-height: 1.05;
-    letter-spacing: -0.035em;
-  }
-  .rk-bl-featured p:not(.rk-bl-meta) {
-    margin: 14px 0 0;
-    line-height: 1.6;
-    color: var(--color-foreground-muted);
-  }
-  .rk-bl-more {
-    margin-top: 22px;
-    font-weight: 600;
-    color: var(--brand-text);
-  }
-  .rk-bl-meta {
-    margin: 0;
-    font-size: 14px;
-    color: var(--color-foreground-muted);
-  }
-  .rk-bl-flag {
-    margin-right: 6px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
+  .bl-tag__count {
     font-size: 12px;
-    font-weight: 700;
+    color: var(--color-foreground-muted);
   }
-
-  .rk-bl-grid {
+  .bl-featured {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .bl-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
@@ -266,77 +180,39 @@ const title = tag ? `${t('blogPage.tagTitle')} “${tag}”` : t('meta.blog.titl
     padding: 0;
     list-style: none;
   }
-  .rk-bl-card {
-    align-content: start;
-    height: 100%;
+  .bl-empty {
+    text-align: center;
+    color: var(--color-foreground-secondary);
   }
-  .rk-bl-card :global(.rk-bl-card__cover) {
-    margin: 10px;
-    width: auto;
+  .bl-pages {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 48px;
   }
-  .rk-bl-card__text {
-    padding: 8px 22px 24px;
-  }
-  .rk-bl-card h2 {
-    margin: 8px 0 0;
-    font-size: 1.3rem;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .rk-bl-card p:not(.rk-bl-meta) {
-    margin: 8px 0 0;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--color-foreground-muted);
-  }
-  .rk-bl-subscribe {
+  .bl-page {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 32px;
-    align-items: center;
-    padding: clamp(24px, 4vw, 48px);
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--theme-radius-xl);
-    background: color-mix(in oklch, var(--brand-500) 6%, var(--color-card));
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    font-weight: 600;
+    color: var(--color-foreground);
+    text-decoration: none;
   }
-  .rk-bl-subscribe h2 {
-    margin: 0;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    letter-spacing: -0.03em;
-  }
-  .rk-bl-subscribe p {
-    margin: 10px 0 0;
-    color: var(--color-foreground-muted);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .rk-bl-featured,
-    .rk-bl-card {
-      transition: none;
-    }
+  .bl-page[aria-current='page'] {
+    border-color: var(--brand-500);
+    background: color-mix(in oklch, var(--brand-500) 18%, transparent);
   }
   @media (max-width: 1023px) {
-    .rk-bl-featured {
-      grid-template-columns: 1fr;
-    }
-    .rk-bl-featured :global(.rk-bl-featured__cover) {
-      height: 260px;
-    }
-    .rk-bl-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .rk-bl-subscribe {
-      grid-template-columns: 1fr;
+    .bl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 639px) {
-    .rk-bl-hero {
-      padding-top: 3rem;
-    }
-    .rk-bl-featured__text {
-      padding: 16px 14px 18px;
-    }
-    .rk-bl-grid {
-      grid-template-columns: 1fr;
+    .bl-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

@@ -33,7 +33,9 @@ const { title, description, image, imageAlt, noindex, nofollow, searchable = tru
   <SiteHeader slot="header" />
 
   <!-- BaseLayout already renders <main>; this wrapper only offsets the fixed header -->
-  <div class="min-h-screen pt-(--header-offset)" data-pagefind-body={searchable ? '' : undefined}>
+  {/* No top padding for the header here: SiteHeader moves the page below the
+      announcement bar and the header (#main-content). */}
+  <div class="min-h-screen" data-pagefind-body={searchable ? '' : undefined}>
     <slot />
   </div>
 

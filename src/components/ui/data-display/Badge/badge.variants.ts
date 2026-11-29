@@ -18,9 +18,7 @@ export const badgeVariants = cva(
           'bg-[var(--error-light)] text-[var(--error-foreground)] border-[var(--error)]/20',
         info: 'bg-[var(--info-light)] text-[var(--info-foreground)] border-[var(--info)]/20',
         brand:
-          // Astro Rocket: --brand-text, the brand shade that keeps 4.5:1 in each of
-          // the eight colours, in light (600 or 700) and dark (400) mode.
-          'bg-brand-500/10 text-(--brand-text) border-brand-500/20',
+          'bg-brand-500/10 text-brand-600 border-brand-500/20 dark:text-brand-400',
       },
       size: {
         sm: 'text-[10px] px-2 py-0.5 gap-1',

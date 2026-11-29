@@ -1,0 +1,37 @@
+---
+/**
+ * Section: Astro Rocket 2.7's section, the same on every page. Full width,
+ * the same space above and below, a line at the top, and one of the two page
+ * backgrounds, which sections take in turns (the zebra). Inside, one width:
+ * max-w-6xl. The same in dark and light mode: only the colour tokens differ.
+ *
+ * Aurora's moving light (fx/LightField) runs behind the page: a 'default'
+ * section is clear, so the light shows through it; a 'secondary' one is a
+ * band of the second background (--rk-alt in theme.css, a see-through tint of
+ * the site's colour), so the light shows across the whole page.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+
+interface Props extends HTMLAttributes<'section'> {
+  /** 'default' is the page background, 'secondary' the other one. */
+  tone?: 'default' | 'secondary';
+  /** Classes for the inner column. */
+  inner?: string;
+}
+
+const { tone = 'default', inner = 'flex flex-col gap-8', class: className, ...attrs } = Astro.props;
+---
+
+<section
+  class={cn(
+    'relative z-10 border-t border-border py-[var(--space-section-md)]',
+    tone === 'secondary' ? 'bg-[var(--rk-alt)]' : 'bg-transparent',
+    className,
+  )}
+  {...attrs}
+>
+  <div class={cn('mx-auto max-w-6xl px-6', inner)}>
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,148 @@
+---
+/**
+ * PostToc: the table of contents of a blog post, built from its ## and ###
+ * headings.
+ *
+ * Wider than 1100px it sits beside the text and stays in view while you
+ * scroll, with the section you're reading highlighted (a small script that
+ * watches the scroll; without it the list still works as links). Narrower,
+ * it's a <details> above the text that opens and closes. Shown only when a
+ * post has two or more headings.
+ */
+import { getLocale, useTranslations } from '@/i18n';
+
+interface Props {
+  headings: { depth: number; slug: string; text: string }[];
+  variant: 'aside' | 'inline';
+}
+
+const { headings: all, variant } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+const headings = all.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+{
+  headings.length > 1 &&
+    (variant === 'aside' ? (
+      <nav class="toc toc--aside" aria-label={t('blogPage.toc')} data-toc>
+        <p class="toc__label">{t('blogPage.toc')}</p>
+        <ol role="list">
+          {headings.map((h) => (
+            <li class:list={[h.depth === 3 && 'toc__sub']}>
+              <a href={`#${h.slug}`} data-toc-link={h.slug}>
+                {h.text}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    ) : (
+      <details class="toc toc--inline">
+        <summary>{t('blogPage.toc')}</summary>
+        <ol role="list">
+          {headings.map((h) => (
+            <li class:list={[h.depth === 3 && 'toc__sub']}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    ))
+}
+
+<style>
+  .toc {
+    border: 1px solid var(--color-card-border);
+    border-radius: 14px;
+    background: var(--color-card);
+    font-size: 14px;
+  }
+  .toc--aside {
+    position: sticky;
+    top: calc(var(--sw-nav-h, 72px) + 24px);
+    padding: 18px 18px 14px;
+  }
+  .toc__label,
+  .toc summary {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+  .toc ol {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .toc a {
+    display: block;
+    padding: 6px 10px;
+    border-left: 2px solid transparent;
+    border-radius: 0 6px 6px 0;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .toc__sub a {
+    padding-left: 22px;
+    font-size: 13.5px;
+  }
+  .toc a:hover {
+    color: var(--color-foreground);
+  }
+  .toc a[aria-current='true'] {
+    border-left-color: var(--brand-500);
+    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .toc--inline {
+    padding: 14px 18px;
+  }
+  .toc--inline summary {
+    margin: 0;
+    cursor: pointer;
+  }
+  .toc--inline[open] summary {
+    margin-bottom: 10px;
+  }
+</style>
+
+<script>
+  function initToc() {
+    const nav = document.querySelector<HTMLElement>('[data-toc]');
+    if (!nav || nav.dataset.ready) return;
+    nav.dataset.ready = 'true';
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+    const targets = links.map((a) => document.getElementById(a.dataset.tocLink ?? '')).filter((el): el is HTMLElement => !!el);
+    const mark = (id: string) => links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.tocLink === id)));
+    // The current section: the last heading above the top third of the screen.
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = innerHeight * 0.3;
+      let current = targets[0]?.id ?? '';
+      for (const el of targets) if (el.getBoundingClientRect().top <= line) current = el.id;
+      mark(current);
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    update();
+  }
+
+  initToc();
+  document.addEventListener('astro:after-swap', initToc);
+</script>

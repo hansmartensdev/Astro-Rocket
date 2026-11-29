@@ -6,7 +6,6 @@
       "claude/*": false
     }
   },
-  "ignoreCommand": "exit 1",
   "buildCommand": "pnpm run build",
   "framework": "astro",
   "headers": [

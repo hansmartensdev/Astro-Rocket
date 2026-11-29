@@ -1,0 +1,199 @@
+---
+/**
+ * Ticker
+ *
+ * A row of short phrases that runs across the page without end, faded out at
+ * both edges. It pauses while the pointer or keyboard focus is on it. Under
+ * reduced motion it doesn't move: the phrases wrap onto as many lines as they
+ * need. As in Astro Rocket 2.7 it has no button; `control` adds one that
+ * stops and starts it (WCAG 2.2.2: motion that lasts longer than five
+ * seconds needs a way to stop it).
+ *
+ * The list is in the page once for screen readers; the copy that makes the
+ * loop seamless is hidden from them.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { getLocale, useTranslations } from '@/i18n';
+
+/** A phrase, or a tool with its logo (an Icon name such as brand-astro). */
+type TickerItem = string | { label: string; icon?: string };
+
+interface Props {
+  items: TickerItem[];
+  /** Seconds for one full loop. */
+  duration?: number;
+  /** true adds a button that stops and starts the row. */
+  control?: boolean;
+  class?: string;
+}
+
+const { items, duration = 48, control = false, class: className } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+const list = items.map((item) => (typeof item === 'string' ? { label: item, icon: undefined } : item));
+---
+
+<div class:list={['fx-ticker', className]} style={`--ticker-duration: ${duration}s`} data-ticker>
+  <div class="fx-ticker__window">
+    <div class="fx-ticker__track">
+      <ul class="fx-ticker__list">
+        {list.map((item) => <li>{item.icon && <span class="fx-ticker__logo"><Icon name={item.icon} /></span>}{item.label}</li>)}
+      </ul>
+      <ul class="fx-ticker__list fx-ticker__copy" aria-hidden="true">
+        {list.map((item) => <li>{item.icon && <span class="fx-ticker__logo"><Icon name={item.icon} /></span>}{item.label}</li>)}
+      </ul>
+    </div>
+  </div>
+  {control && <button
+    type="button"
+    class="fx-ticker__toggle"
+    data-ticker-toggle
+    data-label-pause={t('a11y.pauseMotion')}
+    data-label-play={t('a11y.playMotion')}
+    aria-label={t('a11y.pauseMotion')}
+  >
+    <Icon name="pause" size="sm" class="fx-ticker__icon-pause" />
+    <Icon name="play" size="sm" class="fx-ticker__icon-play" />
+  </button>}
+</div>
+
+<style>
+  .fx-ticker {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  .fx-ticker__window {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .fx-ticker__track {
+    display: flex;
+    width: max-content;
+    animation: fx-ticker var(--ticker-duration) linear infinite;
+  }
+  .fx-ticker:hover .fx-ticker__track,
+  .fx-ticker:focus-within .fx-ticker__track,
+  .fx-ticker[data-paused] .fx-ticker__track {
+    animation-play-state: paused;
+  }
+  .fx-ticker__list {
+    display: flex;
+    flex: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-ticker__list li {
+    display: flex;
+    align-items: center;
+    padding-right: 2.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 0.9rem + 1.2vw, 1.75rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--color-foreground);
+  }
+  /* A tool's logo, in the theme colour on a soft disc. */
+  .fx-ticker__logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-right: 14px;
+    border-radius: 50%;
+    background: color-mix(in oklch, var(--brand-500) 16%, transparent);
+    color: var(--brand-300);
+  }
+  :global(:root:not(.dark)) .fx-ticker__logo {
+    color: var(--brand-700);
+  }
+  .fx-ticker__logo :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  /* A small dot in the theme colour between the phrases. */
+  .fx-ticker__list li::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-left: 2.5rem;
+    border-radius: 50%;
+    background: var(--brand-500);
+    box-shadow: 0 0 14px var(--brand-500);
+  }
+  @keyframes fx-ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .fx-ticker__toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 50%;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+  .fx-ticker__toggle:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .fx-ticker__toggle :global(.fx-ticker__icon-play),
+  .fx-ticker[data-paused] .fx-ticker__toggle :global(.fx-ticker__icon-pause) {
+    display: none;
+  }
+  .fx-ticker[data-paused] .fx-ticker__toggle :global(.fx-ticker__icon-play) {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx-ticker__window {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .fx-ticker__track {
+      width: auto;
+      animation: none;
+    }
+    .fx-ticker__list {
+      flex-wrap: wrap;
+      row-gap: 0.75rem;
+    }
+    .fx-ticker__copy,
+    .fx-ticker__toggle {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  function initTickers() {
+    document.querySelectorAll<HTMLElement>('[data-ticker]').forEach((root) => {
+      if (root.dataset.tickerReady) return;
+      root.dataset.tickerReady = 'true';
+      const btn = root.querySelector<HTMLButtonElement>('[data-ticker-toggle]');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const paused = !root.hasAttribute('data-paused');
+        root.toggleAttribute('data-paused', paused);
+        btn.setAttribute('aria-label', (paused ? btn.dataset.labelPlay : btn.dataset.labelPause) ?? '');
+      });
+    });
+  }
+
+  initTickers();
+  document.addEventListener('astro:after-swap', initTickers);
+</script>

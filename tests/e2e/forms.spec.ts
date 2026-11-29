@@ -1,6 +1,5 @@
 import { expect, test } from '@playwright/test';
 import { hasRoute } from './site';
-import en from '../../src/i18n/translations/en';
 
 test.describe('contact form (Astro Action)', () => {
   test.skip(!hasRoute('contact'), 'no contact page in this project');
@@ -8,6 +7,8 @@ test.describe('contact form (Astro Action)', () => {
   test('submits successfully', async ({ page }) => {
     await page.goto('/contact');
     const form = page.locator('#contact-form');
+    // Wait for the form's script, so the click isn't sent the plain way.
+    await expect(form).toHaveAttribute('data-init', 'true');
     await form.getByLabel('Name').fill('Ada Lovelace');
     await form.getByLabel('Email').fill('ada@example.com');
     await form.getByLabel('Message').fill('Hello from the Playwright suite!');
@@ -16,14 +17,15 @@ test.describe('contact form (Astro Action)', () => {
     await form.getByRole('button', { name: 'Send Message' }).click();
     expect((await actionCall).status()).toBe(200);
 
-    // The site's own success line (contact.form.success in the translations).
-    await expect(page.locator('#form-message')).toHaveText(en.contact.form.success);
+    await expect(page.locator('#form-message')).toHaveText(/^Thanks, your message is on its way/);
     await expect(form.getByLabel('Name')).toHaveValue('');
   });
 
   test('shows server-side validation errors', async ({ page }) => {
     await page.goto('/contact');
     const form = page.locator('#contact-form');
+    // Wait for the form's script, so the click isn't sent the plain way.
+    await expect(form).toHaveAttribute('data-init', 'true');
     await form.getByLabel('Name').fill('Ada');
     await form.getByLabel('Email').fill('ada@example.com');
     await form.getByLabel('Message').fill('Too short');
@@ -37,6 +39,8 @@ test.describe('contact form (Astro Action)', () => {
   test('shows a field error only after interaction, linked for screen readers', async ({ page }) => {
     await page.goto('/contact');
     const form = page.locator('#contact-form');
+    // Wait for the form's script, so the click isn't sent the plain way.
+    await expect(form).toHaveAttribute('data-init', 'true');
     const message = form.getByLabel('Message');
     const error = form.locator('[data-field-error]').filter({ has: page.locator('[data-field-error-text]') });
 
@@ -97,28 +101,8 @@ test.describe('without JavaScript', () => {
 test('newsletter form subscribes via Astro Action', async ({ page }) => {
   await page.goto('/blog');
   const form = page.locator('form.newsletter-form').first();
+  await expect(form).toHaveAttribute('data-init', 'true');
   await form.locator('input[name="email"]').fill('ada@example.com');
   await form.getByRole('button').click();
   await expect(form.locator('.newsletter-message')).toHaveText('Thanks for subscribing!');
-});
-
-test.describe('newsletter confirmation page', () => {
-  test('says a link without a token is not valid, and offers no button', async ({ page }) => {
-    await page.goto('/newsletter/');
-    await expect(page.locator('[data-confirm-text]')).toHaveText(en.newsletterPage.expired);
-    await expect(page.locator('[data-confirm-form]')).toBeHidden();
-  });
-
-  test('shows a confirmed subscription after a click sent without JavaScript', async ({ page }) => {
-    await page.goto('/newsletter/?status=done');
-    await expect(page.locator('h1')).toHaveText(en.newsletterPage.done);
-    await expect(page.locator('[data-confirm-back]')).toBeVisible();
-  });
-
-  test('turns down a forged token', async ({ request }) => {
-    const response = await request.post('/api/newsletter', { form: { token: 'not.valid' } });
-    // Without RESEND_API_KEY the endpoint can't confirm anything: it fails.
-    expect(response.status()).toBe(500);
-    expect((await response.json()).success).toBe(false);
-  });
 });

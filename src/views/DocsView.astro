@@ -1,0 +1,291 @@
+---
+// velocity-allow-hardcoded: the docs are about the theme and in English in every site language, like /components.
+/**
+ * Docs view: one page of the docs, rendered by src/pages/docs/[...slug].astro.
+ *
+ * Astro Rocket: the same hero as every page (the page's group, title and
+ * description), then one <Section> with the pages in their groups beside the
+ * text (src/lib/docs.ts), the current one marked; on a phone that list is a
+ * panel above the text that opens. Under the text, the previous and next
+ * page. The text is indexed for search (data-pagefind-body).
+ */
+import { render } from 'astro:content';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import { docGroups, getDocs, getDocUrl } from '@/lib/docs';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const docs = await getDocs();
+const index = docs.findIndex((d) => d.id === id);
+const doc = docs[index];
+const { Content } = await render(doc);
+const prev = docs[index - 1];
+const next = docs[index + 1];
+
+const groups = docGroups
+  .map((group) => ({ group, pages: docs.filter((d) => d.data.group === group) }))
+  .filter((g) => g.pages.length > 0);
+---
+
+<LandingLayout title={`${doc.data.title} · Docs`} description={doc.data.description}>
+  <RocketHero size="page" id="docs-title" badge={`Docs · ${doc.data.group}`} lines={[doc.data.title]} lead={doc.data.description} />
+  <Section tone="secondary" aria-labelledby="docs-title" inner="">
+  <div class="docs">
+    <details class="docs-menu">
+      <summary>
+        <Icon name="book-open" size="sm" />
+        <span>All docs pages</span>
+        <Icon name="chevron-down" size="sm" class="docs-menu__chev" />
+      </summary>
+      <nav aria-label="Docs, all pages">
+        {
+          groups.map((g) => (
+            <div class="docs-nav__group">
+              <p class="docs-nav__label">{g.group}</p>
+              <ul role="list">
+                {g.pages.map((p) => (
+                  <li>
+                    <a href={getDocUrl(p)} class="docs-nav__link" aria-current={p.id === id ? 'page' : undefined}>
+                      {p.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </details>
+
+    <aside class="docs-side">
+      <nav aria-label="Docs">
+        {
+          groups.map((g) => (
+            <div class="docs-nav__group">
+              <p class="docs-nav__label">{g.group}</p>
+              <ul role="list">
+                {g.pages.map((p) => (
+                  <li>
+                    <a href={getDocUrl(p)} class="docs-nav__link" aria-current={p.id === id ? 'page' : undefined}>
+                      {p.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <article class="docs-main">
+
+      <div
+        data-pagefind-body
+        class="docs-body prose prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-700 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 dark:[&_:not(pre)>code]:bg-brand-900/30 dark:[&_:not(pre)>code]:text-brand-300 max-w-none"
+      >
+        <Content />
+      </div>
+
+      <nav class="docs-pager" aria-label="Previous and next page">
+        {
+          prev ? (
+            <a href={getDocUrl(prev)} class="docs-pager__link" data-spot>
+              <span class="docs-pager__dir">
+                <Icon name="arrow-left" size="sm" /> Previous
+              </span>
+              <span class="docs-pager__title">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a href={getDocUrl(next)} class="docs-pager__link docs-pager__link--next" data-spot>
+              <span class="docs-pager__dir">
+                Next <Icon name="arrow-right" size="sm" />
+              </span>
+              <span class="docs-pager__title">{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+  </div>
+  </Section>
+</LandingLayout>
+
+<style>
+  .docs {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 56px;
+  }
+
+  .docs-menu {
+    display: none;
+  }
+
+  .docs-side {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+    max-height: calc(100vh - 130px);
+    overflow-y: auto;
+  }
+
+  .docs-nav__group + .docs-nav__group {
+    margin-top: 26px;
+  }
+  .docs-nav__label {
+    margin: 0 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+  .docs-nav__group ul {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .docs-nav__link {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 15px;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .docs-nav__link:hover {
+    background: color-mix(in oklch, var(--color-foreground) 5%, transparent);
+    color: var(--color-foreground);
+  }
+  .docs-nav__link[aria-current] {
+    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .docs-nav__link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+
+  .docs-main {
+    min-width: 0;
+    max-width: 760px;
+  }
+
+  .docs-body :global(table) {
+    display: block;
+    overflow-x: auto;
+    font-size: 15px;
+  }
+
+  .docs-pager {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 64px;
+  }
+  .docs-pager__link {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 20px;
+    border: 1px solid var(--color-card-border);
+    border-radius: 16px;
+    background: var(--color-card);
+    color: inherit;
+    text-decoration: none;
+  }
+  .docs-pager__link--next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+  }
+  .docs-pager__link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .docs-pager__dir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-foreground-muted);
+  }
+  .docs-pager__title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+  }
+
+  @media (max-width: 900px) {
+    .docs {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .docs-side {
+      display: none;
+    }
+    .docs-menu {
+      display: block;
+      border: 1px solid var(--color-card-border);
+      border-radius: 16px;
+      background: var(--color-card);
+    }
+    .docs-menu summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--color-foreground);
+      list-style: none;
+    }
+    .docs-menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .docs-menu summary:focus-visible {
+      outline: 2px solid var(--color-ring);
+      outline-offset: 2px;
+      border-radius: 16px;
+    }
+    .docs-menu summary span {
+      flex: 1;
+    }
+    .docs-menu :global(.docs-menu__chev) {
+      transition: transform 0.2s ease;
+    }
+    .docs-menu[open] :global(.docs-menu__chev) {
+      transform: rotate(180deg);
+    }
+    .docs-menu nav {
+      padding: 4px 12px 18px;
+    }
+    .docs-pager {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .docs-pager__link--next {
+      grid-column: 1;
+    }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+// velocity-single-language: the docs are about the theme and in English, like /components.
+/**
+ * The docs: /docs/ and /docs/<page>/, from src/content/docs/. Builds nothing
+ * when aurora.config.mjs → docs is off. The page itself is
+ * src/views/DocsView.astro.
+ */
+import DocsView from '@/views/DocsView.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { getDocs } from '@/lib/docs';
+
+export async function getStaticPaths() {
+  if (!aurora.docs) return [];
+  const docs = await getDocs();
+  return docs.map((doc) => ({
+    params: { slug: doc.id === 'index' ? undefined : doc.id },
+    props: { id: doc.id },
+  }));
+}
+
+const { id } = Astro.props;
+---
+
+<DocsView id={id} />
