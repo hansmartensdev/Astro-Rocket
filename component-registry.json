@@ -48,6 +48,14 @@
       "name": "Patterns",
       "description": "Reusable form and UI patterns"
     },
+    "sections": {
+      "name": "Sections",
+      "description": "Full-width page sections - page hero, features, pricing, FAQ, steps, stats, testimonials, logos, team, timeline, contact, call to action, hours"
+    },
+    "seo": {
+      "name": "SEO",
+      "description": "Structured data and page metadata components"
+    },
     "hero": {
       "name": "Hero",
       "description": "Flexible hero section component"
@@ -64,99 +72,28 @@
         "clsx",
         "tailwind-merge"
       ]
+    },
+    "anchor": {
+      "name": "anchor utility",
+      "description": "Places a top-layer popover next to its trigger: CSS anchor positioning where supported, a measured script fallback elsewhere",
+      "files": [
+        "src/lib/anchor.ts"
+      ],
+      "npm": []
+    },
+    "field-errors": {
+      "name": "field-errors utility",
+      "description": "Shows a field's validation message after interaction (:user-invalid) and keeps aria-invalid and aria-describedby in sync",
+      "files": [
+        "src/lib/field-errors.ts"
+      ],
+      "npm": []
     }
   },
   "components": {
-    "accordion": {
-      "name": "Accordion",
-      "category": "ui",
-      "subcategory": "overlay",
-      "files": [
-        "src/components/ui/overlay/Accordion/Accordion.astro",
-        "src/components/ui/overlay/Accordion/accordion.variants.ts",
-        "src/components/ui/overlay/Accordion/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "icon"
-        ]
-      },
-      "premium": false
-    },
-    "alert": {
-      "name": "Alert",
-      "category": "ui",
-      "subcategory": "feedback",
-      "files": [
-        "src/components/ui/feedback/Alert/Alert.astro",
-        "src/components/ui/feedback/Alert/alert.variants.ts",
-        "src/components/ui/feedback/Alert/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "avatar": {
-      "name": "Avatar",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/Avatar/Avatar.astro",
-        "src/components/ui/data-display/Avatar/avatar.variants.ts",
-        "src/components/ui/data-display/Avatar/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "avatar-group": {
-      "name": "AvatarGroup",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro",
-        "src/components/ui/data-display/AvatarGroup/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "avatar"
-        ]
-      },
-      "premium": false
-    },
-    "badge": {
-      "name": "Badge",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/Badge/Badge.astro",
-        "src/components/ui/data-display/Badge/badge.variants.ts",
-        "src/components/ui/data-display/Badge/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
     "button": {
       "name": "Button",
+      "description": "Button or button-styled link with variants (brand, primary, secondary, outline, ghost, link, destructive), sizes, loading state and optional leading/trailing icons. With unstyled it drops its own look and takes yours from class.",
       "category": "ui",
       "subcategory": "form",
       "files": [
@@ -169,30 +106,99 @@
         "utilities": [
           "cn"
         ],
-        "components": []
+        "components": [
+          "icon"
+        ]
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Use Button with href for links styled as buttons, not a styled <a>; external URLs get target=\"_blank\" and rel automatically.",
+        "Use icon (with size) for square icon-only buttons, and give them an aria-label.",
+        "Use the link variant for inline text actions, not a plain <button> with custom classes.",
+        "Use variant=\"brand\" for the main action in the brand colour (its text uses --brand-ink, so it passes contrast) instead of custom bg-brand classes; restyle tones in a wrapper, not by editing Button.",
+        "Use unstyled for a button with its own look (an icon tile, a chip, a swatch) and style it with class, instead of a raw <button>: it keeps Button's link handling, focus ring and disabled state."
+      ],
+      "example": "---\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"brand\" size=\"lg\" trailingIcon=\"arrow-right\" href=\"/contact\">Get in touch</Button>\n<Button variant=\"outline\" type=\"submit\" loading>Saving</Button>"
     },
-    "card": {
-      "name": "Card",
+    "input": {
+      "name": "Input",
+      "description": "Text input with built-in label, hint, error message and optional leading/trailing icons.",
       "category": "ui",
-      "subcategory": "data-display",
+      "subcategory": "form",
       "files": [
-        "src/components/ui/data-display/Card/Card.astro",
-        "src/components/ui/data-display/Card/Card.tsx",
-        "src/components/ui/data-display/Card/card.variants.ts",
-        "src/components/ui/data-display/Card/index.ts"
+        "src/components/ui/form/Input/Input.astro",
+        "src/components/ui/form/Input/Input.tsx",
+        "src/components/ui/form/Input/input.variants.ts",
+        "src/components/ui/form/Input/index.ts"
       ],
       "dependencies": {
         "utilities": [
-          "cn"
+          "cn",
+          "field-errors"
         ],
-        "components": []
+        "components": [
+          "icon"
+        ]
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Use Input with label/hint/error instead of wrapping it in FormField; it already wires ids and aria-describedby.",
+        "Use PasswordInput for passwords and SearchInput for search fields."
+      ],
+      "example": "---\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<Input name=\"email\" type=\"email\" label=\"Email\" hint=\"We never share it.\" leadingIcon=\"mail\" required />"
+    },
+    "textarea": {
+      "name": "Textarea",
+      "description": "Multi-line text field with built-in label, hint and error message; grows with its content where supported (autoResize).",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/Textarea/Textarea.astro",
+        "src/components/ui/form/Textarea/Textarea.tsx",
+        "src/components/ui/form/Textarea/textarea.variants.ts",
+        "src/components/ui/form/Textarea/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn",
+          "field-errors"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport Textarea from '@/components/ui/form/Textarea/Textarea.astro';\n---\n\n<Textarea name=\"message\" label=\"Message\" rows={6} error=\"Please enter a message.\" />"
+    },
+    "select": {
+      "name": "Select",
+      "description": "Native <select> built from an options array, with label, placeholder, hint and error.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/Select/Select.astro",
+        "src/components/ui/form/Select/Select.tsx",
+        "src/components/ui/form/Select/select.variants.ts",
+        "src/components/ui/form/Select/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn",
+          "field-errors"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Dropdown for a menu of actions or links; Select is for choosing a form value."
+      ],
+      "example": "---\nimport Select from '@/components/ui/form/Select/Select.astro';\n---\n\n<Select\n  name=\"plan\"\n  label=\"Plan\"\n  placeholder=\"Choose a plan\"\n  options={[\n    { value: 'starter', label: 'Starter' },\n    { value: 'pro', label: 'Pro' },\n  ]}\n/>"
     },
     "checkbox": {
       "name": "Checkbox",
+      "description": "Native checkbox with label, optional description and error message. A label with links or emphasis goes in the default slot.",
       "category": "ui",
       "subcategory": "form",
       "files": [
@@ -207,367 +213,15 @@
         ],
         "components": []
       },
-      "premium": false
-    },
-    "code-block": {
-      "name": "CodeBlock",
-      "category": "ui",
-      "subcategory": "content",
-      "files": [
-        "src/components/ui/content/CodeBlock/CodeBlock.astro",
-        "src/components/ui/content/CodeBlock/index.ts"
+      "premium": false,
+      "useInstead": [
+        "Use Switch for settings that take effect immediately (on/off), Checkbox for form choices and consent."
       ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "consent-banner": {
-      "name": "ConsentBanner",
-      "category": "ui",
-      "subcategory": "overlay",
-      "files": [
-        "src/components/ui/overlay/ConsentBanner/ConsentBanner.astro",
-        "src/components/ui/overlay/ConsentBanner/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [],
-        "components": []
-      },
-      "premium": false
-    },
-    "contact-form": {
-      "name": "ContactForm",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/ContactForm.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "input",
-          "textarea",
-          "button"
-        ]
-      },
-      "premium": false
-    },
-    "cta": {
-      "name": "CTA",
-      "category": "ui",
-      "subcategory": "marketing",
-      "files": [
-        "src/components/ui/marketing/CTA/CTA.astro",
-        "src/components/ui/marketing/CTA/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "logo"
-        ]
-      },
-      "premium": false
-    },
-    "dialog": {
-      "name": "Dialog",
-      "category": "ui",
-      "subcategory": "overlay",
-      "files": [
-        "src/components/ui/overlay/Dialog/Dialog.astro",
-        "src/components/ui/overlay/Dialog/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "dropdown": {
-      "name": "Dropdown",
-      "category": "ui",
-      "subcategory": "overlay",
-      "files": [
-        "src/components/ui/overlay/Dropdown/Dropdown.astro",
-        "src/components/ui/overlay/Dropdown/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "empty-state": {
-      "name": "EmptyState",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/EmptyState.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "icon",
-          "button"
-        ]
-      },
-      "premium": false
-    },
-    "footer": {
-      "name": "Footer",
-      "category": "layout",
-      "files": [
-        "src/components/layout/Footer.astro",
-        "src/components/layout/footer.variants.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "icon",
-          "logo"
-        ]
-      },
-      "premium": false
-    },
-    "form-field": {
-      "name": "FormField",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/FormField.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "google-map": {
-      "name": "GoogleMap",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/GoogleMap/GoogleMap.astro",
-        "src/components/ui/data-display/GoogleMap/googleMap.variants.ts",
-        "src/components/ui/data-display/GoogleMap/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "header": {
-      "name": "Header",
-      "category": "layout",
-      "files": [
-        "src/components/layout/Header.astro",
-        "src/components/layout/header.variants.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "button",
-          "icon",
-          "logo"
-        ]
-      },
-      "premium": false
-    },
-    "hero": {
-      "name": "Hero",
-      "category": "hero",
-      "files": [
-        "src/components/hero/Hero.astro",
-        "src/components/hero/hero.variants.ts",
-        "src/components/hero/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "icon": {
-      "name": "Icon",
-      "category": "ui",
-      "subcategory": "primitives",
-      "files": [
-        "src/components/ui/primitives/Icon/Icon.astro",
-        "src/components/ui/primitives/Icon/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "input": {
-      "name": "Input",
-      "category": "ui",
-      "subcategory": "form",
-      "files": [
-        "src/components/ui/form/Input/Input.astro",
-        "src/components/ui/form/Input/Input.tsx",
-        "src/components/ui/form/Input/input.variants.ts",
-        "src/components/ui/form/Input/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "logo": {
-      "name": "Logo",
-      "category": "ui",
-      "subcategory": "marketing",
-      "files": [
-        "src/components/ui/marketing/Logo/Logo.astro",
-        "src/components/ui/marketing/Logo/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "newsletter-form": {
-      "name": "NewsletterForm",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/NewsletterForm.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "input",
-          "button"
-        ]
-      },
-      "premium": false
-    },
-    "npm-copy-button": {
-      "name": "NpmCopyButton",
-      "category": "ui",
-      "subcategory": "marketing",
-      "files": [
-        "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro",
-        "src/components/ui/marketing/NpmCopyButton/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "icon"
-        ]
-      },
-      "premium": false
-    },
-    "pagination": {
-      "name": "Pagination",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/Pagination/Pagination.astro",
-        "src/components/ui/data-display/Pagination/pagination.variants.ts",
-        "src/components/ui/data-display/Pagination/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "icon"
-        ]
-      },
-      "premium": false
-    },
-    "password-input": {
-      "name": "PasswordInput",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/PasswordInput.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "input",
-          "icon"
-        ]
-      },
-      "premium": false
-    },
-    "progress": {
-      "name": "Progress",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/Progress/Progress.astro",
-        "src/components/ui/data-display/Progress/progress.variants.ts",
-        "src/components/ui/data-display/Progress/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "proof-tile": {
-      "name": "ProofTile",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/ProofTile/ProofTile.astro",
-        "src/components/ui/data-display/ProofTile/ProofTile.tsx",
-        "src/components/ui/data-display/ProofTile/proof-tile.variants.ts",
-        "src/components/ui/data-display/ProofTile/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "icon"
-        ]
-      },
-      "premium": false
+      "example": "---\nimport Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';\n---\n\n<Checkbox name=\"updates\" label=\"Send me product updates\" description=\"You can unsubscribe at any time.\" />\n\n<Checkbox name=\"terms\" required>\n  I agree to the <a href=\"/terms\" class=\"underline\">terms</a>\n</Checkbox>"
     },
     "radio": {
       "name": "Radio",
+      "description": "Single native radio input with label and description; give a group the same name. The card variant renders a selectable card, with a media slot for a photo or icon and a default slot for extra content.",
       "category": "ui",
       "subcategory": "form",
       "files": [
@@ -582,111 +236,12 @@
         ],
         "components": []
       },
-      "premium": false
-    },
-    "search-input": {
-      "name": "SearchInput",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/SearchInput.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "input"
-        ]
-      },
-      "premium": false
-    },
-    "select": {
-      "name": "Select",
-      "category": "ui",
-      "subcategory": "form",
-      "files": [
-        "src/components/ui/form/Select/Select.astro",
-        "src/components/ui/form/Select/Select.tsx",
-        "src/components/ui/form/Select/select.variants.ts",
-        "src/components/ui/form/Select/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "separator": {
-      "name": "Separator",
-      "category": "ui",
-      "subcategory": "layout",
-      "files": [
-        "src/components/ui/layout/Separator/Separator.astro",
-        "src/components/ui/layout/Separator/separator.variants.ts",
-        "src/components/ui/layout/Separator/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "skeleton": {
-      "name": "Skeleton",
-      "category": "ui",
-      "subcategory": "data-display",
-      "files": [
-        "src/components/ui/data-display/Skeleton/Skeleton.astro",
-        "src/components/ui/data-display/Skeleton/skeleton.variants.ts",
-        "src/components/ui/data-display/Skeleton/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "social-proof": {
-      "name": "SocialProof",
-      "category": "ui",
-      "subcategory": "marketing",
-      "files": [
-        "src/components/ui/marketing/SocialProof/SocialProof.astro",
-        "src/components/ui/marketing/SocialProof/index.ts"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": []
-      },
-      "premium": false
-    },
-    "stat-card": {
-      "name": "StatCard",
-      "category": "patterns",
-      "files": [
-        "src/components/patterns/StatCard.astro"
-      ],
-      "dependencies": {
-        "utilities": [
-          "cn"
-        ],
-        "components": [
-          "card",
-          "icon"
-        ]
-      },
-      "premium": false
+      "premium": false,
+      "example": "---\nimport Radio from '@/components/ui/form/Radio/Radio.astro';\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n---\n\n<fieldset class=\"space-y-3\">\n  <legend class=\"text-sm font-medium\">Billing</legend>\n  <Radio name=\"billing\" value=\"monthly\" label=\"Monthly\" checked />\n  <Radio name=\"billing\" value=\"yearly\" label=\"Yearly\" description=\"Two months free\" variant=\"card\">\n    <Icon slot=\"media\" name=\"calendar\" />\n  </Radio>\n</fieldset>"
     },
     "switch": {
       "name": "Switch",
+      "description": "Accessible on/off toggle (a checkbox with role=\"switch\") with label and description. Other attributes go to the input, so a switch without a visible label can take aria-label.",
       "category": "ui",
       "subcategory": "form",
       "files": [
@@ -701,47 +256,185 @@
         ],
         "components": []
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Use Checkbox for agreeing to terms or picking several options in a form."
+      ],
+      "example": "---\nimport Switch from '@/components/ui/form/Switch/Switch.astro';\n---\n\n<Switch name=\"updates\" label=\"Product updates\" description=\"One email a month.\" checked />"
+    },
+    "toggle-group": {
+      "name": "ToggleGroup",
+      "description": "A segmented control (one choice from a few, e.g. Monthly / Yearly) built from native radio inputs: works without JavaScript and submits with a form. An option can be disabled or carry its own attributes; inputAttrs go to every input.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/ToggleGroup/ToggleGroup.astro",
+        "src/components/ui/form/ToggleGroup/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use ToggleGroup for a short set of mutually exclusive options instead of hand-built segmented buttons; use Tabs when each option shows different content."
+      ],
+      "example": "---\nimport ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';\n---\n\n<ToggleGroup\n  name=\"billing\"\n  label=\"Billing period\"\n  value=\"monthly\"\n  options={[{ value: 'monthly', label: 'Monthly' }, { value: 'yearly', label: 'Yearly' }]}\n/>"
+    },
+    "card": {
+      "name": "Card",
+      "description": "Surface container with variants and padding; becomes a block link when given href.",
+      "category": "ui",
+      "subcategory": "data-display",
+      "files": [
+        "src/components/ui/data-display/Card/Card.astro",
+        "src/components/ui/data-display/Card/Card.tsx",
+        "src/components/ui/data-display/Card/card.variants.ts",
+        "src/components/ui/data-display/Card/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Card with href for a clickable card, not a Card wrapped in <a>.",
+        "Use StatCard for a metric with a trend, and Section for page-level bands."
+      ],
+      "example": "---\nimport Card from '@/components/ui/data-display/Card/Card.astro';\n---\n\n<Card variant=\"elevated\" padding=\"lg\" hover href=\"/blog\">\n  <h3 class=\"font-semibold text-foreground\">Read the blog</h3>\n  <p class=\"text-foreground-muted text-sm\">Guides and release notes.</p>\n</Card>"
+    },
+    "badge": {
+      "name": "Badge",
+      "description": "Small inline label for status, tags or counts, with semantic color variants, a pill style and a pulsing dot.",
+      "category": "ui",
+      "subcategory": "data-display",
+      "files": [
+        "src/components/ui/data-display/Badge/Badge.astro",
+        "src/components/ui/data-display/Badge/badge.variants.ts",
+        "src/components/ui/data-display/Badge/index.ts",
+        "src/components/ui/data-display/Badge/Badge.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Badge for status and tags instead of a styled <span>; it is a <span>, so it can sit inside text."
+      ],
+      "example": "---\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\n---\n\n<Badge variant=\"success\" size=\"sm\">Live</Badge>\n<Badge variant=\"brand\" pill pulse>New release</Badge>"
+    },
+    "avatar": {
+      "name": "Avatar",
+      "description": "Circular user image that falls back to initials (from fallback or alt) when there is no src.",
+      "category": "ui",
+      "subcategory": "data-display",
+      "files": [
+        "src/components/ui/data-display/Avatar/Avatar.astro",
+        "src/components/ui/data-display/Avatar/avatar.variants.ts",
+        "src/components/ui/data-display/Avatar/index.ts",
+        "src/components/ui/data-display/Avatar/Avatar.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use AvatarGroup for a stacked row of avatars with a \"+N\" overflow."
+      ],
+      "example": "---\nimport Avatar from '@/components/ui/data-display/Avatar/Avatar.astro';\n---\n\n<Avatar src=\"/avatars/ada.jpg\" alt=\"Ada Lovelace\" size=\"lg\" />\n<Avatar fallback=\"GH\" size=\"sm\" />"
+    },
+    "avatar-group": {
+      "name": "AvatarGroup",
+      "description": "Overlapping stack of Avatars that collapses extras into a \"+N\" count.",
+      "category": "ui",
+      "subcategory": "data-display",
+      "files": [
+        "src/components/ui/data-display/AvatarGroup/AvatarGroup.astro",
+        "src/components/ui/data-display/AvatarGroup/index.ts",
+        "src/components/ui/data-display/AvatarGroup/AvatarGroup.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "avatar"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use SocialProof for avatars next to a short trust line on marketing pages."
+      ],
+      "example": "---\nimport AvatarGroup from '@/components/ui/data-display/AvatarGroup/AvatarGroup.astro';\n---\n\n<AvatarGroup\n  max={3}\n  avatars={[\n    { src: '/avatars/ada.jpg', alt: 'Ada Lovelace' },\n    { alt: 'Grace Hopper' },\n    { fallback: 'AT' },\n    { alt: 'Alan Kay' },\n  ]}\n/>"
     },
     "table": {
       "name": "Table",
+      "description": "Responsive data table rendered from columns and rows arrays, with hover, striped and compact options, a caption for screen readers, row headers and icon cells.",
       "category": "ui",
       "subcategory": "data-display",
       "files": [
         "src/components/ui/data-display/Table/Table.astro",
-        "src/components/ui/data-display/Table/index.ts"
+        "src/components/ui/data-display/Table/index.ts",
+        "src/components/ui/data-display/Table/Table.tsx"
       ],
       "dependencies": {
         "utilities": [
           "cn"
         ],
-        "components": []
+        "components": [
+          "icon"
+        ]
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "A cell is text, or { icon, label } for an icon read as its label (a check for \"Included\"), or { text, class }. For anything richer write a <table> with the same semantic classes."
+      ],
+      "example": "---\nimport Table from '@/components/ui/data-display/Table/Table.astro';\n---\n\n<Table\n  caption=\"What each plan includes\"\n  columns={[\n    { key: 'feature', label: 'Feature', rowHeader: true },\n    { key: 'starter', label: 'Starter', align: 'center' },\n    { key: 'pro', label: 'Pro', align: 'center' },\n  ]}\n  rows={[\n    { feature: 'Projects', starter: '3', pro: 'Unlimited' },\n    { feature: 'Priority support', starter: { text: '–', label: 'Not included' }, pro: { icon: 'check', label: 'Included' } },\n  ]}\n/>"
     },
-    "tabs": {
-      "name": "Tabs",
+    "pagination": {
+      "name": "Pagination",
+      "description": "Page navigation (<nav>) with previous/next links and a window of numbered pages built from baseUrl.",
       "category": "ui",
-      "subcategory": "overlay",
+      "subcategory": "data-display",
       "files": [
-        "src/components/ui/overlay/Tabs/Tabs.astro",
-        "src/components/ui/overlay/Tabs/index.ts"
+        "src/components/ui/data-display/Pagination/Pagination.astro",
+        "src/components/ui/data-display/Pagination/pagination.variants.ts",
+        "src/components/ui/data-display/Pagination/index.ts",
+        "src/components/ui/data-display/Pagination/Pagination.tsx"
       ],
       "dependencies": {
         "utilities": [
           "cn"
         ],
-        "components": []
+        "components": [
+          "icon"
+        ]
       },
-      "premium": false
+      "premium": false,
+      "example": "---\nimport Pagination from '@/components/ui/data-display/Pagination/Pagination.astro';\n---\n\n<Pagination currentPage={2} totalPages={8} baseUrl=\"/blog/page/\" />"
     },
-    "terminal-demo": {
-      "name": "TerminalDemo",
+    "progress": {
+      "name": "Progress",
+      "description": "Progress bar with semantic color variants and optional percentage label; omit value for an indeterminate bar.",
       "category": "ui",
-      "subcategory": "marketing",
+      "subcategory": "data-display",
       "files": [
-        "src/components/ui/marketing/TerminalDemo/TerminalDemo.tsx",
-        "src/components/ui/marketing/TerminalDemo/index.ts"
+        "src/components/ui/data-display/Progress/Progress.astro",
+        "src/components/ui/data-display/Progress/progress.variants.ts",
+        "src/components/ui/data-display/Progress/index.ts",
+        "src/components/ui/data-display/Progress/Progress.tsx"
       ],
       "dependencies": {
         "utilities": [
@@ -749,17 +442,22 @@
         ],
         "components": []
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Use Skeleton for loading placeholders that mimic content shape."
+      ],
+      "example": "---\nimport Progress from '@/components/ui/data-display/Progress/Progress.astro';\n---\n\n<Progress value={64} variant=\"brand\" showLabel aria-label=\"Upload progress\" />"
     },
-    "textarea": {
-      "name": "Textarea",
+    "skeleton": {
+      "name": "Skeleton",
+      "description": "Animated placeholder block, circle or text line for content that is still loading.",
       "category": "ui",
-      "subcategory": "form",
+      "subcategory": "data-display",
       "files": [
-        "src/components/ui/form/Textarea/Textarea.astro",
-        "src/components/ui/form/Textarea/Textarea.tsx",
-        "src/components/ui/form/Textarea/textarea.variants.ts",
-        "src/components/ui/form/Textarea/index.ts"
+        "src/components/ui/data-display/Skeleton/Skeleton.astro",
+        "src/components/ui/data-display/Skeleton/skeleton.variants.ts",
+        "src/components/ui/data-display/Skeleton/index.ts",
+        "src/components/ui/data-display/Skeleton/Skeleton.tsx"
       ],
       "dependencies": {
         "utilities": [
@@ -767,10 +465,60 @@
         ],
         "components": []
       },
-      "premium": false
+      "premium": false,
+      "example": "---\nimport Skeleton from '@/components/ui/data-display/Skeleton/Skeleton.astro';\n---\n\n<div class=\"flex items-center gap-3\">\n  <Skeleton variant=\"circular\" width=\"40px\" height=\"40px\" />\n  <Skeleton variant=\"text\" width=\"60%\" />\n</div>"
+    },
+    "carousel": {
+      "name": "Carousel",
+      "description": "A sideways-scrolling row of slides on CSS scroll snap (swipe, trackpad, keyboard) with previous / next buttons, a marker per position and a screen-reader status line; 1-4 slides in view.",
+      "category": "ui",
+      "subcategory": "data-display",
+      "files": [
+        "src/components/ui/data-display/Carousel/Carousel.astro",
+        "src/components/ui/data-display/Carousel/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Carousel for galleries and card rows that scroll sideways instead of a hand-built slider script."
+      ],
+      "example": "---\nimport Carousel from '@/components/ui/data-display/Carousel/Carousel.astro';\nimport Card from '@/components/ui/data-display/Card/Card.astro';\n---\n\n<Carousel label=\"Customer stories\" perView={3}>\n  <Card>One</Card>\n  <Card>Two</Card>\n  <Card>Three</Card>\n  <Card>Four</Card>\n</Carousel>"
+    },
+    "alert": {
+      "name": "Alert",
+      "description": "Inline message box (info, success, warning, error) with an icon, optional title and dismiss button.",
+      "category": "ui",
+      "subcategory": "feedback",
+      "files": [
+        "src/components/ui/feedback/Alert/Alert.astro",
+        "src/components/ui/feedback/Alert/alert.variants.ts",
+        "src/components/ui/feedback/Alert/index.ts",
+        "src/components/ui/feedback/Alert/Alert.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Toast for transient notifications triggered from a React island; Alert is static, in-page content."
+      ],
+      "example": "---\nimport Alert from '@/components/ui/feedback/Alert/Alert.astro';\n---\n\n<Alert variant=\"warning\" title=\"Scheduled maintenance\" dismissible>\n  The dashboard is read-only on Sunday from 02:00 to 04:00 UTC.\n</Alert>"
     },
     "toast": {
       "name": "Toast",
+      "description": "React toast notifications: ToastProvider renders the stack and useToast() returns toast()/dismiss(). Toast.astro mounts the provider as an island around its slot.",
       "category": "ui",
       "subcategory": "feedback",
       "files": [
@@ -786,15 +534,22 @@
         ],
         "components": []
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Trigger toasts from a React component rendered inside ToastProvider in the same island; Astro islands passed into Toast.astro's slot hydrate separately and cannot reach its context.",
+        "Use Alert for static, in-page messages."
+      ],
+      "example": "---\n// src/components/SaveButton.tsx, a React island:\n//   import { ToastProvider, useToast } from '@/components/ui/feedback/Toast/Toast';\n//   function Save() { const { toast } = useToast(); return <button onClick={() => toast({ title: 'Saved', variant: 'success' })}>Save</button>; }\n//   export default function SaveButton() { return <ToastProvider><Save /></ToastProvider>; }\nimport SaveButton from '@/components/SaveButton';\n---\n\n<SaveButton client:load />"
     },
     "tooltip": {
       "name": "Tooltip",
+      "description": "Text tooltip shown on hover and focus around a trigger passed in the default slot.",
       "category": "ui",
       "subcategory": "feedback",
       "files": [
         "src/components/ui/feedback/Tooltip/Tooltip.astro",
-        "src/components/ui/feedback/Tooltip/index.ts"
+        "src/components/ui/feedback/Tooltip/index.ts",
+        "src/components/ui/feedback/Tooltip/Tooltip.tsx"
       ],
       "dependencies": {
         "utilities": [
@@ -802,10 +557,153 @@
         ],
         "components": []
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Tooltips are supplementary: icon-only triggers still need their own aria-label. Use Dropdown or Dialog for interactive content."
+      ],
+      "example": "---\nimport Tooltip from '@/components/ui/feedback/Tooltip/Tooltip.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Tooltip content=\"Copy to clipboard\" position=\"bottom\">\n  <Button variant=\"ghost\" size=\"sm\" icon leadingIcon=\"copy\" aria-label=\"Copy\" />\n</Tooltip>"
+    },
+    "spinner": {
+      "name": "Spinner",
+      "description": "A loading spinner that inherits the text colour, with a screen-reader label; stops with reduced motion.",
+      "category": "ui",
+      "subcategory": "feedback",
+      "files": [
+        "src/components/ui/feedback/Spinner/Spinner.astro",
+        "src/components/ui/feedback/Spinner/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Spinner for a loading state outside a button; Button has its own loading prop."
+      ],
+      "example": "---\nimport Spinner from '@/components/ui/feedback/Spinner/Spinner.astro';\n---\n\n<Spinner size=\"sm\" label=\"Loading results\" />"
+    },
+    "dialog": {
+      "name": "Dialog",
+      "description": "Modal on the native <dialog> (showModal): focus containment, Escape, backdrop click and focus return come from the browser. Title, description and a footer slot. Open it with data-dialog-open=\"id\" or window.openDialog(id).",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/Dialog/Dialog.astro",
+        "src/components/ui/overlay/Dialog/index.ts",
+        "src/components/ui/overlay/Dialog/Dialog.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Inline onclick is blocked by the CSP: open dialogs from any button with data-dialog-open=\"id\" (or a bundled <script> calling window.openDialog(id)). Elements with data-dialog-close inside the dialog close it.",
+        "Use Tooltip for hints and Alert for in-page messages; reserve Dialog for tasks that need focus."
+      ],
+      "example": "---\nimport Dialog from '@/components/ui/overlay/Dialog/Dialog.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"destructive\" data-dialog-open=\"delete-dialog\">Delete project</Button>\n\n<Dialog id=\"delete-dialog\" title=\"Delete project?\" description=\"This can't be undone.\" size=\"sm\">\n  <p class=\"text-sm text-foreground-muted\">All deployments will be removed.</p>\n  <div slot=\"footer\" class=\"flex justify-end gap-3 px-6 pb-6\">\n    <Button variant=\"outline\" data-dialog-close>Cancel</Button>\n    <Button variant=\"destructive\" data-dialog-close>Delete</Button>\n  </div>\n</Dialog>"
+    },
+    "sheet": {
+      "name": "Sheet",
+      "description": "A panel that slides in and out from the left, right or bottom (filters, cart, menu), on the native <dialog>: focus stays inside, Escape or a backdrop click closes it. Opened by any button with data-sheet-open.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/Sheet/Sheet.astro",
+        "src/components/ui/overlay/Sheet/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Sheet for a side panel or bottom drawer; use Dialog for a centered modal."
+      ],
+      "example": "---\nimport Sheet from '@/components/ui/overlay/Sheet/Sheet.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button data-sheet-open=\"filters\">Filters</Button>\n<Sheet id=\"filters\" title=\"Filters\" side=\"right\">\n  <p>Filter controls go here.</p>\n  <Button slot=\"footer\" data-sheet-close fullWidth>Show results</Button>\n</Sheet>"
+    },
+    "dropdown": {
+      "name": "Dropdown",
+      "description": "Menu of links (with icons, separators and disabled items) opened from a trigger slot. A native popover in the top layer, anchored to its button, with arrow-key navigation.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/Dropdown/Dropdown.astro",
+        "src/components/ui/overlay/Dropdown/index.ts",
+        "src/components/ui/overlay/Dropdown/Dropdown.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn",
+          "anchor"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Select for picking a form value."
+      ],
+      "example": "---\nimport Dropdown from '@/components/ui/overlay/Dropdown/Dropdown.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Dropdown\n  align=\"end\"\n  items={[\n    { label: 'Edit', href: '/settings', icon: 'edit' },\n    { label: '', separator: true },\n    { label: 'Archive', href: '/archive', icon: 'archive', disabled: true },\n  ]}\n>\n  <Button slot=\"trigger\" variant=\"outline\" trailingIcon=\"chevron-down\">Actions</Button>\n</Dropdown>"
+    },
+    "popover": {
+      "name": "Popover",
+      "description": "A small panel anchored to its button (details, a few actions), on the native popover attribute: Escape and outside clicks close it with no script; CSS anchor positioning keeps it beside the button.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/Popover/Popover.astro",
+        "src/components/ui/overlay/Popover/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn",
+          "anchor"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Popover for interactive content next to a button; use Tooltip for a short read-only hint and Dropdown for a menu of actions."
+      ],
+      "example": "---\nimport Popover from '@/components/ui/overlay/Popover/Popover.astro';\n---\n\n<Popover label=\"Plan details\">\n  <Fragment slot=\"trigger\">Details</Fragment>\n  <p>Billed yearly. Cancel any time.</p>\n</Popover>"
+    },
+    "tabs": {
+      "name": "Tabs",
+      "description": "Horizontal tabs with keyboard navigation; panels are children marked data-tab-content=\"<tab id>\".",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/Tabs/Tabs.astro",
+        "src/components/ui/overlay/Tabs/index.ts",
+        "src/components/ui/overlay/Tabs/Tabs.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use VerticalTabs for settings-style navigation with descriptions and icons, and Accordion for long stacked content."
+      ],
+      "example": "---\nimport Tabs from '@/components/ui/overlay/Tabs/Tabs.astro';\n---\n\n<Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }]}>\n  <div data-tab-content=\"overview\">Overview content</div>\n  <div data-tab-content=\"pricing\">Pricing content</div>\n</Tabs>"
     },
     "vertical-tabs": {
       "name": "VerticalTabs",
+      "description": "Side-list tabs with optional descriptions and icons that turn into a dropdown or bottom sheet on mobile; panels use data-tab-content.",
       "category": "ui",
       "subcategory": "overlay",
       "files": [
@@ -817,9 +715,950 @@
         "utilities": [
           "cn"
         ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport VerticalTabs from '@/components/ui/overlay/VerticalTabs/VerticalTabs.astro';\n---\n\n<VerticalTabs\n  mobileVariant=\"sheet\"\n  tabs={[\n    { id: 'account', label: 'Account', description: 'Profile and email', icon: 'settings' },\n    { id: 'security', label: 'Security', description: 'Password and 2FA', icon: 'shield' },\n  ]}\n>\n  <div data-tab-content=\"account\">Account settings</div>\n  <div data-tab-content=\"security\">Security settings</div>\n</VerticalTabs>"
+    },
+    "accordion": {
+      "name": "Accordion",
+      "description": "Collapsible sections built on native <details>/<summary> (works without JS), with an exclusive single-open mode.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/Accordion/Accordion.astro",
+        "src/components/ui/overlay/Accordion/accordion.variants.ts",
+        "src/components/ui/overlay/Accordion/index.ts",
+        "src/components/ui/overlay/Accordion/Accordion.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Item content is plain text; for rich content per item use native <details> with the same classes, or Tabs."
+      ],
+      "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>"
+    },
+    "separator": {
+      "name": "Separator",
+      "description": "Horizontal or vertical divider line, optionally with a centered label.",
+      "category": "ui",
+      "subcategory": "layout",
+      "files": [
+        "src/components/ui/layout/Separator/Separator.astro",
+        "src/components/ui/layout/Separator/separator.variants.ts",
+        "src/components/ui/layout/Separator/index.ts",
+        "src/components/ui/layout/Separator/Separator.tsx"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
         "components": []
       },
-      "premium": false
+      "premium": false,
+      "useInstead": [
+        "Use Separator instead of a bare <hr> or bordered <div>."
+      ],
+      "example": "---\nimport Separator from '@/components/ui/layout/Separator/Separator.astro';\n---\n\n<Separator label=\"or\" />\n<div class=\"flex h-6 items-center gap-3\">Docs <Separator orientation=\"vertical\" /> Blog</div>"
+    },
+    "icon": {
+      "name": "Icon",
+      "description": "Inline SVG icon: any Lucide icon by its kebab-case name (lucide.dev/icons), drawn at build time, plus a few brand marks, sized by preset.",
+      "category": "ui",
+      "subcategory": "primitives",
+      "files": [
+        "src/components/ui/primitives/Icon/Icon.astro",
+        "src/components/ui/primitives/Icon/index.ts",
+        "src/components/ui/primitives/Icon/Icon.tsx",
+        "src/components/ui/primitives/Icon/brand-icons.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use the leadingIcon/trailingIcon props of Button and Input instead of placing Icon inside them by hand.",
+        "Use any Lucide icon by name (https://lucide.dev/icons). Do not hand-draw SVGs, copy icon paths into a wrapper, or add another icon set.",
+        "In a React island that needs the icon in its server HTML, import it from lucide-react by name (import { MapPin } from \"lucide-react\")."
+      ],
+      "example": "---\nimport Icon from '@/components/ui/primitives/Icon/Icon.astro';\n---\n\n<Icon name=\"calendar-check\" size=\"sm\" class=\"text-primary\" />"
+    },
+    "code-block": {
+      "name": "CodeBlock",
+      "description": "Static code display with a window header, optional filename, line numbers and a copy button.",
+      "category": "ui",
+      "subcategory": "content",
+      "files": [
+        "src/components/ui/content/CodeBlock/CodeBlock.astro",
+        "src/components/ui/content/CodeBlock/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "In Markdown/MDX content, use fenced code blocks; CodeBlock is for code shown in .astro pages."
+      ],
+      "example": "---\nimport CodeBlock from '@/components/ui/content/CodeBlock/CodeBlock.astro';\n---\n\n<CodeBlock filename=\"astro.config.mjs\" code={`export default defineConfig({\\n  site: 'https://example.com',\\n});`} />"
+    },
+    "kbd": {
+      "name": "Kbd",
+      "description": "A keyboard key, or a combination such as ⌘ K from a keys array.",
+      "category": "ui",
+      "subcategory": "content",
+      "files": [
+        "src/components/ui/content/Kbd/Kbd.astro",
+        "src/components/ui/content/Kbd/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Kbd for keys and shortcuts in docs and UI hints instead of styled <code>."
+      ],
+      "example": "---\nimport Kbd from '@/components/ui/content/Kbd/Kbd.astro';\n---\n\nPress <Kbd keys={['⌘', 'K']} /> to search, or <Kbd>Esc</Kbd> to close."
+    },
+    "logo": {
+      "name": "Logo",
+      "description": "The site's logo, rendered inline from the SVGs in src/assets/branding/ (logomark or full), with light/dark versions.",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/Logo/Logo.astro",
+        "src/components/ui/marketing/Logo/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Replace the SVG files in src/assets/branding/ to rebrand; do not hardcode an <img> logo."
+      ],
+      "example": "---\nimport Logo from '@/components/ui/marketing/Logo/Logo.astro';\n---\n\n<a href=\"/\" class=\"flex items-center gap-2\">\n  <Logo size=\"lg\" decorative />\n  <span class=\"font-semibold\">Acme</span>\n</a>"
+    },
+    "cta": {
+      "name": "CTA",
+      "description": "Closing call-to-action band centered, with logo, heading, description and actions slots (each rendered only when filled).",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/CTA/CTA.astro",
+        "src/components/ui/marketing/CTA/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "logo"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Section for ordinary content bands; CTA is the closing conversion block.",
+        "For a closing band built from tokens and Buttons (brand, invert or tinted panel), prefer the CtaBand section; CTA is the centered, slot-based variant."
+      ],
+      "example": "---\nimport CTA from '@/components/ui/marketing/CTA/CTA.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<CTA variant=\"invert\" size=\"md\">\n  <h2 slot=\"heading\">Ready to launch?</h2>\n  <p slot=\"description\">Start from a site that is fast, accessible and translated.</p>\n  <Button slot=\"actions\" size=\"lg\" href=\"/contact\">Talk to us</Button>\n</CTA>"
+    },
+    "npm-copy-button": {
+      "name": "NpmCopyButton",
+      "description": "Button that shows a shell command and copies it to the clipboard, with \"copied\" feedback.",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro",
+        "src/components/ui/marketing/NpmCopyButton/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use CodeBlock for multi-line code."
+      ],
+      "example": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"npm create velocity-astro@latest\" size=\"md\" />"
+    },
+    "social-proof": {
+      "name": "SocialProof",
+      "description": "Row of overlapping avatar circles (images or placeholders) next to a short trust line.",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/SocialProof/SocialProof.astro",
+        "src/components/ui/marketing/SocialProof/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use AvatarGroup for user lists outside marketing copy."
+      ],
+      "example": "---\nimport SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro';\n---\n\n<SocialProof text=\"Trusted by 2,000+ teams\" avatarCount={4} size=\"md\" />"
+    },
+    "terminal-demo": {
+      "name": "TerminalDemo",
+      "description": "React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props.",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/TerminalDemo/TerminalDemo.tsx",
+        "src/components/ui/marketing/TerminalDemo/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use CodeBlock for static commands, or NpmCopyButton for a copyable install command."
+      ],
+      "example": "---\nimport TerminalDemo from '@/components/ui/marketing/TerminalDemo/TerminalDemo';\n---\n\n<TerminalDemo client:visible />"
+    },
+    "video-embed": {
+      "name": "VideoEmbed",
+      "description": "A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt).",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/VideoEmbed/VideoEmbed.astro",
+        "src/components/ui/marketing/VideoEmbed/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use VideoEmbed for any YouTube or Vimeo video instead of a raw <iframe>, which loads third-party scripts and cookies on page load."
+      ],
+      "example": "---\nimport VideoEmbed from '@/components/ui/marketing/VideoEmbed/VideoEmbed.astro';\n---\n\n<VideoEmbed provider=\"youtube\" videoId=\"dQw4w9WgXcQ\" title=\"Product tour\" />"
+    },
+    "announcement-bar": {
+      "name": "AnnouncementBar",
+      "description": "A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id.",
+      "category": "ui",
+      "subcategory": "marketing",
+      "files": [
+        "src/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro",
+        "src/components/ui/marketing/AnnouncementBar/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use AnnouncementBar for site-wide notices instead of an Alert at the top of a page; change its id for each new announcement."
+      ],
+      "example": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/velocity-2-6\" linkLabel=\"Read the post\" tone=\"brand\">\n  Velocity 2.6 is out.\n</AnnouncementBar>"
+    },
+    "contact-form": {
+      "name": "ContactForm",
+      "description": "Complete contact form (name, email, subject, message) submitting to the `contact` Astro Action or an external endpoint, with localized labels, validation and status.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/ContactForm.astro",
+        "src/actions/index.ts",
+        "src/lib/forms.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "input",
+          "textarea",
+          "button"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use ContactForm instead of building a form from Input/Textarea/Button; the schema lives in src/lib/forms.ts and the handler in src/actions/index.ts."
+      ],
+      "example": "---\nimport ContactForm from '@/components/patterns/ContactForm.astro';\n---\n\n<ContactForm submitLabel=\"Send message\" labels={{ subject: 'Topic' }} />"
+    },
+    "newsletter-form": {
+      "name": "NewsletterForm",
+      "description": "Inline email signup form submitting to the `newsletter` Astro Action or an external endpoint, with localized status messages.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/NewsletterForm.astro",
+        "src/actions/index.ts",
+        "src/lib/forms.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "input",
+          "button"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport NewsletterForm from '@/components/patterns/NewsletterForm.astro';\n---\n\n<NewsletterForm buttonText=\"Subscribe\" class=\"max-w-md\" />"
+    },
+    "form-field": {
+      "name": "FormField",
+      "description": "Label, hint, error and required marker around a custom control passed in the input slot. Give FormField an id and the control the same id, so the label points at it.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/FormField.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Input, Textarea, Select, Checkbox and Switch have label/hint/error built in; use FormField only for custom controls."
+      ],
+      "example": "---\nimport FormField from '@/components/patterns/FormField.astro';\n---\n\n<FormField id=\"color\" label=\"Favorite color\" hint=\"Pick any color.\" required>\n  <input slot=\"input\" id=\"color\" type=\"color\" name=\"color\" class=\"h-10 w-16 rounded-md border border-border\" />\n</FormField>"
+    },
+    "search-input": {
+      "name": "SearchInput",
+      "description": "Search field (type=\"search\") built from Input with a leading search icon; used by the Pagefind search page.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/SearchInput.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "input"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport SearchInput from '@/components/patterns/SearchInput.astro';\n---\n\n<form action=\"/search\" role=\"search\">\n  <SearchInput name=\"q\" placeholder=\"Search the docs\" aria-label=\"Search\" />\n</form>"
+    },
+    "password-input": {
+      "name": "PasswordInput",
+      "description": "Password field built from Input with a show/hide toggle button.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/PasswordInput.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "input",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport PasswordInput from '@/components/patterns/PasswordInput.astro';\n---\n\n<PasswordInput name=\"password\" label=\"Password\" autocomplete=\"new-password\" hint=\"At least 12 characters.\" />"
+    },
+    "stat-card": {
+      "name": "StatCard",
+      "description": "Metric card with label, value, optional icon and an up/down/neutral trend line.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/StatCard.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport StatCard from '@/components/patterns/StatCard.astro';\n---\n\n<StatCard label=\"Monthly visitors\" value=\"48.2k\" trend=\"up\" trendText=\"+12% from last month\" icon=\"users\" />"
+    },
+    "empty-state": {
+      "name": "EmptyState",
+      "description": "Centered placeholder for empty lists or results: icon, title, description and an optional action button or slot.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/EmptyState.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon",
+          "button"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport EmptyState from '@/components/patterns/EmptyState.astro';\n---\n\n<EmptyState icon=\"search\" title=\"No results\" description=\"Try a different search term.\" actionLabel=\"Clear search\" actionHref=\"/search\" />"
+    },
+    "hero": {
+      "name": "Hero",
+      "description": "Page-opening hero section, centered or split, with badge, title, description, actions and aside slots plus optional grid and blob backgrounds.",
+      "category": "hero",
+      "files": [
+        "src/components/hero/Hero.astro",
+        "src/components/hero/hero.variants.ts",
+        "src/components/hero/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use PageHeader for inner pages; Hero is for landing and home pages. Put the page's <h1> in the title slot."
+      ],
+      "example": "---\nimport Hero from '@/components/hero/Hero.astro';\nimport Badge from '@/components/ui/data-display/Badge/Badge.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Hero layout=\"split\" size=\"lg\" showGrid showBlob>\n  <Badge slot=\"badge\" pill>New</Badge>\n  <h1 slot=\"title\">Build faster sites</h1>\n  <p slot=\"description\">A production-ready Astro starter.</p>\n  <div slot=\"actions\" class=\"flex gap-3\">\n    <Button size=\"lg\" href=\"/contact\">Get started</Button>\n  </div>\n  <img slot=\"aside\" src=\"/screenshot.png\" alt=\"Dashboard screenshot\" />\n</Hero>"
+    },
+    "header": {
+      "name": "Header",
+      "description": "Site header with logo, nav from nav.config.ts, CTA, action buttons, theme toggle, language switcher and mobile menu; bar or floating capsule.",
+      "category": "layout",
+      "files": [
+        "src/components/layout/Header.astro",
+        "src/components/layout/header.variants.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "button",
+          "icon",
+          "logo"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use SiteHeader (src/components/site/SiteHeader.astro), which every layout renders; set defaults there instead of rendering Header from a layout or page.",
+        "Change nav items, CTA and actions in src/config/nav.config.ts."
+      ],
+      "example": "---\nimport Header from '@/components/layout/Header.astro';\n---\n\n<!-- In src/components/site/SiteHeader.astro -->\n<Header position=\"fixed\" size=\"lg\" shape=\"floating\" showCta {...Astro.props} />"
+    },
+    "footer": {
+      "name": "Footer",
+      "description": "Site footer in simple, columns, minimal or stacked layouts, with nav, link groups, social and legal links, tagline and copyright.",
+      "category": "layout",
+      "files": [
+        "src/components/layout/Footer.astro",
+        "src/components/layout/footer.variants.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon",
+          "logo"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use SiteFooter (src/components/site/SiteFooter.astro), which every layout renders; set defaults there instead of rendering Footer from a layout or page.",
+        "footerConfig.extraLinks in src/config/nav.config.ts only appears in the simple and stacked layouts."
+      ],
+      "example": "---\nimport Footer from '@/components/layout/Footer.astro';\n---\n\n<!-- In src/components/site/SiteFooter.astro -->\n<Footer\n  {...Astro.props}\n  layout=\"columns\"\n  columns={3}\n  linkGroups={[{ title: 'Company', links: [{ label: 'About', href: '/about' }] }]}\n  socialLinks={[{ platform: 'github', href: 'https://github.com/acme' }]}\n/>"
+    },
+    "consent-banner": {
+      "name": "ConsentBanner",
+      "description": "Cookie consent banner and settings dialog with Google Consent Mode v2; renders only when PUBLIC_CONSENT_ENABLED is true.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/ConsentBanner/ConsentBanner.astro",
+        "src/components/ui/overlay/ConsentBanner/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [],
+        "components": [
+          "dialog",
+          "button",
+          "switch"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "BaseLayout already renders ConsentBanner; configure categories and copy in src/config/consent.config.ts instead of adding it to pages."
+      ],
+      "example": "---\nimport ConsentBanner from '@/components/ui/overlay/ConsentBanner/ConsentBanner.astro';\n---\n\n<!-- Already in src/layouts/BaseLayout.astro -->\n<ConsentBanner position=\"bottom\" />"
+    },
+    "google-map": {
+      "name": "GoogleMap",
+      "description": "Consent-aware Google Maps embed by coordinates or address; shows a setup prompt without PUBLIC_GOOGLE_MAPS_API_KEY and a placeholder until consent.",
+      "category": "ui",
+      "subcategory": "data-display",
+      "files": [
+        "src/components/ui/data-display/GoogleMap/GoogleMap.astro",
+        "src/components/ui/data-display/GoogleMap/googleMap.variants.ts",
+        "src/components/ui/data-display/GoogleMap/index.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use GoogleMap rather than a raw Maps <iframe>, which would load Google before the visitor consents."
+      ],
+      "example": "---\nimport GoogleMap from '@/components/ui/data-display/GoogleMap/GoogleMap.astro';\n---\n\n<GoogleMap address=\"1 Infinite Loop, Cupertino, CA\" zoom={14} size=\"lg\" ariaLabel=\"Map of our office\" />"
+    },
+    "section": {
+      "name": "Section",
+      "description": "Page section with standard spacing and width, an optional eyebrow/title/lead heading block, action slot, and tone (default, secondary, invert, brand), width and pad. A thin wrapper over blocks/Band.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/Section.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Section for every content band on a page instead of hand-rolled <section> padding and container classes."
+      ],
+      "example": "---\nimport Section from '@/components/patterns/Section.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Section id=\"features\" eyebrow=\"Features\" title=\"Everything you need\" lead=\"Fast by default.\" tone=\"secondary\">\n  <Button slot=\"action\" variant=\"outline\" href=\"/docs\">Read the docs</Button>\n  <div class=\"grid gap-6 md:grid-cols-3\"><!-- cards --></div>\n</Section>"
+    },
+    "page-header": {
+      "name": "PageHeader",
+      "description": "Opening band for inner pages with eyebrow, title and lead; holds the page's only <h1>.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/PageHeader.astro"
+      ],
+      "dependencies": {
+        "utilities": [],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Hero for landing pages and blocks/PageHero when the opening band needs breadcrumbs, buttons or an image. Do not add another <h1> to a page that uses PageHeader."
+      ],
+      "example": "---\nimport PageHeader from '@/components/patterns/PageHeader.astro';\n---\n\n<PageHeader eyebrow=\"Company\" title=\"About us\" lead=\"We build fast, accessible websites.\" />"
+    },
+    "media-slot": {
+      "name": "MediaSlot",
+      "description": "Optimized image from src/assets/photos/<photo> at a fixed aspect ratio, or a labelled placeholder until the photo exists.",
+      "category": "patterns",
+      "files": [
+        "src/components/patterns/MediaSlot.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use MediaSlot for page photos instead of a raw <img>; drop the file into src/assets/photos/ and it appears."
+      ],
+      "example": "---\nimport MediaSlot from '@/components/patterns/MediaSlot.astro';\n---\n\n<MediaSlot photo=\"team\" alt=\"Our team outside the office\" label=\"Team photo\" ratio=\"4/3\" />"
+    },
+    "band": {
+      "name": "Band",
+      "description": "Page band with tone (default, secondary, invert, brand), width (default, wide, narrow), padding, an optional eyebrow/title/lead heading and a background slot for a photo or texture layer. Every section renders one.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Band.astro",
+        "src/components/blocks/band.variants.ts"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Band (or Section) for a custom content band instead of hand-rolled <section> padding, container and background classes.",
+        "Use tone=\"invert\" or tone=\"brand\" for contrast bands; text and buttons inside recolour automatically."
+      ],
+      "example": "---\nimport Band from '@/components/blocks/Band.astro';\n---\n\n<Band eyebrow=\"Why us\" title=\"Built for speed\" tone=\"invert\" width=\"wide\">\n  <div class=\"grid gap-6 md:grid-cols-3\"><!-- cards --></div>\n</Band>"
+    },
+    "page-hero": {
+      "name": "PageHero",
+      "description": "Opening band for inner pages: the page's only <h1>, eyebrow, lead, tone, size, and slots for breadcrumbs, content after the title and a wide-screen aside.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/PageHero.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use PageHero for inner pages that need breadcrumbs, buttons, a search form or an image; PageHeader is the plain version. Don't add another <h1>.",
+        "Put seo/Breadcrumbs in the breadcrumbs slot instead of building your own trail."
+      ],
+      "example": "---\nimport PageHero from '@/components/blocks/PageHero.astro';\nimport Breadcrumbs from '@/components/seo/Breadcrumbs.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<PageHero eyebrow=\"Services\" title=\"Family medicine\" lead=\"Care for every age, same-week appointments.\">\n  <Breadcrumbs slot=\"breadcrumbs\" items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />\n  <Button variant=\"brand\" size=\"lg\" href=\"/book\">Book a visit</Button>\n</PageHero>"
+    },
+    "cta-band": {
+      "name": "CtaBand",
+      "description": "Closing call-to-action panel with a heading, lead and your buttons, on a brand, invert or secondary tone.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/CtaBand.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use CtaBand to close a page with an action instead of a hand-built dark box; put Buttons in the default slot.",
+        "CTA (ui/marketing) is the older centered variant with logo and slots; use CtaBand for new pages."
+      ],
+      "example": "---\nimport CtaBand from '@/components/blocks/CtaBand.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<CtaBand title=\"Ready to start?\" lead=\"Set up takes five minutes.\" tone=\"brand\">\n  <Button size=\"lg\" href=\"/contact\">Get in touch</Button>\n</CtaBand>"
+    },
+    "faq": {
+      "name": "Faq",
+      "description": "Questions and answers as an accordion, stacked in a narrow band or split with the heading beside the answers, with FAQPage JSON-LD.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Faq.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "accordion"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Faq for question-and-answer content instead of Accordion plus hand-written FAQ structured data."
+      ],
+      "example": "---\nimport Faq from '@/components/blocks/Faq.astro';\n---\n\n<Faq\n  eyebrow=\"FAQ\"\n  title=\"Common questions\"\n  items={[\n    { question: 'Do you take walk-ins?', answer: 'Yes, every weekday morning.' },\n    { question: 'Is parking free?', answer: 'Yes, behind the building.' },\n  ]}\n/>"
+    },
+    "steps": {
+      "name": "Steps",
+      "description": "Numbered how-it-works steps in columns or a list, in its own band or bare inside another layout.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Steps.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Steps for any numbered process (how it works, your first visit) instead of a hand-numbered list."
+      ],
+      "example": "---\nimport Steps from '@/components/blocks/Steps.astro';\n---\n\n<Steps\n  title=\"How it works\"\n  items={[\n    { title: 'Book online', body: 'Pick a time that suits you.' },\n    { title: 'Visit us', body: 'Arrive ten minutes early.' },\n    { title: 'Follow up', body: 'Results in your inbox.' },\n  ]}\n/>"
+    },
+    "testimonials": {
+      "name": "Testimonials",
+      "description": "Customer quotes in a grid of cards with name, role, optional avatar and star rating.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Testimonials.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Testimonials for quotes and reviews instead of hand-built quote cards. Only publish real, permitted testimonials."
+      ],
+      "example": "---\nimport Testimonials from '@/components/blocks/Testimonials.astro';\n---\n\n<Testimonials\n  title=\"What customers say\"\n  items={[\n    { quote: 'Fast, friendly and on time.', name: 'Ana Ruiz', role: 'Patient since 2021', rating: 5 },\n    { quote: 'The best decision we made this year.', name: 'Sam Lee', role: 'Owner, Lee & Co' },\n  ]}\n/>"
+    },
+    "hours": {
+      "name": "Hours",
+      "description": "Opening hours table (days as row headers, times in tabular figures) with an optional note and per-row data attributes for a \"today\" highlight; in its own band or bare inside another layout.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Hours.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Hours for opening times instead of a hand-built table or list."
+      ],
+      "example": "---\nimport Hours from '@/components/blocks/Hours.astro';\n---\n\n<Hours\n  bare\n  rows={[\n    { days: 'Mon–Fri', time: '8:00–18:00' },\n    { days: 'Sat', time: '9:00–13:00' },\n  ]}\n  note=\"Closed on public holidays.\"\n/>"
+    },
+    "feature-grid": {
+      "name": "FeatureGrid",
+      "description": "Features in a 2, 3 or 4 column grid: icon, title and a line or two each, open or on cards; in its own band or bare.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/FeatureGrid.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use FeatureGrid for a set of features or services instead of hand-built icon cards."
+      ],
+      "example": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why Velocity\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML, no client router.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs and hreflang.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'Hash-based script policy.' },\n  ]}\n/>"
+    },
+    "feature-split": {
+      "name": "FeatureSplit",
+      "description": "One feature beside a picture: eyebrow, title, lead, checked points and buttons, with a MediaSlot or your own media; reverse alternates sides.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/FeatureSplit.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "media-slot",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use FeatureSplit for a text-and-image row instead of a hand-built two-column grid; alternate reverse for a feature tour."
+      ],
+      "example": "---\nimport FeatureSplit from '@/components/blocks/FeatureSplit.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<FeatureSplit\n  eyebrow=\"Themes\"\n  title=\"Change the whole look in one file\"\n  lead=\"Semantic tokens feed every component.\"\n  points={['Light and dark', 'OKLCH colours', 'One brand hue']}\n  photo=\"theme-preview\"\n  alt=\"The theme editor\"\n>\n  <Button href=\"/docs/themes\">Read the guide</Button>\n</FeatureSplit>"
+    },
+    "pricing": {
+      "name": "Pricing",
+      "description": "Plans side by side: name, price, description, included features and a button, with one plan highlighted and an optional badge.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Pricing.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "badge",
+          "card",
+          "button",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Pricing for plan cards instead of hand-built price cards. Prices are display text (\"$29\", \"Free\")."
+      ],
+      "example": "---\nimport Pricing from '@/components/blocks/Pricing.astro';\n---\n\n<Pricing\n  title=\"Simple pricing\"\n  plans={[\n    { name: 'Starter', price: '$0', period: '/ month', features: ['1 site', 'Community support'], cta: { label: 'Start free', href: '/signup' } },\n    { name: 'Pro', price: '$29', period: '/ month', features: ['10 sites', 'Email support'], cta: { label: 'Go Pro', href: '/signup?plan=pro' }, highlighted: true, badge: 'Most popular' },\n  ]}\n  note=\"Prices exclude tax.\"\n/>"
+    },
+    "logo-cloud": {
+      "name": "LogoCloud",
+      "description": "A row of customer or partner logos under a short label, muted until hovered; imported images or public/ paths.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/LogoCloud.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use LogoCloud for \"trusted by\" logos instead of a hand-built image row."
+      ],
+      "example": "---\nimport LogoCloud from '@/components/blocks/LogoCloud.astro';\nimport acme from '@/assets/logos/acme.svg';\n---\n\n<LogoCloud\n  label=\"Trusted by teams at\"\n  logos={[\n    { name: 'Acme', src: acme },\n    { name: 'Globex', src: '/logos/globex.svg', href: 'https://example.com' },\n  ]}\n/>"
+    },
+    "stats-band": {
+      "name": "StatsBand",
+      "description": "A band of headline numbers, set large over their labels or as StatCards with icons and trends.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/StatsBand.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "stat-card"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use StatsBand for a row of headline figures; use StatCard alone for a single metric in a dashboard."
+      ],
+      "example": "---\nimport StatsBand from '@/components/blocks/StatsBand.astro';\n---\n\n<StatsBand\n  tone=\"secondary\"\n  stats={[\n    { value: '100', label: 'Lighthouse performance' },\n    { value: '0 KB', label: 'JavaScript by default' },\n    { value: '3', label: 'Languages out of the box' },\n  ]}\n/>"
+    },
+    "contact-section": {
+      "name": "ContactSection",
+      "description": "Heading and ways to reach you (icon, label, linked value) beside ContactForm on a card; extra content such as Hours in the default slot.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/ContactSection.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "contact-form",
+          "card",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use ContactSection for a contact page or band instead of placing ContactForm beside hand-built details."
+      ],
+      "example": "---\nimport ContactSection from '@/components/blocks/ContactSection.astro';\n---\n\n<ContactSection\n  eyebrow=\"Contact\"\n  title=\"Talk to a person\"\n  lead=\"We answer within a day.\"\n  details={[\n    { icon: 'mail', label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },\n    { icon: 'phone', label: 'Phone', value: '+1 555 0100', href: 'tel:+15550100' },\n    { icon: 'map-pin', label: 'Office', value: '12 Main St, Dallas' },\n  ]}\n/>"
+    },
+    "timeline": {
+      "name": "Timeline",
+      "description": "Dated events down a line (history, milestones): date, title and an optional line each; in its own band or bare.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Timeline.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Timeline for dated events in order; use Steps for a numbered process."
+      ],
+      "example": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Velocity 1.0' },\n    { date: '2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>"
+    },
+    "team": {
+      "name": "Team",
+      "description": "People in a grid: portrait (MediaSlot or placeholder), name, role, an optional line and icon links.",
+      "category": "sections",
+      "files": [
+        "src/components/blocks/Team.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": [
+          "band",
+          "media-slot",
+          "icon"
+        ]
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Team for staff, providers or speakers instead of hand-built profile cards."
+      ],
+      "example": "---\nimport Team from '@/components/blocks/Team.astro';\n---\n\n<Team\n  title=\"Meet the team\"\n  people={[\n    { name: 'Ana Ruiz', role: 'Founder', photo: 'ana', links: [{ label: 'Email', href: 'mailto:ana@example.com', icon: 'mail' }] },\n    { name: 'Sam Lee', role: 'Designer' },\n  ]}\n/>"
+    },
+    "breadcrumbs": {
+      "name": "Breadcrumbs",
+      "description": "Breadcrumb trail with BreadcrumbList structured data; an item without href is the current page.",
+      "category": "seo",
+      "files": [
+        "src/components/seo/Breadcrumbs.astro"
+      ],
+      "dependencies": {
+        "utilities": [
+          "cn"
+        ],
+        "components": []
+      },
+      "premium": false,
+      "useInstead": [
+        "Use Breadcrumbs for any page trail, e.g. in PageHero's breadcrumbs slot, instead of a hand-built list and hand-written BreadcrumbList data."
+      ],
+      "example": "---\nimport Breadcrumbs from '@/components/seo/Breadcrumbs.astro';\n---\n\n<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: 'Hello world' }]} />"
     }
   }
 }

@@ -6,7 +6,62 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [3.0.0] — Unreleased
+
+3.0 is a rebuild. Astro Rocket now runs on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), Hans Martens's other theme, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
+
+### Added
+
+- **Aurora's moving light and dots** behind the whole page, and a dark hero in the site's colour on every page, the same in light and dark mode, with a light of its own and rounded corners. The light runs only on a device with a graphics chip and stands still under reduced motion.
+- **Shared parts for every page:** `Section`, `SectionHead` and `ProofTile` (2.7's tile), so every page has 2.7's spacing, headings, tiles and width, with the sections taking turns on two backgrounds.
+- **One settings file,** `src/config/aurora.config.mjs`: the language, the colour, the projects, the animations, the newsletter, the reading bar, comments, the components page and the announcement bar.
+- **Redirects** from 2.7's blog posts to the blog, in `src/config/redirects.mjs`.
+- **A letter logo:** the first letter of the site's name in a badge in the site's colour, in the header, the footer and the favicon, which the build writes. `letter: false` in `site.config.ts` uses your own logo files.
+- **An About page about a person,** a **privacy page** in four languages, and a newsletter confirmation page.
+- **Spanish and French** beside English and Dutch: `language` sets the whole site, including the forms' emails and the privacy page.
+- **A double opt-in newsletter** in the footer: a signup gets an email with a link, and the address goes into Resend's contacts only after the click.
+- **An announcement bar** above the header, which visitors can close.
+- **Five new demo posts** on setting up the theme, with covers the theme draws from a word and an icon.
+
+### Changed
+
+- **The design:** 2.7's layout, rebuilt on the new base with Aurora's light, glass cards and a header with no background at the top of the page.
+- **Colour:** four colours (Blue, Indigo, Violet and Teal), set with `color` in `aurora.config.mjs`. Blue is the default and moves to a truer blue.
+- **Light and dark:** a button in the header switches between them. `defaultTheme` in `site.config.ts` sets the first visit: `'dark'` in the demo, `'light'` or `'system'`.
+- **The animations:** the hero's parts slide up one after another, the header drops in, and sections and cards rise into view as they're scrolled to. `motion: false` turns them off.
+- **The forms** are Astro Actions that send through Resend's REST API. 2.7's limit of five submissions a minute per address came along. Without a way to deliver, a live site refuses a submission instead of losing it.
+- **The newsletter's Resend setting** is `RESEND_SEGMENT_ID`: Resend has renamed audiences to segments.
+- **Comments** come from Giscus or Artalk, set in `aurora.config.mjs` → `comments`.
+- **Velocity's components:** 70 (41 UI components, 10 patterns, 15 page sections and more), shown on the components page with their description and code.
+
+### Removed
+
+- **The colour selector** in the header, and four of the eight colours: Emerald, Cyan, Sky and Purple.
+- **The typed headline,** the Lighthouse score blocks, the cursor trail, and the hero's grid, beam and scroll indicator.
+- **Several languages on one site with a language switcher,** as 2.7 offered for English and Dutch. A 3.0 site has one language; Velocity's `velocity-add-locale` skill sets up several.
+- **Cusdis comments** and **Umami analytics.** Velocity's Google Analytics and Tag Manager settings remain.
+- **The Docker files** and the nginx preview container.
+- **2.7's 25 blog posts.** Their addresses redirect to the blog (`src/config/redirects.mjs`).
+- **The components** `TypingEffect`, `PostLink`, `Counter`, `LetterGlitch`, `LighthouseScores` and `YouTube`, and the Simple Icons set. Velocity's `VideoEmbed` plays a YouTube video; icons are Lucide, plus the brand marks in `brand-icons.ts`.
+
+### Migrating from 2.7
+
+1. **Start from 3.0:** clone it into a new folder, `pnpm install`, `cp .env.example .env`.
+2. **Who you are:** copy your name, description, email and social links from 2.7's `src/config/site.config.ts` into 3.0's. Your GitHub link there becomes the GitHub icon in the header.
+3. **Colour:** 2.7 set the first colour in `src/layouts/BaseLayout.astro` (`data-theme="blue"`). In 3.0 it's `color` in `aurora.config.mjs`. Emerald, Cyan, Sky and Purple don't exist in 3.0.
+4. **Logo:** keep the letter badge, or set `letter: false` and put your `logo-full.svg`, `logo-full-dark.svg` and `public/favicon.svg` in place.
+5. **Projects:** copy them into `src/content/projects/en/`. Rename `image` to `cover` and `imageAlt` to `coverAlt`, and add a `category` (`website`, `product` or `open-source`) and a `year`, which 3.0 requires. `icon`, `gallery`, `meta`, `role`, `placeholder` and `toc` are no longer read.
+6. **Blog posts:** copy them into `src/content/blog/en/`. Give each a `category` (`product`, `engineering` or `writing`), and if you like a `cover` word and an `icon`. `svgSlug`, `faqs` and `toc` are no longer read; a post that still has them builds. An `.mdx` post that imports a removed component has to lose that import.
+7. **Comments:** move 2.7's `articleFeatures.comments` from `site.config.ts` to `comments` in `aurora.config.mjs`. A post's `comments: false` works as before.
+8. **Forms:** `RESEND_API_KEY` and `RESEND_FROM_EMAIL` keep their names. `RESEND_AUDIENCE_ID` becomes `RESEND_SEGMENT_ID`; the ID is in Resend's dashboard under Segments. New signups confirm by email; existing contacts are untouched. Set `SITE_URL`, which the confirmation link uses.
+9. **Settings that no longer exist:** `DEMO_DARK_MODE`, `PUBLIC_UMAMI_WEBSITE_ID` and `PUBLIC_UMAMI_SRC`. Remove them from your host's settings.
+10. **Words:** set `language` in `aurora.config.mjs`. Your page text goes in `src/i18n/translations/<language>.ts`, grouped by page. A 2.7 site in Dutch moves its posts to `src/content/blog/nl/` and its projects to `src/content/projects/nl/`.
+11. **Old addresses:** `src/config/redirects.mjs` sends 2.7's demo posts to the blog. Remove those lines for posts you bring across, and add your own old addresses there.
+12. **Check:** `pnpm validate`, then `pnpm build && pnpm test:e2e`.
+
+## 2.7, after 2.7.0 — never released
+
+These changes were on 2.7's main branch after 2.7.0 and were never released. 3.0 replaced the code they describe; the rate limit and reading the Resend settings at request time came along.
 
 ### Changed
 

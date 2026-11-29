@@ -1,0 +1,183 @@
+---
+/**
+ * The Services page: Rocket 2.7's page, built from the theme's shared parts
+ * (Section, SectionHead, ProofTile, Card). Rendered by
+ * src/pages/services.astro and src/pages/[lang]/[...services].astro.
+ *
+ * Top to bottom: the hero (lower than the homepage's, with links to the three
+ * services), the three services (text beside a "What you get" card, the
+ * sides alternating), how a project runs (four steps), the questions in two
+ * groups, and the closing band.
+ *
+ * All copy is in src/i18n/translations/<locale>.ts under `servicesPage`. A
+ * service, a point in a card, a step or a question added there or taken out
+ * shows here without a change to this file.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Faq from '@/components/blocks/Faq.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import en from '@/i18n/translations/en';
+import { aurora } from '@/config/aurora.config.mjs';
+import { createFAQSchema } from '@/lib/schema';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const sp = en.servicesPage;
+const k = (path: string) => t(`servicesPage.${path}` as never);
+
+// The three services, in the order of the page. Each button leads where
+// 2.7's did: design and optimisation to contact, development to the projects.
+const contact = localizeRoute('contact', locale);
+const services = (
+  [
+    { key: 'design', icon: 'layout', href: contact },
+    { key: 'development', icon: 'code', href: aurora.projects ? localizeRoute('projects', locale) : contact },
+    { key: 'performance', icon: 'trending-up', href: contact },
+  ] as const
+).map((s, i) => ({
+  ...s,
+  label: k(`hero.jumpLabels.${i}`),
+  badge: k(`${s.key}.badge`),
+  heading: k(`${s.key}.heading`),
+  paragraphs: sp[s.key].paragraphs.map((_, j) => k(`${s.key}.paragraphs.${j}`)),
+  included: sp[s.key].included.map((_, j) => ({
+    lead: k(`${s.key}.included.${j}.lead`),
+    text: k(`${s.key}.included.${j}.text`),
+  })),
+  cta: k(`${s.key}.ctaLabel`),
+}));
+
+const steps = sp.process.steps.map((_, i) => ({
+  title: k(`process.steps.${i}.title`),
+  body: k(`process.steps.${i}.description`),
+}));
+
+const faqGroups = sp.faq.cards.map((card, c) => ({
+  icon: card.icon,
+  title: k(`faq.cards.${c}.title`),
+  items: card.items.map((_, i) => ({
+    question: k(`faq.cards.${c}.items.${i}.question`),
+    answer: k(`faq.cards.${c}.items.${i}.answer`),
+  })),
+}));
+---
+
+<LandingLayout title={k('meta.title')} description={k('meta.description')}>
+  <RocketHero
+    size="page"
+    id="sv-title"
+    badge={k('hero.badge')}
+    lines={[k('hero.titleLead'), k('hero.titleHighlight')]}
+    lead={k('hero.description')}
+  >
+    <nav class="sv-jump" aria-label={k('hero.jumpNav')}>
+      {services.map((s) => (
+        <a href={`#${s.key}`} class="sv-jump__link">
+          <Icon name={s.icon} size="sm" />
+          {s.label}
+        </a>
+      ))}
+    </nav>
+  </RocketHero>
+
+  {services.map((s, i) => (
+    <Section id={s.key} tone={i % 2 === 0 ? 'secondary' : 'default'} aria-labelledby={`sv-${s.key}`} class="scroll-mt-24" inner="grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-12">
+      <div class:list={['flex flex-col gap-4', i % 2 === 1 && 'lg:order-2']} data-reveal>
+        <div class="flex flex-col items-start gap-6">
+          <Badge variant="brand" pill><Icon name={s.icon} size="sm" />{s.badge}</Badge>
+          <h2 id={`sv-${s.key}`} class="font-display text-3xl font-bold text-foreground md:text-4xl">{s.heading}</h2>
+        </div>
+        {s.paragraphs.map((para) => <p class="text-lg leading-relaxed text-foreground-muted">{para}</p>)}
+        <Button href={s.href} variant="outline" trailingIcon="arrow-right" class="mt-2 self-start">{s.cta}</Button>
+      </div>
+      <Card variant="elevated" padding="lg" class:list={['flex h-full flex-col justify-center', i % 2 === 1 && 'lg:order-1']} data-spot data-reveal data-reveal-delay="1">
+        <div class="mb-4 flex items-center gap-3 border-b border-border pb-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true"><Icon name={s.icon} size="md" /></span>
+          <h3 class="font-display text-base font-semibold text-foreground">{k('includedLabel')}</h3>
+        </div>
+        <ul class="flex flex-col gap-3" role="list">
+          {s.included.map((item) => (
+            <li class="flex items-start gap-3">
+              <Icon name="check" size="sm" class="mt-1 shrink-0 text-brand-500" />
+              <p class="text-sm leading-relaxed text-foreground-muted"><span class="font-semibold text-foreground">{item.lead}</span> — {item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Card>
+    </Section>
+  ))}
+
+  <Section tone={services.length % 2 === 0 ? 'secondary' : 'default'} aria-labelledby="sv-process">
+    <SectionHead id="sv-process" icon="list-checks" badge={k('process.badge')} title={k('process.heading')} lead={k('process.lead')} />
+    <ol class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4" role="list">
+      {steps.map((step, i) => (
+        <li><ProofTile number={i + 1} title={step.title} data-reveal data-reveal-delay={i || undefined}>{step.body}</ProofTile></li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section id="faq" tone={services.length % 2 === 0 ? 'default' : 'secondary'} aria-labelledby="sv-faq">
+    <SectionHead id="sv-faq" icon="info" badge={k('faq.badge')} title={k('faq.heading')} lead={k('faq.lead')} />
+    <div class="grid gap-6 lg:grid-cols-2">
+      {faqGroups.map((group) => (
+        <Card variant="elevated" padding="lg" data-spot data-reveal>
+          <div class="mb-2 flex items-center gap-3 border-b border-border pb-4">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true"><Icon name={group.icon} size="md" /></span>
+            <h3 class="font-display text-base font-semibold text-foreground">{group.title}</h3>
+          </div>
+          <Faq items={group.items} bare exclusive openFirst={false} schema={false} size="sm" />
+        </Card>
+      ))}
+    </div>
+    {/* One FAQPage for both groups. */}
+    <JsonLd schema={createFAQSchema(faqGroups.flatMap((g) => g.items))} />
+  </Section>
+
+  <ClosingCta
+    eyebrow={k('cta.badge')}
+    title={k('cta.heading')}
+    lead={k('cta.description')}
+    primary={{ label: k('cta.primary'), href: contact }}
+    secondary={{ label: k('cta.secondary'), href: localizeRoute('about', locale) }}
+  />
+</LandingLayout>
+
+<style>
+  /* The links to the three services under the hero's heading. */
+  .sv-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .sv-jump__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-foreground);
+    text-decoration: none;
+  }
+  .sv-jump__link:hover {
+    border-color: var(--brand-400);
+  }
+</style>

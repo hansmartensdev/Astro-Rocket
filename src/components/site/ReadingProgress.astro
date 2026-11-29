@@ -1,0 +1,88 @@
+---
+/**
+ * ReadingProgress: a thin bar in the brand colour along the top of the
+ * window that fills as the reader moves through a post's text: empty where
+ * the text starts, full where it ends. Rendered by BlogLayout;
+ * aurora.config.mjs → effects.readingProgress turns it off.
+ *
+ * Decorative (aria-hidden): the scroll bar says the same. It follows the
+ * scroll without animating, so reduced motion changes nothing. The length
+ * comes from scroll events and a ResizeObserver, never from a layout read
+ * before first paint.
+ */
+interface Props {
+  /** CSS selector of the text the bar measures. */
+  target: string;
+}
+
+const { target } = Astro.props;
+---
+
+<div class="rk-progress" aria-hidden="true" data-reading-progress={target}>
+  <div class="rk-progress__bar"></div>
+</div>
+
+<style>
+  .rk-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    /* Above the sticky header (50). */
+    z-index: 60;
+    height: 3px;
+    pointer-events: none;
+  }
+  .rk-progress__bar {
+    height: 100%;
+    background: var(--brand-fill);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  :global(.dark) .rk-progress__bar {
+    background: var(--brand-text);
+  }
+</style>
+
+<script>
+  function initReadingProgress() {
+    const root = document.querySelector<HTMLElement>('[data-reading-progress]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = 'true';
+    const text = document.querySelector<HTMLElement>(root.dataset.readingProgress ?? '');
+    const bar = root.firstElementChild as HTMLElement | null;
+    if (!text || !bar) return;
+
+    let start = 0;
+    let end = 1;
+    let ticking = false;
+
+    // Empty when the text's top reaches the top of the window, full when its
+    // end reaches the bottom.
+    const measure = () => {
+      const r = text.getBoundingClientRect();
+      start = r.top + window.scrollY;
+      end = Math.max(start + 1, r.bottom + window.scrollY - window.innerHeight);
+      update();
+    };
+    const update = () => {
+      ticking = false;
+      const p = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+      bar.style.transform = `scaleX(${p})`;
+    };
+
+    window.addEventListener('resize', measure, { passive: true });
+    new ResizeObserver(measure).observe(text);
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(update);
+      },
+      { passive: true }
+    );
+    requestAnimationFrame(measure);
+  }
+
+  initReadingProgress();
+  document.addEventListener('astro:after-swap', initReadingProgress);
+</script>

@@ -1,9 +1,9 @@
 ---
-import HomeView from '@/components/pages/views/HomeView.astro';
+/**
+ * Home page (default locale). Content lives in src/views/PortfolioHomeView.astro.
+ */
+import PortfolioHomeView from '@/views/PortfolioHomeView.astro';
 import { defaultLocale } from '@/i18n';
-
-// The landing page for the default locale. Additional locales are served by
-// `src/pages/[locale]/index.astro`, which renders the same view.
 ---
 
-<HomeView locale={defaultLocale} />
+<PortfolioHomeView locale={defaultLocale} />

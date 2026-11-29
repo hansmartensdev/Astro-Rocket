@@ -5,8 +5,8 @@
  * Uses Header shape="floating" for a distinctive visual identity
  */
 import BaseLayout from './BaseLayout.astro';
-import Header from '@/components/layout/Header.astro';
-import Footer from '@/components/layout/Footer.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
 
 interface Props {
   title?: string;
@@ -38,16 +38,18 @@ const {
   nofollow={nofollow}
   includeOrgSchema={includeOrgSchema}
 >
-  <Header
+  <SiteHeader
     slot="header"
-    shape="bar"
-    variant="solid"
+    shape="floating"
+    variant="transparent"
     position="fixed"
-    colorScheme="default"
-    showCta={false}
+    colorScheme="invert"
+    showCta={true}
+    cta={{ label: 'Get Started', href: '#get-started' }}
+    showLanguageSwitcher={false}
   />
 
   <slot />
 
-  <Footer slot="footer" layout="columns" background="secondary" />
+  <SiteFooter slot="footer" background="secondary" showCopyright={false} />
 </BaseLayout>

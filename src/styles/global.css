@@ -1,48 +1,42 @@
 /* =============================================================================
-   Astro Rocket Global Styles
+   Velocity Global Styles
    =============================================================================
    Vercel-inspired: Clean, minimal, sophisticated
    ============================================================================= */
 
-@import 'tailwindcss';
+/* Scan src/ only. Without this, Tailwind 4.3 reads all of node_modules when the
+   project sits in a folder ignored by a parent git repo, and dev requests time out. */
+@import 'tailwindcss' source('..');
 @import './tokens/colors.css';
 @import './tokens/typography.css';
+
+/* Prose styles for Markdown/MDX content (BlogLayout uses `prose` + modifiers) */
+@plugin '@tailwindcss/typography';
 @import './tokens/spacing.css';
 
-/* Self-hosted fonts via Fontsource (CSP-safe, no external requests) */
-@import '@fontsource-variable/manrope';
-@import '@fontsource-variable/outfit';
-@import '@fontsource-variable/jetbrains-mono';
+/* Last, so a theme can override any token above. */
+@import './theme.css';
 
-/* Metric-adjusted fallback fonts.
-   The variable fonts above arrive after first paint, so headings and body
-   text used to reflow when the swap landed (Lighthouse reported CLS on the
-   hero wordmark). These @font-face rules alias the system Arial to
-   "Outfit Fallback" / "Manrope Fallback" with overrides that match each
-   variable font's metrics, so the pre-load fallback box has the same size
-   as the eventual webfont and the swap is invisible. */
-@font-face {
-  font-family: 'Outfit Fallback';
-  src: local('Arial');
-  ascent-override: 92.5%;
-  descent-override: 24%;
-  line-gap-override: 0%;
-  size-adjust: 96.8%;
+/* Fonts are self-hosted via the Astro Fonts API — see `fonts` in astro.config.mjs
+   and <Font /> in BaseLayout. Themes reference --font-manrope / --font-outfit /
+   --font-jetbrains-mono. */
+
+/* Native cross-document view transitions (replaces <ClientRouter />).
+   Zero JavaScript and CSP-compatible: supporting browsers cross-fade between
+   pages, others navigate normally. Opt elements into shared-element morphs
+   with `view-transition-name`. */
+@view-transition {
+  navigation: auto;
 }
-@font-face {
-  font-family: 'Manrope Fallback';
-  src: local('Arial');
-  ascent-override: 99%;
-  descent-override: 26%;
-  line-gap-override: 0%;
-  size-adjust: 99.5%;
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
 }
 
 /* Dark mode variant */
 @custom-variant dark (&:where(.dark, .dark *));
-
-/* LetterGlitch variant — desktop with fine pointer only */
-@custom-variant glitch (@media (min-width: 1024px) and (pointer: fine));
 
 /* -------------------------------------------------------------------------
    Tailwind Theme Configuration
@@ -68,9 +62,6 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
@@ -85,13 +76,10 @@
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
-
-  /* Higher-contrast variants for status colour used as text or as an icon on
-     the page background. See the note in tokens/primitives.css. */
-  --color-success-strong: var(--success-strong);
-  --color-warning-strong: var(--warning-strong);
-  --color-error-strong: var(--error-strong);
-  --color-info-strong: var(--info-strong);
+  /* Themes define --destructive; without these, every *-destructive utility
+     (destructive buttons, field error borders and text) compiled to nothing. */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
 
   /* Inverted/Contrast Sections */
   --color-surface-invert: var(--surface-invert);
@@ -119,6 +107,9 @@
   --color-brand-700: var(--brand-700);
   --color-brand-800: var(--brand-800);
   --color-brand-900: var(--brand-900);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-hover: var(--brand-fill-hover);
+  --color-brand-ink: var(--brand-ink);
 
   /* Font Sizes - matches original design scale */
   --font-size-xs: 0.75rem;     /* 12px */
@@ -168,17 +159,23 @@
     border-color: var(--color-border);
   }
 
+  /* Native UI (scrollbars, form controls, <select> popups, autofill) follows
+     the rendered theme. Velocity's colors switch on the .dark class rather than
+     the media query, so color-scheme tracks the class too: `light dark` here
+     would paint dark scrollbars over a light page whenever the visitor or
+     defaultTheme overrides a dark OS. */
+  html {
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    /* Offset in-page anchor jumps (Table of Contents links, footnote
-       references, `#id` links) so the target lands *below* the fixed header
-       instead of behind it. The bar header is 4rem tall (h-16); ~1rem extra
-       gives it breathing room. */
-    scroll-padding-top: 5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overflow-x: clip;
   }
 
   body {
@@ -187,22 +184,14 @@
     font-size: var(--font-size-base);
     line-height: var(--theme-body-leading);
     min-height: 100vh;
-    overflow-x: clip;
   }
 
-  /* Typography - headings use explicit foreground color to prevent any
-     gradient text effects from showing between heading characters */
+  /* Typography - headings inherit color by default for flexibility */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    font-weight: var(--theme-heading-weight);
     line-height: 1.1;
     letter-spacing: var(--theme-heading-tracking);
-    color: var(--color-foreground);
-    -webkit-text-fill-color: currentColor;
   }
-
-  h1, h2 { font-weight: 700; }
-  h3      { font-weight: 600; }
-  h4, h5, h6 { font-weight: 500; }
 
   /* Paragraphs inherit color for flexibility in dark sections */
 
@@ -302,6 +291,32 @@
     --color-primary-foreground: var(--surface-invert);
   }
 
+  /* Brand section - a band filled with --brand-fill (Band tone="brand").
+     Text uses --brand-ink, which passes AA on the fill, and primary buttons
+     become ink with brand-coloured text. Same in light and dark mode. */
+  .brand-section,
+  .dark .brand-section {
+    color: var(--color-foreground);
+
+    --color-background: var(--brand-fill);
+    --color-foreground: var(--brand-ink);
+    --color-foreground-secondary: var(--brand-ink);
+    --color-foreground-muted: var(--brand-ink);
+    --color-foreground-subtle: var(--brand-ink);
+    --color-border: color-mix(in oklch, var(--brand-ink) 25%, transparent);
+    --color-border-strong: color-mix(in oklch, var(--brand-ink) 45%, transparent);
+    --color-secondary: color-mix(in oklch, var(--brand-ink) 10%, var(--brand-fill));
+    --color-secondary-foreground: var(--brand-ink);
+    --color-secondary-hover: color-mix(in oklch, var(--brand-ink) 18%, var(--brand-fill));
+    --color-card: color-mix(in oklch, var(--brand-ink) 8%, var(--brand-fill));
+    --color-card-border: color-mix(in oklch, var(--brand-ink) 25%, transparent);
+    --color-muted: color-mix(in oklch, var(--brand-ink) 10%, var(--brand-fill));
+    --color-muted-foreground: var(--brand-ink);
+    --color-ring: var(--brand-ink);
+    --color-primary: var(--brand-ink);
+    --color-primary-foreground: var(--brand-fill);
+  }
+
   /* Container */
   .container {
     width: 100%;
@@ -338,95 +353,23 @@
     );
   }
 
-  /* Hero gradient — dark mode */
-  .dark .hero-dark-gradient {
-    background: linear-gradient(to bottom, var(--color-brand-500) 0%, var(--bar-color) 100%);
-  }
-
-  /* The end stop is named because it is also the colour Safari needs under the
-     toolbar it floats over the foot of the screen. One source of truth: change
-     it here and the browser chrome follows. See `paintBody` in BaseLayout, and
-     `data-bar-color` on the hero in HomeView. */
-  .hero-dark-gradient {
+  /* Glow effect */
+  .glow {
     position: relative;
-    isolation: isolate;
-    --bar-color: #000;
-    background: linear-gradient(to bottom, var(--color-brand-500) 0%, var(--bar-color) 100%);
-  }
-  /* The hero panel stays dark in light mode, so its text needs the same
-     hierarchy the panel has in dark mode: a near-white heading (91%
-     lightness), secondary text at 83%, and a clearly muted description at
-     68% — tinted with the active theme's brand hue. The on-invert tokens
-     are the fallback for browsers without relative color syntax; they are
-     hue-correct but lighter, so text stays readable there too. */
-  html:not(.dark) .hero-dark-gradient {
-    --color-foreground:           var(--on-invert);
-    --color-foreground-secondary: var(--on-invert-secondary);
-    --color-foreground-muted:     var(--on-invert-muted);
-    --color-background:           var(--surface-invert);
-    --color-secondary:            var(--surface-invert-secondary);
-    --color-secondary-hover:      var(--surface-invert-tertiary);
-    --color-ring:                 var(--on-invert);
-  }
-  @supports (color: oklch(from red 50% 0.1 h)) {
-    html:not(.dark) .hero-dark-gradient {
-      --color-foreground:           oklch(from var(--color-brand-500) 91% 0.010 h);
-      --color-foreground-secondary: oklch(from var(--color-brand-500) 83% 0.015 h);
-      --color-foreground-muted:     oklch(from var(--color-brand-500) 68% 0.012 h);
-      --color-ring:                 oklch(from var(--color-brand-500) 91% 0.010 h);
-    }
   }
 
-  /* H1 spans: one colour for every span, matching dark mode's uniform
-     treatment. */
-  html:not(.dark) .hero-dark-gradient h1 > span {
-    color: var(--color-foreground);
-    -webkit-text-fill-color: currentColor;
-  }
-
-  /* Primary CTA — near-white gradient pill. Targets .btn-primary, which is
-     the homepage primary CTA marker (added by the primary button variant). */
-  /* !important throughout: the Button component's own light-mode styles
-     (brand-700 fill, brand-800 hover) otherwise win the cascade for
-     background-color, so hovering or tapping the near-white hero pill
-     flashed it dark blue. */
-  html:not(.dark) .hero-dark-gradient .btn-primary {
-    background-color: var(--color-foreground) !important;
-    background-image: linear-gradient(
-      180deg,
-      var(--color-foreground) 0%,
-      color-mix(in oklch, var(--color-foreground) 55%, var(--color-foreground-secondary)) 100%
-    ) !important;
-    border: 1px solid var(--color-foreground-secondary) !important;
-    color: var(--color-background) !important;
-  }
-  html:not(.dark) .hero-dark-gradient .btn-primary:hover {
-    background-image: none !important;
-    background-color: color-mix(in oklch, var(--color-foreground) 90%, transparent) !important;
-  }
-
-  html:not(.dark) .hero-dark-gradient .border-foreground\/25 {
-    border-color: color-mix(in oklch, var(--color-foreground) 25%, transparent);
-  }
-  html:not(.dark) .hero-dark-gradient .border-foreground\/25:hover {
-    border-color: color-mix(in oklch, var(--color-foreground) 40%, transparent);
-  }
-
-  /* Brand badge in the hero — applied in BOTH light and dark mode.
-     Glass pill with a brand-400 pulse core and brand-300 soft halo. */
-  .hero-dark-gradient .bg-brand-500\/10 {
-    background-color: color-mix(in oklch, var(--color-brand-500) 18%, transparent);
-    border-color:     color-mix(in oklch, var(--color-brand-400) 55%, transparent);
-    color:            var(--color-brand-100);
-    backdrop-filter:         blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0 0 24px -4px color-mix(in oklch, var(--color-brand-500) 35%, transparent);
-  }
-  .hero-dark-gradient .bg-brand-500\/10 .bg-brand-500 {
-    background-color: var(--color-brand-400);
-  }
-  .hero-dark-gradient .bg-brand-500\/10 .bg-brand-500:not(.animate-ping) {
-    box-shadow: 0 0 14px 0 color-mix(in oklch, var(--color-brand-300) 40%, transparent);
+  .glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(255, 255, 255, 0.05) 100%
+    );
+    border-radius: inherit;
+    pointer-events: none;
   }
 
   /* Gradient border */
@@ -487,8 +430,8 @@
 
   .dark .bg-grid-pattern {
     background-image:
-      linear-gradient(to right, var(--color-brand-600) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--color-brand-600) 1px, transparent 1px);
+      linear-gradient(to right, var(--gray-800) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--gray-800) 1px, transparent 1px);
   }
 
   /* Animations */
@@ -756,14 +699,42 @@
     }
   }
 
-  /* Reduced motion: disable micro-animations */
+  /* Reduced motion: finish every animation and transition immediately
+     (entrance fades, staggers, micro-interactions) while keeping end states. */
   @media (prefers-reduced-motion: reduce) {
-    .animate-shake,
-    .animate-tab-enter,
-    .animate-toast-in,
-    .animate-tooltip-in {
-      animation: none;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
+  }
+}
+
+/* -------------------------------------------------------------------------
+   Anchored popovers (Popover, Dropdown) — see src/lib/anchor.ts.
+   Unlayered so it wins over m-0 utilities. Only under @supports: without anchor positioning, inset: auto would strand
+   the panel at the top-left, so the script fallback places it instead.
+   ------------------------------------------------------------------------- */
+@supports (anchor-name: --a) and (position-area: block-end) {
+  [popover][data-anchored] {
+    position: fixed;
+    inset: auto;
+    margin: 0.5rem 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+  [popover][data-anchored][data-align='end'] {
+    position-area: block-end span-inline-start;
+  }
+  [popover][data-anchored][data-placement='top'] {
+    position-area: block-start span-inline-end;
+  }
+  [popover][data-anchored][data-placement='top'][data-align='end'] {
+    position-area: block-start span-inline-start;
   }
 }
 
@@ -771,6 +742,56 @@
    Components
    ------------------------------------------------------------------------- */
 @layer components {
+  /* -------------------------------------------------------------------------
+     Dialog (Dialog.astro and Dialog.tsx share these): native <dialog> enter
+     and exit transitions, plus scroll containment for the modal.
+     ------------------------------------------------------------------------- */
+  .velocity-dialog {
+    max-height: calc(100dvh - 2rem);
+    /* Exit: fade and shrink, staying in the top layer until it finishes */
+    opacity: 0;
+    scale: 0.95;
+    transition:
+      opacity 200ms ease-out,
+      scale 200ms ease-out,
+      overlay 200ms ease-out allow-discrete,
+      display 200ms ease-out allow-discrete;
+  }
+  .velocity-dialog[open] {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    .velocity-dialog[open] {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  /* Keep scroll gestures from reaching the page behind the modal. */
+  .velocity-dialog:modal {
+    overscroll-behavior: contain;
+  }
+  .velocity-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: color-mix(in oklch, var(--color-foreground) 50%, transparent);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition:
+      opacity 200ms ease-out,
+      overlay 200ms ease-out allow-discrete,
+      display 200ms ease-out allow-discrete;
+  }
+  .velocity-dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .velocity-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
   /* -------------------------------------------------------------------------
      Navigation Component Tokens
      Customize header navigation via these CSS custom properties
@@ -854,11 +875,6 @@
     margin-bottom: 0.75em;
   }
 
-  .prose h1 { font-size: 2.25em; line-height: 1.2; }
-  .prose h2 { font-size: 1.75em; line-height: 1.3; }
-  .prose h3 { font-size: 1.375em; line-height: 1.4; }
-  .prose h4 { font-size: 1.15em; line-height: 1.5; }
-
   .prose h1:first-child,
   .prose h2:first-child,
   .prose h3:first-child {
@@ -872,10 +888,9 @@
 
   .prose a {
     color: var(--color-foreground);
-    font-weight: 600;
     text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--color-brand-500);
+    text-underline-offset: 2px;
+    text-decoration-color: var(--color-border-strong);
     transition: text-decoration-color var(--transition-fast);
   }
 
@@ -915,24 +930,6 @@
     padding-left: 1.5em;
   }
 
-  /* Restore list markers. Tailwind's preflight sets `list-style: none`, which
-     left blog prose with no bullets, no ordered numbers, and no footnote
-     numbers — you couldn't tell a list was a list. */
-  .prose ul { list-style: disc; }
-  .prose ul ul { list-style: circle; }
-  .prose ul ul ul { list-style: square; }
-  .prose ol { list-style: decimal; }
-
-  /* GFM task lists stay checkbox-only — no bullet in front of the checkbox. */
-  .prose ul.contains-task-list,
-  .prose li.task-list-item {
-    list-style: none;
-  }
-
-  .prose ul.contains-task-list {
-    padding-left: 0;
-  }
-
   .prose li {
     margin: 0.5em 0;
   }
@@ -954,42 +951,6 @@
     border: none;
     border-top: 1px solid var(--color-border);
     margin: 3em 0;
-  }
-
-  .prose table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 2em 0;
-    font-size: 0.9em;
-    overflow-x: auto;
-    display: block;
-  }
-
-  .prose thead {
-    border-bottom: 2px solid var(--color-border-strong);
-  }
-
-  .prose th {
-    color: var(--color-foreground);
-    font-weight: 600;
-    text-align: left;
-    padding: 0.625em 0.875em;
-    background: var(--color-background-secondary);
-  }
-
-  .prose td {
-    padding: 0.625em 0.875em;
-    border-bottom: 1px solid var(--color-border);
-    color: var(--color-foreground-secondary);
-    vertical-align: top;
-  }
-
-  .prose tr:last-child td {
-    border-bottom: none;
-  }
-
-  .prose tbody tr:hover td {
-    background: var(--color-background-secondary);
   }
 
   /* -------------------------------------------------------------------------
@@ -1083,522 +1044,4 @@
     opacity: 1;
     visibility: visible;
   }
-}
-
-/* -------------------------------------------------------------------------
-   Hero entrance & scroll-reveal animations
-   Outside every @layer so these rules are unlayered CSS — highest cascade
-   precedence — and never overridden by Tailwind-generated utilities.
-   Explicit cubic-bezier values replace var() references to guarantee the
-   transition shorthand is always valid.
-   ------------------------------------------------------------------------- */
-
-/* Clean ease-out (cubic-bezier(0.16, 1, 0.3, 1)) — the same curve used by the
-   scroll-reveal system below, so hero and content entrances share one motion
-   language: a quick rise that decelerates to a smooth stop, no overshoot.
-   This fade-in is for the non-LCP hero elements (badge, description, actions).
-   The LCP element — the hero title — uses the transform-only `hero-rise`
-   below so it never fades, keeping its first paint at full opacity. The
-   0.01 start (not 0) keeps these faded elements as paint candidates so none
-   is misread as a late LCP if it ever becomes the largest element. */
-@keyframes hero-slide-up {
-  from {
-    opacity: 0.01;
-    transform: translateY(80px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-hero-slide-up {
-  animation: hero-slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Stagger direct children of a hero container. Each child eases in 90ms
-   behind the previous — used on the Hero content column to cascade
-   badge → title → description → actions. */
-.animate-hero-stagger > * {
-  animation: hero-slide-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.animate-hero-stagger > *:nth-child(1)   { animation-delay: 0ms;   }
-.animate-hero-stagger > *:nth-child(2)   { animation-delay: 90ms;  }
-.animate-hero-stagger > *:nth-child(3)   { animation-delay: 180ms; }
-.animate-hero-stagger > *:nth-child(4)   { animation-delay: 270ms; }
-.animate-hero-stagger > *:nth-child(5)   { animation-delay: 360ms; }
-.animate-hero-stagger > *:nth-child(n+6) { animation-delay: 450ms; }
-
-/* The hero title holds the LCP text. Animate its transform only — it paints
-   at full opacity from the first frame, so Chrome times LCP at first paint
-   instead of part-way through an opacity fade. Overriding only the
-   animation-name keeps the stagger's duration, delay and easing; the title
-   still rides the slide-up, just without the fade. Reduced-motion users fall
-   through to the `animation: none` rule below. */
-@media (prefers-reduced-motion: no-preference) {
-  .animate-hero-stagger > .hero-title-slot {
-    animation-name: hero-rise;
-  }
-}
-
-@keyframes hero-rise {
-  from { transform: translateY(80px); }
-  to   { transform: translateY(0); }
-}
-
-/* Floating header drop-in: lands from above as the hero rises from below.
-   The translate values mirror the auto-hide hidden state so the entrance
-   plays cleanly with the existing transition system. */
-@keyframes header-drop-in {
-  from {
-    translate: -50% calc(-100% - 1.5rem);
-    opacity: 0;
-  }
-  to {
-    translate: -50% 0;
-    opacity: 1;
-  }
-}
-
-.animate-header-drop {
-  animation: header-drop-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) 150ms both;
-}
-
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(96px);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal="down"]  { transform: translateY(-96px); }
-[data-reveal="left"]  { transform: translateX(96px); }
-[data-reveal="right"] { transform: translateX(-96px); }
-[data-reveal="scale"] { transform: scale(0.88); }
-
-[data-reveal][data-reveal-ease="smooth"] {
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-[data-reveal][data-reveal-delay="1"] { transition-delay: 100ms; }
-[data-reveal][data-reveal-delay="2"] { transition-delay: 200ms; }
-[data-reveal][data-reveal-delay="3"] { transition-delay: 300ms; }
-[data-reveal][data-reveal-delay="4"] { transition-delay: 400ms; }
-
-/* Below lg the two-column sections collapse to a single stacked column, so a
-   horizontal reveal slides content sideways while the hero above it rises —
-   two motion axes at once, which reads as awkward on phones and tablets.
-   Collapse left/right reveals to the default vertical rise here so every
-   entrance shares one axis with the hero. Desktop keeps its side-by-side
-   left/right reveals, and reduced-motion still flattens all of this below. */
-@media (max-width: 1023.98px) {
-  [data-reveal="left"],
-  [data-reveal="right"] {
-    transform: translateY(96px);
-  }
-}
-
-/* Cascading reveal for grids of cards. Each direct child stages in behind
-   the previous when the parent intersects. Stagger and travel distance are
-   tunable per-instance via custom properties. */
-[data-reveal-children] {
-  --reveal-stagger: 100ms;
-  --reveal-distance: 80px;
-}
-
-[data-reveal-children] > * {
-  opacity: 0;
-  transform: translateY(var(--reveal-distance));
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-reveal-children].is-visible > * {
-  opacity: 1;
-  transform: none;
-}
-
-[data-reveal-children] > *:nth-child(1)    { transition-delay: calc(var(--reveal-stagger) * 0);  }
-[data-reveal-children] > *:nth-child(2)    { transition-delay: calc(var(--reveal-stagger) * 1);  }
-[data-reveal-children] > *:nth-child(3)    { transition-delay: calc(var(--reveal-stagger) * 2);  }
-[data-reveal-children] > *:nth-child(4)    { transition-delay: calc(var(--reveal-stagger) * 3);  }
-[data-reveal-children] > *:nth-child(5)    { transition-delay: calc(var(--reveal-stagger) * 4);  }
-[data-reveal-children] > *:nth-child(6)    { transition-delay: calc(var(--reveal-stagger) * 5);  }
-[data-reveal-children] > *:nth-child(7)    { transition-delay: calc(var(--reveal-stagger) * 6);  }
-[data-reveal-children] > *:nth-child(8)    { transition-delay: calc(var(--reveal-stagger) * 7);  }
-[data-reveal-children] > *:nth-child(9)    { transition-delay: calc(var(--reveal-stagger) * 8);  }
-[data-reveal-children] > *:nth-child(10)   { transition-delay: calc(var(--reveal-stagger) * 9);  }
-[data-reveal-children] > *:nth-child(11)   { transition-delay: calc(var(--reveal-stagger) * 10); }
-[data-reveal-children] > *:nth-child(12)   { transition-delay: calc(var(--reveal-stagger) * 11); }
-[data-reveal-children] > *:nth-child(n+13) { transition-delay: calc(var(--reveal-stagger) * 12); }
-
-/* Per-block reveal for long-form article bodies (single blog posts /
-   single project pages). Each direct child of the prose container —
-   paragraph, heading, list, image, blockquote, custom MDX block — is
-   given its own observer so it springs in as the reader scrolls to it. */
-[data-reveal-content] > * {
-  opacity: 0;
-  transform: translateY(56px);
-  transition:
-    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-[data-reveal-content] > *.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* In-page anchor jumps (e.g. the services hero section buttons) tag their
-   destination with .reveal-instant so the content is already in its final
-   position when the smooth-scroll lands, instead of sliding in mid-jump.
-   Natural scrolling is untouched and still animates. */
-.reveal-instant[data-reveal],
-.reveal-instant [data-reveal],
-.reveal-instant[data-reveal-children] > *,
-.reveal-instant [data-reveal-children] > *,
-.reveal-instant[data-reveal-content] > *,
-.reveal-instant [data-reveal-content] > * {
-  opacity: 1;
-  transform: none;
-  transition: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-hero-slide-up,
-  .animate-hero-stagger > *,
-  .animate-header-drop {
-    animation: none;
-  }
-
-  [data-reveal],
-  [data-reveal-children] > *,
-  [data-reveal-content] > * {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
-
-/* ── Hero / CTA button styles ───────────────────────────────────────────────
-   Shared across all pages. Re-enable by applying these classes to buttons.
-   hero-btn-brand : brand-coloured primary action
-   hero-btn-learn : secondary action (outline in light, white pill in dark)   */
-
-.hero-btn-brand {
-  background-color: var(--color-brand-700) !important;
-  background-image: none !important;
-  color: white !important;
-  border-color: transparent !important;
-}
-.hero-btn-brand:hover {
-  background-color: var(--color-brand-700) !important;
-  background-image: none !important;
-  opacity: 0.85;
-}
-
-/* CTA primary button on mobile / coarse-pointer CTA sections.
-   brand-700 fill in both modes: the lightest brand step that holds white
-   label text at WCAG AA (>=4.5:1) across every theme.
-
-   No hover colour. On the CTA band this button sits on a gradient running
-   brand-500 down to brand-900, and the buttons land low in that travel where
-   the ground is already near brand-700. A darker hover put the fill within
-   1.1:1 of the ground behind it, so the button dissolved rather than
-   responded. Hover is carried by the arrow instead — it shifts 4px — and a
-   press by `active:scale-[0.98]` on Button itself. */
-.cta-btn-brand {
-  background-color: var(--color-brand-700) !important;
-  background-image: none !important;
-  color: white !important;
-  border-color: transparent !important;
-}
-
-/* Controls standing on a hero that draws a grid.
-
-   A hero with `showHeroHalo` paints a 56px lattice behind its content —
-   `HeroGrid` in light mode, `hero-beam__grid` in dark. Any control filled with
-   `bg-transparent` lets a 1px line read straight through it, which cuts the
-   control in half.
-
-   Every affected hero paints `bg-background`, so filling with that token gives
-   the colour the transparent control already shows and leaves nothing to see
-   through. On plain ground nothing about the control changes.
-
-   Applied at the call site rather than in the variant or the component. Both
-   the outline variants and the tag lists are used away from a hero as well,
-   and several of those sit on `bg-background-secondary` — a different colour,
-   which this fill would turn into a pale patch.
-
-   Two button classes because the two outline variants hover differently:
-   `outline` hovers to `--secondary`, which is opaque already and is restated
-   here so the base fill cannot win the cascade against it, while
-   `brand-outline` hovers to `bg-brand-500/10`, which is translucent and would
-   let the line straight back in. Mixing that same 10% into the same ground
-   gives the hover its colour with nothing left to see through.
-
-   `!important`, matching `.cta-btn-brand` above, because the utility being
-   overridden comes from the same variant and carries the same weight. It is on
-   the hover rules too, so the hover still wins over the base fill.
-
-   In sRGB rather than OKLCH: `--color-background` is `oklch(100% 0 0)` in light
-   mode, whose hue is powerless, so mixing toward it in OKLCH drags the hue off
-   the brand. sRGB is also what the browser composites a translucent fill in, so
-   this lands where the hover sits today. */
-.hero-btn-opaque {
-  background-color: var(--color-background) !important;
-}
-.hero-btn-opaque:hover {
-  background-color: var(--color-secondary) !important;
-}
-.hero-btn-opaque-brand {
-  background-color: var(--color-background) !important;
-}
-.hero-btn-opaque-brand:hover {
-  background-color: color-mix(in srgb, var(--color-brand-500) 10%, var(--color-background)) !important;
-}
-
-/* The same fix for the tag pills a hero carries.
-
-   Only the unselected pill: the selected one fills with `bg-brand-500` and
-   carries `aria-current="page"`. Neither hero passes an active tag today, but
-   the exclusion keeps the rule honest if one ever does.
-
-   No hover rule — these pills change only their border on hover, so there is
-   no second translucent state to close. */
-.tag-pills-opaque a:not([aria-current]) {
-  background-color: var(--color-background);
-}
-
-/* Primary button inside an inverted section.
-   The primary variant is `bg-foreground text-background`, but the Button's own
-   light-mode style wins the cascade for background-color and fills with
-   brand-700 (see the note on .hero-dark-gradient .btn-primary above). The
-   label kept following `text-background`, which .invert-section redefines all
-   the way down to the near-black inverted surface — so the button rendered as
-   near-black on brand blue, 3.9:1. White is what a brand-700 fill was built
-   for: 5.3:1 on the blue theme, and AA on every other, exactly as for
-   .hero-btn-brand and .cta-btn-brand above. !important to match them, since
-   the utility it overrides is applied by the same variant. */
-.invert-section .btn-primary {
-  color: white !important;
-}
-
-/* Header CTA — brand colour in light mode (brand-700 for AA white text) */
-:root:not(.dark) .hdr-cta-brand {
-  background-color: var(--color-brand-700) !important;
-  background-image: none !important;
-  color: white !important;
-  border-color: transparent !important;
-}
-:root:not(.dark) .hdr-cta-brand:hover {
-  background-color: var(--color-brand-800) !important;
-  opacity: 1 !important;
-}
-
-/* Destructive button — fixed dark red in both modes so the white label clears
-   WCAG AA (white on oklch(53%) = 5.9:1). Decoupled from the --destructive token,
-   which is tuned lighter in dark mode to stay readable as inline error text. */
-.btn-destructive {
-  background-color: oklch(53% 0.2 25);
-}
-.btn-destructive:hover {
-  background-color: oklch(47% 0.18 25);
-}
-
-/* ── The CTA band's button pair ─────────────────────────────────────────
-   The band is a saturated brand field with a grid over it, and the grid
-   decides both buttons: anything transparent lets the lines read straight
-   through it. So the pair is a near-white primary and an opaque brand
-   secondary, and neither has a see-through state — including on hover.
-
-   Primary: the near-white pill the home hero already uses on its own
-   gradient. Two rules have to be beaten for it. Button.astro paints
-   `.btn-primary` a brand fill in light mode, which on a brand field is a
-   duller patch of the same colour rather than a button; and
-   `.invert-section .btn-primary` forces a white label, which was right for
-   the brand fill it was written for and would be white-on-white here. Both
-   are answered below, with `!important` for the reason the hero's copy
-   gives: Button's own rule otherwise wins `background-color` back on hover.
-
-   The label is brand-700, not the near-black `--color-background` the pill
-   started with. brand-700 is the step that clears 4.5:1 on a near-white fill
-   in all eight palettes: brand-500 fails in seven of them and brand-600 still
-   fails on emerald, teal, cyan and sky — the same four the tag pill had to
-   move past.
-
-   Neither button takes a hover colour. This one is already near-white on a
-   dark field, so it has nowhere brighter to go: its hover mixed the
-   foreground with white and moved the fill by under 2%, which read as no
-   response at all. The pair also needed opposite directions to be legible
-   here — lighter for the dark secondary, darker for this one — which one
-   hover convention cannot give. Hover is carried by the arrow instead, 4px on
-   both buttons, and a press by `active:scale-[0.98]` on Button itself.
-
-   Secondary: `.cta-btn-brand`, an opaque brand fill with no border.
-   `.hero-btn-brand` would look the same at rest but fades to `opacity: 0.85`
-   on hover, which makes the whole button translucent and shows the grid
-   through it. */
-.cta-band.invert-section .btn-primary {
-  background-color: var(--color-foreground) !important;
-  background-image: linear-gradient(
-    180deg,
-    var(--color-foreground) 0%,
-    color-mix(in oklch, var(--color-foreground) 55%, var(--color-foreground-secondary)) 100%
-  ) !important;
-  border: 1px solid var(--color-foreground-secondary) !important;
-  color: var(--color-brand-700) !important;
-}
-
-/* The secondary's edge, on the band only.
-
-   Its brand-700 fill sits on a field travelling brand-500 to brand-900, and
-   the buttons land where the ground is already near brand-700 — so the fill
-   is 1.5:1 against what is behind it and the button's shape barely reads.
-   WCAG 1.4.11 asks 3:1 to identify a control, which the fill cannot give
-   without breaking something else: brand-500 would clear the boundary in only
-   five of the eight palettes and would drop the white label to 2.8:1, and
-   brand-600 clears neither.
-
-   A 1px white line at 35% composites over the fill, so no colour changes —
-   the button only gains an edge. Worst of the eight is 3.21:1 (teal), which
-   clears the bar with little to spare; 45% is the same line at 3.91 if a
-   future palette needs the room.
-
-   Scoped to the band because `.cta-btn-brand` is used on light sections too,
-   including the contact form's submit, where a white edge would be wrong. */
-.cta-band.invert-section .cta-btn-brand {
-  border-color: rgb(255 255 255 / 0.35) !important;
-}
-
-.hero-btn-learn {
-  background-color: transparent !important;
-  background-image: none !important;
-  color: var(--color-foreground) !important;
-  border: 1px solid var(--color-border-strong) !important;
-}
-.hero-btn-learn:hover {
-  background-color: var(--color-secondary) !important;
-  background-image: none !important;
-  opacity: 1;
-}
-.dark .hero-btn-learn {
-  background-color: white !important;
-  background-image: none !important;
-  color: #111 !important;
-  border-color: rgba(0, 0, 0, 0.15) !important;
-}
-.dark .hero-btn-learn:hover {
-  background-color: rgba(255, 255, 255, 0.9) !important;
-}
-
-[data-icon='arrow-right'],
-[data-icon='arrow-left'] {
-  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-.group:hover [data-icon='arrow-right'] {
-  transform: translateX(0.25rem);
-}
-.group:hover [data-icon='arrow-left'] {
-  transform: translateX(-0.25rem);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-icon='arrow-right'],
-  [data-icon='arrow-left'] {
-    transition: none;
-  }
-  .group:hover [data-icon='arrow-right'],
-  .group:hover [data-icon='arrow-left'] {
-    transform: none;
-  }
-}
-
-/* Light mode: tile cards use the tertiary surface, which sits very close to
-   the secondary section background behind them. Cards on secondary sections
-   switch to the page-white surface instead; dark mode keeps the tertiary
-   surface everywhere. */
-html:not(.dark) .bg-background-secondary .bg-background-tertiary {
-  background-color: var(--color-background);
-}
-
-/* Exception: inside a card the swap inverts the problem — the card surface
-   is already page-white, so page-white tiles would disappear on it. One
-   nesting level deeper, tiles keep the tertiary tint. */
-html:not(.dark) .bg-background-secondary .bg-card .bg-background-tertiary {
-  background-color: var(--color-background-tertiary);
-}
-
-/* Media frames (blog hero images, project screenshots): saturated or dark
-   artwork can't take the theme's grey-wash shadow tiers — the same physics
-   as the LetterGlitch band. Light mode gets a heavy drop shadow with a soft
-   halo; dark mode gets a brand glow, since a dark shadow can never show on
-   a dark page. */
-.media-shadow {
-  box-shadow:
-    0 24px 48px -12px rgb(0 0 0 / 0.45),
-    0 0 24px -4px rgb(0 0 0 / 0.2);
-}
-html.dark .media-shadow {
-  box-shadow:
-    0 0 40px -6px color-mix(in oklab, var(--color-brand-500) 30%, transparent),
-    0 20px 40px -12px rgb(0 0 0 / 0.6);
-}
-
-/* Clickable affordance (#551): every enabled control gets the hand cursor,
-   including buttons that browsers default to an arrow cursor. */
-button:not(:disabled),
-[role='button']:not([aria-disabled='true']),
-summary {
-  cursor: pointer;
-}
-
-/* The project hero's live-site button and the mobile menu's CTA are solid
-   brand in dark mode too, mirroring the light-mode primary: brand-600 fill,
-   brand-700 hover, white label. The same four cooler hues as light mode
-   (cyan/emerald/sky/teal) sit on brand-700/800 so the white text keeps
-   WCAG AA — worst case across the eight themes is 5.31:1 (blue, at rest),
-   measured from each theme's --brand-600/700 against white. */
-html.dark .btn-primary.project-live-btn,
-html.dark .mobile-menu-cta-wrap .btn-primary {
-  background-color: var(--color-brand-600);
-  background-image: none;
-  border-color: transparent;
-  color: white;
-}
-html.dark .btn-primary.project-live-btn:hover,
-html.dark .mobile-menu-cta-wrap .btn-primary:hover {
-  background-color: var(--color-brand-700);
-  background-image: none;
-}
-html.dark[data-theme="cyan"] .btn-primary.project-live-btn,
-html.dark[data-theme="emerald"] .btn-primary.project-live-btn,
-html.dark[data-theme="sky"] .btn-primary.project-live-btn,
-html.dark[data-theme="teal"] .btn-primary.project-live-btn,
-html.dark[data-theme="cyan"] .mobile-menu-cta-wrap .btn-primary,
-html.dark[data-theme="emerald"] .mobile-menu-cta-wrap .btn-primary,
-html.dark[data-theme="sky"] .mobile-menu-cta-wrap .btn-primary,
-html.dark[data-theme="teal"] .mobile-menu-cta-wrap .btn-primary {
-  background-color: var(--color-brand-700);
-}
-html.dark[data-theme="cyan"] .btn-primary.project-live-btn:hover,
-html.dark[data-theme="emerald"] .btn-primary.project-live-btn:hover,
-html.dark[data-theme="sky"] .btn-primary.project-live-btn:hover,
-html.dark[data-theme="teal"] .btn-primary.project-live-btn:hover,
-html.dark[data-theme="cyan"] .mobile-menu-cta-wrap .btn-primary:hover,
-html.dark[data-theme="emerald"] .mobile-menu-cta-wrap .btn-primary:hover,
-html.dark[data-theme="sky"] .mobile-menu-cta-wrap .btn-primary:hover,
-html.dark[data-theme="teal"] .mobile-menu-cta-wrap .btn-primary:hover {
-  background-color: var(--color-brand-800);
 }

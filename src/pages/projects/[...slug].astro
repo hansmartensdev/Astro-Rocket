@@ -1,0 +1,33 @@
+---
+/**
+ * The portfolio for the default locale: /projects is the overview,
+ * /projects/page/<n> its further pages, /projects/tag/<tag> the projects with
+ * a tag, and /projects/<slug> a project. Builds nothing when
+ * aurora.config.mjs → projects is off.
+ */
+import ProjectsIndexView from '@/views/ProjectsIndexView.astro';
+import ProjectView from '@/views/ProjectView.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { defaultLocale } from '@/i18n';
+import { getProjectsPaths, type ProjectsRoute } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  if (!aurora.projects) return [];
+  return (await getProjectsPaths(defaultLocale)).map(({ slug, route }) => ({ params: { slug }, props: { route } }));
+}
+
+const { route } = Astro.props as { route: ProjectsRoute };
+---
+
+{
+  route.view === 'project' ? (
+    <ProjectView project={route.project} />
+  ) : (
+    <ProjectsIndexView
+      locale={defaultLocale}
+      page={route.view === 'index' ? route.page : 1}
+      totalPages={route.view === 'index' ? route.totalPages : 1}
+      tag={route.view === 'tag' ? route.tag : undefined}
+    />
+  )
+}

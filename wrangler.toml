@@ -1,26 +1,24 @@
-# Cloudflare configuration for the Astro Cloudflare adapter (Workers + static
-# assets).
+# Cloudflare Workers configuration (opt-in)
 #
-# Build for Cloudflare with `DEPLOY_TARGET=cloudflare pnpm build`; the
-# @astrojs/cloudflare adapter then generates the full deploy config (the worker
-# entry plus the static-asset binding) under dist/. These root-level settings
-# are merged into that generated config at build time. Deploy with
-# `npx wrangler deploy`, or connect the repo in the Cloudflare dashboard.
+# Velocity's forms use Astro Actions, which need a server runtime. To deploy on
+# Cloudflare, install the adapter and Wrangler first:
+#
+#   pnpm add @astrojs/cloudflare
+#   pnpm add -D wrangler
+#
+# Cloudflare's own build picks the adapter by itself (CF_PAGES / WORKERS_CI).
+# From your computer:
+#
+#   DEPLOY_TARGET=cloudflare pnpm build
+#   pnpm wrangler deploy
+#
+# The build writes the Worker's entrypoint and its own Wrangler config from this
+# file, so only the name and the settings below are yours to change. The
+# [assets] block serves the prerendered site.
 
-name = "astro-rocket"
-compatibility_date = "2026-01-31"
+name = "velocity"
+compatibility_date = "2026-11-01"
 
-# nodejs_compat is deliberately NOT set here.
-#
-# The adapter prerenders every static route inside workerd during the build,
-# and with this flag on that prerender emits the string "[object Object]" for
-# every page instead of its HTML. The build still reports success, so the
-# failure is silent. Bisected to this one line: with `name` and
-# `compatibility_date` alone all 89 pages render correctly.
-#
-# Neither on-demand route imports a `node:` builtin — contact.ts and
-# newsletter.ts use astro/zod and the Resend SDK, both of which target edge
-# runtimes — so the flag looks unnecessary. That is reasoned from the imports
-# and a clean build, not from a deployed Worker: if the forms fail in
-# production, set the flag on the Worker itself (Cloudflare dashboard →
-# Settings → Runtime) rather than here, so it never reaches the build.
+[assets]
+directory = "./dist/client"
+not_found_handling = "404-page"

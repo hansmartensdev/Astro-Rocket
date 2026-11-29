@@ -8,8 +8,12 @@
  * via CLI for users who want the full landing page experience.
  */
 import BaseLayout from './BaseLayout.astro';
-import Header from '@/components/layout/Header.astro';
-import Footer from '@/components/layout/Footer.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
+import LightField from '@/components/fx/LightField.astro';
+import Spotlight from '@/components/fx/Spotlight.astro';
+import Motion from '@/components/fx/Motion.astro';
+import { aurora } from '@/config/aurora.config.mjs';
 
 interface Props {
   title?: string;
@@ -19,8 +23,6 @@ interface Props {
   noindex?: boolean;
   nofollow?: boolean;
   includeOrgSchema?: boolean;
-  includePersonSchema?: boolean;
-  includeProfessionalServiceSchema?: boolean;
 }
 
 const {
@@ -31,8 +33,6 @@ const {
   noindex = false,
   nofollow = false,
   includeOrgSchema = false,
-  includePersonSchema = false,
-  includeProfessionalServiceSchema = false,
 } = Astro.props;
 ---
 
@@ -44,26 +44,16 @@ const {
   noindex={noindex}
   nofollow={nofollow}
   includeOrgSchema={includeOrgSchema}
-  includePersonSchema={includePersonSchema}
-  includeProfessionalServiceSchema={includeProfessionalServiceSchema}
 >
-  <Header
-    slot="header"
-    position="fixed"
-    shape="floating"
-    variant="transparent"
-    colorScheme="default"
-    size="lg"
-    showCta={false}
-    cta={{ label: 'Astro Rocket', href: 'https://github.com/hansmartensdev/Astro-Rocket', icon: 'rocket', trailingIcon: 'download' }}
-    showThemeSelector
-    autoHide={false}
-    scrollProgressPosition="top"
-    invertOnReturn={false}
-  />
+  <SiteHeader slot="header" />
+
+  {/* The moving light behind the page, the pointer light on cards, and
+      sections that rise into view (aurora.config.mjs → motion). */}
+  <LightField />
+  <Spotlight />
+  {aurora.motion && <Motion />}
 
   <slot />
 
-  <!-- Footer is `background` so it alternates with the `secondary` CTA section above it. -->
-  <Footer slot="footer" layout="columns" background="default" />
+  <SiteFooter slot="footer" background="secondary" showCopyright={false} />
 </BaseLayout>

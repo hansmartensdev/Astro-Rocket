@@ -1,0 +1,191 @@
+---
+/**
+ * The privacy page's text in English, adapted from Astro Orbit's.
+ * views/PrivacyView.astro renders the file named after the site's language,
+ * with the host's name. Translate this file to src/i18n/privacy/<code>.astro
+ * for another language.
+ *
+ * Checked against Astro Rocket's code:
+ *   contact form   name, email, subject, message; sent by email through
+ *                  Resend (src/actions/index.ts, src/lib/resend.ts), not stored
+ *   newsletter     email address, added to Resend's contacts only once the
+ *                  subscriber clicks the link in the confirmation email
+ *                  (src/pages/api/newsletter.ts); aurora.config → newsletter
+ *   comments       only with aurora.config → comments.enabled: Giscus (GitHub)
+ *                  or Artalk (the owner's own server)
+ *   analytics      none, unless PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is
+ *                  set (components/layout/Analytics.astro). If either is
+ *                  ever set, this page must say so.
+ *   storage        localStorage: the light/dark choice (theme) and a closed
+ *                  announcement bar; no cookies
+ *   fonts          self-hosted through Astro's Fonts API
+ *
+ * Read the whole text before you publish it, and change what doesn't match
+ * your site. The complaint section names the Dutch authority: outside the
+ * Netherlands, name your own country's data protection authority.
+ */
+import siteConfig from '@/config/site.config';
+import { aurora } from '@/config/aurora.config.mjs';
+
+interface Props {
+  /** The host's name: Vercel, Netlify or Cloudflare. */
+  host: string;
+}
+
+const { host } = Astro.props;
+const mail = `mailto:${siteConfig.email}`;
+const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
+---
+
+<p>
+  This page explains what personal data this website collects, why, and what happens to it. I only
+  process the data I need to answer you and to run the website, and I never sell it.
+</p>
+
+<h2>Who I am</h2>
+<p>
+  This website is run by {siteConfig.name}. I'm responsible for the personal data described on this
+  page (the "data controller" in the GDPR).
+</p>
+<p>
+  Email: <a href={mail}>{siteConfig.email}</a>
+</p>
+
+<h2>The contact form</h2>
+<p>
+  When you send a message with the contact form, I receive your name, your email address, the
+  subject if you fill it in, and your message. The form sends it to my mailbox as an email, through
+  the email service Resend. It isn't stored in a database on this website. I use it only to read
+  your message and answer you.
+</p>
+<p>Legal basis: my legitimate interest in answering the messages people send me.</p>
+
+{aurora.newsletter && (
+  <>
+    <h2>The newsletter</h2>
+    <p>
+      If you subscribe to new posts by email, I receive your email address. You first get an email
+      with a link to confirm. Only when you click it is your address added to my mailing list, which
+      is kept at the email service Resend. Resend also sends the newsletter. I use your address only
+      to email you when a new post is published.
+    </p>
+    <p>You can unsubscribe at any time, with the link in every newsletter or by emailing me.</p>
+    <p>Legal basis: your consent, which you give by confirming your subscription.</p>
+  </>
+)}
+
+{comments && (
+  <>
+    <h2>Comments</h2>
+    {comments === 'giscus' ? (
+      <p>
+        The comments under the blog posts are kept in GitHub Discussions, through the service
+        Giscus. They load only when you scroll down to them. To comment you sign in with your GitHub
+        account, and your comment is public, under your GitHub name. GitHub's own privacy statement
+        applies to it.
+      </p>
+    ) : (
+      <p>
+        The comments under the blog posts are kept on my own server, with the software Artalk. They
+        load only when you scroll down to them. When you comment, I receive the name and the email
+        address you give, and your comment; the comment is shown with your name.
+      </p>
+    )}
+    <p>Legal basis: your consent, which you give by posting a comment.</p>
+  </>
+)}
+
+<h2>Email</h2>
+<p>
+  If you email me, I receive what you send, together with your email address, and use it only to
+  answer you.
+</p>
+
+<h2>Visits</h2>
+<p>
+  This website doesn't use analytics. It doesn't count or follow visitors, and there are no
+  advertising or social media trackers on it.
+</p>
+
+<h2>Hosting</h2>
+<p>
+  This website is hosted by {host}. Like every host, {host} processes technical data, such as IP
+  addresses and browser information, in its server logs, to deliver the website securely and
+  reliably.
+</p>
+<p>Legal basis: my legitimate interest in running a secure website.</p>
+
+<h2>Cookies and storage</h2>
+<p>
+  This website sets no cookies. If you choose light or dark mode with the button in the header, your
+  browser remembers that choice in its local storage, so the next page opens in the same mode. If
+  you close the bar at the top of the page, your browser remembers that too, so the bar stays
+  closed. These choices stay on your device and aren't sent to me or anyone else. You can delete
+  them by clearing this website's data in your browser.
+</p>
+<p>
+  The fonts are served from this website itself, so loading a page doesn't contact a font service.
+</p>
+
+<h2>Who receives your data</h2>
+<p>I share personal data only with the services needed to run this website:</p>
+<ul>
+  <li>
+    <strong>{host}</strong>: hosting the website
+  </li>
+  <li>
+    <strong>Resend</strong>: delivering contact form messages
+    {aurora.newsletter ? ', and keeping the newsletter list and sending the newsletter' : ''}
+  </li>
+  {comments === 'giscus' && (
+    <li>
+      <strong>GitHub</strong>: keeping the comments, through Giscus
+    </li>
+  )}
+</ul>
+<p>
+  {comments === 'giscus' ? 'They are' : 'Both are'} based in the United States. Where data is
+  transferred outside the European Economic Area, this happens under appropriate safeguards, such as
+  the EU–US Data Privacy Framework or the European Commission's Standard Contractual Clauses. I
+  never sell personal data or share it for advertising.
+</p>
+
+<h2>How long I keep it</h2>
+<p>I keep messages, from the contact form or by email, as long as I need them to answer you.</p>
+
+{aurora.newsletter && (
+  <p>I keep your email address for the newsletter until you unsubscribe or ask me to delete it.</p>
+)}
+
+<h2>Your rights</h2>
+<p>Under the GDPR you have the right to:</p>
+<ul>
+  <li>see the personal data I hold about you;</li>
+  <li>have it corrected;</li>
+  <li>have it deleted;</li>
+  <li>limit or object to how I use it;</li>
+  <li>receive it in a format you can take elsewhere.</li>
+</ul>
+<p>
+  To use any of these rights, email me at <a href={mail}>{siteConfig.email}</a>. You can also file a
+  complaint with the Dutch Data Protection Authority, the{' '}
+  <a href="https://www.autoriteitpersoonsgegevens.nl" target="_blank" rel="noopener noreferrer">
+    Autoriteit Persoonsgegevens
+  </a>
+  .
+</p>
+
+<h2>Security</h2>
+<p>All traffic to this website is encrypted (HTTPS).</p>
+
+<h2>Changes</h2>
+<p>
+  When the website or the services it uses change, I update this page. The date at the top shows
+  when it was last changed.
+</p>
+
+<h2>Questions</h2>
+<p>
+  If something on this page is unclear, or you have a question about your data, email me at{' '}
+  <a href={mail}>{siteConfig.email}</a>.
+</p>

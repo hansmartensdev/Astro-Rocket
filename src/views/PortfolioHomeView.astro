@@ -1,0 +1,232 @@
+---
+/**
+ * Rocket's homepage. Rendered by src/pages/index.astro and
+ * src/pages/[lang]/index.astro.
+ *
+ * Astro Rocket 2.7's homepage, in 2.7's order and layout: the hero with the
+ * stack strip at its foot, then the sections, each a <Section> taking turns
+ * on the two page backgrounds, with a <SectionHead> and tiles or cards:
+ * services (three tiles), working together (four tiles and a button), the
+ * projects (four cards), the quotes (two cards), about (the text beside four
+ * facts), the latest posts (three cards), and the closing band.
+ *
+ * All copy is in src/i18n/translations/<locale>.ts under `portfolio`.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import CountUp from '@/components/fx/CountUp.astro';
+import Ticker from '@/components/fx/Ticker.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import RocketProjectCard from '@/components/site/RocketProjectCard.astro';
+import RocketPostCard from '@/components/site/RocketPostCard.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import en from '@/i18n/translations/en';
+import siteConfig from '@/config/site.config';
+import { aurora } from '@/config/aurora.config.mjs';
+import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { getProjects } from '@/lib/projects';
+import { getPosts } from '@/lib/blog';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const projects = aurora.projects ? await getProjects(locale) : [];
+const posts = (await getPosts(locale)).slice(0, 3);
+
+
+// The stack strip: each tool with its logo.
+const tickerIcons = {
+  p1: 'brand-astro',
+  p2: 'brand-tailwind',
+  p3: 'brand-typescript',
+  p4: 'brand-react',
+  p5: 'brand-github',
+  p6: 'brand-vercel',
+  p7: 'brand-claude',
+} as const;
+const ticker = (Object.keys(tickerIcons) as (keyof typeof tickerIcons)[]).map((k) => ({
+  label: t(`portfolio.ticker.${k}`),
+  icon: tickerIcons[k],
+}));
+// The Services page, where the service cards and the button lead.
+const servicesHref = localizePath('/services/', locale);
+const serviceAnchors = ['design', 'development', 'performance'];
+
+// Lists: the number of items in the English copy; other languages have the same.
+const item = (group: 'services' | 'workWithMe', i: number) => ({
+  icon: en.portfolio[group].items[i].icon,
+  title: t(`portfolio.${group}.items.${i}.title` as never),
+  body: t(`portfolio.${group}.items.${i}.body` as never),
+});
+const services = en.portfolio.services.items.map((_, i) => item('services', i));
+const workCards = en.portfolio.workWithMe.items.map((_, i) => item('workWithMe', i));
+const quotes = en.portfolio.quotes.items.map((_, i) => ({
+  quote: t(`portfolio.quotes.items.${i}.quote` as never),
+  name: t(`portfolio.quotes.items.${i}.name` as never),
+  role: t(`portfolio.quotes.items.${i}.role` as never),
+}));
+const initials = (name: string) =>
+  name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2);
+
+// The hero's heading is the site's name (site.config.ts), a dash and the role.
+
+
+// The zebra, as in 2.7: sections take turns on the two page backgrounds,
+// starting with Services on the secondary one, also when projects are off.
+const quotesOnSecondary = projects.length === 0;
+const tone = (secondary: boolean) => (secondary ? 'secondary' : 'default') as 'secondary' | 'default';
+const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary), posts: tone(quotesOnSecondary) };
+---
+
+<LandingLayout title={t('meta.portfolio.title')} description={t('meta.portfolio.description')}>
+  {/* ---------- Hero ---------- */}
+  <RocketHero
+    badge={t('portfolio.hero.badge')}
+    lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
+    lead={t('portfolio.hero.lead')}
+  >
+    <Fragment slot="actions">
+      <Button
+        size="lg"
+        href={localizeRoute(aurora.projects ? 'projects' : 'about', locale)}
+        trailingIcon="arrow-right"
+      >
+        {t(aurora.projects ? 'portfolio.hero.primary' : 'portfolio.about.more')}
+      </Button>
+      <Button size="lg" variant="secondary" href={localizeRoute('contact', locale)}>
+        {t('portfolio.hero.secondary')}
+      </Button>
+    </Fragment>
+    <div class="rk-hero-stack" aria-hidden="true"><Ticker items={ticker} /></div>
+  </RocketHero>
+
+  {/* ---------- Services: three tiles to the Services page ---------- */}
+  <Section tone="secondary" aria-labelledby="rk-services">
+    <SectionHead id="rk-services" icon="sparkles" badge={t('portfolio.services.eyebrow')} title={t('portfolio.services.title')} lead={t('portfolio.services.lead')} />
+    <div class="grid gap-6 sm:grid-cols-3">
+      {services.map((s, i) => (
+        <ProofTile href={`${servicesHref}#${serviceAnchors[i] ?? ''}`} icon={s.icon} title={s.title} data-reveal data-reveal-delay={i || undefined}>
+          {s.body}
+        </ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- Work with me: four tiles and the button ---------- */}
+  <Section aria-labelledby="rk-work-with-me">
+    <SectionHead id="rk-work-with-me" icon="handshake" badge={t('portfolio.workWithMe.eyebrow')} title={t('portfolio.workWithMe.title')} lead={t('portfolio.workWithMe.lead')} />
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {workCards.map((c, i) => (
+        <ProofTile icon={c.icon} title={c.title} data-reveal data-reveal-delay={i || undefined}>
+          {c.body}
+        </ProofTile>
+      ))}
+    </div>
+    <div class="mt-4 flex justify-center" data-reveal>
+      <Button size="lg" href={servicesHref} trailingIcon="arrow-right">{t('portfolio.workWithMe.cta')}</Button>
+    </div>
+  </Section>
+
+  {/* ---------- Projects: the first four, two per row ---------- */}
+  {projects.length > 0 && (
+    <Section id="work" tone="secondary" aria-labelledby="rk-projects">
+      <SectionHead id="rk-projects" icon="layers" badge={t('portfolio.work.eyebrow')} title={t('portfolio.work.title')} />
+      <ul class="grid gap-6 md:grid-cols-2" role="list">
+        {projects.slice(0, 4).map((p) => (
+          <li><RocketProjectCard project={p} /></li>
+        ))}
+      </ul>
+      <div class="mt-4 text-center">
+        <Button variant="outline" href={localizeRoute('projects', locale)} trailingIcon="arrow-right">{t('portfolio.work.all')}</Button>
+      </div>
+    </Section>
+  )}
+
+  {/* ---------- Testimonials: two cards ---------- */}
+  <Section tone={zebra.quotes} aria-labelledby="rk-quotes">
+    <SectionHead id="rk-quotes" icon="quote" badge={t('portfolio.quotes.eyebrow')} title={t('portfolio.quotes.title')} />
+    <div class="grid gap-6 md:grid-cols-2">
+      {quotes.map((q, i) => (
+        <Card variant="elevated" padding="lg" class="h-full" data-spot data-reveal data-reveal-delay={i || undefined}>
+          <figure class="flex h-full flex-col gap-4">
+            <blockquote class="flex-1 leading-relaxed text-foreground-muted">{q.quote}</blockquote>
+            <figcaption class="flex items-center gap-3 border-t border-border pt-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-600 dark:text-brand-300" aria-hidden="true">{initials(q.name)}</span>
+              <span>
+                <span class="block text-sm font-semibold text-foreground">{q.name}</span>
+                <span class="block text-xs text-foreground-muted">{q.role}</span>
+              </span>
+            </figcaption>
+          </figure>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  {/* ---------- About: the text beside four facts ---------- */}
+  <Section tone={zebra.about} aria-labelledby="rk-about" inner="grid gap-10 lg:grid-cols-2 lg:gap-12">
+    <div class="flex flex-col justify-center" data-reveal>
+      <div class="mb-6 flex flex-col items-start gap-6">
+        <Badge variant="brand" pill><Icon name="user" size="sm" />{t('portfolio.about.eyebrow')}</Badge>
+        <h2 id="rk-about" class="font-display text-3xl font-bold text-foreground md:text-4xl">
+          {t('portfolio.about.title')}<br />
+          <span class="text-brand-600 dark:text-brand-400">{t('portfolio.about.titleHighlight')}</span>
+        </h2>
+      </div>
+      <p class="mb-4 text-lg leading-relaxed text-foreground-muted">{t('portfolio.about.body')}</p>
+      <p class="mb-8 text-lg leading-relaxed text-foreground-muted">{t('portfolio.about.body2')}</p>
+      <Button variant="outline" href={localizeRoute('about', locale)} trailingIcon="arrow-right" class="self-start">{t('portfolio.about.more')}</Button>
+    </div>
+    <Card variant="elevated" padding="lg" class="flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
+      <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-400">{t('portfolio.about.statsIntro')}</p>
+      <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
+        <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
+          <strong class="font-display text-4xl font-bold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
+        </ProofTile>
+        <ProofTile size="sm" icon="rocket" titleTag="p" title={t('portfolio.about.astro')} />
+        <ProofTile size="sm" icon="globe" titleTag="p" title={t('portfolio.about.worldwide')} />
+        <ProofTile size="sm" icon="map-pin" titleTag="p" title={t('portfolio.about.basedIn')} />
+      </div>
+    </Card>
+  </Section>
+
+  {/* ---------- Blog: the latest three posts ---------- */}
+  {posts.length > 0 && (
+    <Section tone={zebra.posts} aria-labelledby="rk-posts">
+      <SectionHead id="rk-posts" icon="book" badge={t('portfolio.posts.eyebrow')} title={t('portfolio.posts.title')} />
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
+        {posts.map((post) => (
+          <li><RocketPostCard post={post} /></li>
+        ))}
+      </ul>
+      <div class="flex justify-center">
+        <Button variant="outline" href={localizeRoute('blog', locale)} trailingIcon="arrow-right">{t('portfolio.posts.all')}</Button>
+      </div>
+    </Section>
+  )}
+
+  <ClosingCta />
+</LandingLayout>
+
+<style>
+  /* The stack strip at the foot of the hero, as in 2.7. */
+  .rk-hero-stack {
+    margin-top: var(--space-16);
+    width: min(72rem, 100vw);
+    margin-inline: calc(50% - min(36rem, 50vw));
+  }
+</style>

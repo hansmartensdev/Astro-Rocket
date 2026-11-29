@@ -1,0 +1,113 @@
+/* =============================================================================
+   Active theme
+   =============================================================================
+   Change this import to switch themes. Upgrades never overwrite this file.
+   To use the midnight theme:
+     @import './themes/midnight.css';
+   ============================================================================= */
+
+@import './themes/midnight.css';
+
+/* Astro Rocket: four colours (blue, indigo, violet, teal), the brand scales
+   of Astro Rocket 2.7. The site's colour is `color` in
+   src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
+   and the matching scale below colours the whole site. */
+:root,
+[data-color="blue"] {
+  /* Blue, held at a true blue hue (258–265) all the way up: the lighter
+     shades of 2.7's scale leaned to azure (240–250), and the moving light,
+     made of those shades, read as cyan or green. */
+  --brand-50: oklch(97.5% 0.02 258);
+  --brand-100: oklch(94.5% 0.03 260);
+  --brand-200: oklch(87.1% 0.066 261);
+  --brand-300: oklch(77.2% 0.115 263);
+  --brand-400: oklch(67.7% 0.17 264);
+  --brand-500: oklch(60% 0.21 264);
+  --brand-600: oklch(53.2% 0.215 264);
+  --brand-700: oklch(45.5% 0.19 265);
+  --brand-800: oklch(37.2% 0.15 265);
+  --brand-900: oklch(26.5% 0.1 265);
+}
+[data-color="teal"] {
+  --brand-50: oklch(97.5% 0.02  190);
+  --brand-100: oklch(94.8% 0.04  190);
+  --brand-200: oklch(87.5% 0.09  190);
+  --brand-300: oklch(78.5% 0.136 190);
+  --brand-400: oklch(72.0% 0.125 189);
+  --brand-500: oklch(67.2% 0.116 190);
+  --brand-600: oklch(57.4% 0.099 189);
+  --brand-700: oklch(48.9% 0.085 189);
+  --brand-800: oklch(39.9% 0.069 189);
+  --brand-900: oklch(28.3% 0.049 190);
+}
+[data-color="indigo"] {
+  --brand-50: oklch(97.5% 0.02  264);
+  --brand-100: oklch(93.9% 0.030 250);
+  --brand-200: oklch(85.0% 0.076 254);
+  --brand-300: oklch(73.3% 0.138 259);
+  --brand-400: oklch(65.2% 0.185 262);
+  --brand-500: oklch(58.9% 0.224 263);
+  --brand-600: oklch(52%   0.22  264);
+  --brand-700: oklch(44%   0.18  264);
+  --brand-800: oklch(36%   0.14  264);
+  --brand-900: oklch(26%   0.09  264);
+}
+[data-color="violet"] {
+  --brand-50: oklch(97.5% 0.02  277);
+  --brand-100: oklch(94.1% 0.028 270);
+  --brand-200: oklch(84.7% 0.076 274);
+  --brand-300: oklch(73.4% 0.139 277);
+  --brand-400: oklch(65.2% 0.189 279);
+  --brand-500: oklch(59.9% 0.222 279);
+  --brand-600: oklch(53%   0.23  277);
+  --brand-700: oklch(45%   0.19  277);
+  --brand-800: oklch(36.5% 0.14  277);
+  --brand-900: oklch(26%   0.09  277);
+}
+
+/*
+ * A dark island on any page: give an element the classes `dark rk-dark-scope`
+ * and everything in it takes the dark-mode colours, also when the page is
+ * light. RocketHero is one; the header is one while it floats over the hero.
+ */
+.rk-dark-scope {
+  /* Tailwind's colour names point at the theme's tokens where <html>
+     declares them; point them again here, so they take the dark values
+     the `dark` class gives this section. */
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-ring: var(--ring);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-hover: var(--brand-fill-hover);
+  --color-brand-ink: var(--brand-ink);
+}
+
+/*
+ * The zebra's second background, as in 2.7: a tint of the site's colour,
+ * clearly apart from the page. It is see-through, so Aurora's moving light
+ * (fx/LightField) shows across the whole page, in the bands too.
+ * Section tone="secondary" uses it.
+ */
+:root {
+  --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 12%, oklch(96% 0.008 264)) 70%, transparent);
+}
+:root.dark {
+  --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 14%, var(--background-secondary)) 50%, transparent);
+}

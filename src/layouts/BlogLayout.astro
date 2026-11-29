@@ -1,25 +1,28 @@
 ---
-import type { ImageMetadata, MarkdownHeading } from 'astro';
-import siteConfig from '@/config/site.config';
+import type { ImageMetadata } from 'astro';
 import BaseLayout from './BaseLayout.astro';
-import Header from '@/components/layout/Header.astro';
-import Footer from '@/components/layout/Footer.astro';
+import SiteHeader from '@/components/site/SiteHeader.astro';
+import SiteFooter from '@/components/site/SiteFooter.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
-import ArticleHero from '@/components/blog/ArticleHero.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import LightField from '@/components/fx/LightField.astro';
+import Spotlight from '@/components/fx/Spotlight.astro';
+import ProjectCover from '@/components/fx/ProjectCover.astro';
+import PostToc from '@/components/fx/PostToc.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import ReadingProgress from '@/components/site/ReadingProgress.astro';
+import Motion from '@/components/fx/Motion.astro';
+import Comments from '@/components/site/Comments.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { getPostTagUrl } from '@/lib/blog';
+import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
 import ShareButtons from '@/components/blog/ShareButtons.astro';
 import RelatedPosts from '@/components/blog/RelatedPosts.astro';
-import TableOfContents from '@/components/blog/TableOfContents.astro';
-import Comments from '@/components/blog/Comments.astro';
-import Button from '@/components/ui/form/Button/Button.astro';
+import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { createBlogPostSchema, createFAQSchema } from '@/lib/schema';
-import { getBlogOgPath, getDefaultOgPath, isShareableImage } from '@/lib/og/svg';
-import { t, getLocaleFromPath, localizedPath, getLocales } from '@/i18n';
-import { getPostSlug, getBlogBaseUrl } from '@/lib/blog';
-import { getPostTranslations } from '@/lib/post-links';
-import BlogCta from '@/components/blog/BlogCta.astro';
-
-const locale = getLocaleFromPath(Astro.url.pathname);
+import { createBlogPostSchema } from '@/lib/schema';
 
 interface Props {
   title: string;
@@ -29,263 +32,264 @@ interface Props {
   author?: string;
   image?: ImageMetadata;
   imageAlt?: string;
-  svgSlug?: string;
   tags?: string[];
   slug?: string;
-  /** Canonical id of the post, used to resolve its translations across locales. */
-  uid?: string;
-  /** Optional FAQs — when provided, an FAQ JSON-LD schema is emitted alongside the BlogPosting schema. */
-  faqs?: Array<{ question: string; answer: string }>;
-  /** MDX headings — used by the optional table of contents */
-  headings?: MarkdownHeading[];
-  /** Per-post override: hide table of contents on this post */
-  toc?: boolean;
-  /** Per-post override: hide comments on this post */
+  readingTime?: number;
+  /** hreflang alternates (translations of this post) */
+  alternates?: { locale: Locale; href: string }[];
+  /** The post's category (blogFields): its colour and the cover's word. */
+  category?: PostCategory;
+  /** The word on the cover the theme draws. */
+  cover?: string;
+  /** The icon above that word (iconFor in post-tone.ts). */
+  icon?: string;
+  /** The post's headings, for the table of contents. */
+  headings?: { depth: number; slug: string; text: string }[];
+  /** false hides the comments on this post. */
   comments?: boolean;
-  /** Raw post body, forwarded to ArticleHero for the reading-time estimate. */
-  body?: string;
 }
 
 const {
   title,
+  readingTime,
   description,
   publishedAt,
   updatedAt,
   author = 'Team',
   image,
   imageAlt,
-  svgSlug,
   tags = [],
   slug = '',
-  uid,
-  faqs,
+  alternates,
+  category = 'product',
+  cover,
+  icon,
   headings = [],
-  toc: tocOverride,
-  comments: commentsOverride,
-  body,
+  comments = true,
 } = Astro.props;
 
-// Resolve opt-in features (site config + per-post overrides).
-// Per-post override only fires when explicitly set to `false`, so authors
-// can hide the TOC/comments on a single post without changing site config.
-const tocConfig = siteConfig.articleFeatures?.toc;
-const commentsConfig = siteConfig.articleFeatures?.comments;
-const showToc = !!tocConfig?.enabled && tocOverride !== false;
-const showComments = !!commentsConfig?.enabled && commentsOverride !== false;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const blogHref = localizeRoute('blog', locale);
 
-// TOC layout: 'inline' (top-of-article card), 'sidebar' (xl+ sticky aside,
-// hidden below xl), or 'auto' (sidebar on xl+; inline opt-in elsewhere).
-// `sidebarActive` controls whether we render the wider grid wrapper.
-const tocLayout = tocConfig?.layout ?? 'auto';
-const sidebarActive = showToc && (tocLayout === 'sidebar' || tocLayout === 'auto');
-// Inline TOC is now opt-in: 'auto' shows only the desktop sidebar so the
-// mobile/landscape/tablet experience isn't dominated by a TOC card the
-// majority of visitors don't use. Posts that want the inline TOC visible
-// everywhere can set `toc.layout: 'inline'` in frontmatter.
-const inlineActive = showToc && tocLayout === 'inline';
-const sidebarOnLeft = (tocConfig?.sidebarPosition ?? 'right') === 'left';
-
-// `og:image` has to be a raster file. Social platforms render PNG/JPEG/WEBP/GIF
-// and nothing else, and the theme's blog covers are SVGs that take their colours
-// from CSS custom properties — fetched on their own, outside the page, every
-// fill resolves to nothing and the preview comes out blank. A post with a photo
-// or a screenshot keeps using it; anything else gets the card generated at build
-// time (see src/pages/og/blog/[slug].png.ts).
-const ogImage =
-  image && isShareableImage(image.src)
-    ? image.src
-    : slug
-      ? getBlogOgPath(getPostSlug(slug, locale))
-      : getDefaultOgPath();
-
-// The generated card shows the title and nothing else, so the cover's own alt
-// text would be describing a picture the preview never shows.
-const ogImageAlt = ogImage === image?.src ? imageAlt || title : title;
+// A post image becomes the social preview; otherwise SEO.astro uses the generated /og/<path>.png
+const ogImage = image?.src;
 
 const breadcrumbs = [
-  { label: t('common.home', locale), href: localizedPath('/', locale) },
-  { label: t('blog.title', locale), href: getBlogBaseUrl(locale) },
+  { label: t('nav.home'), href: localizeRoute('home', locale) },
+  { label: t('nav.blog'), href: blogHref },
   { label: title },
 ];
 
 // Get full URL for sharing
 const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
-const blogPostingSchema = createBlogPostSchema({
+// The post as structured data. Its image is the post's own, or the share card
+// generated for this page (the same address SEO.astro uses for og:image).
+const sharePath = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const postSchema = createBlogPostSchema({
   title,
   description,
   url: fullUrl,
-  image: new URL(ogImage, Astro.site).toString(),
+  image: new URL(ogImage ?? `/og/${sharePath}.png`, Astro.site).toString(),
   datePublished: publishedAt,
   dateModified: updatedAt,
-  author: { name: author, url: siteConfig.url },
+  author: { name: author },
 });
-
-const faqSchema = faqs && faqs.length > 0 ? createFAQSchema(faqs) : null;
-const schemas = faqSchema ? [blogPostingSchema, faqSchema] : [blogPostingSchema];
-
-// Resolve this post's real per-locale URLs so the hreflang tags and the
-// LanguageSwitcher point at the correct translation — which may live at a
-// different slug — instead of blindly swapping the locale segment of the URL.
-// hreflang lists only verified translations; the switcher shows every locale,
-// falling back to a locale's blog index when this post has no translation
-// there, so switching language never lands on a 404.
-const postTranslations = await getPostTranslations(slug, locale, uid);
-const translationByLocale = new Map(postTranslations.map((tr) => [tr.locale, tr.url]));
-const languageAlternates = Object.fromEntries(
-  getLocales().map((loc) => [loc, translationByLocale.get(loc) ?? getBlogBaseUrl(loc)])
-);
 ---
 
 <BaseLayout
   title={title}
   description={description}
   image={ogImage}
-  imageAlt={ogImageAlt}
+  imageAlt={imageAlt || title}
+  alternates={alternates}
   article={{
     publishedTime: publishedAt,
     modifiedTime: updatedAt,
     authors: [author],
     tags,
   }}
-  extraSchemas={schemas}
-  localeAlternates={postTranslations}
 >
-  <Header
-    slot="header"
-    position="fixed"
-    shape="bar"
-    variant="solid"
-    size="lg"
-    showCta={false}
-    showScrollProgress
-    maxWidth="7xl"
-    languageAlternates={languageAlternates}
-  />
+  <SiteHeader slot="header" alternates={alternates} />
 
-  <div class="min-h-screen pt-16">
-  <!-- Article Hero -->
-  <ArticleHero
-    title={title}
-    description={description}
-    publishedAt={publishedAt}
-    updatedAt={updatedAt}
-    author={author}
-    tags={tags}
-    image={image}
-    imageAlt={imageAlt}
-    svgSlug={svgSlug}
-    body={body}
-  />
+  <JsonLd schema={postSchema} />
 
-  <article class="pt-8 pb-[var(--space-section-md)]">
-    <div class:list={[
-      'mx-auto px-6 max-w-7xl',
-      sidebarActive && (sidebarOnLeft
-        ? 'xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-10'
-        : 'xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-10'),
-    ]}>
-      {sidebarActive && sidebarOnLeft && (
-        <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-            sticky
-          />
-        </aside>
-      )}
+  <LightField />
+  <Spotlight />
+  {aurora.motion && <Motion />}
 
-      <div class:list={['min-w-0 max-w-4xl w-full mx-auto', sidebarActive && 'xl:mx-0']}>
-      <!-- Breadcrumbs -->
-      <Breadcrumbs items={breadcrumbs} class="mb-8" />
+  {aurora.readingProgress && <ReadingProgress target="[data-pagefind-body]" />}
 
-      {sidebarActive && (
-        <div class="xl:hidden mb-10">
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-            collapsible
-          />
-        </div>
-      )}
+  {/* The dark hero in the site's colour, as on every page; the post's cover
+      under its title. */}
+  <RocketHero
+    size="page"
+    id="post-title"
+    badge={t(`blogPage.categories.${category}`)}
+    lines={[title]}
+    lead={description}
+  >
+    <p class="post-meta">
+      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
+      <span>{author}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+      {readingTime && <><span aria-hidden="true">·</span><span>{t('blog.minRead', { minutes: readingTime })}</span></>}
+    </p>
+    <div class="post-cover-frame">
+      <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
+    </div>
+  </RocketHero>
 
-      {inlineActive && (
-        <div class="mb-10 rounded-xl border border-border bg-background-secondary p-5">
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-          />
-        </div>
-      )}
-
-      <!-- Article Content -->
-      <!--
-        The reading surface is framed like the TOC card beside it: same
-        corner radius, same surface. The border stays neutral rather than
-        brand-tinted — an accent suits a small card, but reads as
-        decoration around a full-length article, and the neutral token
-        behaves the same in every colour theme. The frame
-        starts at `sm` so a phone held upright keeps the full screen
-        width for the text.
-      -->
-      <div class="sm:rounded-xl sm:border sm:border-border sm:bg-card sm:p-8 lg:p-10">
-        <div
-          class="prose prose-lg max-w-none"
-          data-reveal-content
-        >
-          <slot />
-        </div>
+  <Section tone="secondary" aria-labelledby="post-title" inner="">
+  <article>
+    <Breadcrumbs items={breadcrumbs} class="mb-8" />
+    <div class="post-grid">
+      <div class="post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
+      <div class="min-w-0">
+      <!-- Article Content (indexed by Pagefind) -->
+      <div
+        data-pagefind-body
+        data-pagefind-meta={`title:${title}`}
+        class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-700 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 dark:[&_:not(pre)>code]:bg-brand-900/30 dark:[&_:not(pre)>code]:text-brand-300 max-w-none"
+      >
+        <slot />
       </div>
 
-      <!-- Share buttons (centered, above the divider) -->
-      <div class="mt-12 flex justify-center" data-reveal>
-        <ShareButtons title={title} url={fullUrl} />
-      </div>
-
-      <!-- Article Footer -->
-      <footer class="border-border mt-12 border-t pt-8 flex justify-center" data-reveal>
-        <Button href={getBlogBaseUrl(locale)} variant="brand-outline" size="sm">
-          <Icon name="arrow-left" size="sm" />
-          {t('blog.backToBlog', locale)}
-        </Button>
+      <!-- Article Footer: tags, sharing and the way back -->
+      <footer class="border-border mt-12 border-t pt-8">
+        {tags.length > 0 && (
+          <ul class="post-tags" role="list" aria-label={t('blogPage.tags')}>
+            {tags.map((tag) => (
+              <li><a href={getPostTagUrl(tag, locale)}>#{tag}</a></li>
+            ))}
+          </ul>
+        )}
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href={blogHref}
+            class="text-brand-600 hover:text-brand-500 dark:text-brand-400 dark:hover:text-brand-300 inline-flex items-center gap-2 text-sm font-medium transition-colors"
+          >
+            <Icon name="arrow-left" size="sm" />
+            {t('blog.backToBlog')}
+          </a>
+          <ShareButtons title={title} url={fullUrl} />
+        </div>
       </footer>
       </div>
-
-      {sidebarActive && !sidebarOnLeft && (
-        <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
-          <TableOfContents
-            headings={headings}
-            maxDepth={tocConfig?.maxDepth ?? 3}
-            minHeadings={tocConfig?.minHeadings ?? 3}
-            sticky
-          />
-        </aside>
-      )}
+      <aside class="post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
     </div>
   </article>
-
-  {showComments && (
-    <Comments />
-  )}
-
-  <!-- Related Posts -->
-  {tags.length > 0 && (
-    <div class="mx-auto max-w-7xl px-6" data-reveal>
-      <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+  {comments && (
+    <div class="mt-16">
+      <Comments title={title} />
     </div>
   )}
+  </Section>
 
-  <!-- Closing CTA -->
-  <BlogCta
-    locale={locale}
-    sectionClass="relative z-10 py-[var(--space-section-md)] bg-background-secondary"
-    maxWidth="7xl"
-    glitch={slug.endsWith('letter-glitch-astro-7')}
+  <!-- Related Posts -->
+  {
+    tags.length > 0 && (
+      <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+    )
+  }
+
+  <ClosingCta
+    eyebrow={t('blogPage.cta.badge')}
+    title={t('blogPage.cta.heading')}
+    lead={t('blogPage.cta.lead')}
+    primary={{ label: t('blogPage.cta.button'), href: localizePath('/blog/getting-started-with-astro-rocket/', locale) }}
+    secondary={false}
   />
-  </div>
 
-  <Footer slot="footer" layout="columns" background="default" maxWidth="7xl" />
+  <SiteFooter slot="footer" />
 </BaseLayout>
+
+<style>
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 28px 0 0;
+    font-size: 15px;
+    color: var(--color-foreground-secondary);
+  }
+  .post-cover-frame {
+    max-width: 64rem;
+    margin: 48px auto 0;
+  }
+  .post-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .post-tags a {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--color-foreground-secondary);
+    text-decoration: none;
+  }
+  .post-tags a:hover {
+    border-color: var(--brand-500);
+    color: var(--color-foreground);
+  }
+  :global(.post-cover) {
+    height: clamp(220px, 34vw, 400px);
+    border: 1px solid var(--color-card-border);
+    border-radius: 22px;
+  }
+  .post-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .post-author__avatar {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--brand-600);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 56px;
+    align-items: start;
+  }
+  /* The column as tall as the text, so the list inside can stay in view. */
+  .post-toc-aside {
+    align-self: stretch;
+  }
+  .post-toc-inline {
+    display: none;
+  }
+  @media (max-width: 1100px) {
+    .post-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .post-toc-aside {
+      display: none;
+    }
+    .post-toc-inline {
+      display: block;
+    }
+  }
+</style>

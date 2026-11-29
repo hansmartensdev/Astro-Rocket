@@ -1,0 +1,120 @@
+---
+/**
+ * The Contact page: Rocket 2.7's page in the homepage's design. Rendered by
+ * src/pages/contact.astro and src/pages/[lang]/[...contact].astro.
+ *
+ * Top to bottom: the hero, then the form in a card beside the other
+ * channels: the email address, the social links (both from site.config.ts)
+ * and where the person is based (portfolio.about.basedIn). No closing band:
+ * the visitor is already where it would send them.
+ *
+ * The form sends through the `contact` Astro Action (src/actions/index.ts):
+ * by email through Resend when RESEND_API_KEY is set, or to your own
+ * CONTACT_FORM_ENDPOINT. With neither, a live site refuses the message
+ * instead of pretending it was sent. Copy is under `contact` in the
+ * translations.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import { cardVariants } from '@/components/ui/data-display/Card/card.variants';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import ContactForm from '@/components/patterns/ContactForm.astro';
+import siteConfig from '@/config/site.config';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+// The social links in site.config.ts, by the site they're on.
+const social = siteConfig.socialLinks.map((url) => {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  const known = host === 'github.com' ? 'github' : host === 'linkedin.com' ? 'linkedin' : undefined;
+  return {
+    icon: known ?? 'link',
+    title: known ? t(`contact.other.${known}`) : host,
+    text: t('contact.other.socialNote'),
+    href: url,
+  };
+});
+const ways = [
+  { icon: 'mail', title: t('contact.other.email'), text: siteConfig.email, note: t('contact.other.emailNote'), href: `mailto:${siteConfig.email}` },
+  ...social.map((s) => ({ ...s, note: undefined as string | undefined })),
+];
+---
+
+<LandingLayout title={t('meta.contact.title')} description={t('meta.contact.description')}>
+  <RocketHero
+    size="page"
+    id="ct-title"
+    badge={t('contact.hero.badge')}
+    lines={[t('contact.hero.title')]}
+    lead={t('contact.hero.description')}
+  />
+
+  <Section tone="secondary" aria-labelledby="ct-form-title" inner="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
+    <Card variant="elevated" padding="lg" class="ct__form" data-spot data-reveal>
+      <h2 id="ct-form-title" class="mb-6 font-display text-2xl font-bold text-foreground">{t('contact.form.title')}</h2>
+      <ContactForm
+        submitLabel={t('contact.form.submit')}
+        successMessage={t('contact.form.success')}
+        labels={{ name: t('contact.form.nameLabel'), email: t('contact.form.emailLabel') }}
+        placeholders={{
+          name: t('contact.form.namePlaceholder'),
+          email: t('contact.form.emailPlaceholder'),
+          subject: t('contact.form.subjectPlaceholder'),
+          message: t('contact.form.messagePlaceholder'),
+        }}
+      >
+        <Icon slot="icon" name="send" size="sm" />
+      </ContactForm>
+    </Card>
+    <div class="flex flex-col gap-4" data-reveal data-reveal-delay="1">
+      <div class="flex flex-col items-start gap-4">
+        <Badge variant="brand" pill><Icon name="message-circle" size="sm" />{t('contact.other.title')}</Badge>
+        <p class="text-lg text-foreground-muted">{t('contact.other.lead')}</p>
+      </div>
+      <ul class="flex flex-col gap-3" role="list">
+        {
+          ways.map((w) => (
+            <li>
+              <a
+                class:list={[cardVariants({ variant: 'elevated', padding: 'sm', hover: true }), 'block']}
+                href={w.href}
+                target={w.href.startsWith('http') ? '_blank' : undefined}
+                rel={w.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                data-spot
+              >
+                <span class="flex items-center gap-4">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
+                    <Icon name={w.icon} size="md" />
+                  </span>
+                  <span>
+                    <span class="block font-semibold text-foreground">{w.title}</span>
+                    <span class="block text-sm text-foreground-muted">{w.note ? `${w.text} · ${w.note}` : w.text}</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <Card variant="elevated" padding="sm" data-spot>
+            <span class="flex items-center gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
+                <Icon name="map-pin" size="md" />
+              </span>
+              <span class="font-semibold text-foreground">{t('portfolio.about.basedIn')}</span>
+            </span>
+          </Card>
+        </li>
+      </ul>
+    </div>
+  </Section>
+</LandingLayout>

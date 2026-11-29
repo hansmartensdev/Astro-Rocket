@@ -1,0 +1,53 @@
+---
+/**
+ * The privacy page: what the site does with personal data, under the GDPR.
+ * Rendered by src/pages/privacy.astro. The text is in src/i18n/privacy/, one
+ * file per language, adapted from Astro Orbit's; this view renders the one
+ * for the site's language, and the English one, with a warning in the build
+ * log, for a language without its own.
+ *
+ * Keep it in step with the site: a policy that describes something the site
+ * doesn't do is as wrong as one that leaves out something it does.
+ */
+import type { AstroComponentFactory } from 'astro/runtime/server/index.js';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Section from '@/components/site/Section.astro';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const texts = import.meta.glob<{ default: AstroComponentFactory }>('../i18n/privacy/*.astro', { eager: true });
+const own = texts[`../i18n/privacy/${locale}.astro`];
+if (!own) console.warn(`[privacy] There's no src/i18n/privacy/${locale}.astro, so the privacy page is in English.`);
+const Privacy = (own ?? texts['../i18n/privacy/en.astro']).default;
+
+/** When the text last changed: update it with the text. */
+const updated = new Date('2026-11-29');
+/** The host the site runs on: Vercel, Netlify or Cloudflare. */
+const host = 'Vercel';
+const date = updated.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<LandingLayout title={t('privacy.title')} description={t('privacy.description')}>
+  <RocketHero size="page" id="pv-privacy" badge={t('privacy.badge')} lines={[t('privacy.title')]} lead={t('privacy.lead')} />
+
+  <Section tone="secondary" inner="">
+    <div class="prose prose-lg prose-headings:font-display prose-headings:font-bold dark:prose-invert max-w-[68ch]">
+      <p class="pr__updated">{t('privacy.updated', { date })}</p>
+      <Privacy host={host} />
+    </div>
+  </Section>
+</LandingLayout>
+
+<style>
+  .pr__updated {
+    font-size: 14px;
+    color: var(--color-foreground-muted);
+  }
+</style>

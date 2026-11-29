@@ -1,0 +1,107 @@
+---
+/**
+ * The About page: the person behind the site, built from the theme's
+ * shared parts (Section, SectionHead, ProofTile, Card), as the homepage.
+ * Rendered by src/pages/about.astro and src/pages/[lang]/[...about].astro.
+ *
+ * Top to bottom: the hero (the site's name and role), who I am beside the
+ * facts card (the homepage's, under portfolio.about), how I work (three
+ * tiles), the tools I use (the logo strip), and the closing band, the
+ * sections taking turns on the two backgrounds.
+ *
+ * Copy is under `about` in the translations; the paragraphs and the cards
+ * are lists, so lines added or taken out there show here without a change
+ * to this file.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import CountUp from '@/components/fx/CountUp.astro';
+import Ticker from '@/components/fx/Ticker.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import ProofTile from '@/components/site/ProofTile.astro';
+import Badge from '@/components/ui/data-display/Badge/Badge.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import en from '@/i18n/translations/en';
+import siteConfig from '@/config/site.config';
+import { useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const k = (key: string) => t(`about.${key}` as never);
+
+const paragraphs = en.about.who.body.map((_, i) => k(`who.body.${i}`));
+const principles = en.about.how.items.map((item, i) => ({
+  icon: item.icon,
+  title: k(`how.items.${i}.title`),
+  body: k(`how.items.${i}.body`),
+}));
+
+// The tools: the homepage's strip, each with its logo.
+const toolIcons = {
+  p1: 'brand-astro',
+  p2: 'brand-tailwind',
+  p3: 'brand-typescript',
+  p4: 'brand-react',
+  p5: 'brand-github',
+  p6: 'brand-vercel',
+  p7: 'brand-claude',
+} as const;
+const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) => ({
+  label: t(`portfolio.ticker.${key}`),
+  icon: toolIcons[key],
+}));
+---
+
+<LandingLayout title={k('title')} description={k('description')}>
+  <RocketHero
+    size="page"
+    id="ab-title"
+    badge={k('hero.badge')}
+    lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
+    lead={k('hero.lead')}
+  />
+
+  <Section tone="secondary" aria-labelledby="ab-who" inner="grid gap-10 lg:grid-cols-2 lg:items-center lg:gap-12">
+    <div class="flex flex-col gap-4" data-reveal>
+      <div class="flex flex-col items-start gap-6">
+        <Badge variant="brand" pill><Icon name="user" size="sm" />{k('who.eyebrow')}</Badge>
+        <h2 id="ab-who" class="font-display text-3xl font-bold text-foreground md:text-4xl">{k('who.title')}</h2>
+      </div>
+      {paragraphs.map((p) => <p class="text-lg leading-relaxed text-foreground-muted">{p}</p>)}
+    </div>
+    <Card variant="elevated" padding="lg" class="flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
+      <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-400">{t('portfolio.about.statsIntro')}</p>
+      <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
+        <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
+          <strong class="font-display text-4xl font-bold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
+        </ProofTile>
+        <ProofTile size="sm" icon="rocket" titleTag="p" title={t('portfolio.about.astro')} />
+        <ProofTile size="sm" icon="globe" titleTag="p" title={t('portfolio.about.worldwide')} />
+        <ProofTile size="sm" icon="map-pin" titleTag="p" title={t('portfolio.about.basedIn')} />
+      </div>
+    </Card>
+  </Section>
+
+  <Section aria-labelledby="ab-how">
+    <SectionHead id="ab-how" icon="list-checks" badge={k('how.eyebrow')} title={k('how.title')} />
+    <div class="grid gap-6 sm:grid-cols-3">
+      {principles.map((p, i) => (
+        <ProofTile icon={p.icon} title={p.title} data-reveal data-reveal-delay={i || undefined}>{p.body}</ProofTile>
+      ))}
+    </div>
+  </Section>
+
+  <Section tone="secondary" aria-labelledby="ab-tools">
+    <SectionHead id="ab-tools" icon="wrench" badge={k('tools.eyebrow')} title={k('tools.title')} />
+    <Ticker items={tools} />
+  </Section>
+
+  <ClosingCta />
+</LandingLayout>

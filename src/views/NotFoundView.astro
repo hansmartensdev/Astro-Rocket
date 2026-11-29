@@ -1,0 +1,42 @@
+---
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import { getNavItems } from '@/config/nav.config';
+import { getLocale, localizePath, localizeRoute, useTranslations } from '@/i18n';
+
+// With several locales this page renders on demand (integrations/localized-404.mjs),
+// so the locale comes from the URL that was requested.
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+
+// Quick links come from the nav config, so they always point at pages that exist.
+const quickLinks = getNavItems()
+  .filter((item) => item.route && item.route !== 'blog')
+  .slice(0, 3)
+  .map((item) => ({ label: t(item.label), href: localizeRoute(item.route!, locale) }));
+---
+
+<LandingLayout
+  title={t('notFound.title')}
+  description={t('notFound.text')}
+  noindex
+>
+  <RocketHero size="page" id="nf-title" badge="404" lines={[t('notFound.heading')]} lead={t('notFound.text')}>
+    <Fragment slot="actions">
+      <Button href={localizeRoute('home', locale)} size="lg" leadingIcon="arrow-left">{t('notFound.backHome')}</Button>
+      <Button href={localizePath('/blog', locale)} variant="secondary" size="lg">{t('notFound.browseBlog')}</Button>
+    </Fragment>
+    {quickLinks.length > 0 && (
+      <nav aria-label={t('notFound.quickLinks')} class="mt-10 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-border px-4 py-2">
+        <span class="text-sm text-foreground-muted">{t('notFound.quickLinks')}</span>
+        {quickLinks.map((link, i) => (
+          <>
+            {i > 0 && <span class="text-foreground-subtle" aria-hidden="true">|</span>}
+            <a href={link.href} class="text-sm font-medium text-foreground hover:text-brand-400">{link.label}</a>
+          </>
+        ))}
+      </nav>
+    )}
+  </RocketHero>
+</LandingLayout>

@@ -24,7 +24,7 @@ export default [
     },
   },
   {
-    ignores: ['dist/', 'node_modules/', '.astro/', '.vercel/', '.netlify/', 'public/pagefind/'],
+    ignores: ['.velocity-backup/', 'dist/', 'node_modules/', '.astro/', '.vercel/', '.netlify/', 'public/pagefind/', 'test-results/', 'playwright-report/', '.claude/worktrees/'],
   },
   {
     rules: {
@@ -35,5 +35,10 @@ export default [
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
+  },
+  {
+    // Command-line scripts print their results
+    files: ['scripts/**'],
+    rules: { 'no-console': 'off' },
   },
 ];

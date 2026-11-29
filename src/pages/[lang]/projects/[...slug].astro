@@ -1,0 +1,38 @@
+---
+/**
+ * The portfolio for non-default locales (e.g. /es/projects), with the same
+ * addresses as src/pages/projects/[...slug].astro. Generates nothing while
+ * only one locale is enabled, or when projects are off.
+ */
+import ProjectsIndexView from '@/views/ProjectsIndexView.astro';
+import ProjectView from '@/views/ProjectView.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { defaultLocale, locales, type Locale } from '@/i18n';
+import { getProjectsPaths, type ProjectsRoute } from '@/lib/projects';
+
+export async function getStaticPaths() {
+  if (!aurora.projects) return [];
+  const paths = [];
+  for (const lang of locales.filter((l) => l !== defaultLocale)) {
+    for (const { slug, route } of await getProjectsPaths(lang)) {
+      paths.push({ params: { lang, slug }, props: { locale: lang, route } });
+    }
+  }
+  return paths;
+}
+
+const { route, locale } = Astro.props as { route: ProjectsRoute; locale: Locale };
+---
+
+{
+  route.view === 'project' ? (
+    <ProjectView project={route.project} />
+  ) : (
+    <ProjectsIndexView
+      locale={locale}
+      page={route.view === 'index' ? route.page : 1}
+      totalPages={route.view === 'index' ? route.totalPages : 1}
+      tag={route.view === 'tag' ? route.tag : undefined}
+    />
+  )
+}

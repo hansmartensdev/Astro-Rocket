@@ -56,10 +56,17 @@ export function buildFaviconSvg(
   letter: string,
   bgColor: string,
   fgColor = '#ffffff',
-  size = 48
+  size = 48,
+  bgColorTo?: string
 ): string {
   const rx = (size * CORNER_RADIUS).toFixed(2);
-  const rect = `<rect width="${size}" height="${size}" rx="${rx}" fill="${bgColor}"/>`;
+  // Astro Rocket: with a second colour the square runs from one to the
+  // other, top left to bottom right, as the logo badge in the header does.
+  const fill = bgColorTo ? 'url(#g)' : bgColor;
+  const defs = bgColorTo
+    ? `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bgColor}"/><stop offset="1" stop-color="${bgColorTo}"/></linearGradient></defs>`
+    : '';
+  const rect = `${defs}<rect width="${size}" height="${size}" rx="${rx}" fill="${fill}"/>`;
 
   const font = getFont();
   const codePoint = letter.codePointAt(0);

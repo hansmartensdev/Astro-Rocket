@@ -1,113 +1,53 @@
+/**
+ * POST /api/newsletter: step 2 of the newsletter's double opt-in.
+ *
+ *   1. The signup form (NewsletterForm, through the `newsletter` Action in
+ *      src/actions/index.ts) sends the address an email with a link to
+ *      /newsletter/?t=<token>, signed and valid for three days
+ *      (src/lib/newsletter.ts). Nothing is stored yet.
+ *   2. The button on that page sends the token here. When the signature and
+ *      the date hold, the address is added to Resend's contacts, in the
+ *      segment RESEND_SEGMENT_ID when it's set. An address that is already a
+ *      contact (it signed up before, or unsubscribed and came back) is
+ *      subscribed again.
+ *
+ * The click is the reader's own: a mail program that opens links to scan
+ * them lands on the page and confirms nothing. Sent without JavaScript, the
+ * button gets a redirect to /newsletter/?status=<state> instead of JSON.
+ * Rate-limited like the forms (src/lib/rate-limit.ts).
+ */
 import type { APIRoute } from 'astro';
-import { z } from 'astro/zod';
-import { Resend } from 'resend';
+import { RESEND_API_KEY } from 'astro:env/server';
+import { verifyToken } from '@/lib/newsletter';
 import { allowRequest, clientKey } from '@/lib/rate-limit';
-// See the note in `contact.ts`: read at runtime so the keys stay out of the
-// built bundle and can be rotated without a rebuild.
-import { RESEND_API_KEY, RESEND_AUDIENCE_ID } from 'astro:env/server';
+import { addContact } from '@/lib/resend';
 
 export const prerender = false;
 
-const newsletterSchema = z.object({
-  email: z.email('Please enter a valid email address'),
-  honeypot: z.string().max(0).optional(),
-});
+type State = 'done' | 'expired' | 'failed' | 'busy';
 
-export const POST: APIRoute = async ({ request, clientAddress }) => {
-  // Before the body is read, so a flood costs as little as possible.
-  const limit = allowRequest(clientKey(request, clientAddress));
-  if (!limit.allowed) {
-    return new Response(
-      JSON.stringify({ success: false, error: 'Too many sign-ups. Please try again in a minute.' }),
-      {
-        status: 429,
-        headers: { 'Content-Type': 'application/json', 'Retry-After': String(limit.retryAfter) },
-      }
-    );
-  }
+export const POST: APIRoute = async (context) => {
+  const { request } = context;
+  const wantsPage = (request.headers.get('accept') ?? '').includes('text/html');
+  const reply = (state: State, status = 200) =>
+    wantsPage
+      ? Response.redirect(new URL(`/newsletter/?status=${state}`, request.url), 303)
+      : new Response(JSON.stringify({ success: state === 'done', state }), {
+          status,
+          headers: { 'Content-Type': 'application/json' },
+        });
+
+  if (!allowRequest(clientKey(context)).allowed) return reply('busy', 429);
+  if (!RESEND_API_KEY) return reply('failed', 500);
 
   try {
-    const formData = await request.formData();
-    const email = formData.get('email')?.toString() || '';
-    const honeypot = formData.get('honeypot')?.toString() || '';
-
-    // Check honeypot - if filled, it's likely a bot
-    if (honeypot) {
-      return new Response(JSON.stringify({ success: true }), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      });
-    }
-
-    const result = newsletterSchema.safeParse({ email, honeypot });
-
-    if (!result.success) {
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: result.error.issues[0]?.message || 'Please enter a valid email address',
-        }),
-        {
-          status: 400,
-          headers: { 'Content-Type': 'application/json' },
-        }
-      );
-    }
-
-    const apiKey = RESEND_API_KEY;
-    const audienceId = RESEND_AUDIENCE_ID;
-
-    if (!apiKey || !audienceId) {
-      console.error('Newsletter: RESEND_API_KEY or RESEND_AUDIENCE_ID is not configured');
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: 'Newsletter service is not configured.',
-        }),
-        {
-          status: 500,
-          headers: { 'Content-Type': 'application/json' },
-        }
-      );
-    }
-
-    const resend = new Resend(apiKey);
-    const { error } = await resend.contacts.create({
-      audienceId,
-      email: result.data.email,
-      unsubscribed: false,
-    });
-
-    if (error) {
-      console.error('Resend newsletter error:', error);
-      return new Response(
-        JSON.stringify({
-          success: false,
-          error: 'Subscription failed. Please try again.',
-        }),
-        {
-          status: 500,
-          headers: { 'Content-Type': 'application/json' },
-        }
-      );
-    }
-
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' },
-    });
-  } catch (error) {
-    console.error('Newsletter error:', error);
-
-    return new Response(
-      JSON.stringify({
-        success: false,
-        error: 'Subscription failed. Please try again.',
-      }),
-      {
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-      }
-    );
+    const token = (await request.formData()).get('token')?.toString() ?? '';
+    const email = await verifyToken(token, RESEND_API_KEY);
+    if (!email) return reply('expired', 400);
+    await addContact(email);
+    return reply('done');
+  } catch {
+    // src/lib/resend.ts has logged what Resend answered.
+    return reply('failed', 500);
   }
 };

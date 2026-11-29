@@ -1,49 +1,31 @@
 ---
-import BlogLayout from '@/layouts/BlogLayout.astro';
-import { getCollection, render } from 'astro:content';
-import { assertNoSlugCollisions } from '@/lib/content-validation';
-import { assertValidPostUids } from '@/lib/post-links';
-import { getPostSlug } from '@/lib/blog';
+/**
+ * The blog for the default locale, besides /blog itself (index.astro):
+ * /blog/page/<n> the overview's further pages, /blog/tag/<tag> the posts with
+ * a tag, and /blog/<slug> a post.
+ */
+import BlogIndexView from '@/views/BlogIndexView.astro';
+import BlogPostView from '@/views/BlogPostView.astro';
 import { defaultLocale } from '@/i18n';
-import PostLink from '@/components/blog/PostLink.astro';
+import { getBlogPaths, type BlogRoute } from '@/lib/blog';
 
 export async function getStaticPaths() {
-  // Fail the build early on content-integrity problems: two entries resolving
-  // to the same URL within a locale, or a duplicated canonical id.
-  await assertNoSlugCollisions();
-  await assertValidPostUids();
-
-  const posts = await getCollection('blog', ({ data }) => {
-    return data.locale === defaultLocale && (import.meta.env.PROD ? data.draft !== true : true);
-  });
-
-  return posts.map((post) => ({
-    params: { slug: getPostSlug(post.id, post.data.locale) },
-    props: { post },
-  }));
+  return (await getBlogPaths(defaultLocale))
+    .filter(({ slug }) => slug !== undefined)
+    .map(({ slug, route }) => ({ params: { slug }, props: { route } }));
 }
 
-const { post } = Astro.props;
-const { Content, headings } = await render(post);
+const { route } = Astro.props as { route: BlogRoute };
 ---
 
-<BlogLayout
-  title={post.data.title}
-  description={post.data.description}
-  publishedAt={post.data.publishedAt}
-  updatedAt={post.data.updatedAt}
-  author={post.data.author}
-  image={post.data.image}
-  imageAlt={post.data.imageAlt}
-  svgSlug={post.data.svgSlug}
-  tags={post.data.tags}
-  slug={post.id}
-  uid={post.data.uid}
-  faqs={post.data.faqs}
-  headings={headings}
-  toc={post.data.toc}
-  comments={post.data.comments}
-  body={post.body}
->
-  <Content components={{ PostLink }} />
-</BlogLayout>
+{
+  route.view === 'post' ? (
+    <BlogPostView post={route.post} />
+  ) : (
+    <BlogIndexView
+      locale={defaultLocale}
+      page={route.view === 'index' ? route.page : 1}
+      tag={route.view === 'tag' ? route.tag : undefined}
+    />
+  )
+}

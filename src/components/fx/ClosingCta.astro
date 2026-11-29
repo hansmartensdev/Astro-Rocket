@@ -1,0 +1,68 @@
+---
+/**
+ * ClosingCta
+ *
+ * The call to action at the foot of every page: the closing band (the
+ * site's colour, glows, grid and grain) with a heading, a line and two
+ * buttons. Text comes from `closingContact` in the translations: the first
+ * button goes to contact, the second to the projects (or the blog when
+ * projects are off).
+ *
+ * Astro Rocket: a page can pass its own words and links (2.7's pages each
+ * had their own closing); what it leaves out comes from the translations.
+ */
+import ClosingBand from '@/components/fx/ClosingBand.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  primary?: { label: string; href: string };
+  /** false: only the first button. */
+  secondary?: { label: string; href: string } | false;
+}
+
+const own = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const k = 'closingContact';
+const primary = own.primary ?? {
+  label: t(`${k}.primary`),
+  href: localizeRoute('contact', locale),
+};
+const secondary = own.secondary === false ? undefined : own.secondary ?? {
+  label: t(aurora.projects ? `${k}.secondary` : `${k}.blog`),
+  href: localizeRoute(aurora.projects ? 'projects' : 'blog', locale),
+};
+---
+
+<ClosingBand>
+  <section
+    aria-labelledby="closing-heading"
+    class="mx-auto max-w-6xl px-6 py-[var(--space-section)]"
+  >
+    <p class="text-foreground-muted text-xs font-semibold tracking-[0.1em] uppercase">
+      {own.eyebrow ?? t(`${k}.eyebrow`)}
+    </p>
+    <h2
+      id="closing-heading"
+      class="font-display text-foreground mt-3 max-w-3xl text-5xl leading-[1.02] font-bold tracking-[-0.03em] text-balance md:text-6xl"
+    >
+      {own.title ?? t(`${k}.title`)}
+    </h2>
+    <p class="text-foreground-secondary mt-5 max-w-xl text-lg">{own.lead ?? t(`${k}.lead`)}</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <Button size="lg" href={primary.href}>
+        {primary.label}
+      </Button>
+      {secondary && (
+        <Button size="lg" variant="secondary" href={secondary.href}>
+          {secondary.label}
+        </Button>
+      )}
+    </div>
+  </section>
+</ClosingBand>

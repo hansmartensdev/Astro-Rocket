@@ -1,0 +1,220 @@
+---
+/**
+ * A project's page: Rocket 2.7's page in the homepage's design. Rendered by
+ * src/pages/projects/[...slug].astro and its localized twin.
+ *
+ * Top to bottom: the hero (category · year, the title, the description, the
+ * facts, links to the site and the code, and the cover), breadcrumbs, the
+ * project's text with its table of contents beside it (above it on a phone),
+ * back to the projects, more projects, and the closing band. Copy is under
+ * `projectsPage` in the translations.
+ */
+import { render } from 'astro:content';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
+import RocketProjectCard from '@/components/site/RocketProjectCard.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import ProjectCover from '@/components/fx/ProjectCover.astro';
+import PostToc from '@/components/fx/PostToc.astro';
+import ClosingCta from '@/components/fx/ClosingCta.astro';
+import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import { getProjectLocale, getProjects, getProjectSlug, type Project } from '@/lib/projects';
+import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const locale = getProjectLocale(project) as Locale;
+const t = useTranslations(locale);
+const k = (key: string) => t(`projectsPage.${key}` as never);
+const { Content, headings } = await render(project);
+
+// More projects: the two that follow this one in the list, from the start
+// again at the end.
+const all = await getProjects(locale);
+const at = all.findIndex((p) => p.id === project.id);
+const more = [1, 2].map((n) => all[(at + n) % all.length]).filter((p, i, list) => p.id !== project.id && list.indexOf(p) === i);
+
+const facts = [
+  data.client && { label: k('client'), value: data.client },
+  { label: k('year'), value: String(data.year) },
+  data.services.length > 0 && { label: k('services'), value: data.services.join(', ') },
+].filter(Boolean) as { label: string; value: string }[];
+
+const projectsHref = localizeRoute('projects', locale);
+const breadcrumbs = [
+  { label: t('nav.home'), href: localizePath('/', locale) },
+  { label: k('title'), href: projectsHref },
+  { label: data.title },
+];
+---
+
+<LandingLayout title={data.title} description={data.description} image={data.cover?.src} imageAlt={data.coverAlt}>
+  <RocketHero
+    size="page"
+    id="pv-title"
+    badge={`${k(`categories.${data.category}`)} · ${data.year}`}
+    lines={[data.title]}
+    lead={data.description}
+  >
+    <dl class="pv-facts" aria-label={k('facts')}>
+      {
+        facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    {
+      (data.url || data.repo) && (
+        <div class="pv-links">
+          {data.url && (
+            <Button href={data.url} target="_blank" trailingIcon="arrow-up-right">
+              {k('visit')}
+            </Button>
+          )}
+          {data.repo && (
+            <Button href={data.repo} target="_blank" variant="secondary" leadingIcon="github">
+              {k('code')}
+            </Button>
+          )}
+        </div>
+      )
+    }
+    <div class="pv-cover" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
+      <ProjectCover
+        tone={data.tone}
+        cover={data.hero ?? data.cover}
+        coverAlt={data.coverAlt}
+        label={data.title}
+        sizes="(max-width: 1200px) 100vw, 1152px"
+      />
+    </div>
+  </RocketHero>
+
+  <Section tone="secondary" aria-labelledby="pv-title" inner="">
+  <article>
+    <Breadcrumbs items={breadcrumbs} class="pv-crumbs" />
+    <div class="pv-grid">
+      <div class="pv-toc-inline"><PostToc headings={headings} variant="inline" /></div>
+      <div class="min-w-0">
+        <div
+          data-pagefind-body
+          class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 max-w-none"
+        >
+          <Content />
+        </div>
+        <div class="pv-back">
+          <Button href={projectsHref} variant="outline" leadingIcon="arrow-left">
+            {k('back')}
+          </Button>
+        </div>
+      </div>
+      <aside class="pv-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
+    </div>
+  </article>
+  </Section>
+
+  {
+    more.length > 0 && (
+      <Section aria-labelledby="pv-more">
+        <SectionHead id="pv-more" title={k('more')} />
+        <ul class="grid gap-6 md:grid-cols-2" role="list">
+          {more.map((p) => (
+            <li>
+              <RocketProjectCard project={p} />
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <ClosingCta
+    eyebrow={k('cta.badge')}
+    title={k('closing.heading')}
+    lead={k('closing.lead')}
+    primary={{ label: k('cta.primary'), href: localizeRoute('contact', locale) }}
+    secondary={{ label: k('allProjects'), href: projectsHref }}
+  />
+</LandingLayout>
+
+<style>
+  /* The facts under the description, in one row. */
+  .pv-facts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 40px;
+    margin: 36px 0 0;
+  }
+  .pv-facts dt {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+  .pv-facts dd {
+    margin: 4px 0 0;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+  .pv-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .pv-cover {
+    overflow: hidden;
+    max-width: 64rem;
+    height: clamp(240px, 38vw, 460px);
+    margin: 56px auto 0;
+    border: 1px solid var(--color-card-border);
+    border-radius: 22px;
+  }
+  .pv-cover :global(.fx-cover) {
+    height: 100%;
+  }
+  :global(.pv-crumbs) {
+    margin-bottom: 32px;
+  }
+  .pv-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 56px;
+    align-items: start;
+  }
+  .pv-toc-aside {
+    align-self: stretch;
+  }
+  .pv-toc-inline {
+    display: none;
+  }
+  .pv-back {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--color-border);
+  }
+  @media (max-width: 1100px) {
+    .pv-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .pv-toc-aside {
+      display: none;
+    }
+    .pv-toc-inline {
+      display: block;
+    }
+  }
+</style>

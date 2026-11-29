@@ -1,168 +1,99 @@
 /**
- * Shared helpers for the project listing and tag-archive pages.
- *
- * Mirrors `lib/blog` so projects get the same locale support and tag
- * conventions (slugging, tag clouds, archives) without the two drifting apart.
- * The default locale stays at the site root (`/projects/...`); additional
- * locales live under a prefix (`/<locale>/projects/...`).
+ * Projects (the portfolio): the only place that maps a project to its URL.
+ * Off when aurora.config.mjs → projects is false.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import siteConfig from '@/config/site.config';
-import { defaultLocale, localizedPath, isEnabled, getLocales } from '@/i18n';
-import { tagToSlug, findTagBySlug } from '@/lib/tags';
+import { aurora } from '@/config/aurora.config.mjs';
+import { defaultLocale, isValidLocale, type Locale } from '@/i18n/config';
+import { localizeRoute } from '@/i18n/paths';
 
-// Re-export the shared tag-slug helpers so callers can import everything
-// project-related from one place.
-export { tagToSlug, findTagBySlug };
+export type Project = CollectionEntry<'projects'>;
 
-/** How many of the most-used tags to surface in a project tag cloud. */
-export const PROJECT_TAG_CLOUD_LIMIT = siteConfig.projects?.tagCloudLimit ?? 10;
-
-/** Number of projects shown per page on the projects listing. */
-export const PROJECTS_PER_PAGE = siteConfig.projects?.perPage ?? 12;
-
-/**
- * Strip the locale prefix (and any `.md`/`.mdx` extension) from a project id to
- * get its URL slug (e.g. "en/astro-rocket" → "astro-rocket"). Mirrors
- * `getPostSlug` in `./blog`.
- */
-export function getProjectSlug(projectId: string, locale: string = defaultLocale): string {
-  // Strip the leading locale-folder segment and any file extension, leaving a
-  // single-segment slug. The prefix is normally `locale`, but we also strip any
-  // other configured locale, so a folder/locale mismatch (e.g. content under
-  // `en/` whose `locale` field resolved to a different default) still yields a
-  // clean slug rather than one containing a slash — which would break the
-  // single-segment `[slug]` routes such as the OG-image endpoints.
-  const localePrefix = new RegExp(`^(${[locale, ...getLocales()].join('|')})/`);
-  return projectId.replace(localePrefix, '').replace(/\.mdx?$/, '');
+export function getProjectLocale(entry: Project): Locale | string {
+  const folder = entry.id.split('/')[0];
+  return isValidLocale(folder) ? folder : entry.data.locale;
 }
 
-/**
- * URL path for an individual project, locale-aware. The default locale stays at
- * the site root (`/projects/<slug>`); additional locales are prefixed
- * (`/<locale>/projects/<slug>`), matching `localizedPath`.
- */
-export function getProjectUrl(projectId: string, locale: string = defaultLocale): string {
-  return localizedPath(`/projects/${getProjectSlug(projectId, locale)}`, locale);
+/** 'en/fjordline' → 'fjordline' */
+export function getProjectSlug(entry: Project): string {
+  const [first, ...rest] = entry.id.split('/');
+  return rest.length && (isValidLocale(first) || first === entry.data.locale) ? rest.join('/') : entry.id;
 }
 
-/** URL of the projects index for a locale (`/projects` or `/<locale>/projects`). */
-export function getProjectsBaseUrl(locale: string = defaultLocale): string {
-  return localizedPath('/projects', locale);
+export function getProjectUrl(entry: Project): string {
+  return `${localizeRoute('projects', getProjectLocale(entry))}/${getProjectSlug(entry)}`;
 }
 
-/**
- * URL for a projects index page number, locale-aware. Page 1 is the projects
- * root (no `/page/1` segment), matching the routing in `projects/page/[page].astro`.
- */
-export function getProjectsPageUrl(page: number, locale: string = defaultLocale): string {
-  return page <= 1 ? getProjectsBaseUrl(locale) : localizedPath(`/projects/page/${page}`, locale);
+/** Projects on one page of the overview; more make pages 2, 3… */
+export const PROJECTS_PER_PAGE = 12;
+
+/** The overview's page `n`: /projects, then /projects/page/2… */
+export function getProjectsPageUrl(n: number, locale: Locale | string = defaultLocale): string {
+  const base = localizeRoute('projects', locale);
+  return n <= 1 ? base : `${base}/page/${n}`;
 }
 
-/** URL for a project tag archive page, locale-aware. */
-export function getProjectTagUrl(tag: string, locale: string = defaultLocale): string {
-  return localizedPath(`/projects/tag/${tagToSlug(tag)}`, locale);
+/** A tag as it appears in the address: 'Tailwind CSS' → 'tailwind-css'. */
+export function getTagSlug(tag: string): string {
+  return tag
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
-/**
- * The non-default locales that should get their own prefixed project routes
- * (`/<locale>/projects/...`). Empty when i18n is off or only one locale is
- * configured, so the locale-prefixed `getStaticPaths` emit nothing and
- * single-locale builds stay byte-for-byte unchanged.
- */
-export function getSecondaryLocales(): string[] {
-  if (!isEnabled()) return [];
-  return getLocales().filter((locale) => locale !== defaultLocale);
+export function getTagUrl(tag: string, locale: Locale | string = defaultLocale): string {
+  return `${localizeRoute('projects', locale)}/tag/${getTagSlug(tag)}`;
 }
 
-/**
- * All visible projects for a locale, ordered by their `order` field. Drafts are
- * filtered out in production, kept visible in dev so authors can preview them.
- */
-export async function getVisibleProjects(
-  locale: string = defaultLocale,
-): Promise<CollectionEntry<'projects'>[]> {
-  const all = await getCollection('projects', ({ data }) => {
-    return data.locale === locale && (import.meta.env.PROD ? data.draft !== true : true);
-  });
-  return all.sort((a, b) => a.data.order - b.data.order);
-}
-
-/**
- * Total number of project index pages for a locale. Shared by the default and
- * locale-prefixed pagination routes so they agree on the page count.
- */
-/**
- * The projects that have a page of their own.
- *
- * `getVisibleProjects` includes entries marked `placeholder: true` — they show
- * as cards on the index but deliberately have no detail route, which is why
- * `ProjectCard` renders them without an href. Anything building links to
- * project pages has to apply the same filter, and the footer's derived Projects
- * column did not: it linked five, four of which 404ed.
- *
- * The rule lives here now so there is one copy of it.
- */
-export async function getRoutableProjects(locale: string = defaultLocale) {
-  return (await getVisibleProjects(locale)).filter((project) => !project.data.placeholder);
-}
-
-export async function getProjectPageCount(locale: string = defaultLocale): Promise<number> {
-  const projects = await getVisibleProjects(locale);
-  return Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
-}
-
-/**
- * Resolve a project's real per-locale URLs by matching slugs across locales.
- * Projects share one slug across locales (one folder per locale, same filename),
- * so unlike the blog — which links translations via canonical `uid`s — matching
- * the locale-stripped slug is enough. Returns one entry per locale that has a
- * project at this slug, used for hreflang tags and the language switcher.
- */
-export async function getProjectTranslations(
-  slug: string,
-  _currentLocale: string = defaultLocale,
-): Promise<{ locale: string; url: string }[]> {
-  if (!isEnabled()) return [];
-  const all = await getCollection('projects', ({ data }) => {
-    return import.meta.env.PROD ? data.draft !== true : true;
-  });
-  const results: { locale: string; url: string }[] = [];
-  for (const locale of getLocales()) {
-    const match = all.find(
-      (p) => p.data.locale === locale && getProjectSlug(p.id, locale) === slug,
-    );
-    if (match) results.push({ locale, url: getProjectUrl(match.id, locale) });
-  }
-  return results;
-}
-
-/** All unique tags across the given projects, alphabetically sorted. */
-export function collectProjectTags(projects: CollectionEntry<'projects'>[]): string[] {
-  return [...new Set(projects.flatMap((p) => p.data.tags))].sort();
-}
-
-/** Tag occurrence counts across the given projects, sorted by count desc then alpha. */
-export function collectProjectTagsWithCounts(
-  projects: CollectionEntry<'projects'>[]
-): { tag: string; count: number }[] {
-  const counts = new Map<string, number>();
-  for (const p of projects) {
-    for (const t of p.data.tags) {
-      counts.set(t, (counts.get(t) ?? 0) + 1);
+/** The tags of these projects, most used first, each with its count. */
+export function getProjectTags(projects: Project[]): { name: string; slug: string; count: number }[] {
+  const tags = new Map<string, { name: string; slug: string; count: number }>();
+  for (const project of projects) {
+    for (const name of project.data.tags) {
+      const slug = getTagSlug(name);
+      const tag = tags.get(slug) ?? { name, slug, count: 0 };
+      tag.count += 1;
+      tags.set(slug, tag);
     }
   }
-  return [...counts.entries()]
-    .map(([tag, count]) => ({ tag, count }))
-    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+  return [...tags.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
 
-/** The most-used tags across the given projects, capped at `limit`. */
-export function collectTopProjectTags(
-  projects: CollectionEntry<'projects'>[],
-  limit: number
-): string[] {
-  return collectProjectTagsWithCounts(projects)
-    .slice(0, limit)
-    .map((t) => t.tag);
+/** The projects in one language, featured first, then by `order`. Empty when projects are off. */
+export async function getProjects(locale: Locale | string = defaultLocale): Promise<Project[]> {
+  if (!aurora.projects) return [];
+  const entries = await getCollection(
+    'projects',
+    (entry) => getProjectLocale(entry) === locale && (import.meta.env.PROD ? !entry.data.draft : true)
+  );
+  return entries.sort((a, b) => Number(b.data.featured) - Number(a.data.featured) || a.data.order - b.data.order);
+}
+
+/** What one address under /projects shows. */
+export type ProjectsRoute =
+  | { view: 'index'; page: number; totalPages: number }
+  | { view: 'tag'; tag: { name: string; slug: string } }
+  | { view: 'project'; project: Project };
+
+/**
+ * Every address under /projects for one language, for getStaticPaths: the
+ * overview and its further pages, a page per tag, and a page per project.
+ * `slug` is the part after /projects/ (undefined for the overview itself).
+ */
+export async function getProjectsPaths(
+  locale: Locale | string
+): Promise<{ slug: string | undefined; route: ProjectsRoute }[]> {
+  const projects = await getProjects(locale);
+  const totalPages = Math.max(1, Math.ceil(projects.length / PROJECTS_PER_PAGE));
+  const paths: { slug: string | undefined; route: ProjectsRoute }[] = [];
+  for (let page = 1; page <= totalPages; page++) {
+    paths.push({ slug: page === 1 ? undefined : `page/${page}`, route: { view: 'index', page, totalPages } });
+  }
+  for (const tag of getProjectTags(projects)) {
+    paths.push({ slug: `tag/${tag.slug}`, route: { view: 'tag', tag: { name: tag.name, slug: tag.slug } } });
+  }
+  for (const project of projects) {
+    paths.push({ slug: getProjectSlug(project), route: { view: 'project', project } });
+  }
+  return paths;
 }

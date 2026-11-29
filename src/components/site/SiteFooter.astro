@@ -1,0 +1,154 @@
+---
+/**
+ * SiteFooter: the footer on every page (every layout renders it).
+ *
+ * The newsletter signup above it (aurora.config.mjs → newsletter), then
+ * Velocity's columns layout: the logo with the hero's line and the person's
+ * own profiles (site.config.ts → socialLinks), then the groups of links
+ * (Work, More, and The theme with the components page on), and underneath
+ * the copyright, the privacy page and the theme's credit: "Built with Astro
+ * Rocket by Hans Martens". Projects follow aurora.config.mjs → projects; a
+ * group with no links left is dropped. Labels come from `footer` in the
+ * translations.
+ */
+import type { ComponentProps } from 'astro/types';
+import Footer from '@/components/layout/Footer.astro';
+import Monogram from '@/components/site/Monogram.astro';
+import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import siteConfig from '@/config/site.config';
+import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+
+type Props = ComponentProps<typeof Footer>;
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+// The theme on GitHub: the credit and the demo's "The theme" column.
+const repo = 'https://github.com/hansmartensdev/Astro-Rocket';
+// The person's own profiles, from site.config.ts → socialLinks.
+const social = siteConfig.socialLinks.map((url) => {
+  const host = new URL(url).hostname.replace(/^www\./, '');
+  const platform = host === 'github.com' ? 'github' : host === 'linkedin.com' ? 'linkedin' : host === 'x.com' || host === 'twitter.com' ? 'x' : host;
+  return { platform, href: url, label: platform === 'github' || platform === 'linkedin' ? t(`contact.other.${platform}`) : host };
+});
+const year = new Date().getFullYear();
+
+const linkGroups = [
+  {
+    title: t('footer.work'),
+    links: [
+      { label: t('nav.services'), href: localizeRoute('services', locale) },
+      ...(aurora.projects
+        ? [{ label: t('nav.projects'), href: localizeRoute('projects', locale) }]
+        : []),
+    ],
+  },
+  {
+    title: t('footer.more'),
+    links: [
+      { label: t('nav.about'), href: localizeRoute('about', locale) },
+      { label: t('nav.blog'), href: localizeRoute('blog', locale) },
+      { label: t('nav.contact'), href: localizeRoute('contact', locale) },
+    ],
+  },
+  // The theme's own links, for the demo: they go with the components page
+  // (aurora.config.mjs → showcase), so a site with it off has none.
+  ...(aurora.showcase
+    ? [
+        {
+          title: t('footer.theme'),
+          links: [
+            { label: t('nav.components'), href: localizeRoute('components', locale) },
+            { label: t('nav.github'), href: repo, external: true },
+            { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },
+          ],
+        },
+      ]
+    : []),
+].filter((group) => group.links.length > 0);
+---
+
+{/* The newsletter, above the footer on every page (aurora.config.mjs →
+    newsletter). Double opt-in: the address counts only after its owner clicks
+    the link in the confirmation email (src/actions/index.ts, /newsletter/). */}
+{
+  aurora.newsletter && (
+    <section class="rk-news" aria-labelledby="rk-news-title">
+      <div class="rk-news__inner">
+        <div>
+          <h2 id="rk-news-title" class="rk-news__title">{t('blog.subscribeTitle')}</h2>
+          <p class="rk-news__text">{t('blog.subscribeText')}</p>
+        </div>
+        <NewsletterForm class="rk-news__form" />
+      </div>
+    </section>
+  )
+}
+
+<Footer
+  {...Astro.props}
+  layout="columns"
+  columns={4}
+  linkGroups={linkGroups}
+  tagline={t('portfolio.hero.lead')}
+  socialLinks={social}
+  showCopyright
+>
+  <Monogram slot="logo" />
+  <Fragment slot="bottom">
+    <p class="text-sm text-foreground-muted">
+      {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
+      <a href={localizeRoute('privacy', locale)} class="aurora-credit">{t('privacy.link')}</a>
+    </p>
+    <p class="text-sm text-foreground-muted">
+      {t('footer.creditWith')} <a href={repo} class="aurora-credit">Astro Rocket</a> {t('footer.creditBy')}{' '}
+      <a href="https://hansmartens.dev" class="aurora-credit">Hans Martens</a>
+    </p>
+  </Fragment>
+</Footer>
+
+<style>
+  .rk-news {
+    border-top: 1px solid var(--color-border);
+    background: var(--color-background-secondary);
+  }
+  .rk-news__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 32px;
+    align-items: center;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 48px 24px;
+  }
+  .rk-news__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--color-foreground);
+  }
+  .rk-news__text {
+    margin: 8px 0 0;
+    color: var(--color-foreground-secondary);
+  }
+  @media (max-width: 899px) {
+    .rk-news__inner {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  /* The credit's links: underlined, so they read as links in the grey line. */
+  .aurora-credit {
+    color: var(--color-foreground);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .aurora-credit:hover {
+    color: var(--brand-600);
+  }
+  :global(.dark) .aurora-credit:hover {
+    color: var(--brand-300);
+  }
+</style>

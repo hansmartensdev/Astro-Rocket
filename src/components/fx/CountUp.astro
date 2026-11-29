@@ -1,0 +1,67 @@
+---
+/**
+ * CountUp: a number that counts up from 0 when it scrolls into view, fast at
+ * first and slowing into the value (an ease-out), once. The page holds the
+ * number itself, so without the script, or under reduced motion, it simply
+ * shows; screen readers get the number with its formatting.
+ *
+ * Give it the number as it should read, such as "1,200" or "2021": the
+ * digits count up and the separators stay where they are.
+ */
+interface Props {
+  value: string;
+}
+
+const { value } = Astro.props;
+const target = Number(value.replace(/[^\d]/g, ''));
+---
+
+<span class="fx-count">
+  <span aria-hidden="true" data-count={target} data-format={value}>{value}</span>
+  <span class="sr-only">{value}</span>
+</span>
+
+<script>
+  const DURATION = 1400;
+
+  /** Put `n` into the shape of `format`: "1,200" with 37 gives "37". */
+  function shape(n: number, format: string): string {
+    const sep = format.match(/[^\d]/)?.[0];
+    if (!sep || format.length < 5) return String(n);
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  }
+
+  function initCount() {
+    const els = [...document.querySelectorAll<HTMLElement>('[data-count]')].filter((el) => !el.dataset.counted);
+    if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const run = (el: HTMLElement) => {
+      const end = Number(el.dataset.count);
+      const format = el.dataset.format ?? '';
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min((now - start) / DURATION, 1);
+        el.textContent = t < 1 ? shape(Math.round(end * (1 - Math.pow(1 - t, 4))), format) : format;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          run(e.target as HTMLElement);
+        }
+      },
+      { rootMargin: '0px 0px -15% 0px' }
+    );
+    for (const el of els) {
+      el.dataset.counted = 'true';
+      el.textContent = '0';
+      io.observe(el);
+    }
+  }
+
+  initCount();
+  document.addEventListener('astro:after-swap', initCount);
+</script>

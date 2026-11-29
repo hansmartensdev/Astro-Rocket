@@ -1,0 +1,156 @@
+---
+/**
+ * Your site's header. Every layout renders this file, so a change here reaches
+ * every page, and upgrades never overwrite it.
+ *
+ * Astro Rocket: above the header sits the announcement bar, when
+ * aurora.config.mjs → announcement.show is on (fx/AnnounceBar; its text is
+ * `announcement` in the translations). Bar and header are one sticky block
+ * at the top of the page: the page scrolls, the bar goes up with it, and
+ * the block sticks once the header reaches the top (top: minus the bar's
+ * height). The browser moves both, so they can't come apart while
+ * scrolling, as they did when a script moved the header after the bar. A
+ * small script only measures the bar (--announce-h); a closed bar stays
+ * closed for that announcement's id, and the height goes back to 0.
+ */
+import type { ComponentProps } from 'astro/types';
+import Header from '@/components/layout/Header.astro';
+import AnnounceBar from '@/components/fx/AnnounceBar.astro';
+import Monogram from '@/components/site/Monogram.astro';
+import MobileMenu from '@/components/site/MobileMenu.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import siteConfig from '@/config/site.config';
+import { getLocale, useTranslations } from '@/i18n';
+
+type Props = ComponentProps<typeof Header>;
+
+const bar = aurora.announcement;
+const t = useTranslations(getLocale(Astro));
+// The GitHub icon goes to the person's own GitHub (site.config.ts →
+// socialLinks), not to the theme's; without one there's no icon.
+const github = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'github.com');
+const actions = github
+  ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }]
+  : [];
+---
+
+<div class="aurora-top">
+  {bar.show && <AnnounceBar id={bar.id} items={bar.items} class:list={['aurora-bar', !bar.mobile && 'aurora-bar--no-phone']} />}
+  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="aurora-header">
+    <Monogram slot="logo" />
+    <MobileMenu slot="mobile-menu" />
+  </Header>
+</div>
+
+<style is:global>
+  :root {
+    --announce-h: 0px;
+  }
+
+  /* The header's button shows on tablets and desktops. A phone, upright
+     (narrower than 640px) or on its side (lower than 500px), leaves it out:
+     the phone menu has it. */
+  @media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
+    .aurora-top .hdr-invert-cta {
+      display: none;
+    }
+  }
+  /* Until the script has measured the bar: one line's height. */
+  :root:has(.aurora-bar:not([hidden])) {
+    --announce-h: 2.75rem;
+  }
+  /* The bar and the header as one block in the page's flow, so the page
+     starts below both. It sticks with the bar just above the screen. */
+  .aurora-top {
+    position: sticky;
+    top: calc(-1 * var(--announce-h));
+    z-index: 50;
+  }
+  /* The floating header: a capsule 12px below the bar (or the top of the
+     screen), with the page showing around it. */
+  .aurora-top .aurora-header {
+    margin-top: 12px;
+    width: calc(100% - 2rem);
+  }
+  /* At rest at the top: no capsule at all, only the logo, the menu and the
+     buttons on the hero. The capsule fades in as soon as the page scrolls.
+     In the base layer: the header's own colours are !important Tailwind
+     utilities, and for !important rules an earlier layer wins. */
+  @layer base {
+    .aurora-top .aurora-header.rk-header-rest {
+      background-color: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+    }
+  }
+  .aurora-bar[hidden] {
+    display: none;
+  }
+  /* announcement.mobile: false. Hidden on a phone: the observer then
+     reports 0, so the header sits at the top. */
+  @media (max-width: 639px) {
+    .aurora-bar.aurora-bar--no-phone {
+      display: none;
+    }
+    :root:has(.aurora-bar--no-phone) {
+      --announce-h: 0px;
+    }
+  }
+</style>
+
+<script>
+  /** The bar's height from its ResizeObserver entry: the observer reports
+   *  sizes after layout, so reading them doesn't force a reflow. A closed
+   *  bar (hidden) reports 0. */
+  function initBarHeight() {
+    const bar = document.querySelector<HTMLElement>('.aurora-bar');
+    if (!bar || bar.dataset.heightInit) return;
+    bar.dataset.heightInit = 'true';
+    const root = document.documentElement;
+    new ResizeObserver(([entry]) => {
+      const height = Math.round(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
+      root.style.setProperty('--announce-h', `${height}px`);
+    }).observe(bar);
+  }
+
+  /** At rest at the top of the page the header has no background at all,
+   *  the same in both modes. As soon as the page scrolls its capsule comes
+   *  in: dark over the hero in both modes; in light mode it turns light once
+   *  the hero has scrolled away under it, at the second section, as in
+   *  Astro Rocket 2.7. It only changes its colours; the browser moves it. */
+  function initHeaderFlip() {
+    const header = document.querySelector<HTMLElement>('.aurora-header');
+    if (!header || header.dataset.flipInit) return;
+    header.dataset.flipInit = 'true';
+    let queued = false;
+    const update = () => {
+      queued = false;
+      // Looked up each time: this script runs before the page's content.
+      const hero = document.querySelector<HTMLElement>('.rk-hero');
+      const over = !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+      header.classList.toggle('dark', over);
+      header.classList.toggle('rk-dark-scope', over);
+      // At rest: the top of the page, not yet scrolled.
+      header.classList.toggle('rk-header-rest', !!hero && scrollY < 8);
+    };
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, { once: true });
+    else update();
+  }
+
+  initBarHeight();
+  initHeaderFlip();
+  document.addEventListener('astro:after-swap', () => {
+    initBarHeight();
+    initHeaderFlip();
+  });
+</script>
