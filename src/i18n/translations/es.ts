@@ -134,10 +134,10 @@ const es: SiteStrings = {
     hero: {
       badge: 'Disponible para nuevos proyectos',
       /** "Diseñador y desarrollador web"; with typing: "Desarrollador web", "Estudio web", "Diseñador web". */
-      title: '',
-      titleAccent: 'Diseñador',
-      titleEnd: 'y desarrollador web',
-      typing: ['Desarrollador web', 'Estudio web', 'Diseñador web'],
+      title: 'Astro Rocket —',
+      titleAccent: 'Diseñador y desarrollador web',
+      titleEnd: '',
+      typing: ['Desarrollador web', 'Diseñador web', 'Diseñador y desarrollador web'],
       typingEnd: '',
       lead: 'Un tema de Astro 7 gratuito y rápido para la web de un diseñador o de un estudio: servicios, proyectos, un blog y 8 temas de color que tus visitantes pueden cambiar.',
       primary: 'Consíguelo en GitHub',

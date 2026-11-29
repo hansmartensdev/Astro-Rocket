@@ -211,10 +211,10 @@ const nl: SiteStrings & UIStrings = {
   home: {
     hero: {
       badge: 'Beschikbaar voor nieuwe projecten',
-      title: '',
-      titleAccent: 'Webdesigner',
-      titleEnd: '& -developer',
-      typing: ['Webdeveloper', 'Webstudio', 'Webdesigner'],
+      title: 'Astro Rocket —',
+      titleAccent: 'Webdesigner & -developer',
+      titleEnd: '',
+      typing: ['Webdeveloper', 'Webdesigner', 'Webdesigner & -developer'],
       typingEnd: '',
       lead: "Een gratis, snel Astro 7-thema voor de website van een designer of een studio: diensten, projecten, een blog en 8 kleurthema's waartussen je bezoekers kunnen wisselen.",
       primary: 'Download op GitHub',

@@ -34,7 +34,7 @@ This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `RE
 
 - Posts render after the page's Content Security Policy is made (`deferRender` in `src/content.config.ts`), so a component used inside a post can't have a `<style>` block: its styles would be blocked. Use Tailwind classes or a global stylesheet (`YouTube.astro` and Velocity's `VideoEmbed` do).
 - A component that loads from another host adds that host to the policy with `Astro.csp.insertScriptResource()`, and stylesheets with `Astro.csp.insertStyleResource({ resource, kind: 'element' })`: this site's policy reads stylesheets from `style-src-elem`, so a resource without `kind: 'element'` doesn't let them in. The comment components (`site/CommentsGiscus.astro`, `site/CommentsArtalk.astro`) do both.
-- The homepage hero's heading must stay one `<h1>`; the typing words (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), and give screen readers the words as a list.
+- The homepage hero's heading must stay one `<h1>`: "Astro Rocket —" on the first line, the accent on the second. When typing is on, its phrases (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), end on the same words as `titleAccent`, and reach screen readers as a list.
 
 ### Motion
 
