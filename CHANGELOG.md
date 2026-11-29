@@ -8,9 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.0.0] — Unreleased
 
-<!-- Hans: the release's opening line, in your words. -->
+Astro Rocket began as a fork of the very first version of Velocity, Southwell Media's Astro starter. Velocity has since moved to version 2, and 3.0 rebuilds Rocket on it, so the theme now has Velocity's updates.
 
-Astro Rocket 3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by page, that keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. It is not an update to apply to a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
+3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by page, that keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. It isn't an update to apply to a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
 
 ### Added
 
