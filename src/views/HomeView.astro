@@ -14,8 +14,10 @@ import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { colors } from '@/config/rocket.config.mjs';
 import { headerConfig } from '@/config/nav.config';
-import { localizePath, useTranslations, type Locale } from '@/i18n';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 import { getProjects } from '@/lib/projects';
+import ProjectCard from '@/components/site/ProjectCard.astro';
+import ClosingBand from '@/components/site/ClosingBand.astro';
 
 interface Props {
   locale: Locale;
@@ -43,7 +45,7 @@ const services = [
       <p class="rk-hero__lead">{t('home.hero.lead')}</p>
       <div class="rk-hero__actions">
         {repo && <Button variant="brand" size="lg" href={repo} trailingIcon="arrow-right">{t('home.hero.primary')}</Button>}
-        <Button variant="outline" size="lg" href="#work" class="rk-btn-card">{t('home.hero.secondary')}</Button>
+        <Button variant="outline" size="lg" href={localizeRoute('projects', locale)} class="rk-btn-card">{t('home.hero.secondary')}</Button>
       </div>
     </div>
 
@@ -79,7 +81,7 @@ const services = [
 
   {
     projects.length > 0 && (
-      <section id="work" class="rk-section" aria-labelledby="rk-work-title">
+      <section id="work" class="rk-section rk-zebra" aria-labelledby="rk-work-title">
         <div class="rk-wrap">
           <div class="rk-head">
             <p class="rk-pill">{t('home.work.eyebrow')}</p>
@@ -88,18 +90,13 @@ const services = [
             </h2>
           </div>
           <ul class="rk-work" role="list">
-            {projects.map((p, i) => (
-              <li class="rk-card">
-                <div class:list={['rk-card__cover', `rk-card__cover--${i + 1}`]} aria-hidden="true">
-                  <Icon name={p.data.icon ?? 'layers'} size="xl" />
-                </div>
-                <div class="rk-card__meta">
-                  <h3>{p.data.title}</h3>
-                  <p>{p.data.description}</p>
-                </div>
-              </li>
-            ))}
+            {projects.map((p, i) => <ProjectCard project={p} tone={((i % 3) + 1) as 1 | 2 | 3} />)}
           </ul>
+          <div class="rk-work__all">
+            <Button variant="outline" href={localizeRoute('projects', locale)} trailingIcon="arrow-right" class="rk-btn-card">
+              {t('projects.all')}
+            </Button>
+          </div>
         </div>
       </section>
     )
@@ -112,30 +109,16 @@ const services = [
     </figure>
   </section>
 
-  <section class="rk-section rk-section--last" aria-labelledby="rk-cta-title">
-    <div class="rk-wrap">
-      <div class="rk-cta">
-        <div class="rk-cta__glow" aria-hidden="true"></div>
-        <h2 id="rk-cta-title" class="rk-h2 rk-cta__title">
-          {t('home.cta.title')} <em class="rk-accent rk-cta__accent">{t('home.cta.titleAccent')}</em>
-        </h2>
-        <p class="rk-cta__lead">{t('home.cta.lead')}</p>
-        <Button variant="brand" size="lg" href={localizePath('/contact', locale)} trailingIcon="arrow-right">{t('home.cta.primary')}</Button>
-      </div>
-    </div>
-  </section>
+  <ClosingBand title={t('home.cta.title')} titleAccent={t('home.cta.titleAccent')} lead={t('home.cta.lead')} button={t('home.cta.primary')} />
 </LandingLayout>
 
 <style>
-  .rk-wrap {
-    width: min(1240px, 100% - 48px);
-    margin-inline: auto;
-  }
 
   /* Hero */
   .rk-hero {
     position: relative;
-    overflow: hidden;
+    /* Clipped sideways only, so the glow reaches up behind the header. */
+    overflow-x: clip;
     padding-top: calc(var(--header-offset, 5rem) + 7rem);
   }
   .rk-hero__glow {
@@ -305,36 +288,15 @@ const services = [
     background: var(--brand-500);
   }
 
-  /* Sections */
-  .rk-section {
-    padding-top: clamp(80px, 10vw, 128px);
-    scroll-margin-top: 90px;
-  }
-  .rk-section--last {
-    padding-bottom: clamp(60px, 8vw, 100px);
-  }
-  .rk-head {
-    text-align: center;
-    margin-bottom: 48px;
-  }
-  .rk-pill {
-    display: inline-block;
-    margin: 0;
-    padding: 6px 14px;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background: var(--color-card);
-    font-size: 14px;
-    font-weight: 500;
-  }
-  .rk-h2 {
-    margin: 16px 0 0;
-    font-size: clamp(2.4rem, 5vw, 4rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-  }
-
   /* Projects */
+  .rk-work__all {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+  }
+  .rk-work__all :global(.rk-btn-card) {
+    background: var(--color-card);
+  }
   .rk-work {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -343,44 +305,6 @@ const services = [
     padding: 0;
     list-style: none;
   }
-  .rk-card {
-    overflow: hidden;
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--theme-radius-xl);
-    background: var(--color-card);
-  }
-  .rk-card__cover {
-    display: grid;
-    place-items: center;
-    height: 260px;
-    margin: 10px;
-    border-radius: 20px;
-    color: var(--brand-ink);
-    background: linear-gradient(140deg, var(--brand-fill), var(--brand-400));
-  }
-  .rk-card__cover--2 {
-    background: linear-gradient(140deg, var(--surface-invert), var(--brand-fill));
-    color: var(--on-invert);
-  }
-  .rk-card__cover--3 {
-    background: linear-gradient(140deg, var(--brand-300), var(--brand-100));
-    color: var(--brand-900);
-  }
-  .rk-card__meta {
-    padding: 14px 22px 24px;
-  }
-  .rk-card__meta h3 {
-    margin: 0;
-    font-size: 1.3rem;
-    letter-spacing: -0.02em;
-  }
-  .rk-card__meta p {
-    margin: 8px 0 0;
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--color-foreground-muted);
-  }
-
   /* Quote */
   .rk-quote figure {
     margin-inline: auto;
@@ -406,48 +330,6 @@ const services = [
     color: var(--color-foreground);
   }
 
-  /* Closing band: dark in both modes, with a glow in the brand colour. */
-  .rk-cta {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(56px, 8vw, 90px) clamp(24px, 6vw, 90px);
-    border-radius: 36px;
-    text-align: center;
-    background: var(--surface-invert);
-    color: var(--on-invert);
-  }
-  :global(.dark) .rk-cta {
-    border: 1px solid var(--color-border);
-  }
-  .rk-cta__glow {
-    position: absolute;
-    width: 700px;
-    height: 700px;
-    left: 50%;
-    top: 40%;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 55%, transparent), transparent 65%);
-    filter: blur(30px);
-    pointer-events: none;
-  }
-  .rk-cta > :not(.rk-cta__glow) {
-    position: relative;
-  }
-  .rk-cta__title {
-    color: var(--on-invert);
-  }
-  .rk-cta__accent {
-    color: var(--brand-300);
-  }
-  .rk-cta__lead {
-    max-width: 620px;
-    margin: 20px auto 32px;
-    font-size: 1.1rem;
-    line-height: 1.55;
-    color: var(--on-invert-muted);
-  }
-
   @media (max-width: 1023px) {
     .rk-bento {
       grid-template-columns: 1fr 1fr;
@@ -470,9 +352,6 @@ const services = [
     }
     .rk-box--brand {
       grid-column: auto;
-    }
-    .rk-card__cover {
-      height: 200px;
     }
   }
 </style>

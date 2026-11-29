@@ -1,0 +1,315 @@
+---
+/**
+ * Project view: /projects/<slug>/. Rendered by src/pages/projects/[slug].astro.
+ *
+ * Top to bottom: back to the projects, the title and description with the
+ * project's short facts (`meta`) and links (the live site, the code); the
+ * picture, or the gallery as Velocity's Carousel; the facts (year, client,
+ * role, services); the text; more projects; the closing band. Demo entries
+ * (`placeholder`) get no page.
+ */
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import Carousel from '@/components/ui/data-display/Carousel/Carousel.astro';
+import ProjectCard from '@/components/site/ProjectCard.astro';
+import ClosingBand from '@/components/site/ClosingBand.astro';
+import { localizeRoute, useTranslations, type Locale } from '@/i18n';
+import { getProjects, type Project } from '@/lib/projects';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+
+const { locale, project } = Astro.props;
+const t = useTranslations(locale);
+const { data } = project;
+const { Content } = await render(project);
+const more = (await getProjects(locale)).filter((p) => p.id !== project.id).slice(0, 3);
+const facts = [
+  data.year && { label: t('projects.year'), value: String(data.year) },
+  data.client && { label: t('projects.client'), value: data.client },
+  data.role && { label: t('projects.role'), value: data.role },
+].filter(Boolean) as { label: string; value: string }[];
+---
+
+<LandingLayout title={data.title} description={data.description}>
+  <article>
+    <header class="rk-wrap rk-pv-head">
+      <a href={localizeRoute('projects', locale)} class="rk-pv-back">
+        <Icon name="arrow-left" size="sm" />
+        {t('projects.back')}
+      </a>
+      <h1 class="rk-pv-title">{data.title}</h1>
+      <p class="rk-lead">{data.description}</p>
+      {
+        data.meta.length > 0 && (
+          <ul class="rk-pv-meta" role="list">
+            {data.meta.map((m) => (
+              <li>{m}</li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        (data.url || data.repo) && (
+          <div class="rk-pv-links">
+            {data.url && (
+              <Button variant="brand" href={data.url} target="_blank" trailingIcon="arrow-up-right">
+                {t('projects.live')}
+              </Button>
+            )}
+            {data.repo && (
+              <Button variant="outline" href={data.repo} target="_blank" leadingIcon="github" class="rk-pv-card-btn">
+                {t('projects.source')}
+              </Button>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="rk-wrap rk-pv-media">
+      {
+        data.gallery.length > 1 ? (
+          <Carousel label={data.title}>
+            {data.gallery.map((slide) =>
+              'src' in slide ? (
+                <Image src={slide.src} alt={slide.alt} widths={[640, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1240px" class="rk-pv-img" />
+              ) : (
+                <video src={slide.video} controls preload="none" playsinline aria-label={slide.alt} class="rk-pv-img" />
+              )
+            )}
+          </Carousel>
+        ) : data.image ? (
+          <Image src={data.image} alt={data.imageAlt ?? ''} widths={[640, 1280, 1920]} sizes="(max-width: 1240px) 100vw, 1240px" class="rk-pv-img" />
+        ) : (
+          <div class="rk-pv-cover" aria-hidden="true">
+            <Icon name={data.icon ?? 'layers'} size="xl" />
+          </div>
+        )
+      }
+    </div>
+
+    <div class="rk-wrap rk-pv-body">
+      <aside class="rk-pv-facts">
+        <dl>
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        {
+          data.services.length > 0 && (
+            <div class="rk-pv-services">
+              <p>{t('projects.services')}</p>
+              <ul role="list">
+                {data.services.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+      <div
+        class="rk-pv-text prose prose-headings:font-display prose-a:text-brand-700 dark:prose-invert dark:prose-a:text-brand-300 max-w-none"
+        data-pagefind-body
+      >
+        <Content />
+      </div>
+    </div>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="rk-section rk-zebra" aria-labelledby="rk-pv-more">
+        <div class="rk-wrap">
+          <div class="rk-head">
+            <h2 id="rk-pv-more" class="rk-h2">
+              {t('projects.more')}
+            </h2>
+          </div>
+          <ul class="rk-pv-grid" role="list">
+            {more.map((p, i) => (
+              <ProjectCard project={p} tone={((i % 3) + 1) as 1 | 2 | 3} />
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <ClosingBand />
+</LandingLayout>
+
+<style>
+  .rk-pv-head {
+    padding-top: calc(var(--header-offset, 5rem) + 4.5rem);
+    text-align: center;
+  }
+  .rk-pv-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-foreground-muted);
+    text-decoration: none;
+  }
+  .rk-pv-back:hover {
+    color: var(--color-foreground);
+  }
+  .rk-pv-back:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .rk-pv-title {
+    margin: 22px auto 0;
+    max-width: 960px;
+    font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .rk-pv-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rk-pv-meta li {
+    padding: 5px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-card);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .rk-pv-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .rk-pv-links :global(.rk-pv-card-btn) {
+    background: var(--color-card);
+  }
+
+  .rk-pv-media {
+    margin-top: 56px;
+  }
+  .rk-pv-media :global(.rk-pv-img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--theme-radius-xl);
+    border: 1px solid var(--color-card-border);
+  }
+  .rk-pv-cover {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 2.2;
+    border-radius: var(--theme-radius-xl);
+    color: var(--brand-ink);
+    background: linear-gradient(140deg, var(--brand-fill), var(--brand-400));
+  }
+
+  .rk-pv-body {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 56px;
+    margin-top: 64px;
+  }
+  .rk-pv-facts {
+    align-self: start;
+    position: sticky;
+    top: calc(var(--header-offset, 5rem) + 1.5rem);
+    padding: 24px;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-lg);
+    background: var(--color-card);
+  }
+  .rk-pv-facts dl {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+  }
+  .rk-pv-facts dt,
+  .rk-pv-services p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+  .rk-pv-facts dd {
+    margin: 4px 0 0;
+    font-weight: 600;
+  }
+  .rk-pv-services {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border);
+  }
+  .rk-pv-services ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rk-pv-services li {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--brand-500) 10%, var(--color-card));
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .rk-pv-text {
+    max-width: 720px;
+  }
+
+  .rk-pv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 1023px) {
+    .rk-pv-body {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .rk-pv-facts {
+      position: static;
+    }
+    .rk-pv-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .rk-pv-head {
+      padding-top: calc(var(--header-offset, 5rem) + 2.5rem);
+    }
+    .rk-pv-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

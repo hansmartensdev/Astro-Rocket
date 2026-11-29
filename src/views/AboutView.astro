@@ -1,15 +1,21 @@
 ---
 /**
- * About view.
- * Rendered by src/pages/about.astro (default locale) and
- * src/pages/[lang]/[...about].astro (other locales).
+ * About view: /about. Rendered by src/pages/about.astro and
+ * src/pages/[lang]/[...about].astro.
+ *
+ * What Astro Rocket is: the hero, what you get (a grid of cards), the three
+ * principles, questions (Velocity's Faq), open source, and the closing band
+ * with a button to GitHub. Copy under `about` in the translations; every
+ * claim there is checked against the code.
  */
-import PageLayout from '@/layouts/PageLayout.astro';
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import Badge from '@/components/ui/data-display/Badge/Badge.astro';
-import Card from '@/components/ui/data-display/Card/Card.astro';
-import { Hero } from '@/components/hero';
+import Faq from '@/components/blocks/Faq.astro';
+import ClosingBand from '@/components/site/ClosingBand.astro';
+import { headerConfig } from '@/config/nav.config';
 import { useTranslations, type Locale } from '@/i18n';
+import en from '@/i18n/translations/en';
 
 interface Props {
   locale: Locale;
@@ -17,63 +23,258 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+const repo = headerConfig.actions.find((a) => a.icon === 'github')?.href ?? 'https://github.com/hansmartensdev/Astro-Rocket';
 
-const values = [
-  { icon: 'zap', key: 'performance' },
-  { icon: 'box', key: 'simplicity' },
-  { icon: 'github', key: 'openSource' },
-] as const;
+// The number of items in the English copy; other languages have the same.
+const get = en.about.get.items.map((item, i) => ({
+  icon: item.icon,
+  title: t(`about.get.items.${i}.title` as never),
+  text: t(`about.get.items.${i}.text` as never),
+}));
+const principles = en.about.principles.items.map((item, i) => ({
+  icon: item.icon,
+  title: t(`about.principles.items.${i}.title` as never),
+  text: t(`about.principles.items.${i}.text` as never),
+}));
+const questions = en.about.faq.items.map((_, i) => ({
+  question: t(`about.faq.items.${i}.question` as never),
+  answer: t(`about.faq.items.${i}.answer` as never),
+}));
+const cards = en.about.open.cards.map((_, i) => ({
+  title: t(`about.open.cards.${i}.title` as never),
+  text: t(`about.open.cards.${i}.text` as never),
+}));
+const cardIcons = ['user', 'scale', 'refresh-cw'];
 ---
 
-<PageLayout title={t('meta.about.title')} description={t('meta.about.description')}>
-  <Hero layout="centered" size="sm" showGrid>
-    <Badge slot="badge" pill pulse>{t('about.hero.badge')}</Badge>
-
-    <h1 slot="title">
-      {t('about.hero.title')} <span class="text-brand-500">{t('about.hero.titleHighlight')}</span>
-    </h1>
-
-    <p slot="description">
-      {t('about.hero.description')}
-    </p>
-  </Hero>
-
-  <!-- Mission Section -->
-  <section class="py-20 bg-surface-invert">
-    <div class="mx-auto max-w-4xl px-6 text-center">
-      <h2 class="font-display text-3xl md:text-4xl font-bold text-on-invert mb-6">
-        {t('about.mission.title')}
-      </h2>
-      <p class="text-lg text-on-invert-secondary max-w-2xl mx-auto leading-relaxed">
-        {t('about.mission.text')}
-      </p>
+<LandingLayout title={t('meta.about.title')} description={t('meta.about.description')}>
+  <section class="rk-ab-hero" aria-labelledby="rk-ab-title">
+    <div class="rk-ab-hero__glow" aria-hidden="true"></div>
+    <div class="rk-wrap rk-head">
+      <p class="rk-pill">{t('about.eyebrow')}</p>
+      <h1 id="rk-ab-title" class="rk-ab-title">
+        {t('about.title')} <em class="rk-accent">{t('about.titleAccent')}</em>
+      </h1>
+      <p class="rk-lead">{t('about.lead')}</p>
     </div>
   </section>
 
-  <!-- Values Section -->
-  <section class="py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mb-12 text-center">
-        {t('about.values.title')}
-      </h2>
-
-      <div class="grid gap-8 md:grid-cols-3">
-        {values.map(({ icon, key }) => (
-          <Card hover>
-            <div class="flex items-start gap-4">
-              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500/20 to-brand-500/5 flex items-center justify-center text-brand-500 shrink-0">
-                <Icon name={icon} size="md" />
-              </div>
-              <div class="flex-1 min-w-0">
-                <h3 class="text-base font-bold text-foreground">{t(`about.values.${key}.title`)}</h3>
-                <p class="text-sm text-foreground-muted leading-relaxed mt-1.5">
-                  {t(`about.values.${key}.text`)}
-                </p>
-              </div>
-            </div>
-          </Card>
-        ))}
+  <section class="rk-section rk-zebra rk-ab-get" aria-labelledby="rk-ab-get">
+    <div class="rk-wrap">
+      <div class="rk-head">
+        <p class="rk-pill">{t('about.get.eyebrow')}</p>
+        <h2 id="rk-ab-get" class="rk-h2">{t('about.get.title')}</h2>
+        <p class="rk-lead">{t('about.get.lead')}</p>
       </div>
+      <ul class="rk-ab-grid" role="list">
+        {
+          get.map((item) => (
+            <li class="rk-ab-card" data-spot>
+              <span class="rk-ab-card__icon" aria-hidden="true">
+                <Icon name={item.icon} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
-</PageLayout>
+
+  <section class="rk-section" aria-labelledby="rk-ab-principles">
+    <div class="rk-wrap">
+      <div class="rk-head">
+        <p class="rk-pill">{t('about.principles.eyebrow')}</p>
+        <h2 id="rk-ab-principles" class="rk-h2">{t('about.principles.title')}</h2>
+        <p class="rk-lead">{t('about.principles.lead')}</p>
+      </div>
+      <ul class="rk-ab-principles" role="list">
+        {
+          principles.map((item, i) => (
+            <li class:list={['rk-ab-principle', i === 0 && 'rk-ab-principle--brand']}>
+              <span class="rk-ab-principle__icon" aria-hidden="true">
+                <Icon name={item.icon} />
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq
+      eyebrow={t('about.faq.eyebrow')}
+      title={t('about.faq.title')}
+      lead={t('about.faq.lead')}
+      items={questions}
+      layout="split"
+      exclusive
+      tone="secondary"
+    />
+
+  <section class="rk-section" aria-labelledby="rk-ab-open">
+    <div class="rk-wrap rk-ab-open">
+      <div class="rk-ab-open__intro">
+        <p class="rk-pill">{t('about.open.eyebrow')}</p>
+        <h2 id="rk-ab-open" class="rk-h2">{t('about.open.title')}</h2>
+        <p>{t('about.open.lead')}</p>
+        <Button variant="brand" href={repo} target="_blank" leadingIcon="github">{t('about.open.button')}</Button>
+      </div>
+      <ul class="rk-ab-open__cards" role="list">
+        {
+          cards.map((card, i) => (
+            <li class="rk-ab-card" data-spot>
+              <span class="rk-ab-card__icon" aria-hidden="true">
+                <Icon name={cardIcons[i] ?? 'check'} />
+              </span>
+              <h3>{card.title}</h3>
+              <p>{card.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ClosingBand
+    title={t('about.closing.title')}
+    titleAccent={t('about.closing.titleAccent')}
+    lead={t('about.closing.lead')}
+    button={t('about.closing.button')}
+    href={repo}
+  />
+</LandingLayout>
+
+<style>
+  .rk-ab-hero {
+    position: relative;
+    overflow-x: clip;
+    padding-top: 6rem;
+  }
+  .rk-ab-hero__glow {
+    position: absolute;
+    width: 820px;
+    height: 820px;
+    left: 50%;
+    top: -520px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent 66%);
+    filter: blur(40px);
+    pointer-events: none;
+  }
+  :global(.dark) .rk-ab-hero__glow {
+    opacity: 0.7;
+  }
+  .rk-ab-hero .rk-head {
+    position: relative;
+    margin-bottom: 0;
+  }
+  .rk-ab-title {
+    margin: 22px auto 0;
+    max-width: 960px;
+    font-size: clamp(2.8rem, 7vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+
+  .rk-ab-grid,
+  .rk-ab-principles,
+  .rk-ab-open__cards {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .rk-ab-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rk-ab-card {
+    padding: 28px;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-xl);
+    background: var(--color-card);
+  }
+  .rk-ab-card__icon,
+  .rk-ab-principle__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: color-mix(in oklch, var(--brand-500) 12%, var(--color-card));
+    color: var(--brand-text);
+  }
+  .rk-ab-card h3,
+  .rk-ab-principle h3 {
+    margin: 28px 0 6px;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .rk-ab-card p,
+  .rk-ab-principle p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--color-foreground-muted);
+  }
+
+  .rk-ab-principles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .rk-ab-principle {
+    padding: 32px;
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-xl);
+    background: var(--color-card);
+  }
+  .rk-ab-principle--brand {
+    border: 0;
+    background: var(--brand-fill);
+    color: var(--brand-ink);
+  }
+  .rk-ab-principle--brand .rk-ab-principle__icon {
+    background: color-mix(in oklch, var(--brand-ink) 18%, transparent);
+    color: var(--brand-ink);
+  }
+  .rk-ab-principle--brand p {
+    color: inherit;
+  }
+
+
+  .rk-ab-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    gap: 48px;
+    align-items: start;
+  }
+  .rk-ab-open__intro p:not(.rk-pill) {
+    margin: 18px 0 28px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--color-foreground-muted);
+  }
+
+  @media (max-width: 1023px) {
+    .rk-ab-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .rk-ab-principles,
+    .rk-ab-open {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .rk-ab-hero {
+      padding-top: 3rem;
+    }
+    .rk-ab-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -24,6 +24,8 @@ export interface RouteDefinition {
 
 export const routes = {
   home: { path: '' },
+  services: { path: 'services', slugs: { es: 'servicios', fr: 'services', nl: 'diensten' } },
+  projects: { path: 'projects', slugs: { es: 'proyectos', fr: 'projets', nl: 'projecten' } },
   blog: { path: 'blog' },
   about: { path: 'about', slugs: { es: 'sobre-nosotros', fr: 'a-propos' } },
   contact: { path: 'contact', slugs: { es: 'contacto' } },
@@ -47,9 +49,8 @@ export interface NavItem {
 }
 
 export const navItems: NavItem[] = [
-  // Services and Projects are sections of the homepage until their pages exist.
-  { label: 'nav.services', href: '/#services', order: 1, icon: 'layout-template' },
-  { label: 'nav.projects', href: '/#work', order: 2, icon: 'layers' },
+  { label: 'nav.services', route: 'services', order: 1, icon: 'layout-template' },
+  { label: 'nav.projects', route: 'projects', order: 2, icon: 'layers' },
   { label: 'nav.blog', route: 'blog', order: 3, icon: 'pen-line' },
   { label: 'nav.about', route: 'about', order: 4, icon: 'user' },
   { label: 'nav.contact', route: 'contact', order: 5, icon: 'mail' },

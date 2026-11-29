@@ -109,7 +109,7 @@
    ------------------------------------------------------------------------- */
 .dark {
   --background: #070a12;
-  --background-secondary: #0b0f1a;
+  --background-secondary: #0f1525; /* the zebra band: muted 7.1:1, subtle 5.9:1 */
   --background-tertiary: #131a2c;
   --background-elevated: #0e1320;
 
@@ -237,4 +237,69 @@
   font-weight: var(--rocket-accent-weight);
   letter-spacing: -0.02em;
   color: var(--brand-text);
+}
+
+/* -------------------------------------------------------------------------
+   Rocket's page parts, shared by the views: the page width, the small pill
+   label above a heading, the section heading and the section spacing.
+   ------------------------------------------------------------------------- */
+.rk-wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+.rk-section {
+  padding-top: clamp(80px, 10vw, 128px);
+  scroll-margin-top: 90px;
+}
+.rk-section--last {
+  padding-bottom: clamp(60px, 8vw, 100px);
+}
+.rk-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.rk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.rk-h2 {
+  margin: 16px 0 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.rk-lead {
+  max-width: 620px;
+  margin: 20px auto 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--foreground-muted);
+}
+
+/* The zebra: sections take turns on the page colour and --background-secondary.
+   A section with rk-zebra is a full-width band in the second colour, with room
+   above and below. Velocity's sections (Steps, Faq) take tone="secondary" for
+   the same band. Text keeps 4.5:1 or more on it: light muted 5.5:1, subtle
+   4.7:1, brand text 4.5 to 5.5:1 in the eight themes; dark muted 7.1:1,
+   subtle 5.9:1, brand text 6.1:1 or more.
+   In dark mode the cards on a band are a step lighter than elsewhere, so they
+   still stand out from it (muted 6.6:1, subtle 5.5:1, brand text 5.7:1 or
+   more on them). */
+.rk-zebra {
+  background: var(--background-secondary);
+  padding-bottom: clamp(80px, 10vw, 128px);
+}
+.dark .rk-zebra {
+  --color-card: #151c2f;
+  --color-card-border: #252e44;
 }

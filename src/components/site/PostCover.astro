@@ -1,0 +1,86 @@
+---
+/**
+ * PostCover: a post's cover. With an `image` it shows that; without one the
+ * theme draws a cover in the brand colour: a glow, a fine dot grid, the
+ * post's icon and its `cover` word (or its first tag). Decorative when drawn.
+ * `tone` varies the drawn cover in a row (1, 2 or 3); `size` is 'card' or
+ * 'hero'.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+
+interface Props {
+  image?: ImageMetadata;
+  alt?: string;
+  word?: string;
+  icon?: string;
+  tone?: 1 | 2 | 3;
+  size?: 'card' | 'hero';
+  class?: string;
+}
+
+const { image, alt = '', word, icon = 'pen-line', tone = 1, size = 'card', class: className } = Astro.props;
+---
+
+{
+  image ? (
+    <Image src={image} alt={alt} widths={size === 'hero' ? [800, 1600, 2400] : [400, 800]} sizes={size === 'hero' ? '(max-width: 1240px) 100vw, 1240px' : '(max-width: 640px) 100vw, 400px'} class:list={['rk-pc rk-pc--image', `rk-pc--${size}`, className]} />
+  ) : (
+    <div class:list={['rk-pc', `rk-pc--${size}`, `rk-pc--t${tone}`, className]} aria-hidden="true">
+      <Icon name={icon} size={size === 'hero' ? 'xl' : 'lg'} />
+      {word && <span class="rk-pc__word">{word}</span>}
+    </div>
+  )
+}
+
+<style>
+  .rk-pc {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+    container-type: inline-size;
+    border-radius: 20px;
+    color: var(--brand-ink);
+    background:
+      radial-gradient(circle, rgb(255 255 255 / 0.22) 1px, transparent 1.4px) 0 0 / 16px 16px,
+      radial-gradient(70% 90% at 70% 10%, color-mix(in oklch, var(--brand-300) 60%, transparent), transparent 70%),
+      linear-gradient(140deg, var(--brand-fill), var(--brand-fill-hover));
+  }
+  .rk-pc--t2 {
+    color: var(--on-invert);
+    background:
+      radial-gradient(circle, rgb(255 255 255 / 0.14) 1px, transparent 1.4px) 0 0 / 16px 16px,
+      radial-gradient(70% 90% at 70% 10%, color-mix(in oklch, var(--brand-500) 55%, transparent), transparent 70%),
+      linear-gradient(140deg, var(--surface-invert), var(--brand-900));
+  }
+  .rk-pc--t3 {
+    color: var(--brand-900);
+    background:
+      radial-gradient(circle, rgb(255 255 255 / 0.5) 1px, transparent 1.4px) 0 0 / 16px 16px,
+      linear-gradient(140deg, var(--brand-200), var(--brand-50));
+  }
+  .rk-pc--card {
+    height: 220px;
+  }
+  .rk-pc--hero {
+    aspect-ratio: 2.4;
+    border-radius: var(--theme-radius-xl);
+  }
+  .rk-pc--image {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+  .rk-pc__word {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 9cqi, 4.5rem);
+    font-weight: var(--theme-heading-weight);
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+</style>

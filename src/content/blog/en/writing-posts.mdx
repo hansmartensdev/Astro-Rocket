@@ -1,0 +1,44 @@
+---
+title: "Writing posts"
+description: "The fields a post takes, the cover the theme draws, tags and the table of contents."
+publishedAt: 2026-11-26
+author: "Hans Martens"
+tags: ["Content", "Blog"]
+cover: "posts"
+icon: "pen-line"
+locale: en
+---
+
+Posts are `.md` or `.mdx` files in `src/content/blog/en/`. The file name is the address: this post is `writing-posts.mdx`, at `/blog/writing-posts/`.
+
+## The fields
+
+```yaml
+---
+title: "Writing posts"
+description: "One sentence for the card, the page and search engines."
+publishedAt: 2026-11-26
+author: "Your name"
+tags: ["Content", "Blog"]
+cover: "posts"
+icon: "pen-line"
+---
+```
+
+`featured: true` puts a post large at the top of the blog; without one, the newest is there. `draft: true` keeps a post off the built site. `updatedAt` adds the date of your last change.
+
+## The cover
+
+A post without an `image` gets a cover the theme draws in the brand colour: the `icon` (a name from [lucide.dev/icons](https://lucide.dev/icons)) and the `cover` word, 30 characters at most. With `image` and `imageAlt`, the post shows that picture instead, and it becomes the post's share image.
+
+## Tags
+
+Each tag gets its own page at `/blog/tag/<tag>/`, linked from the blog and from the post. The posts under a post, "Keep reading", are the ones that share the most tags with it.
+
+## The table of contents
+
+The `##` and `###` headings make the table of contents beside the post. On a wide screen it stays in view as you scroll, with the section you're reading marked; on a phone it's a panel above the text. It shows when a post has two or more headings.
+
+## In MDX
+
+An `.mdx` post can use the theme's components: import them below the frontmatter. The [components page](/components/) shows each one with its code.
