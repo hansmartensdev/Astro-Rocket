@@ -32,6 +32,7 @@ export const colors = /** @type {const} */ (['blue', 'sky', 'cyan', 'teal', 'eme
  *     artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string },
  *   },
  *   effects: { typing: boolean, stack: boolean, spotlight: boolean, readingProgress: boolean, backToTop: boolean },
+ *   showcase: boolean,
  * }}
  */
 export const rocket = {
@@ -141,4 +142,12 @@ export const rocket = {
     readingProgress: true,
     backToTop: true,
   },
+  /**
+   * The components page (/components): every design-system component, live,
+   * with its code, then the page sections. Handy while you build; false
+   * leaves it out of the live site, with its link in the footer. It's always
+   * there in `pnpm dev`. The demo post "Writing posts" links to it: change
+   * that line if you turn it off.
+   */
+  showcase: true,
 };
