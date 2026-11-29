@@ -9,6 +9,7 @@ import localized404 from './integrations/localized-404.mjs';
 import { resolveDeployTarget } from './integrations/deploy-target.mjs';
 import { defaultLocale, locales } from './src/i18n/locales.mjs';
 import { routes } from './src/config/nav.config.ts';
+import { rocket } from './src/config/rocket.config.mjs';
 
 /**
  * Deploy target: auto-detected from the build environment (Vercel, Netlify,
@@ -19,19 +20,22 @@ import { routes } from './src/config/nav.config.ts';
 const target = await resolveDeployTarget();
 
 /**
- * Register an installed @fontsource-variable package with the Fonts API using
- * the local provider. Every subset the package ships is registered, so languages
- * such as Russian or Vietnamese work; browsers only download the ones a page
- * uses. Latin comes first because BaseLayout preloads the first face.
+ * Register an installed Fontsource package with the Fonts API using the local
+ * provider. `files` lists the package's CSS files to read, each with its style
+ * (an italic is a file of its own). Every subset in them is registered, so
+ * languages such as Russian or Vietnamese work; browsers only download the
+ * ones a page uses. Latin comes first because BaseLayout preloads the first face.
  * Swap in fontProviders.google() or fontProviders.fontsource() if you prefer to
  * fetch fonts at build time.
  */
-function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
-  const dir = `./node_modules/@fontsource-variable/${pkg}`;
-  const css = readFileSync(`${dir}/index.css`, 'utf8');
-  const faces = [...css.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)[\s\S]*?unicode-range:\s*([^;]+);/g)]
-    .map(([, file, range]) => ({ file, range }))
-    .sort((a, b) => Number(b.file.includes('-latin-wght')) - Number(a.file.includes('-latin-wght')));
+function fontsource({ name, pkg, cssVariable, weight, fallbacks, files = [{ css: 'index.css', style: 'normal' }] }) {
+  const dir = `./node_modules/${pkg}`;
+  const variants = files.flatMap(({ css, style }) => {
+    const text = readFileSync(`${dir}/${css}`, 'utf8');
+    return [...text.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)[\s\S]*?unicode-range:\s*([^;]+);/g)]
+      .map(([, file, range]) => ({ file, range, style }))
+      .sort((a, b) => Number(/-latin-(wght|\d)/.test(b.file)) - Number(/-latin-(wght|\d)/.test(a.file)));
+  });
 
   return {
     provider: fontProviders.local(),
@@ -39,15 +43,59 @@ function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
     cssVariable,
     fallbacks,
     options: {
-      variants: faces.map(({ file, range }) => ({
+      variants: variants.map(({ file, range, style }) => ({
         src: [`${dir}/files/${file}`],
         weight,
-        style: 'normal',
+        style,
         unicodeRange: range.split(',').map((r) => r.trim()),
       })),
     },
   };
 }
+
+// The fonts of each pair in rocket.config.mjs → font: the text font first
+// (BaseLayout preloads it), then the heading and accent fonts. Only the chosen
+// pair is registered, so a site ships two families and the mono for code.
+const sans = ['sans-serif'];
+const families = {
+  interTight: () => fontsource({ name: 'Inter Tight', pkg: '@fontsource-variable/inter-tight', cssVariable: '--font-inter-tight', weight: '100 900', fallbacks: sans }),
+  instrumentSerif: () =>
+    fontsource({
+      name: 'Instrument Serif',
+      pkg: '@fontsource/instrument-serif',
+      cssVariable: '--font-instrument-serif',
+      weight: '400',
+      fallbacks: ['serif'],
+      files: [
+        { css: '400.css', style: 'normal' },
+        { css: '400-italic.css', style: 'italic' },
+      ],
+    }),
+  fraunces: () =>
+    fontsource({
+      name: 'Fraunces',
+      pkg: '@fontsource-variable/fraunces',
+      cssVariable: '--font-fraunces',
+      weight: '100 900',
+      fallbacks: ['serif'],
+      files: [
+        { css: 'index.css', style: 'normal' },
+        { css: 'wght-italic.css', style: 'italic' },
+      ],
+    }),
+  geist: () => fontsource({ name: 'Geist', pkg: '@fontsource-variable/geist', cssVariable: '--font-geist', weight: '100 900', fallbacks: sans }),
+  spaceGrotesk: () => fontsource({ name: 'Space Grotesk', pkg: '@fontsource-variable/space-grotesk', cssVariable: '--font-space-grotesk', weight: '300 700', fallbacks: sans }),
+  manrope: () => fontsource({ name: 'Manrope', pkg: '@fontsource-variable/manrope', cssVariable: '--font-manrope', weight: '200 800', fallbacks: sans }),
+  outfit: () => fontsource({ name: 'Outfit', pkg: '@fontsource-variable/outfit', cssVariable: '--font-outfit', weight: '100 900', fallbacks: sans }),
+  jetbrainsMono: () => fontsource({ name: 'JetBrains Mono', pkg: '@fontsource-variable/jetbrains-mono', cssVariable: '--font-jetbrains-mono', weight: '100 800', fallbacks: ['monospace'] }),
+};
+const pairFamilies = {
+  studio: ['interTight', 'instrumentSerif'],
+  editorial: ['interTight', 'fraunces'],
+  grotesk: ['geist', 'spaceGrotesk'],
+  geometric: ['manrope', 'outfit'],
+};
+const fonts = [...(pairFamilies[rocket.font] ?? pairFamilies.studio), 'jetbrainsMono'].map((key) => families[key]());
 
 // Search results are noindex, so keep them out of the sitemap in every language
 const searchPages = new Set(
@@ -98,11 +146,8 @@ export default defineConfig({
   // Astro Fonts API — self-hosted from the installed @fontsource-variable
   // packages (no network at build time), with preload links and
   // metric-matched fallbacks to minimise layout shift.
-  fonts: [
-    fontsourceVariable({ name: 'Manrope', pkg: 'manrope', cssVariable: '--font-manrope', weight: '200 800', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'Outfit', pkg: 'outfit', cssVariable: '--font-outfit', weight: '100 900', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'JetBrains Mono', pkg: 'jetbrains-mono', cssVariable: '--font-jetbrains-mono', weight: '100 800', fallbacks: ['monospace'] }),
-  ],
+  // The chosen font pair (rocket.config.mjs → font) and the mono for code.
+  fonts,
 
   // Route caching (stable in Astro 7). Applies to on-demand routes; prerendered
   // pages are already static. On Vercel/Netlify the provider writes CDN cache

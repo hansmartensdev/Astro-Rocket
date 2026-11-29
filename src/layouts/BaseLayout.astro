@@ -1,4 +1,5 @@
 ---
+import { colors, rocket } from '@/config/rocket.config.mjs';
 import '@/styles/global.css';
 import SEO from '@/components/seo/SEO.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
@@ -62,10 +63,13 @@ const configuredTheme = (siteConfig as { defaultTheme?: string }).defaultTheme;
 const defaultTheme = configuredTheme === 'light' || configuredTheme === 'dark' ? configuredTheme : 'system';
 // Opt-in: projects created before speculation existed have no such field, so read loosely.
 const prerenderLinks = (siteConfig as { speculation?: string }).speculation === 'prerender';
+// Astro Rocket: the font pair and the colour theme (rocket.config.mjs). The theme
+// script swaps data-color for the visitor's own choice before the page paints.
+const rocketColors = rocket.colorSwitch ? colors.join(' ') : undefined;
 ---
 
 <!doctype html>
-<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={defaultTheme}>
+<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={defaultTheme} data-font={rocket.font} data-color={rocket.color} data-colors={rocketColors}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
