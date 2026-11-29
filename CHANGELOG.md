@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [3.0.0] — Unreleased
+## [3.0.0] — 2026-11-29
 
 3.0 is a rebuild. Astro Rocket now runs on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), Hans Martens's other theme, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
 
@@ -22,7 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **An About page about a person,** a **privacy page** in four languages, and a newsletter confirmation page.
 - **Spanish and French** beside English and Dutch: `language` sets the whole site, including the forms' emails and the privacy page.
 - **A double opt-in newsletter** in the footer: a signup gets an email with a link, and the address goes into Resend's contacts only after the click.
-- **An announcement bar** above the header, which visitors can close.
+- **An announcement bar** above the header, which visitors can close; `closable: false` leaves out the close button.
+- **Lit borders:** every border between the parts of a page is a line in the site's colour with a flash of light running over it, after deployvelocity.com (`EdgeLight`).
 - **Five new demo posts** on setting up the theme, with covers the theme draws from a word and an icon.
 
 ### Changed
@@ -30,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **The design:** 2.7's layout, rebuilt on the new base with Aurora's light, glass cards and a header with no background at the top of the page.
 - **Colour:** four colours (Blue, Indigo, Violet and Teal), set with `color` in `aurora.config.mjs`. Blue is the default and moves to a truer blue.
 - **Light and dark:** a button in the header switches between them. `defaultTheme` in `site.config.ts` sets the first visit: `'dark'` in the demo, `'light'` or `'system'`.
-- **The animations:** the hero's parts slide up one after another, the header drops in, and sections and cards rise into view as they're scrolled to. `motion: false` turns them off.
+- **The animations:** the hero's parts slide up one after another, the header drops in when a visitor arrives, and sections and cards rise into view as they're scrolled to, each card as a whole. `motion: false` turns them off.
 - **The forms** are Astro Actions that send through Resend's REST API. 2.7's limit of five submissions a minute per address came along. Without a way to deliver, a live site refuses a submission instead of losing it.
 - **The newsletter's Resend setting** is `RESEND_SEGMENT_ID`: Resend has renamed audiences to segments.
 - **Comments** come from Giscus or Artalk, set in `aurora.config.mjs` → `comments`.

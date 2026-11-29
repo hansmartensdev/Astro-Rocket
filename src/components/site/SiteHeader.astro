@@ -35,7 +35,7 @@ const actions = github
 ---
 
 <div class="aurora-top">
-  {bar.show && <AnnounceBar id={bar.id} items={bar.items} class:list={['aurora-bar', !bar.mobile && 'aurora-bar--no-phone']} />}
+  {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', !bar.mobile && 'aurora-bar--no-phone']} />}
   <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="aurora-header">
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />

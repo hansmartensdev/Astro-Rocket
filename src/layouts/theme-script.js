@@ -17,4 +17,13 @@
     (stored !== 'light' &&
       (fallback === 'dark' || (fallback === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)));
   root.classList.toggle('dark', dark);
+
+  // Arriving from another page of this site: the header is already there, so
+  // it doesn't drop in again (fx/Motion.astro). Read from the referrer, so
+  // nothing is stored.
+  try {
+    if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('nav-within');
+  } catch {
+    /* an unreadable referrer: the header drops in */
+  }
 })();

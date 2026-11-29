@@ -135,6 +135,7 @@ function getSocialIcon(platform: string): string {
 ---
 
 <footer class={footerClasses} {...attrs}>
+  <slot name="edge" />
   <div class="mx-auto max-w-6xl px-6">
     {layout === 'simple' && (
       <div class="flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-lg)]">

@@ -50,12 +50,13 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 ### The light and the animations
 
-- The theme's effects are in `src/components/fx/`: the moving light (`LightField`), the pointer light on cards (`Spotlight`, elements with `data-spot`), the `Ticker`, the `ProjectCover`, the post's table of contents (`PostToc`), `CountUp`, the `AnnounceBar`, `ClosingCta` and `Motion`. Each explains itself at the top of its file.
+- The theme's effects are in `src/components/fx/`: the moving light (`LightField`), the pointer light on cards (`Spotlight`, elements with `data-spot`), the `Ticker`, the `ProjectCover`, the post's table of contents (`PostToc`), `CountUp`, the `AnnounceBar`, `ClosingCta`, `Motion` and `EdgeLight`. Each explains itself at the top of its file.
+- Every border between the parts of a page is a lit line with a flash running over it (`EdgeLight`): under the hero, between sections, above the closing band and above the footer. `Section` and `ClosingCta` have it by default (`edge`, or `false` for none) and take turns on where it's brightest and when it flashes (`Section`'s global styles). The first section under the hero draws the hero's edge, because its see-through background covers the hero's own line. The flash moves with a transform, so nothing is repainted, and stands still under reduced motion.
 - The moving light runs only on a device with a graphics chip (`src/scripts/gpu.ts`) and stands still under reduced motion. Keep both. The hero's still glows under its canvas don't animate: repainting them costs a phone without a chip seconds of blocking time (Lighthouse).
 - The light's thin bright band uses the brand's 500 shade, like the main band. Don't give it a paler shade (300 or lighter): there the colour turns greyer and reads as a green beam.
 - In dark mode the light never gets brighter than `MAX_LUM` in `LightField.astro`, so grey text keeps 4.5:1 over it. If you make the light brighter, lighten `--foreground-muted` and `--foreground-subtle` in the theme to match, and measure again.
 - The light is softened as one colour (by its brightest channel), so it keeps its hue.
-- `Motion` (`motion` in the settings) slides the hero's parts up one after another, drops the header in, and reveals sections and cards below the hero as they scroll into view (`data-reveal`, `data-reveal-children`, `data-no-reveal`). It hides nothing under reduced motion, and a jump to an anchor shows the section at once. Keep both.
+- `Motion` (`motion` in the settings) slides the hero's parts up one after another, drops the header in when a visitor arrives (not when moving between the site's pages: `nav-within`, set by the layout's theme script from the referrer), and reveals sections and cards below the hero as they scroll into view. A card moves as one: its title never animates on its own, and cards on the first screen rise in just after the hero (`data-reveal`, `data-reveal-children`, `data-no-reveal`). It hides nothing under reduced motion, and a jump to an anchor shows the section at once. Keep both.
 
 ### The header and the announcement bar
 

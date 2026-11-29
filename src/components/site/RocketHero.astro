@@ -19,6 +19,8 @@
  * the other pages. Buttons go in the `actions` slot; anything else, such as
  * links to the sections of the page, in the default slot.
  */
+import EdgeLight from '@/components/fx/EdgeLight.astro';
+
 interface Props {
   /** The small pill above the heading. */
   badge?: string;
@@ -32,6 +34,9 @@ interface Props {
 }
 
 const { badge, lines, lead, size = 'full', id = 'rk-hero-title' } = Astro.props;
+// A one- or two-letter word that starts a sentence ("I", "A") stays on the
+// line of the word after it, so it never hangs alone at the end of a line.
+const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
 let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
@@ -42,6 +47,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
+  {/* The lit line on the bottom edge, with its running flash. */}
+  <EdgeLight side="bottom" />
   <div class="rk-hero__inner">
     {badge && <p class="rk-badge">{badge}</p>}
     <h1 id={id} class="rk-hero__title">
@@ -55,7 +62,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
         </span>
       ))}
     </h1>
-    {lead && <p class="rk-hero__lead">{lead}</p>}
+    {leadText && <p class="rk-hero__lead">{leadText}</p>}
     {Astro.slots.has('actions') && (
       <div class="rk-hero__actions">
         <slot name="actions" />
@@ -76,6 +83,13 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-hero__inner {
     max-width: 76rem;
+  }
+  /* The line is drawn by what comes next when that sits on the same edge:
+     a section (Section, above its own background) or, on a page that ends
+     with its hero (the 404, the newsletter's confirmation), the footer. */
+  .rk-hero:last-child > :global(.fx-edge),
+  .rk-hero:has(+ :global(section)) > :global(.fx-edge) {
+    display: none;
   }
   /* The hero's own ground, in both modes: dark in the theme colour,
      reaching up behind the header, two glows that drift slowly upwards, and
@@ -99,7 +113,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     inset: -100px 0 0;
     z-index: -1;
     pointer-events: none;
-    border-bottom: 1px solid color-mix(in oklch, var(--brand-400) 55%, transparent);
     box-shadow: 0 18px 40px -24px color-mix(in oklch, var(--brand-500) 70%, transparent);
   }
   /* A canvas is a replaced element: give it the box outright. */
@@ -157,6 +170,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
     line-height: 1.6;
     color: var(--color-foreground-secondary);
+    /* No single short word left alone on the last line. */
+    text-wrap: pretty;
   }
   .rk-hero__actions {
     display: flex;
@@ -190,5 +205,26 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-hero--page .rk-hero__title {
     font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  }
+</style>
+
+<style is:global>
+  /* Moving between pages, the browser cross-fades the old page into the new
+     one (global.css → @view-transition). The hero's text takes part on its
+     own: the old heading goes at once and the new one comes in with its
+     usual rise, so two headings never show on top of each other, and the
+     text isn't stretched from the old size to the new. */
+  .rk-hero__inner {
+    view-transition-name: rk-hero-text;
+  }
+  ::view-transition-group(rk-hero-text) {
+    animation: none;
+  }
+  ::view-transition-old(rk-hero-text) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(rk-hero-text) {
+    animation: none;
   }
 </style>

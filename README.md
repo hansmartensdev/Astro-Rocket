@@ -9,7 +9,7 @@ Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/h
 ## What's in it
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
-- **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
+- **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own. Every border between the parts of a page is a lit line with a flash of light running over it. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
 - **Four colours:** Blue, Indigo, Violet and Teal, set in one file. The logo and the favicon are the first letter of the site's name in a badge in that colour, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
@@ -17,8 +17,8 @@ Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/h
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
 - **Projects:** tags, pages of twelve projects, and a page per project with its facts, its links and a table of contents.
 - **Forms:** a contact form and a newsletter with double opt-in in the footer, both through Resend, with a limit of five submissions a minute per address.
-- **2.7's animations:** the hero's parts slide up one after another and the header drops in; sections, tiles and cards rise into view as they're scrolled to, tiles in a row one after another. Under reduced motion everything shows at once.
-- **An announcement bar** above the header, which visitors can close.
+- **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and cards already on the first screen rise in just after the hero. Under reduced motion everything shows at once.
+- **An announcement bar** above the header, which visitors can close, or which always shows with `closable: false`.
 - **70 components** from Velocity (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, light and dark mode, search with Pagefind, share images made at build time, structured data and a sitemap.
 
@@ -62,7 +62,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | `backToTop` | `false` removes the back-to-top button with its progress ring |
 | `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings. A post with `comments: false` has none |
 | `showcase` | `false` leaves the components page out of the built site; `pnpm dev` still shows it |
-| `announcement` | The bar above the header: `show`, `mobile` (`false` hides it on a phone), an `id`, and its `items`, each with a link and the key of its words in the translations. Give a new announcement a new `id`, so visitors who closed the last one see it |
+| `announcement` | The bar above the header: `show`, `mobile` (`false` hides it on a phone), `closable` (`false` leaves out the close button), an `id`, and its `items`, each with a link and the key of its words in the translations. Give a new announcement a new `id`, so visitors who closed the last one see it |
 
 The rest is where Velocity puts it:
 

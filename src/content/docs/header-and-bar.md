@@ -13,7 +13,7 @@ From 1024px wide the header shows the menu; narrower screens get a menu button. 
 
 ## The announcement bar
 
-The bar sits above the header, on a gradient in the site's colour, with one or two announcements. Each is a link with an optional label such as "Demo", a title and a line. Visitors can close it.
+The bar sits above the header, on a gradient in the site's colour, with one or two announcements. Each is a link with an optional label such as "Demo", a title and a line. Visitors can close it, unless `closable` is `false`.
 
 It's set in `announcement` in `src/config/aurora.config.mjs`:
 
@@ -33,6 +33,7 @@ announcement: {
 |-------|--------------|
 | `show` | `false` removes the bar. The demo's bar is about the theme: turn it off on your own site. |
 | `mobile` | `false` hides it on a phone, below 640px. |
+| `closable` | `false` leaves out the close button: the bar always shows, and nothing is kept in the browser. Leave it out, or `true`, for the button. |
 | `id` | A closed bar stays closed for this id. Give a new announcement a new id, so visitors who closed the last one see it. |
 | `items` | One or two announcements: the link, and the key of its words in the translations (`tag`, `title` and `text`). `icon`, a Lucide name, replaces the label. |
 

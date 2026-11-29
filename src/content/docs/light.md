@@ -19,6 +19,10 @@ The light is kept light:
 
 Keep the graphics-chip check and the reduced-motion rule if you change it. In dark mode the light never gets brighter than `MAX_LUM`, so grey text keeps 4.5:1 over it.
 
+## The lit borders
+
+Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place, with a short flash of light that runs over it every seven seconds. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest and when it flashes, so they don't flash together. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain. Under reduced motion the line stands still.
+
 ## The glass cards
 
 Elements with `data-spot` are glass: a little see-through, with the light behind them blurred. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them. The tiles and cards on every page have it.
@@ -27,8 +31,8 @@ Elements with `data-spot` are glass: a little see-through, with the light behind
 
 The animations are Astro Rocket 2.7's, in `src/components/fx/Motion.astro`:
 
-- when a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in;
-- below the hero, sections, tiles and cards rise into view as you scroll to them, once. Tiles in a row come in one after another.
+- when a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in when a visitor arrives from elsewhere (not when moving between the site's own pages);
+- below the hero, sections, tiles and cards rise into view as you scroll to them, once. Cards in a row come in one after another; cards already on the first screen rise in just after the hero.
 
 In your own markup:
 

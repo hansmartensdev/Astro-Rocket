@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'indigo' | 'violet' | 'teal', projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'indigo' | 'violet' | 'teal', projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const aurora = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -133,7 +133,8 @@ export const aurora = {
    * translations under `key`: .tag (a small label such as "New"), .title and
    * .text. `icon` (a Lucide name) replaces the label. Visitors can close the
    * bar, and it stays closed for this `id`: give each new announcement a new
-   * id. Check that no announcement links to a page that's turned off, such
+   * id. closable: false leaves out the close button, so the bar always shows
+   * and nothing is kept in the browser. Check that no announcement links to a page that's turned off, such
    * as /docs/ with docs: false. show: false removes the bar. mobile: false hides it on a phone
    * (below 640px), where the top of the screen is short; tablets and
    * desktops keep it.
