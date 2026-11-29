@@ -76,9 +76,11 @@ export const siteCollections = { projects };
 /**
  * Extra blog fields: the cover the theme draws for a post without an
  * `image` (site/PostCover.astro). `cover` is the word on it, `icon` the
- * Lucide icon above the word.
+ * Lucide icon above the word. `comments: false` hides the comments.
  */
 export const blogFields = (_context: SchemaContext) => ({
   cover: z.string().max(30).optional(),
   icon: z.string().optional(),
+  /** false hides the comments on this post (rocket.config.mjs → comments). */
+  comments: z.boolean().optional(),
 });

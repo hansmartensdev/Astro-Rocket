@@ -6,6 +6,7 @@ import SiteFooter from '@/components/site/SiteFooter.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
 import ShareButtons from '@/components/blog/ShareButtons.astro';
+import Comments from '@/components/site/Comments.astro';
 import PostCover from '@/components/site/PostCover.astro';
 import PostToc from '@/components/site/PostToc.astro';
 import ClosingBand from '@/components/site/ClosingBand.astro';
@@ -30,6 +31,8 @@ interface Props {
   cover?: string;
   icon?: string;
   headings?: { depth: number; slug: string; text: string }[];
+  /** false hides the comments on this post (rocket.config.mjs → comments). */
+  comments?: boolean;
   /** hreflang alternates (translations of this post) */
   alternates?: { locale: Locale; href: string }[];
 }
@@ -48,6 +51,7 @@ const {
   cover,
   icon,
   headings = [],
+  comments = true,
   alternates,
 } = Astro.props;
 
@@ -161,6 +165,7 @@ const postSchema = createBlogPostSchema({
         <a href={blogHref} class="rk-post-back">← {t('blog.backToBlog')}</a>
         <ShareButtons title={title} url={fullUrl} />
       </footer>
+      {comments && <Comments title={title} />}
     </div>
     <aside class="rk-post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
   </article>

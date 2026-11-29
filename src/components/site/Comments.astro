@@ -1,0 +1,55 @@
+---
+/**
+ * Comments under a blog post, from the provider chosen in rocket.config.mjs →
+ * comments: Giscus (site/CommentsGiscus.astro) or Artalk
+ * (site/CommentsArtalk.astro). Rendered by BlogLayout under the share
+ * buttons, unless the post says `comments: false`.
+ *
+ * Nothing shows until `enabled` is true and the provider's settings are
+ * filled in. Only the chosen provider's script is on the page, and it loads
+ * when the reader scrolls near the comments. The heading is under `comments`
+ * in the translations.
+ */
+import { rocket } from '@/config/rocket.config.mjs';
+import { getLocale, useTranslations } from '@/i18n';
+import CommentsGiscus from './CommentsGiscus.astro';
+import CommentsArtalk from './CommentsArtalk.astro';
+
+interface Props {
+  /** The post's title, which Artalk shows in its dashboard. */
+  title: string;
+}
+
+const { title } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+const { enabled, provider, giscus, artalk } = rocket.comments;
+
+const giscusReady = provider === 'giscus' && !!(giscus.repo && giscus.repoId && giscus.category && giscus.categoryId);
+const artalkReady = provider === 'artalk' && !!(artalk.server?.trim() && artalk.site?.trim());
+const show = enabled && (giscusReady || artalkReady);
+---
+
+{
+  show && (
+    <section id="comments" class="rk-comments" aria-labelledby="rk-comments-title">
+      <h2 id="rk-comments-title">{t('comments.title')}</h2>
+      {giscusReady ? <CommentsGiscus /> : <CommentsArtalk title={title} />}
+    </section>
+  )
+}
+
+<style>
+  .rk-comments {
+    margin-top: 48px;
+    padding: clamp(20px, 3vw, 32px);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--theme-radius-xl);
+    background: var(--color-card);
+    scroll-margin-top: 90px;
+  }
+  .rk-comments h2 {
+    margin: 0 0 20px;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+</style>

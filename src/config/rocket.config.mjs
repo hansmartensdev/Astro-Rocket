@@ -21,6 +21,16 @@ export const colors = /** @type {const} */ (['blue', 'sky', 'cyan', 'teal', 'eme
  *   color: typeof colors[number],
  *   colorSwitch: boolean,
  *   announcement: { show: boolean, mobile: boolean, id: string, items: { href: string, key: string, icon?: string }[] },
+ *   comments: {
+ *     enabled: boolean,
+ *     provider: 'giscus' | 'artalk',
+ *     giscus: {
+ *       repo: string, repoId: string, category: string, categoryId: string,
+ *       mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean,
+ *       reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string,
+ *     },
+ *     artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string },
+ *   },
  * }}
  */
 export const rocket = {
@@ -63,5 +73,47 @@ export const rocket = {
     mobile: false,
     id: 'rocket-3',
     items: [{ href: 'https://github.com/hansmartensdev/Astro-Rocket/blob/main/CHANGELOG.md', key: 'announcement.first' }],
+  },
+  /**
+   * Comments under each blog post (site/Comments.astro), from Giscus or Artalk.
+   * They load only when a reader scrolls near them, so a reader who stops
+   * earlier downloads nothing from the provider. A post hides them with
+   * `comments: false` in its frontmatter. The page's security policy lets in
+   * the chosen provider's address only.
+   *
+   * enabled   true shows them, once the chosen provider's settings are filled in
+   * provider  'giscus' or 'artalk'
+   */
+  comments: {
+    enabled: false,
+    provider: 'giscus',
+    /**
+     * Giscus keeps the comments in your GitHub repository's Discussions; a
+     * reader signs in with GitHub to comment. Fill in the four values
+     * https://giscus.app gives you for your repository. theme and lang empty:
+     * the thread follows the site's light/dark mode and language.
+     */
+    giscus: {
+      repo: '',
+      repoId: '',
+      category: '',
+      categoryId: '',
+      mapping: 'pathname',
+      strict: false,
+      reactionsEnabled: true,
+      inputPosition: 'bottom',
+      theme: '',
+      lang: '',
+    },
+    /**
+     * Artalk runs on your own server. `server` is its address (https:// on a
+     * live site), `site` the site name you created in Artalk's dashboard.
+     * jsUrl and cssUrl default to the files on your server. darkMode and
+     * locale unset: the thread follows the site.
+     */
+    artalk: {
+      server: '',
+      site: '',
+    },
   },
 };

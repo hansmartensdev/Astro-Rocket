@@ -53,6 +53,13 @@ const en = {
     confirmSent: 'Almost done: check your inbox and click the link in the email to confirm.',
   },
 
+  /** Comments under a post (site/Comments.astro, rocket.config.mjs → comments). */
+  comments: {
+    title: 'Comments',
+    requiresJs: 'The comments need JavaScript to load.',
+    loadError: "The comments couldn't be loaded. Please try again later.",
+  },
+
   /** The email a contact form message arrives in (src/lib/resend.ts). {name}, {site}. */
   contactMail: {
     subject: 'Message from {name} via {site}',
