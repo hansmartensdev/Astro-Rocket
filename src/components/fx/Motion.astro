@@ -21,15 +21,15 @@
  *                             (--reveal-stagger, --reveal-distance).
  *     [data-reveal-content]   each child on its own, a shorter, lighter
  *                             movement: the text of posts and projects.
- *   The script marks most of this itself: section headings, cards
- *   ([data-spot]), rows of list items and `.prose`. Mark anything else, or
- *   choose a direction, with the attributes; [data-no-reveal] keeps a part
- *   still.
+ *   The script marks all of this itself: section headings, cards
+ *   ([data-spot]), rows of list items, each piece of `.prose`, and every
+ *   other part of a section as one piece. Choose a direction with the
+ *   attributes; [data-no-reveal] keeps a part still.
  *
- * Only what starts below the first screen waits. Cards in a row that's on
- * screen at load rise into place one after another just after the hero,
- * without fading, so the largest paint never waits; anything else on screen
- * at load is there at once. A link to a #section shows that section straight away
+ * Every piece below the hero animates: what's below the first screen waits
+ * until it's scrolled into view, and what's on screen at load rises into
+ * place one piece after another just after the hero, without fading, so the
+ * largest paint never waits. A link to a #section shows that section straight away
  * instead of animating it mid-jump. Without JavaScript, without
  * IntersectionObserver, or under reduced motion, everything just shows.
  */
@@ -70,6 +70,19 @@
     for (const prose of main.querySelectorAll<HTMLElement>('.prose')) prose.setAttribute('data-reveal-content', '');
     // The closing band's content.
     main.querySelector<HTMLElement>('section[aria-labelledby="closing-heading"]')?.setAttribute('data-reveal', '');
+    // Every other piece of a section below the hero comes in too: a link
+    // under a row of cards, the breadcrumbs, a post's share row, a date.
+    // Walking down from each section, a part with nothing marked inside it
+    // becomes one piece; a part with marked pieces is walked into.
+    const MARKED = '[data-reveal], [data-reveal-children], [data-reveal-content]';
+    const cover = (node: Element) => {
+      for (const c of [...node.children]) {
+        if (c.matches('script, style, template, [aria-hidden="true"], .fx-edge, form, [data-no-reveal]') || c.matches(MARKED)) continue;
+        if (c.querySelector(MARKED)) cover(c);
+        else c.setAttribute('data-reveal', '');
+      }
+    };
+    for (const section of main.querySelectorAll(':scope > section:not(.rk-hero)')) cover(section);
   }
 
   function initMotion() {
@@ -83,49 +96,63 @@
     const fold = innerHeight;
     const io = new IntersectionObserver(
       (entries) => {
+        // Cards that come into view together go one after another.
+        let together = 0;
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          io.unobserve(entry.target);
-          entry.target.classList.add('rv-in');
+          const el = entry.target as HTMLElement;
+          io.unobserve(el);
+          if ('rvCard' in el.dataset) el.style.transitionDelay = `${Math.min(together++, 4) * 100}ms`;
+          el.classList.add('rv-in');
         }
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
     );
+    // Cards on the first screen, counted across the page, so they rise one
+    // after another just after the hero.
+    let onScreen = 0;
+    const isCard = (el: HTMLElement) => el.matches('[data-spot], [data-reveal-delay]');
     const wait = (el: HTMLElement) => {
       if (el.closest(SKIP)) return;
-      if (el.parentElement?.closest('.rv')) return;
-      if (el.getBoundingClientRect().top < fold) return;
+      if (el.parentElement?.closest('.rv, .rv-rise')) return;
+      if (el.getBoundingClientRect().top < fold) {
+        // On the first screen, below the hero: it rises into place just
+        // after the hero, one piece after another, without fading, so the
+        // page's largest paint never waits.
+        el.style.setProperty('--rv-i', String(Math.min(onScreen++, 11)));
+        el.classList.add('rv-rise');
+        return;
+      }
       el.classList.add('rv');
+      // A card or tile waits for itself and only follows the ones that come
+      // into view with it; a fixed data-reveal-delay would hold it back even
+      // when it comes in alone, as on a phone.
+      if (isCard(el)) el.dataset.rvCard = '';
       io.observe(el);
     };
 
     for (const el of main.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-children]')) {
       if (el.hasAttribute('data-reveal-children')) {
-        const items = [...el.children] as HTMLElement[];
-        items.forEach((child, i) => child.style.setProperty('--rv-i', String(Math.min(i, 11))));
-        // A row of cards that starts on the first screen: the cards on it
-        // rise into place one after another just after the hero, without
-        // fading, so the page's largest paint never waits. Each card further
-        // down comes in by itself as it's scrolled to, those side by side
-        // 100ms after one another.
-        if (!el.closest(SKIP) && !el.parentElement?.closest('.rv') && el.getBoundingClientRect().top < fold) {
-          const rows = new Map<number, number>();
-          let onScreen = 0;
-          for (const child of items) {
-            const top = Math.round(child.getBoundingClientRect().top);
-            if (top < fold) {
-              child.style.setProperty('--rv-i', String(Math.min(onScreen++, 11)));
-              child.classList.add('rv-rise');
-              continue;
-            }
-            const col = rows.get(top) ?? 0;
-            rows.set(top, col + 1);
-            child.style.transitionDelay = `${Math.min(col, 4) * 100}ms`;
-            child.classList.add('rv');
-            io.observe(child);
+        if (el.closest(SKIP) || el.parentElement?.closest('.rv')) continue;
+        // A row of cards: each card waits for itself. Cards already on the
+        // first screen rise into place one after another just after the
+        // hero, without fading, so the page's largest paint never waits.
+        // Each card further down comes in as it's scrolled to, not when the
+        // first card of the list does: on a phone, with one card per row,
+        // the later cards would otherwise play below the screen and arrive
+        // still. Cards that come into view together, side by side, follow
+        // one another 100ms apart (the observer below).
+        for (const child of [...el.children] as HTMLElement[]) {
+          if (child.getBoundingClientRect().top < fold) {
+            child.style.setProperty('--rv-i', String(Math.min(onScreen++, 11)));
+            child.classList.add('rv-rise');
+            continue;
           }
-          continue;
+          child.classList.add('rv');
+          child.dataset.rvCard = '';
+          io.observe(child);
         }
+        continue;
       }
       wait(el);
     }
