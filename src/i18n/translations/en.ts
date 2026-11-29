@@ -29,12 +29,13 @@ const en = {
         "Astro Rocket: a free Astro 7 theme for a web designer's or a studio's website, with services, projects, a blog, 8 colour themes and dark mode.",
     },
     about: {
-      title: 'About Us',
-      description: 'Learn about Velocity and the team behind it.',
+      title: 'About Astro Rocket',
+      description:
+        'What Astro Rocket is and how it is built: a free Astro 7 theme on Velocity 2, with 8 colour themes, 4 font pairs and dark mode.',
     },
     contact: {
-      title: 'Contact Us',
-      description: 'Get in touch with the Velocity team.',
+      title: 'Contact',
+      description: 'Starting something new? Tell me about your project and I will get back to you.',
     },
   },
 
@@ -335,63 +336,172 @@ const en = {
     primary: 'Send a message',
   },
 
+  /** The About page (views/AboutView.astro): the theme's facts, checked against the code. */
   about: {
-    hero: {
-      badge: 'Our Story',
-      title: 'Built by developers,',
-      titleHighlight: 'for developers.',
-      description:
-        'Velocity was born from the frustration of setting up the same tooling over and over. We decided to create the starter we always wished existed.',
+    eyebrow: 'About',
+    title: 'Astro Rocket,',
+    titleAccent: 'built on Velocity',
+    lead: "A free, open-source Astro 7 theme for a web designer's or a studio's website.",
+    get: {
+      eyebrow: 'What you get',
+      title: 'Everything a website needs',
+      lead: 'The pages, the components and the settings are already there. You bring the words and the pictures.',
+      items: [
+        {
+          icon: 'component',
+          title: '70 components and sections',
+          text: "Velocity's design-system components and page sections, each shown live with its code on the components page.",
+        },
+        {
+          icon: 'layout-template',
+          title: 'Pages to start from',
+          text: 'Home, services, projects, blog, about, contact, search and 404, designed and responsive.',
+        },
+        {
+          icon: 'palette',
+          title: '8 colour themes',
+          text: 'Visitors switch the colour from the header, and the whole site follows. Light and dark mode included.',
+        },
+        {
+          icon: 'type',
+          title: '4 font pairs',
+          text: 'Pick a pair in one setting. Only the chosen fonts are built into the site, served from the site itself.',
+        },
+        {
+          icon: 'book-open',
+          title: 'A blog',
+          text: 'Posts in Markdown or MDX, an RSS feed and related posts under each post.',
+        },
+        {
+          icon: 'image',
+          title: 'Projects with galleries',
+          text: 'A card per project and a page with its pictures or a gallery, the facts and the story.',
+        },
+        {
+          icon: 'search',
+          title: 'Site search',
+          text: 'A static search index made when the site builds, with no search server.',
+        },
+        {
+          icon: 'shield-check',
+          title: 'Secure and accessible',
+          text: 'A strict Content Security Policy, and accessibility tests on every page in light and dark mode.',
+        },
+        {
+          icon: 'server',
+          title: 'Forms and deploys',
+          text: 'Contact and newsletter forms through Astro Actions, and deploys to Vercel, Netlify, Cloudflare or a Node server.',
+        },
+      ],
     },
-    mission: {
-      title: 'Our Mission',
-      text: 'To help developers ship beautiful, performant websites faster by eliminating boilerplate and providing sensible defaults.',
+    principles: {
+      eyebrow: 'Design principles',
+      title: 'Built with intention',
+      lead: 'Every decision in Astro Rocket comes from the same three principles.',
+      items: [
+        {
+          icon: 'zap',
+          title: 'Performance first',
+          text: 'Pages are static HTML. JavaScript loads only where a component needs it.',
+        },
+        {
+          icon: 'award',
+          title: 'Developer experience',
+          text: 'TypeScript throughout, settings in one file, and components you can drop into any page.',
+        },
+        {
+          icon: 'rocket',
+          title: 'Modern from the ground up',
+          text: 'Astro 7, Tailwind CSS 4 and Velocity 2, with a clean structure that is easy to extend.',
+        },
+      ],
     },
-    values: {
-      title: 'What We Believe',
-      performance: {
-        title: 'Performance First',
-        text: 'Every decision is made with performance in mind. Zero JavaScript by default, optimized images, and minimal CSS.',
-      },
-      simplicity: {
-        title: 'Simplicity Matters',
-        text: 'We strip away complexity so you can focus on what matters: building great products for your users.',
-      },
-      openSource: {
-        title: 'Open Source',
-        text: 'Velocity is free and open source. We believe in giving back to the community that made this possible.',
-      },
+    faq: {
+      eyebrow: 'Good to know',
+      title: 'Questions and answers',
+      lead: 'What people ask before they start.',
+      items: [
+        {
+          question: 'Is it free to use?',
+          answer: 'Yes. Astro Rocket is MIT-licensed: use it for personal and commercial projects.',
+        },
+        {
+          question: 'What can I build with Astro Rocket?',
+          answer:
+            "A designer's or a studio's website: services, projects and a blog. The components and sections fit many other content-driven sites too.",
+        },
+        {
+          question: 'How do I change the colour?',
+          answer:
+            'Set color in src/config/rocket.config.mjs to one of the eight themes. With colorSwitch on, visitors can still pick another in the header.',
+        },
+        {
+          question: 'How do I change the fonts?',
+          answer:
+            'Set font in src/config/rocket.config.mjs to studio, editorial, grotesk or geometric.',
+        },
+        {
+          question: 'What is Velocity?',
+          answer:
+            'The Astro starter by Southwell Media that Astro Rocket is built on. It brings the components, the Content Security Policy, the forms and the tests.',
+        },
+        {
+          question: 'Where do I report bugs or suggest features?',
+          answer: 'In the issues on GitHub.',
+        },
+      ],
+    },
+    open: {
+      eyebrow: 'Open source',
+      title: 'Built in the open',
+      lead: 'Astro Rocket is free, open source and MIT-licensed. Browse the code, open an issue, or clone it and build.',
+      button: 'View on GitHub',
+      cards: [
+        {
+          title: 'Made by Hans Martens',
+          text: 'Designed and built by Hans Martens, on Velocity by Southwell Media.',
+        },
+        {
+          title: 'MIT licence',
+          text: 'Free to use in personal and commercial projects.',
+        },
+        {
+          title: 'Maintained',
+          text: 'Kept up to date with new Astro releases.',
+        },
+      ],
+    },
+    closing: {
+      title: 'Ready to',
+      titleAccent: 'build?',
+      lead: 'Clone Astro Rocket, pick a colour and a font pair, and make it yours.',
+      button: 'Get it on GitHub',
     },
   },
 
+  /** The Contact page (views/ContactView.astro), from Rocket 2.7's demo. */
   contact: {
-    hero: {
-      badge: 'Get in Touch',
-      title: "Let's",
-      titleHighlight: 'connect.',
-      description:
-        "Have a question, suggestion, or just want to say hello? We'd love to hear from you.",
-    },
+    eyebrow: 'Start a project',
+    title: 'Tell me about your',
+    titleAccent: 'new project',
+    lead: "I'd love to hear from you. Send a message with the form, or use one of the other channels.",
     form: {
-      title: 'Send us a message',
-      submit: 'Send Message',
-      success: 'Message sent successfully! We will get back to you soon.',
-      nameLabel: 'Your Name',
-      emailLabel: 'Email Address',
-      namePlaceholder: 'John Doe',
-      emailPlaceholder: 'john@example.com',
-      subjectPlaceholder: 'How can we help?',
-      messagePlaceholder: 'Tell us more about your project or question...',
+      title: 'Project details',
+      submit: 'Send message',
+      success: "Thanks for your message! I'll get back to you soon.",
+      nameLabel: 'Your name',
+      emailLabel: 'Email address',
+      namePlaceholder: 'Your name',
+      emailPlaceholder: 'you@example.com',
+      subjectPlaceholder: 'What is it about?',
+      messagePlaceholder: 'Tell me about your project…',
     },
-    map: {
-      ariaLabel: 'Map showing {name} location',
-      placeholderTitle: 'Our Location',
-    },
-    other: {
-      title: 'Other ways to reach us',
+    channels: {
+      title: 'Other channels',
+      lead: 'Prefer a direct channel? Pick whichever works best.',
       email: 'Email',
       github: 'GitHub',
-      twitter: 'Twitter',
+      linkedin: 'LinkedIn',
     },
   },
 };

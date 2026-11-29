@@ -167,7 +167,8 @@ test.describe('Content Security Policy', () => {
 
 test('navigations prefetch internal links on hover', async ({ page }) => {
   await page.goto('/');
-  const link = page.locator('nav[aria-label="Main navigation"] a[href^="/"]:not([href*="#"])').first();
+  // The first link to another page: Home, the page itself, isn't prefetched.
+  const link = page.locator('nav[aria-label="Main navigation"] a[href^="/"]:not([href*="#"]):not([aria-current])').first();
   const href = (await link.getAttribute('href')) ?? '';
   const prefetched = page.waitForRequest((r) => new URL(r.url()).pathname.startsWith(href));
   await link.hover();

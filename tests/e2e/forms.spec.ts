@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { hasRoute } from './site';
+import en from '../../src/i18n/translations/en';
 
 test.describe('contact form (Astro Action)', () => {
   test.skip(!hasRoute('contact'), 'no contact page in this project');
@@ -15,7 +16,8 @@ test.describe('contact form (Astro Action)', () => {
     await form.getByRole('button', { name: 'Send Message' }).click();
     expect((await actionCall).status()).toBe(200);
 
-    await expect(page.locator('#form-message')).toHaveText(/^Message sent successfully!/);
+    // The site's own success line (contact.form.success in the translations).
+    await expect(page.locator('#form-message')).toHaveText(en.contact.form.success);
     await expect(form.getByLabel('Name')).toHaveValue('');
   });
 
