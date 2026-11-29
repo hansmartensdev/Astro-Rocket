@@ -42,6 +42,7 @@ const es: SiteStrings = {
     github: 'Astro Rocket en GitHub',
   },
   footer: {
+    backToTop: 'Volver arriba',
     creditWith: 'Hecho con',
     creditBy: 'de',
     work: 'Trabajo',

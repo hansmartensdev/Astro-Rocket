@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Shared parts for every page:** `Section`, `SectionHead` and `ProofTile` (2.7's tile), so every page has 2.7's spacing, headings, tiles and width, with the sections taking turns on two backgrounds.
 - **One settings file,** `src/config/aurora.config.mjs`: the language, the colour, the projects, the animations, the newsletter, the reading bar, comments, the components page and the announcement bar.
 - **Docs** at `/docs/`: fourteen pages on setting up the theme and making it yours, linked from the footer and the demo's announcement bar. `docs: false` in `aurora.config.mjs` removes them.
+- **The back-to-top button** from 2.7, with its progress ring, on every page. `backToTop: false` removes it.
 - **Redirects** from 2.7's blog posts to the blog, in `src/config/redirects.mjs`.
 - **A letter logo:** the first letter of the site's name in a badge in the site's colour, in the header, the footer and the favicon, which the build writes. `letter: false` in `site.config.ts` uses your own logo files.
 - **An About page about a person,** a **privacy page** in four languages, and a newsletter confirmation page.

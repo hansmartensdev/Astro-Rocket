@@ -15,6 +15,7 @@ import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import BackToTop from '@/components/site/BackToTop.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
@@ -68,6 +69,8 @@ const linkGroups = [
     : []),
 ].filter((group) => group.links.length > 0);
 ---
+
+{aurora.backToTop && <BackToTop />}
 
 {/* The newsletter, above the footer on every page (aurora.config.mjs →
     newsletter). Double opt-in: the address counts only after its owner clicks

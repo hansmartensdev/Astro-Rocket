@@ -16,7 +16,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 ### Settings
 
-- The theme's switches are in `src/config/aurora.config.mjs`: `language`, `color`, `projects`, `docs`, `motion`, `newsletter`, `readingProgress`, `comments`, `showcase` and `announcement`. It's plain JavaScript because `astro.config.mjs` reads it through `nav.config.ts`; keep it that way.
+- The theme's switches are in `src/config/aurora.config.mjs`: `language`, `color`, `projects`, `docs`, `motion`, `newsletter`, `readingProgress`, `backToTop`, `comments`, `showcase` and `announcement`. It's plain JavaScript because `astro.config.mjs` reads it through `nav.config.ts`; keep it that way.
 - A setting that turns a page off removes its route from `routes` in `nav.config.ts`, its menu and footer links, and its pages build nothing (`getStaticPaths` returns `[]`). Follow the same pattern for a new switch, and never call `localizeRoute` for a route that may be off without checking the setting first.
 
 ### Colour, logo and favicon

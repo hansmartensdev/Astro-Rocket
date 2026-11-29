@@ -59,6 +59,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | `motion` | `false` turns the animations off |
 | `newsletter` | `false` removes the newsletter signup from the footer |
 | `readingProgress` | `false` removes the reading bar from blog posts |
+| `backToTop` | `false` removes the back-to-top button with its progress ring |
 | `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings. A post with `comments: false` has none |
 | `showcase` | `false` leaves the components page out of the built site; `pnpm dev` still shows it |
 | `announcement` | The bar above the header: `show`, `mobile` (`false` hides it on a phone), an `id`, and its `items`, each with a link and the key of its words in the translations. Give a new announcement a new `id`, so visitors who closed the last one see it |
