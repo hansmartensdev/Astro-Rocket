@@ -3,25 +3,32 @@
  * Analytics Component
  *
  * Conditionally loads analytics scripts based on environment variables.
- * Supports Google Analytics (GA4), Google Tag Manager, and Umami.
+ * Supports Google Analytics (GA4) and Google Tag Manager.
  *
  * When PUBLIC_CONSENT_ENABLED is true, integrates with Google Consent Mode v2:
  * - consent_mode_v2: Scripts load normally but with denied defaults (cookieless pings)
  * - strict: Scripts only load after explicit user consent
+ * - opt_out: Scripts load with `defaultEnabled` defaults; visitors in
+ *   `optInRegions` start denied, and Global Privacy Control opts out
  *
- * Umami is privacy-friendly and cookieless by design, so it loads directly and
- * is not gated by the cookie-consent flow (there are no cookies to consent to).
+ * Click tracking: any element with `data-track="event_name"` sends that event
+ * when clicked, with its `data-track-*` attributes as parameters (see
+ * src/lib/analytics.ts). Call `track()` from that module for anything else.
  *
  * Environment variables:
  * - PUBLIC_GA_MEASUREMENT_ID: Google Analytics 4 Measurement ID (e.g., G-XXXXXXXXXX)
  * - PUBLIC_GTM_ID: Google Tag Manager Container ID (e.g., GTM-XXXXXXX)
- * - PUBLIC_UMAMI_WEBSITE_ID: Umami website ID (a UUID from your Umami dashboard)
- * - PUBLIC_UMAMI_SRC: Umami script URL (defaults to Umami Cloud; override when self-hosting)
  * - PUBLIC_CONSENT_ENABLED: Enable cookie consent integration (boolean)
  *
- * CSP: All is:inline scripts here are STATIC (no define:vars). Dynamic values are
- * passed via <script type="application/json"> data elements. Pin each script's
- * sha256 hash in astro.config.mjs → security.csp.scriptDirective.hashes.
+ * CSP: inline scripts live in ./analytics/ and render through <InlineScript />,
+ * which adds their hash to the page's CSP. They are static: dynamic values are
+ * passed via a <script type="application/json"> element. When analytics is enabled, this
+ * component also registers the Google script hosts for the current page via
+ * Astro.csp.insertScriptResource() — no manual config needed.
+ *
+ * A page rendered on demand sends its CSP before <InlineScript /> has hashed
+ * anything, so integrations/layout-csp.mjs also lists the scripts imported
+ * below in the config. Add new ones there too.
  *
  * Required CSP directives for GA4/GTM:
  *
@@ -40,20 +47,19 @@
  * www.google-analytics.com will silently drop all tracking requests with
  * no console errors. The wildcard *.google-analytics.com is required.
  */
-import {
-  PUBLIC_GA_MEASUREMENT_ID,
-  PUBLIC_GTM_ID,
-  PUBLIC_CONSENT_ENABLED,
-  PUBLIC_UMAMI_WEBSITE_ID,
-  PUBLIC_UMAMI_SRC,
-} from 'astro:env/client';
+import { PUBLIC_GA_MEASUREMENT_ID, PUBLIC_GTM_ID, PUBLIC_CONSENT_ENABLED } from 'astro:env/client';
 import consentConfig from '@/config/consent.config';
+import { DEFAULT_OPT_IN_REGIONS } from '@/lib/consent.types';
+import ClickTracking from './analytics/ClickTracking.astro';
+import InlineScript from '@/components/seo/InlineScript.astro';
+import loadGtm from './analytics/load-gtm.js?raw';
+import loadGa from './analytics/load-ga.js?raw';
+import consentDefaults from './analytics/consent-defaults.js?raw';
+import strictGtm from './analytics/strict-gtm.js?raw';
+import strictGa from './analytics/strict-ga.js?raw';
 
 const gaId = PUBLIC_GA_MEASUREMENT_ID;
 const gtmId = PUBLIC_GTM_ID;
-const umamiId = PUBLIC_UMAMI_WEBSITE_ID;
-const umamiSrc = PUBLIC_UMAMI_SRC;
-const hasUmami = !!umamiId;
 const consentEnabled = PUBLIC_CONSENT_ENABLED;
 const consentMode = consentConfig.mode;
 const storageKey = consentConfig.storageKey;
@@ -64,6 +70,14 @@ const gcmDefaults: Record<string, string> = {};
 for (const [, cat] of Object.entries(consentConfig.categories)) {
   for (const gcmType of cat.gcmTypes) {
     gcmDefaults[gcmType] = cat.defaultEnabled ? 'granted' : 'denied';
+  }
+}
+
+// What opt-in regions start with in opt_out mode: only required categories granted
+const gcmDenied: Record<string, string> = {};
+for (const [, cat] of Object.entries(consentConfig.categories)) {
+  for (const gcmType of cat.gcmTypes) {
+    gcmDenied[gcmType] = cat.required ? 'granted' : 'denied';
   }
 }
 
@@ -93,7 +107,20 @@ const hasGtm = !!gtmId;
 const hasGa = !!gaId && !gtmId;
 const hasAnalytics = !!(gaId || gtmId);
 const noConsent = !consentEnabled;
-const isV2 = consentEnabled && consentMode === 'consent_mode_v2';
+
+// Declare the third-party script hosts this page needs (security.csp).
+// Pages without analytics keep a strict 'self'-only script-src.
+if (hasAnalytics && Astro.csp) {
+  for (const host of [
+    'https://*.googletagmanager.com',
+    'https://*.google-analytics.com',
+    'https://analytics.google.com',
+  ]) {
+    Astro.csp.insertScriptResource(host);
+  }
+}
+// opt_out loads scripts the same way as consent_mode_v2; only the defaults differ
+const isV2 = consentEnabled && (consentMode === 'consent_mode_v2' || consentMode === 'opt_out');
 const isStrict = consentEnabled && consentMode === 'strict';
 
 // JSON data for all analytics scripts (single data element avoids duplication)
@@ -106,133 +133,48 @@ const analyticsDataJson = JSON.stringify({
   categoryDefaults,
   categoryGcmMap,
   analyticsCategoryKey,
+  mode: consentEnabled ? consentMode : null,
+  optInRegions: consentConfig.optInRegions ?? DEFAULT_OPT_IN_REGIONS,
+  gcmDenied,
 });
 ---
-
-{/* ── Umami — privacy-friendly, cookieless analytics ──
-    Loads directly (no consent gating): Umami sets no cookies and stores no
-    personal data, so it needs no cookie banner. Self-host by overriding
-    PUBLIC_UMAMI_SRC. */}
-{hasUmami && (
-  <script is:inline async src={umamiSrc} data-website-id={umamiId}></script>
-)}
 
 {/* Analytics data element — read by all inline scripts below */}
 {hasAnalytics && (
   <script is:inline type="application/json" id="analytics-data" set:html={analyticsDataJson} />
 )}
 
+{/* Sends a GA event for clicks on [data-track] elements */}
+{hasAnalytics && <ClickTracking />}
+
 {/* ── No consent: load GTM directly ── */}
 {noConsent && hasGtm && (
-  <script is:inline>
-    (function(){
-      const d = JSON.parse(document.getElementById('analytics-data').textContent);
-      const i = d.gtmId;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      const f = document.getElementsByTagName('script')[0],
-        j = document.createElement('script');
-      j.async = true;
-      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
-      f.parentNode.insertBefore(j, f);
-    })();
-  </script>
+  <InlineScript code={loadGtm} />
 )}
 
 {/* ── No consent: load GA directly ── */}
 {noConsent && hasGa && (
   <>
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline>
-      (function(){
-        const d = JSON.parse(document.getElementById('analytics-data').textContent);
-        window.dataLayer = window.dataLayer || [];
-        function gtag(...args){window.dataLayer.push(args);}
-        gtag('js', new Date());
-        gtag('config', d.gaId);
-      })();
-    </script>
+    <InlineScript code={loadGa} />
   </>
 )}
 
 {/* ── Consent enabled: set consent defaults BEFORE loading scripts ── */}
 {consentEnabled && hasAnalytics && (
-  <script is:inline>
-    (function(){
-      const d = JSON.parse(document.getElementById('analytics-data').textContent);
-      window.dataLayer = window.dataLayer || [];
-      function gtag(...args){window.dataLayer.push(args);}
-
-      let stored = null;
-      try {
-        const raw = localStorage.getItem(d.storageKey);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.version === d.configVersion) {
-            stored = parsed;
-          }
-        }
-      } catch { /* ignored */ }
-
-      const gcmValues = {};
-      const keys = Object.keys(d.gcmDefaults);
-      for (let k = 0; k < keys.length; k++) { gcmValues[keys[k]] = d.gcmDefaults[keys[k]]; }
-      let decided = false;
-      let categories = {};
-      const catKeys = Object.keys(d.categoryDefaults);
-      for (let c = 0; c < catKeys.length; c++) { categories[catKeys[c]] = d.categoryDefaults[catKeys[c]]; }
-
-      if (stored && stored.categories) {
-        decided = true;
-        categories = stored.categories;
-
-        const mapKeys = Object.keys(d.categoryGcmMap);
-        for (let m = 0; m < mapKeys.length; m++) {
-          const catKey = mapKeys[m];
-          const granted = !!categories[catKey];
-          const gcmTypes = d.categoryGcmMap[catKey];
-          for (let g = 0; g < gcmTypes.length; g++) {
-            gcmValues[gcmTypes[g]] = granted ? 'granted' : 'denied';
-          }
-        }
-      }
-
-      gtag('consent', 'default', gcmValues);
-      window.__consentState = { decided: decided, categories: categories };
-    })();
-  </script>
+  <InlineScript code={consentDefaults} />
 )}
 
 {/* ── V2 mode: load GTM after consent defaults ── */}
 {isV2 && hasGtm && (
-  <script is:inline>
-    (function(){
-      const d = JSON.parse(document.getElementById('analytics-data').textContent);
-      const i = d.gtmId;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-      const f = document.getElementsByTagName('script')[0],
-        j = document.createElement('script');
-      j.async = true;
-      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
-      f.parentNode.insertBefore(j, f);
-    })();
-  </script>
+  <InlineScript code={loadGtm} />
 )}
 
 {/* ── V2 mode: load GA after consent defaults ── */}
 {isV2 && hasGa && (
   <>
     <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
-    <script is:inline>
-      (function(){
-        const d = JSON.parse(document.getElementById('analytics-data').textContent);
-        window.dataLayer = window.dataLayer || [];
-        function gtag(...args){window.dataLayer.push(args);}
-        gtag('js', new Date());
-        gtag('config', d.gaId);
-      })();
-    </script>
+    <InlineScript code={loadGa} />
   </>
 )}
 
@@ -246,38 +188,10 @@ const analyticsDataJson = JSON.stringify({
 
 {/* ── Strict mode: conditionally load GTM if consent already granted ── */}
 {isStrict && hasGtm && (
-  <script is:inline>
-    (function(){
-      const d = JSON.parse(document.getElementById('analytics-data').textContent);
-      if (window.__consentState && window.__consentState.decided && window.__consentState.categories[d.analyticsCategoryKey]) {
-        const i = d.gtmId;
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-        const f = document.getElementsByTagName('script')[0],
-          j = document.createElement('script');
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
-        f.parentNode.insertBefore(j, f);
-      }
-    })();
-  </script>
+  <InlineScript code={strictGtm} />
 )}
 
 {/* ── Strict mode: conditionally load GA if consent already granted ── */}
 {isStrict && hasGa && (
-  <script is:inline>
-    (function(){
-      const d = JSON.parse(document.getElementById('analytics-data').textContent);
-      if (window.__consentState && window.__consentState.decided && window.__consentState.categories[d.analyticsCategoryKey]) {
-        const s = document.createElement('script');
-        s.async = true;
-        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + d.gaId;
-        document.head.appendChild(s);
-        window.dataLayer = window.dataLayer || [];
-        function gtag(...args){window.dataLayer.push(args);}
-        gtag('js', new Date());
-        gtag('config', d.gaId);
-      }
-    })();
-  </script>
+  <InlineScript code={strictGa} />
 )}

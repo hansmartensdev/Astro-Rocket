@@ -11,7 +11,6 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { cn } from '@/lib/cn';
-import { t, defaultLocale, type Locale } from '@/i18n';
 
 export interface Tab {
   id: string;
@@ -19,12 +18,6 @@ export interface Tab {
 }
 
 interface TabsProps {
-  /**
-   * Locale for the component's own screen-reader labels. A React island is
-   * rendered in isolation and cannot see the page's locale, so a multi-locale
-   * site passes it in; a single-locale site needs nothing.
-   */
-  locale?: Locale;
   /** Array of tab definitions */
   tabs: Tab[];
   /** Default selected tab ID (uncontrolled mode) */
@@ -51,7 +44,7 @@ interface TabsProps {
  *   <div data-tab-content="tab2">Content for tab 2</div>
  * </Tabs>
  */
-export function Tabs({ locale = defaultLocale,
+export function Tabs({
   tabs,
   defaultValue,
   value,
@@ -78,7 +71,7 @@ export function Tabs({ locale = defaultLocale,
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-      let newIndex = currentIndex;
+      let newIndex: number;
 
       switch (e.key) {
         case 'ArrowLeft':
@@ -141,7 +134,7 @@ export function Tabs({ locale = defaultLocale,
         ref={tablistRef}
         className="flex border-b border-border"
         role="tablist"
-        aria-label={t('common.tabs', locale)}
+        aria-label="Tabs"
       >
         {tabs.map((tab, index) => {
           const isActive = tab.id === activeTabId;

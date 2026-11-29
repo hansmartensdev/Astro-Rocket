@@ -1,49 +1,14 @@
 ---
-import BlogLayout from '@/layouts/BlogLayout.astro';
-import { getCollection, render } from 'astro:content';
-import { assertNoSlugCollisions } from '@/lib/content-validation';
-import { assertValidPostUids } from '@/lib/post-links';
-import { getPostSlug } from '@/lib/blog';
+import BlogPostView from '@/views/BlogPostView.astro';
 import { defaultLocale } from '@/i18n';
-import PostLink from '@/components/blog/PostLink.astro';
+import { getPosts, getPostSlug } from '@/lib/blog';
 
 export async function getStaticPaths() {
-  // Fail the build early on content-integrity problems: two entries resolving
-  // to the same URL within a locale, or a duplicated canonical id.
-  await assertNoSlugCollisions();
-  await assertValidPostUids();
-
-  const posts = await getCollection('blog', ({ data }) => {
-    return data.locale === defaultLocale && (import.meta.env.PROD ? data.draft !== true : true);
-  });
-
-  return posts.map((post) => ({
-    params: { slug: getPostSlug(post.id, post.data.locale) },
-    props: { post },
-  }));
+  const posts = await getPosts(defaultLocale);
+  return posts.map((post) => ({ params: { slug: getPostSlug(post) }, props: { post } }));
 }
 
 const { post } = Astro.props;
-const { Content, headings } = await render(post);
 ---
 
-<BlogLayout
-  title={post.data.title}
-  description={post.data.description}
-  publishedAt={post.data.publishedAt}
-  updatedAt={post.data.updatedAt}
-  author={post.data.author}
-  image={post.data.image}
-  imageAlt={post.data.imageAlt}
-  svgSlug={post.data.svgSlug}
-  tags={post.data.tags}
-  slug={post.id}
-  uid={post.data.uid}
-  faqs={post.data.faqs}
-  headings={headings}
-  toc={post.data.toc}
-  comments={post.data.comments}
-  body={post.body}
->
-  <Content components={{ PostLink }} />
-</BlogLayout>
+<BlogPostView post={post} />

@@ -18,20 +18,12 @@
  */
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
-import {
-  getFooterNavItems,
-  getLegalLinks,
-  getLogoHref,
-} from '@/config/nav.config';
+import { getNavItems, footerConfig, type NavItem as NavConfigItem } from '@/config/nav.config';
+import { getLocale, localizePath, localizeRoute, useTranslations } from '@/i18n';
 import { footerVariants, footerColumnGridVariants } from './footer.variants';
 import Logo from '@/components/ui/marketing/Logo/Logo.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import siteConfig from '@/config/site.config';
-import { t, tData, getLocaleFromPath } from '@/i18n';
-import { getDerivedFooterGroups } from '@/lib/footer';
-import { resolveSocialLinks } from '@/lib/utils';
-import { getRssUrl } from '@/lib/blog';
-import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
 
 export interface NavItem {
   label: string;
@@ -39,25 +31,13 @@ export interface NavItem {
   external?: boolean;
 }
 
-/**
- * A link inside a footer column. `href` is optional: an entry without one
- * renders as plain text rather than a link, which is how the demo shows
- * projects that have no page of their own — the same thing `ProjectCard`
- * does on the projects index.
- */
-export interface FooterGroupLink {
-  label: string;
-  href?: string;
-  external?: boolean;
-}
-
 export interface FooterLinkGroup {
   title: string;
-  links: FooterGroupLink[];
+  links: NavItem[];
 }
 
 export interface SocialLink {
-  platform: 'github' | 'twitter' | 'linkedin' | string;
+  platform: 'github' | 'x' | 'twitter' | 'linkedin' | string;
   href: string;
   label?: string;
 }
@@ -69,13 +49,8 @@ export interface LegalLink {
 
 interface Props extends HTMLAttributes<'footer'> {
   /** Layout style */
-  layout?: 'simple' | 'columns' | 'minimal' | 'stacked' | 'centered';
-  /**
-   * Number of columns (only for columns layout). Left unset the grid follows
-   * the content: the brand column plus however many link groups there are,
-   * clamped to the 2-4 the grid supports. Pass it to take control — the
-   * components page does, to show fixed arrangements.
-   */
+  layout?: 'simple' | 'columns' | 'minimal' | 'stacked';
+  /** Number of columns (only for columns layout) */
   columns?: 2 | 3 | 4;
   /** Background variant */
   background?: 'default' | 'secondary' | 'invert';
@@ -89,10 +64,7 @@ interface Props extends HTMLAttributes<'footer'> {
   showSocial?: boolean;
   /** Show copyright */
   showCopyright?: boolean;
-  /**
-   * Custom copyright text (supports {year} and {siteName} placeholders).
-   * When omitted, every locale uses the localized `footer.copyright` string.
-   */
+  /** Custom copyright text (supports {year} and {siteName} placeholders). Defaults to the translated footer.rights string. */
   copyright?: string;
   /** Legal links (Privacy, Terms, etc.) */
   legalLinks?: LegalLink[];
@@ -100,13 +72,11 @@ interface Props extends HTMLAttributes<'footer'> {
   hideLogo?: boolean;
   /** Tagline text under logo */
   tagline?: string;
-  /** Max width of the inner container. Defaults to `'6xl'`. */
-  maxWidth?: '4xl' | '5xl' | '6xl' | '7xl' | 'full';
 }
 
 const {
   layout = 'simple',
-  columns,
+  columns = 3,
   background = 'default',
   nav,
   linkGroups = [],
@@ -114,137 +84,36 @@ const {
   showSocial = true,
   showCopyright = true,
   copyright,
-  legalLinks,
+  legalLinks = [],
   hideLogo = false,
   tagline,
-  maxWidth = '6xl',
   class: className,
   ...attrs
 } = Astro.props;
 
-const maxWidthClass = {
-  '4xl': 'max-w-4xl',
-  '5xl': 'max-w-5xl',
-  '6xl': 'max-w-6xl',
-  '7xl': 'max-w-7xl',
-  full: 'max-w-full',
-}[maxWidth];
+// Locale-aware labels and links (labels may be translation keys or plain text)
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const homeHref = localizeRoute('home', locale);
 
-const locale = getLocaleFromPath(Astro.url.pathname);
-const logoHref = getLogoHref(locale);
+function toNavItem(item: NavConfigItem): NavItem {
+  const href = item.route ? localizeRoute(item.route, locale) : localizePath(item.href ?? '/', locale);
+  return { label: t(item.label), href, external: item.external };
+}
 
-// Get navigation items — footer nav is configured independently from the
-// header in `nav.config.ts` (see `footerNavItems`). Localized for the active
-// locale (hrefs prefixed, labels translated); an explicit `nav` prop is used
-// as-is so callers keep full control.
-const defaultNav: NavItem[] = getFooterNavItems(locale).map((item) => ({
-  label: item.label,
-  href: item.href,
-  external: item.external,
-}));
-const navItems: NavItem[] = nav || defaultNav;
-const allNavItems: NavItem[] = navItems;
-
-// Resolved legal links: prop wins, otherwise fall back to nav.config.ts
-const resolvedLegalLinks: LegalLink[] = legalLinks ?? getLegalLinks(locale);
-
-/**
- * Columns with nothing in them was how this layout used to render for anyone
- * who found it: `linkGroups` defaulted to `[]`, so the grid held a logo and
- * empty space. A caller that passes groups still wins; one that passes none
- * gets groups derived from the site's own nav, tags and projects.
- */
-const resolvedLinkGroups: FooterLinkGroup[] =
-  linkGroups.length > 0 ? linkGroups : layout === 'columns' ? await getDerivedFooterGroups(locale) : [];
-
-/**
- * The signup block takes the wide first column when the site offers a
- * newsletter. The form knows whether it has keys and says so itself, so this
- * only asks whether a newsletter is wanted at all.
- */
-const showFooterNewsletter = layout === 'columns' && !!siteConfig.newsletter?.enabled;
-
-/**
- * An explicit `columns` wins. Without one the grid counts what is actually
- * there — the brand column plus the link groups — so a site with two groups
- * does not leave a third of the row empty, and one with four does not squeeze
- * them into three.
- */
-const resolvedColumns: 2 | 3 | 4 =
-  columns ?? (Math.min(4, Math.max(2, (hideLogo ? 0 : 1) + resolvedLinkGroups.length)) as 2 | 3 | 4);
-
-/**
- * Equal columns cannot hold a signup block and four link groups on one row:
- * five equal tracks leave the form about 190px. The derived footer gets a
- * wider first track and narrow link columns instead, so brand plus four
- * groups fits a desktop row and the form still has room to be used.
- *
- * A caller that passes `columns` keeps the old equal-width grid, so the
- * components page and anyone relying on it are unaffected.
- *
- * The class strings are written out rather than composed, because Tailwind
- * scans source text and never sees a name built at runtime.
- */
-const GROUP_GRIDS: Record<number, string> = {
-  1: 'md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]',
-  2: 'md:grid-cols-[minmax(0,1.5fr)_repeat(2,minmax(0,1fr))]',
-  3: 'lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]',
-  4: 'lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))]',
-};
-const derivedGridClass = cn(
-  'grid grid-cols-1 sm:grid-cols-2 gap-y-[var(--space-stack-lg)] gap-x-8',
-  GROUP_GRIDS[Math.min(4, resolvedLinkGroups.length)]
-);
-
-/**
- * The `socialLinks` prop defaults to an empty array and no layout has ever
- * passed it, so the social row never rendered anywhere — the markup was there
- * and unreachable. It falls back to the site's own `socialLinks` now, which is
- * where they are already configured and where every other component reads them
- * from. Passing the prop still overrides.
- */
-const resolvedSocialLinks: SocialLink[] =
-  socialLinks.length > 0
-    ? socialLinks
-    : resolveSocialLinks(siteConfig.socialLinks).map((link) => ({
-        platform: link.icon,
-        href: link.href,
-        label: link.label,
-      }));
-
-// Copyright resolution: an explicit `copyright` prop wins; otherwise every
-// locale uses the localized `footer.copyright` string (supports {year} and
-// {siteName} placeholders). Edit `footer.copyright` in `src/i18n/<locale>.json`
-// to change it — for example to add your own designer credit.
-const copyrightTemplate = copyright ?? t('footer.copyright', locale);
+// Default nav = nav.config items + footerConfig.extraLinks (GitHub, License, …)
+const allNavItems: NavItem[] = nav ?? [...getNavItems(), ...footerConfig.extraLinks].map(toNavItem);
 
 // Process copyright text
 const currentYear = new Date().getFullYear();
-const processedCopyright = copyrightTemplate
-  .replace('{year}', String(currentYear))
-  .replace('{siteName}', siteConfig.name);
-
-// Centered layout identity lines: the tagline prop wins, then
-// siteConfig.tagline; the note line underneath comes from
-// siteConfig.footerNote (licensing, location, availability — short facts).
-const footerTagline = tagline ?? siteConfig.tagline;
-const footerNote = siteConfig.footerNote;
-
-// Optional designer credit, appended to the copyright line in every layout.
-// Lives entirely in the locale dictionaries (footer.credit) rather than in
-// this component, so it is per-locale content: reword it, or delete the key
-// to remove it. It used to be wired into the centered layout alone, so any
-// site on another layout lost it without anything saying so.
-const footerCredit = tData<string>('footer.credit', locale);
-const legalLine = footerCredit ? `${processedCopyright} · ${footerCredit}` : processedCopyright;
+const processedCopyright = copyright
+  ? copyright.replace('{year}', String(currentYear)).replace('{siteName}', siteConfig.name)
+  : t('footer.rights', { year: currentYear, name: siteConfig.name });
 
 // Check slots
 const hasLogoSlot = Astro.slots.has('logo');
 const hasTaglineSlot = Astro.slots.has('tagline');
 const hasColumnsSlot = Astro.slots.has('columns');
-
-/** The derived grid only applies when nothing overrides the columns. */
-const useDerivedGrid = layout === 'columns' && columns === undefined && !hasColumnsSlot;
 const hasSocialSlot = Astro.slots.has('social');
 const hasBottomSlot = Astro.slots.has('bottom');
 
@@ -254,7 +123,8 @@ const footerClasses = cn(footerVariants({ background }), className);
 // Social platform to icon mapping
 const socialIcons: Record<string, string> = {
   github: 'github',
-  twitter: 'x-twitter',
+  twitter: 'twitter',
+  x: 'brand-x',
   linkedin: 'linkedin',
 };
 
@@ -264,74 +134,9 @@ function getSocialIcon(platform: string): string {
 }
 ---
 
-<footer class={footerClasses} data-pagefind-ignore {...attrs}>
-  <div class={cn('mx-auto px-6', maxWidthClass)}>
-    {layout === 'centered' && (
-      <>
-        <!-- One centered axis, top to bottom: identity, then navigation. The
-             legal bar below shares the same centre line — no left-aligned
-             mass anywhere, matching centred page layouts. -->
-        <div class="flex flex-col items-center text-center gap-[var(--space-stack-lg)]">
-          {!hideLogo && (
-            <div class="flex flex-col items-center gap-3">
-              {hasLogoSlot ? (
-                <slot name="logo" />
-              ) : (
-                <a href={logoHref} class="flex items-center gap-2">
-                  <Logo size="md" class="bg-brand-600" />
-                  <span class="font-display text-base font-bold text-brand-700 dark:text-foreground">
-                    {siteConfig.name}
-                  </span>
-                </a>
-              )}
-              {(hasTaglineSlot || footerTagline) && (
-                <p class="text-sm font-medium text-foreground">
-                  {hasTaglineSlot ? <slot name="tagline" /> : footerTagline}
-                </p>
-              )}
-              {footerNote && <p class="text-sm text-foreground-muted">{footerNote}</p>}
-            </div>
-          )}
-
-          <nav class="flex flex-wrap justify-center gap-x-[var(--space-inline-lg)] gap-y-3 text-sm font-medium text-foreground-muted">
-            {allNavItems.map((item) => (
-              <a
-                href={item.href}
-                class="transition-colors hover:text-foreground"
-                target={item.external || item.href.startsWith('http') ? '_blank' : undefined}
-                rel={item.external || item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <!-- max-sm:pb-12 keeps the last centered line clear of the floating
-             back-to-top button, which covers the bottom-right corner on
-             narrow viewports where the line runs nearly full-width. -->
-        {(showCopyright || resolvedLegalLinks.length > 0) && (
-          <div class="mt-[var(--space-stack-lg)] pt-[var(--space-stack-lg)] max-sm:pb-12 border-t border-border flex flex-col items-center text-center gap-2">
-            {showCopyright && (
-              <p class="text-sm text-foreground-muted text-balance" set:html={legalLine} />
-            )}
-            {resolvedLegalLinks.length > 0 && (
-              <nav class="flex flex-wrap justify-center gap-x-[var(--space-inline-lg)] gap-y-2 text-xs text-foreground-muted">
-                {resolvedLegalLinks.map((link) => (
-                  <a href={link.href} class="transition-colors hover:text-foreground">
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            )}
-            {hasBottomSlot && <slot name="bottom" />}
-          </div>
-        )}
-      </>
-    )}
-
+<footer class={footerClasses} {...attrs}>
+  <div class="mx-auto max-w-6xl px-6">
     {layout === 'simple' && (
-      <>
       <div class="flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-lg)]">
         {/* Logo & Tagline */}
         {!hideLogo && (
@@ -339,9 +144,9 @@ function getSocialIcon(platform: string): string {
             {hasLogoSlot ? (
               <slot name="logo" />
             ) : (
-              <a href={logoHref} class="flex items-center gap-2">
-                <Logo size="md" class="bg-brand-600" />
-                <span class="font-display text-base font-bold text-brand-700 dark:text-foreground">
+              <a href={homeHref} class="flex items-center gap-2">
+                <Logo size="sm" decorative />
+                <span class="font-display text-lg font-bold text-brand-600 dark:text-brand-500">
                   {siteConfig.name}
                 </span>
               </a>
@@ -369,18 +174,18 @@ function getSocialIcon(platform: string): string {
         </nav>
 
         {/* Social Links */}
-        {showSocial && resolvedSocialLinks.length > 0 && (
+        {showSocial && socialLinks.length > 0 && (
           hasSocialSlot ? (
             <slot name="social" />
           ) : (
             <div class="flex items-center gap-[var(--space-stack-md)]">
-              {resolvedSocialLinks.map((social) => (
+              {socialLinks.map((social) => (
                 <a
                   href={social.href}
                   class="transition-colors text-foreground-muted hover:text-foreground"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label || t('footer.followOn', locale, { platform: social.platform })}
+                  aria-label={social.label || `Follow us on ${social.platform}`}
                 >
                   <Icon name={getSocialIcon(social.platform)} size="md" />
                 </a>
@@ -389,26 +194,20 @@ function getSocialIcon(platform: string): string {
           )
         )}
       </div>
-      {showCopyright && (
-        <div class="mt-[var(--space-stack-lg)] pt-[var(--space-stack-lg)] border-t border-border text-center">
-          <p class="text-sm text-foreground-muted" set:html={legalLine} />
-        </div>
-      )}
-      </>
     )}
 
     {layout === 'columns' && (
       <>
-        <div class={useDerivedGrid ? derivedGridClass : footerColumnGridVariants({ columns: resolvedColumns })}>
+        <div class={footerColumnGridVariants({ columns })}>
           {/* Logo Column */}
           {!hideLogo && (
             <div class="space-y-[var(--space-stack-md)]">
               {hasLogoSlot ? (
                 <slot name="logo" />
               ) : (
-                <a href={logoHref} class="flex items-center gap-2">
-                  <Logo size="md" class="bg-brand-600" />
-                  <span class="font-display text-base font-bold text-brand-700 dark:text-foreground">
+                <a href={homeHref} class="flex items-center gap-2">
+                  <Logo size="sm" decorative />
+                  <span class="font-display text-lg font-bold text-brand-600 dark:text-brand-500">
                     {siteConfig.name}
                   </span>
                 </a>
@@ -418,9 +217,20 @@ function getSocialIcon(platform: string): string {
                   {hasTaglineSlot ? <slot name="tagline" /> : tagline}
                 </p>
               )}
-              {showFooterNewsletter && !hasLogoSlot && (
-                <div class="max-w-xs pt-2">
-                  <NewsletterForm layout="stacked" size="sm" description={t('newsletter.description', locale)} />
+              {/* Social Links in columns layout */}
+              {showSocial && socialLinks.length > 0 && (
+                <div class="flex items-center gap-[var(--space-stack-md)] pt-2">
+                  {socialLinks.map((social) => (
+                    <a
+                      href={social.href}
+                      class="transition-colors text-foreground-muted hover:text-foreground"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={social.label || `Follow us on ${social.platform}`}
+                    >
+                      <Icon name={getSocialIcon(social.platform)} size="md" />
+                    </a>
+                  ))}
                 </div>
               )}
             </div>
@@ -430,7 +240,7 @@ function getSocialIcon(platform: string): string {
           {hasColumnsSlot ? (
             <slot name="columns" />
           ) : (
-            resolvedLinkGroups.map((group) => (
+            linkGroups.map((group) => (
               <div class="space-y-[var(--space-stack-md)]">
                 <h3 class="font-semibold text-sm text-foreground">
                   {group.title}
@@ -438,18 +248,14 @@ function getSocialIcon(platform: string): string {
                 <ul class="space-y-2">
                   {group.links.map((link) => (
                     <li>
-                      {link.href ? (
-                        <a
-                          href={link.href}
-                          class="text-sm transition-colors text-foreground-muted hover:text-foreground"
-                          target={link.external || link.href.startsWith('http') ? '_blank' : undefined}
-                          rel={link.external || link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        >
-                          {link.label}
-                        </a>
-                      ) : (
-                        <span class="text-sm text-foreground-subtle">{link.label}</span>
-                      )}
+                      <a
+                        href={link.href}
+                        class="text-sm transition-colors text-foreground-muted hover:text-foreground"
+                        target={link.external || link.href.startsWith('http') ? '_blank' : undefined}
+                        rel={link.external || link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                      >
+                        {link.label}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -459,48 +265,29 @@ function getSocialIcon(platform: string): string {
         </div>
 
         {/* Bottom section */}
-        {(showCopyright || resolvedLegalLinks.length > 0) && (
+        {(showCopyright || legalLinks.length > 0) && (
           <div class="mt-[var(--space-section-header)] pt-[var(--space-stack-lg)] border-t border-border flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-md)]">
             {hasBottomSlot ? (
               <slot name="bottom" />
             ) : (
               <>
                 {showCopyright && (
-                  <p class="text-sm text-foreground-muted" set:html={legalLine} />
+                  <p class="text-sm text-foreground-muted">
+                    {processedCopyright}
+                  </p>
                 )}
-                <div class="flex items-center gap-[var(--space-inline-lg)]">
-                  {resolvedLegalLinks.map((link) => (
-                    <a
-                      href={link.href}
-                      class="text-sm transition-colors text-foreground-muted hover:text-foreground"
-                    >
-                      {link.label}
-                    </a>
-                  ))}
-                  {/* The brand column carries the signup block in this layout,
-                      so the social row sits down here instead — opposite the
-                      copyright, which is where a reader looks for it. The feed
-                      leads it: it is the one subscription that needs no
-                      account, and it belongs with the other ways to follow. */}
-                  <a
-                    href={getRssUrl(locale)}
-                    class="transition-colors text-foreground-muted hover:text-foreground"
-                    aria-label={t('blog.rssFeed', locale)}
-                  >
-                    <Icon name="rss" size="md" />
-                  </a>
-                  {showSocial && resolvedSocialLinks.map((social) => (
-                    <a
-                      href={social.href}
-                      class="transition-colors text-foreground-muted hover:text-foreground"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label || t('footer.followOn', locale, { platform: social.platform })}
-                    >
-                      <Icon name={getSocialIcon(social.platform)} size="md" />
-                    </a>
-                  ))}
-                </div>
+                {legalLinks.length > 0 && (
+                  <div class="flex items-center gap-[var(--space-inline-lg)]">
+                    {legalLinks.map((link) => (
+                      <a
+                        href={link.href}
+                        class="text-sm transition-colors text-foreground-muted hover:text-foreground"
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
               </>
             )}
           </div>
@@ -511,7 +298,9 @@ function getSocialIcon(platform: string): string {
     {layout === 'minimal' && (
       <div class="text-center">
         {showCopyright && (
-          <p class="text-sm text-foreground-muted" set:html={legalLine} />
+          <p class="text-sm text-foreground-muted">
+            {processedCopyright}
+          </p>
         )}
       </div>
     )}
@@ -523,9 +312,9 @@ function getSocialIcon(platform: string): string {
           hasLogoSlot ? (
             <slot name="logo" />
           ) : (
-            <a href={logoHref} class="flex items-center gap-2">
-              <Logo size="md" class="bg-brand-600" />
-              <span class="font-display text-xl font-bold text-brand-700 dark:text-foreground">
+            <a href={homeHref} class="flex items-center gap-2">
+              <Logo size="md" decorative />
+              <span class="font-display text-xl font-bold text-brand-500">
                 {siteConfig.name}
               </span>
             </a>
@@ -554,15 +343,15 @@ function getSocialIcon(platform: string): string {
         </nav>
 
         {/* Social Links */}
-        {showSocial && resolvedSocialLinks.length > 0 && (
+        {showSocial && socialLinks.length > 0 && (
           <div class="flex items-center gap-[var(--space-stack-md)]">
-            {resolvedSocialLinks.map((social) => (
+            {socialLinks.map((social) => (
               <a
                 href={social.href}
                 class="transition-colors text-foreground-muted hover:text-foreground"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={social.label || t('footer.followOn', locale, { platform: social.platform })}
+                aria-label={social.label || `Follow us on ${social.platform}`}
               >
                 <Icon name={getSocialIcon(social.platform)} size="md" />
               </a>
@@ -571,14 +360,16 @@ function getSocialIcon(platform: string): string {
         )}
 
         {/* Copyright & Legal */}
-        {(showCopyright || resolvedLegalLinks.length > 0) && (
+        {(showCopyright || legalLinks.length > 0) && (
           <div class="pt-[var(--space-stack-lg)] border-t border-border w-full flex flex-col items-center gap-[var(--space-stack-md)]">
             {showCopyright && (
-              <p class="text-sm text-foreground-muted" set:html={legalLine} />
+              <p class="text-sm text-foreground-muted">
+                {processedCopyright}
+              </p>
             )}
-            {resolvedLegalLinks.length > 0 && (
+            {legalLinks.length > 0 && (
               <div class="flex items-center gap-[var(--space-inline-lg)]">
-                {resolvedLegalLinks.map((link) => (
+                {legalLinks.map((link) => (
                   <a
                     href={link.href}
                     class="text-sm transition-colors text-foreground-muted hover:text-foreground"

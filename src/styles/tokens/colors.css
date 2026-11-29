@@ -1,28 +1,8 @@
 /* =============================================================================
-   Astro Rocket Design Tokens - Colors
+   Velocity Design Tokens - Colors
    =============================================================================
-   This file aggregates primitive color scales and all themes.
-   The active theme is selected at runtime via the data-theme attribute on
-   <html>. Default: blue (DEFAULT_THEME in ThemeSelector.astro).
-
-   To add a new theme: create a file in ../themes/ following the same token
-   contract, scope it under html[data-theme="name"], import it below, and add
-   it to `colourThemes` in src/lib/themes.ts — the registry the pickers read.
-   A file imported here but missing from that array ships CSS nothing can
-   reach.
-
-   Curate what the pickers offer with `showInSelector` in src/lib/themes.ts
-   rather than by removing an import here, so a theme a visitor saved earlier
-   keeps working.
+   Primitive color scales. The active theme loads after every token file, so a
+   theme can override any token. To switch themes, edit src/styles/theme.css.
    ============================================================================= */
 
 @import './primitives.css';
-
-@import '../themes/emerald.css';
-@import '../themes/teal.css';
-@import '../themes/cyan.css';
-@import '../themes/sky.css';
-@import '../themes/blue.css';
-@import '../themes/indigo.css';
-@import '../themes/violet.css';
-@import '../themes/purple.css';

@@ -2,28 +2,40 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
 import { isExternalUrl } from '@/lib/utils';
-import { buttonVariants } from './button.variants';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { buttonUnstyled, buttonVariants } from './button.variants';
 
 interface Props extends HTMLAttributes<'button'> {
-  variant?: 'primary' | 'secondary' | 'brand-outline' | 'outline' | 'ghost' | 'link' | 'destructive';
+  variant?: 'brand' | 'primary' | 'secondary' | 'outline' | 'ghost' | 'link' | 'destructive';
   size?: 'sm' | 'md' | 'lg';
+  /**
+   * Drop Button's own look (colour, size, radius, weight, hover) and style it
+   * entirely with `class`. It stays a Button: link handling, loading, icons,
+   * the focus ring and the disabled state all still apply.
+   */
+  unstyled?: boolean;
   loading?: boolean;
   fullWidth?: boolean;
   href?: string;
   target?: string;
-  rel?: string;
   icon?: boolean;
+  /** Icon name shown before the label */
+  leadingIcon?: string;
+  /** Icon name shown after the label */
+  trailingIcon?: string;
 }
 
 const {
   variant = 'primary',
   size = 'md',
+  unstyled = false,
   loading = false,
   fullWidth = false,
   href,
   target,
   icon = false,
+  leadingIcon,
+  trailingIcon,
   class: className,
   disabled,
   ...attrs
@@ -39,7 +51,7 @@ const isDisabled = disabled || loading;
 const isDisabledLink = href && isDisabled;
 
 const classes = cn(
-  buttonVariants({ variant, size, fullWidth, icon }),
+  unstyled ? cn(buttonUnstyled, fullWidth && 'w-full') : buttonVariants({ variant, size, fullWidth, icon }),
   isDisabledLink && 'pointer-events-none',
   className
 );
@@ -56,53 +68,25 @@ const classes = cn(
   {...attrs}
 >
   {
-    loading ? <Icon name="loader" size="sm" class="animate-spin" /> : null
+    loading ? (
+      <svg
+        class="animate-spin"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+      </svg>
+    ) : null
   }
+  {leadingIcon && <Icon name={leadingIcon} size="sm" />}
   <slot />
+  {trailingIcon && <Icon name={trailingIcon} size="sm" />}
 </Element>
-
-<style is:global>
-  /* Light mode: brand-600 fill, brand-700 hover — the brightest brand step
-     that keeps white label text at WCAG AA (>=4.5:1) on most themes. */
-  html:not(.dark) .btn-primary {
-    background-color: var(--color-brand-600);
-  }
-  html:not(.dark) .btn-primary:hover {
-    background-color: var(--color-brand-700);
-  }
-  /* The four cooler hues sit below 4.5:1 with white text at brand-600
-     (cyan 4.27, emerald 4.40, sky 4.45, teal 4.18), so they keep the
-     original brand-700/800 pair to stay WCAG AA. */
-  html:not(.dark)[data-theme="cyan"] .btn-primary,
-  html:not(.dark)[data-theme="emerald"] .btn-primary,
-  html:not(.dark)[data-theme="sky"] .btn-primary,
-  html:not(.dark)[data-theme="teal"] .btn-primary {
-    background-color: var(--color-brand-700);
-  }
-  html:not(.dark)[data-theme="cyan"] .btn-primary:hover,
-  html:not(.dark)[data-theme="emerald"] .btn-primary:hover,
-  html:not(.dark)[data-theme="sky"] .btn-primary:hover,
-  html:not(.dark)[data-theme="teal"] .btn-primary:hover {
-    background-color: var(--color-brand-800);
-  }
-
-  /*
-   * Dark mode: soften the flat near-white primary button background with a
-   * subtle top-to-bottom gradient — same principle as the hero H1 gradient.
-   * color-mix blends 55% foreground + 45% foreground-secondary so the bottom
-   * of the button is slightly dimmer and brand-tinted without looking grey.
-   * Hover clears the gradient image so the Tailwind bg-foreground/90 takes over.
-   */
-  .dark .btn-primary {
-    border: 1px solid var(--color-foreground-secondary);
-    background-image: linear-gradient(
-      180deg,
-      var(--color-foreground) 0%,
-      color-mix(in oklch, var(--color-foreground) 55%, var(--color-foreground-secondary)) 100%
-    );
-  }
-
-  .dark .btn-primary:hover {
-    background-image: none;
-  }
-</style>

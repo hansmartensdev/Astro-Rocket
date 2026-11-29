@@ -1,5 +1,5 @@
 /* =============================================================================
-   Astro Rocket Design Tokens - Primitive Colors
+   Velocity Design Tokens - Primitive Colors
    =============================================================================
    Raw color scales that themes build upon.
    Using OKLCH for perceptual color uniformity.
@@ -23,21 +23,29 @@
   --gray-950: oklch(12.3% 0 0);
 
   /* -------------------------------------------------------------------------
-     Base Brand Scale - Blue (hue 255)
-     OKLCH for perceptual uniformity across the scale. Every theme in
-     styles/themes/ overrides this block; it is what an unrecognised
-     data-theme falls back to, so it matches the default the layout sets.
+     Brand Orange Scale - International Orange (#F94C10)
+     OKLCH for perceptual uniformity across the scale
      ------------------------------------------------------------------------- */
-  --brand-50: oklch(97.5% 0.02 255);
-  --brand-100: oklch(94.5% 0.029 240);
-  --brand-200: oklch(87.1% 0.066 249);
-  --brand-300: oklch(77.2% 0.121 250);
-  --brand-400: oklch(67.7% 0.175 253);
-  --brand-500: oklch(62.1% 0.207 255);
-  --brand-600: oklch(53.2% 0.19 255);
-  --brand-700: oklch(45.5% 0.16 255);
-  --brand-800: oklch(37.2% 0.13 255);
-  --brand-900: oklch(26.5% 0.09 255);
+  /* Change --brand-hue in your theme to recolour the whole brand scale. */
+  --brand-hue: 38;
+  --brand-50: oklch(97.5% 0.02 calc(var(--brand-hue) + 7));
+  --brand-100: oklch(94.8% 0.04 calc(var(--brand-hue) + 7));
+  --brand-200: oklch(87.5% 0.08 calc(var(--brand-hue) + 7));
+  --brand-300: oklch(77.8% 0.14 calc(var(--brand-hue) + 7));
+  --brand-400: oklch(68.5% 0.19 calc(var(--brand-hue) + 2));
+  --brand-500: oklch(62.5% 0.22 var(--brand-hue));
+  --brand-600: oklch(53.2% 0.19 var(--brand-hue));
+  --brand-700: oklch(45.5% 0.16 var(--brand-hue));
+  --brand-800: oklch(37.2% 0.13 var(--brand-hue));
+  --brand-900: oklch(26.5% 0.09 var(--brand-hue));
+
+  /* Brand fills: Button variant="brand" and brand bands (.brand-section).
+     Dark ink passes AA on --brand-500 for every hue. For a deep brand fill with
+     light text, set --brand-fill: var(--brand-600) and --brand-ink: white in your
+     theme, and a darker --brand-fill-hover. */
+  --brand-fill: var(--brand-500);
+  --brand-fill-hover: var(--brand-400);
+  --brand-ink: var(--gray-950);
 
   /* Accent - Blue for links/focus */
   --blue-500: oklch(59.5% 0.19 260);
@@ -57,49 +65,4 @@
   --info: oklch(59.5% 0.19 260);
   --info-light: oklch(94% 0.05 260);
   --info-foreground: oklch(40% 0.15 260); /* WCAG AA compliant on info-light */
-
-  /* -------------------------------------------------------------------------
-     Status text/icon colors, for status colour placed directly on the page
-     background rather than on its own tint.
-
-     The four base tokens above are fills. On a white background none of them
-     is legible as text (success 2.3:1, warning 1.9:1, error 3.9:1, info
-     4.1:1 — AA wants 4.5:1), and success and warning miss even the 3:1 that
-     WCAG asks of icons and other non-text.
-
-     The `-foreground` tokens are not the answer either: they are built for
-     the pale `-light` tints and drop to about 2:1 on a dark surface. So these
-     carry a light-mode and a dark-mode value, and land near 6:1 in both.
-
-     Fills, badges, borders and progress bars keep using the base tokens and
-     are unaffected.
-     ------------------------------------------------------------------------- */
-  --success-strong: oklch(48% 0.15 145); /* 6.1:1 on white */
-  --warning-strong: oklch(47% 0.12 85);  /* 6.9:1 on white */
-  --error-strong: oklch(50% 0.20 25);    /* 6.7:1 on white */
-  --info-strong: oklch(48% 0.17 260);    /* 6.7:1 on white */
-}
-
-html.dark {
-  /* Same roles, inverted: light enough to read on a dark surface. */
-  --success-strong: oklch(80% 0.16 145); /* 11.1:1 on the dark card */
-  --warning-strong: oklch(85% 0.15 85);  /* 12.3:1 */
-  --error-strong: oklch(74% 0.16 25);    /*  7.9:1 */
-  --info-strong: oklch(78% 0.13 260);    /*  9.6:1 */
-
-  /* The `-light` tints flip to near-black in dark mode (18% lightness), but
-     the `-foreground` text meant to sit on them did not, so a Badge rendered
-     dark-on-dark: success came out at 1.8:1, the others near 2:1. In dark mode
-     the `-strong` colour is already the readable version of each hue, so it
-     serves here too — 7.7:1 to 11.8:1 on the matching tint.
-
-     --info-light gets its dark variant here rather than in the theme files,
-     because unlike the other three it is only ever defined in this file. It
-     was the reason an info Badge stayed a pale chip in dark mode while the
-     other three went dark. */
-  --info-light: oklch(18% 0.05 260);
-  --success-foreground: var(--success-strong);
-  --warning-foreground: var(--warning-strong);
-  --error-foreground: var(--error-strong);
-  --info-foreground: var(--info-strong); /* 9.2:1 on the tint above */
 }

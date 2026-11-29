@@ -1,8 +1,5 @@
 ---
 import { cn } from '@/lib/cn';
-import { t, getLocaleFromPath } from '@/i18n';
-
-const locale = getLocaleFromPath(Astro.url.pathname);
 
 interface Props {
   code: string;
@@ -42,13 +39,13 @@ const codeId = `code-${Math.random().toString(36).slice(2, 9)}`;
       type="button"
       class="copy-button flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-medium text-foreground-muted transition-colors hover:bg-secondary hover:text-foreground focus:outline-none"
       data-code-id={codeId}
-      aria-label={t('common.copyCode', locale)}
+      aria-label="Copy code to clipboard"
     >
       <svg class="copy-icon h-3 w-3" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
       </svg>
-      <svg class="check-icon hidden h-3 w-3 text-success-strong" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <svg class="check-icon hidden h-3 w-3 text-success" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <polyline points="20 6 9 17 4 12"></polyline>
       </svg>
       <span class="copy-text">Copy</span>
@@ -56,7 +53,7 @@ const codeId = `code-${Math.random().toString(36).slice(2, 9)}`;
   </div>
 
   <!-- Code Area -->
-  <div class="overflow-x-auto p-4 bg-card">
+  <div class="overflow-x-auto p-4 bg-card" tabindex="0">
     <pre id={codeId} class="flex flex-col leading-6">{lines.map((line, i) => (
       <div class="table-row">
         {showLineNumbers && (
@@ -72,8 +69,7 @@ const codeId = `code-${Math.random().toString(36).slice(2, 9)}`;
 
 <script>
   function initCodeBlocks() {
-    const copyButtons = document.querySelectorAll<HTMLButtonElement>('.copy-button');
-    copyButtons.forEach((button) => {
+    document.querySelectorAll<HTMLButtonElement>('.copy-button').forEach((button) => {
       button.addEventListener('click', async () => {
         const codeId = button.dataset.codeId;
         if (!codeId) return;

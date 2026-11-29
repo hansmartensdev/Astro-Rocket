@@ -1,38 +1,26 @@
 ---
 import BlogCard from './BlogCard.astro';
-import { getCollection } from 'astro:content';
-import { t, defaultLocale } from '@/i18n';
-import { getPostUrl } from '@/lib/blog';
+import { getLocale, useTranslations } from '@/i18n';
+import { getPosts, getPostSlug, getPostUrl, getPostReadingTime } from '@/lib/blog';
 
 interface Props {
+  /** Slug of the current post (without locale folder) */
   currentSlug: string;
   tags: string[];
+  /** Defaults to the current page's locale */
   locale?: string;
   maxPosts?: number;
 }
 
-const { currentSlug, tags, locale = defaultLocale, maxPosts = 3 } = Astro.props;
+const { currentSlug, tags, locale = getLocale(Astro), maxPosts = 3 } = Astro.props;
+const t = useTranslations(locale);
 
-// Get all published posts in the same locale
-const allPosts = await getCollection('blog', ({ data }) => {
-  return data.locale === locale && (import.meta.env.PROD ? data.draft !== true : true);
-});
-
-// Filter to find posts with matching tags
-const relatedPosts = allPosts
-  .filter((post) => {
-    // Exclude current post
-    if (post.id === currentSlug || post.id.endsWith(`/${currentSlug}`)) return false;
-
-    // Must have at least one matching tag
-    if (!tags.length) return false;
-    return post.data.tags.some((tag) => tags.includes(tag));
-  })
-  // Sort by number of matching tags, then by date
+// Posts in the same locale that share at least one tag, most shared tags first, then newest.
+const relatedPosts = (await getPosts(locale))
+  .filter((post) => getPostSlug(post) !== currentSlug && post.data.tags.some((tag) => tags.includes(tag)))
   .sort((a, b) => {
     const aMatches = a.data.tags.filter((tag) => tags.includes(tag)).length;
     const bMatches = b.data.tags.filter((tag) => tags.includes(tag)).length;
-
     if (bMatches !== aMatches) return bMatches - aMatches;
     return b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf();
   })
@@ -40,9 +28,9 @@ const relatedPosts = allPosts
 ---
 
 {relatedPosts.length > 0 && (
-  <section class="border-t border-border py-[var(--space-section-sm)]">
-    <h2 class="font-display text-2xl font-bold text-foreground mb-[var(--space-stack-lg)] text-center">
-      {t('blog.relatedPosts', locale)}
+  <section class="border-t border-border pt-[var(--space-section-header)] mt-[var(--space-section-header)]">
+    <h2 class="font-display text-2xl font-bold text-foreground mb-[var(--space-stack-lg)]">
+      {t('blog.relatedPosts')}
     </h2>
 
     <div class="grid gap-[var(--space-stack-lg)] md:grid-cols-2 lg:grid-cols-3">
@@ -50,13 +38,12 @@ const relatedPosts = allPosts
         <BlogCard
           title={post.data.title}
           description={post.data.description}
-          href={getPostUrl(post.id, locale)}
+          readingTime={getPostReadingTime(post)}
+          href={getPostUrl(post)}
           publishedAt={post.data.publishedAt}
           tags={post.data.tags}
           author={post.data.author}
           image={post.data.image}
-          svgSlug={post.data.svgSlug}
-          body={post.body}
         />
       ))}
     </div>
