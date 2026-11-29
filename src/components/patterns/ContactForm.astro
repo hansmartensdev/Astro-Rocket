@@ -40,6 +40,7 @@ const messages = JSON.stringify({
   sending: t('form.sending'),
   failed: t('form.sendFailed'),
   generic: t('form.genericError'),
+  tooMany: t('form.tooMany'),
   errors: Object.fromEntries(formErrorKeys.map((key) => [key, t(key)])),
 });
 ---
@@ -111,6 +112,7 @@ const messages = JSON.stringify({
     sending: string;
     failed: string;
     generic: string;
+    tooMany: string;
     errors: Record<string, string>;
   };
 
@@ -150,7 +152,9 @@ const messages = JSON.stringify({
           if (error) {
             errorText = isInputError(error)
               ? Object.values(error.fields).flat().map((m) => translate(String(m))).join(', ')
-              : msg.generic;
+              : error.code === 'TOO_MANY_REQUESTS'
+                ? msg.tooMany
+                : msg.generic;
           }
         }
 
