@@ -133,9 +133,10 @@ export const rocket = {
    * The moving parts, each on its own switch. All of them stand still under
    * reduced motion, and the site reads the same without them.
    *
-   * typing           the homepage hero's accent word types out the words under
-   *                  home.hero.typing in the translations, once, and stays on
-   *                  the last (site/TypingWords)
+   * typing           the second line of the homepage hero types the phrases
+   *                  under home.hero.typing in the translations, once, and
+   *                  stays on the last (site/TypingWords); off in the demo,
+   *                  where the heading stands still
    * stack            a row of the tools the theme is built with, running across
    *                  the homepage, under home.stack in the translations
    *                  (site/Ticker)
@@ -147,7 +148,7 @@ export const rocket = {
    *                  page scrolls (site/BackToTop)
    */
   effects: {
-    typing: true,
+    typing: false,
     stack: true,
     spotlight: true,
     readingProgress: true,

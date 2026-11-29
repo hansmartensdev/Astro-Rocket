@@ -30,7 +30,7 @@ Astro Rocket began as a fork of the very first version of Velocity, Southwell Me
 - **The forms** send through Resend's REST API from Astro Actions, with no SDK, and keep 2.7's rate limit of five submissions a minute per address. Without a way to deliver, a live site refuses a submission instead of losing it.
 - **Comments** come from Giscus or Artalk, set in `rocket.config.mjs` → `comments`, and load when a reader scrolls near them.
 - **YouTube videos** load nothing from YouTube before the reader presses play; 2.7 fetched the thumbnail from YouTube on page load. `<YouTube id title />` keeps 2.7's import path and props.
-- **The effects:** the typing word moved to the homepage hero and types its words once, in under five seconds. The running row of tools, the back-to-top ring and the reading-progress bar are each on a switch in `rocket.config.mjs` → `effects`. A pointer light on cards is new.
+- **The effects:** the running row of tools, the back-to-top ring and the reading-progress bar are each on a switch in `rocket.config.mjs` → `effects`. A pointer light on cards is new. The typing effect is a switch too, off in the demo: when on, the homepage hero's second line types its phrases once, in under five seconds, and stops on the heading.
 - **Page transitions** use the browser's own view transitions instead of Astro's client router.
 - **The components page** shows each component in a card with its description and code from `component-registry.json`.
 
@@ -55,7 +55,7 @@ Astro Rocket began as a fork of the very first version of Velocity, Southwell Me
 6. **Comments:** move 2.7's `articleFeatures.comments` block from `site.config.ts` to `comments` in `rocket.config.mjs`. Its shape is the same, without `cusdis` and `emitMetadata`. A post's `comments: false` works as before.
 7. **Forms:** `RESEND_API_KEY` and `RESEND_FROM_EMAIL` keep their names. `RESEND_AUDIENCE_ID` becomes `RESEND_SEGMENT_ID`: Resend has renamed audiences to segments, and the ID is in its dashboard under Segments. The newsletter is now double opt-in, so new signups confirm by email; existing contacts are untouched. Set `SITE_URL`, which the confirmation link uses.
 8. **Settings that no longer exist:** `DEMO_DARK_MODE`, `PUBLIC_UMAMI_WEBSITE_ID`, `PUBLIC_UMAMI_SRC` and `NEWSLETTER_API_KEY` (which 2.7 never read). Remove them from your host's settings.
-9. **Words and language:** set `language` in `rocket.config.mjs`. Your page text goes in `src/i18n/translations/<language>.ts`, grouped by page; the homepage hero's typing words are `home.hero.typing`. A 2.7 site in Dutch moves its posts to `src/content/blog/nl/`.
+9. **Words and language:** set `language` in `rocket.config.mjs`. Your page text goes in `src/i18n/translations/<language>.ts`, grouped by page; the homepage hero's heading is `home.hero.title` and `titleAccent`. A 2.7 site in Dutch moves its posts to `src/content/blog/nl/`.
 10. **Old addresses:** `src/config/redirects.mjs` already sends 2.7's demo posts, tags and projects onward. Add your own posts and pages that 3.0 doesn't have, or change the lines that point at the demo's.
 11. **Check:** `pnpm validate`, then `pnpm build && pnpm test:e2e`.
 

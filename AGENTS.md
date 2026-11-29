@@ -34,7 +34,7 @@ This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `RE
 
 - Posts render after the page's Content Security Policy is made (`deferRender` in `src/content.config.ts`), so a component used inside a post can't have a `<style>` block: its styles would be blocked. Use Tailwind classes or a global stylesheet (`YouTube.astro` and Velocity's `VideoEmbed` do).
 - A component that loads from another host adds that host to the policy with `Astro.csp.insertScriptResource()`, and stylesheets with `Astro.csp.insertStyleResource({ resource, kind: 'element' })`: this site's policy reads stylesheets from `style-src-elem`, so a resource without `kind: 'element'` doesn't let them in. The comment components (`site/CommentsGiscus.astro`, `site/CommentsArtalk.astro`) do both.
-- The homepage hero's heading must stay one `<h1>`; the typing words (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), and give screen readers the words as a list.
+- The homepage hero's heading must stay one `<h1>`: "Astro Rocket —" on the first line, the accent on the second. When typing is on, its phrases (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), end on the same words as `titleAccent`, and reach screen readers as a list.
 
 ### Motion
 
@@ -47,4 +47,4 @@ This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `RE
 
 ### Velocity's files
 
-Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `content.config.ts` (content in any of the four languages), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.
+Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `content.config.ts` (content in any of the four languages), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches; `ignoreCommand: "exit 1"` so every other push builds, whatever the Vercel dashboard's Ignored Build Step says), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.

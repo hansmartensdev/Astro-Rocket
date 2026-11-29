@@ -151,16 +151,16 @@ const en = {
   home: {
     hero: {
       badge: 'Available for new projects',
-      title: 'Web',
-      titleAccent: 'designer',
-      titleEnd: '& developer',
+      title: 'Astro Rocket —',
+      titleAccent: 'Web Designer & Developer',
+      titleEnd: '',
       /**
-       * With effects.typing on, the accent word types these out in turn and
-       * stays on the last, between `title` and `typingEnd`; titleAccent and
-       * titleEnd are then not shown. `title`, `titleEnd` and `typingEnd` may
-       * be empty ('') where a language puts the words the other way round.
+       * The heading: `title` on the first line, `titleAccent` in italics on
+       * the second, then `titleEnd`. With effects.typing on, the second line
+       * types the `typing` phrases in turn and stays on the last, which should
+       * be the same as titleAccent; `typingEnd` follows it. Any part may be ''.
        */
-      typing: ['developer', 'studio', 'designer'],
+      typing: ['Web Developer', 'Web Designer', 'Web Designer & Developer'],
       typingEnd: '',
       lead: "A free, fast Astro 7 theme for a designer's or a studio's website: services, projects, a blog, and 8 colour themes your visitors can switch.",
       primary: 'Get it on GitHub',

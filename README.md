@@ -12,7 +12,7 @@ Astro Rocket 3.0 is a new theme: a new design on a current Velocity. It keeps 2.
 - **Four font pairs** (Studio, Editorial, Grotesk, Geometric), served from the site itself. Only the chosen pair is built in.
 - **Blog:** a featured post, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside the text, share buttons, related posts, tag pages, a reading-progress bar, and comments from Giscus or Artalk.
 - **Forms:** the contact form and a double opt-in newsletter, through Resend, with a rate limit.
-- **Effects,** each on its own switch: the hero's typing word, a running row of tools, a pointer light on cards and a back-to-top button with a progress ring. All of them stand still under reduced motion.
+- **Effects,** each on its own switch: a running row of tools, a pointer light on cards, a back-to-top button with a progress ring, and a hero heading that types its second line (off in the demo). All of them stand still under reduced motion.
 - **Velocity's 70 components** (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json`. The components page shows them live, with their code.
 - **Checked:** unit tests, end-to-end tests with axe accessibility checks on each page in the menu, a Content Security Policy, and Velocity's `check:agent`.
 

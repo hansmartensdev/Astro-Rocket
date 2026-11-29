@@ -133,10 +133,10 @@ const fr: SiteStrings = {
     hero: {
       badge: 'Disponible pour de nouveaux projets',
       /** Reads "Designer & développeur web", or "Développeur web" … "Designer web" when typing. */
-      title: '',
-      titleAccent: 'Designer',
-      titleEnd: '& développeur web',
-      typing: ['Développeur web', 'Studio web', 'Designer web'],
+      title: 'Astro Rocket —',
+      titleAccent: 'Designer & développeur web',
+      titleEnd: '',
+      typing: ['Développeur web', 'Designer web', 'Designer & développeur web'],
       typingEnd: '',
       lead: "Un thème Astro 7 gratuit et rapide pour le site d'un designer ou d'un studio : services, projets, blog, et 8 thèmes de couleur que vos visiteurs peuvent changer.",
       primary: 'Récupérer sur GitHub',
