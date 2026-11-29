@@ -238,3 +238,50 @@
   letter-spacing: -0.02em;
   color: var(--brand-text);
 }
+
+/* -------------------------------------------------------------------------
+   Rocket's page parts, shared by the views: the page width, the small pill
+   label above a heading, the section heading and the section spacing.
+   ------------------------------------------------------------------------- */
+.rk-wrap {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+.rk-section {
+  padding-top: clamp(80px, 10vw, 128px);
+  scroll-margin-top: 90px;
+}
+.rk-section--last {
+  padding-bottom: clamp(60px, 8vw, 100px);
+}
+.rk-head {
+  text-align: center;
+  margin-bottom: 48px;
+}
+.rk-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.rk-h2 {
+  margin: 16px 0 0;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.rk-lead {
+  max-width: 620px;
+  margin: 20px auto 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.55;
+  color: var(--foreground-muted);
+}

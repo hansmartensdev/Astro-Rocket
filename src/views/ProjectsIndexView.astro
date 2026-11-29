@@ -1,0 +1,83 @@
+---
+/**
+ * Projects view: /projects. Rendered by src/pages/projects/index.astro and
+ * src/pages/[lang]/projects/index.astro.
+ *
+ * The heading and every project as a card (ProjectCard), featured first,
+ * then by `order`. Copy under `projects` in the translations.
+ */
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import ProjectCard from '@/components/site/ProjectCard.astro';
+import ClosingBand from '@/components/site/ClosingBand.astro';
+import { useTranslations, type Locale } from '@/i18n';
+import { getProjects } from '@/lib/projects';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const projects = await getProjects(locale);
+---
+
+<LandingLayout title={t('meta.projects.title')} description={t('meta.projects.description')}>
+  <section class="rk-pj-hero" aria-labelledby="rk-pj-title">
+    <div class="rk-wrap rk-head">
+      <p class="rk-pill">{t('projects.eyebrow')}</p>
+      <h1 id="rk-pj-title" class="rk-pj-title">
+        {t('projects.title')} <em class="rk-accent">{t('projects.titleAccent')}</em>
+      </h1>
+      <p class="rk-lead">{t('projects.lead')}</p>
+    </div>
+  </section>
+
+  <div class="rk-wrap rk-pj">
+    {
+      projects.length > 0 ? (
+        <ul class="rk-pj-grid" role="list">
+          {projects.map((p, i) => (
+            <ProjectCard project={p} tone={((i % 3) + 1) as 1 | 2 | 3} />
+          ))}
+        </ul>
+      ) : (
+        <p class="rk-lead">{t('projects.empty')}</p>
+      )
+    }
+  </div>
+
+  <ClosingBand />
+</LandingLayout>
+
+<style>
+  .rk-pj-hero {
+    padding-top: calc(var(--header-offset, 5rem) + 6rem);
+  }
+  .rk-pj-title {
+    margin: 22px 0 0;
+    font-size: clamp(2.8rem, 7vw, 5.8rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+  .rk-pj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 1023px) {
+    .rk-pj-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 639px) {
+    .rk-pj-hero {
+      padding-top: calc(var(--header-offset, 5rem) + 3rem);
+    }
+    .rk-pj-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
