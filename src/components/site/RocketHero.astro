@@ -207,3 +207,24 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     font-size: clamp(2.4rem, 5.5vw, 4.5rem);
   }
 </style>
+
+<style is:global>
+  /* Moving between pages, the browser cross-fades the old page into the new
+     one (global.css → @view-transition). The hero's text takes part on its
+     own: the old heading goes at once and the new one comes in with its
+     usual rise, so two headings never show on top of each other, and the
+     text isn't stretched from the old size to the new. */
+  .rk-hero__inner {
+    view-transition-name: rk-hero-text;
+  }
+  ::view-transition-group(rk-hero-text) {
+    animation: none;
+  }
+  ::view-transition-old(rk-hero-text) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(rk-hero-text) {
+    animation: none;
+  }
+</style>
