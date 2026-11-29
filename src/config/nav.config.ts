@@ -23,14 +23,23 @@ export interface RouteDefinition {
   localized?: boolean;
 }
 
+/**
+ * Astro Rocket sets one language per site (rocket.config.mjs → language), and
+ * that language's pages are built at `path`. So the site's own language takes
+ * no slug: its addresses are /services/, /projects/… whatever the language.
+ * The slugs apply when you list more languages in src/i18n/locales.mjs.
+ */
+const slugs = (bySlug: Record<string, string>) =>
+  Object.fromEntries(Object.entries(bySlug).filter(([language]) => language !== rocket.language));
+
 export const routes = {
   home: { path: '' },
-  services: { path: 'services', slugs: { es: 'servicios', fr: 'services', nl: 'diensten' } },
-  projects: { path: 'projects', slugs: { es: 'proyectos', fr: 'projets', nl: 'projecten' } },
+  services: { path: 'services', slugs: slugs({ es: 'servicios', fr: 'services', nl: 'diensten' }) },
+  projects: { path: 'projects', slugs: slugs({ es: 'proyectos', fr: 'projets', nl: 'projecten' }) },
   blog: { path: 'blog' },
-  about: { path: 'about', slugs: { es: 'sobre-nosotros', fr: 'a-propos' } },
-  contact: { path: 'contact', slugs: { es: 'contacto' } },
-  search: { path: 'search', slugs: { es: 'buscar', fr: 'recherche' } },
+  about: { path: 'about', slugs: slugs({ es: 'sobre-nosotros', fr: 'a-propos' }) },
+  contact: { path: 'contact', slugs: slugs({ es: 'contacto' }) },
+  search: { path: 'search', slugs: slugs({ es: 'buscar', fr: 'recherche' }) },
   // The components page, when rocket.config.mjs → showcase is on. English only.
   ...(rocket.showcase ? { components: { path: 'components', localized: false } } : {}),
 } satisfies Record<string, RouteDefinition>;

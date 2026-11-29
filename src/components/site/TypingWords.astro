@@ -5,8 +5,9 @@
  * typing effect). rocket.config.mjs → effects.typing turns it off.
  *
  * It types through the words once and stops on the last, with the caret
- * gone: the whole run takes under five seconds, so it needs no pause button
- * (WCAG 2.2.2 asks for one when motion lasts longer). Without JavaScript and
+ * gone: the whole run takes at most 4.5 seconds, sped up for longer words, so
+ * it needs no pause button (WCAG 2.2.2 asks for one when motion lasts over
+ * five). Without JavaScript and
  * under reduced motion the last word stands there from the start.
  *
  * Every word sits invisibly in the same place, so the space is the widest
@@ -34,9 +35,11 @@ const last = words.at(-1) ?? '';
 </span>
 
 <style>
+  /* The word is centred in the space of the longest one, so the last word
+     sits centred in a centred heading, however long the others are. */
   .rk-type {
     display: inline-grid;
-    justify-items: start;
+    justify-items: center;
     vertical-align: bottom;
   }
   .rk-type__sizer,
@@ -70,16 +73,27 @@ const last = words.at(-1) ?? '';
 </style>
 
 <script>
-  // One run, under five seconds for the demo's three words: each word types
-  // at TYPE ms a letter, stays HOLD ms, and is deleted at DELETE ms a letter.
+  // One run: each word types at TYPE ms a letter, stays HOLD ms, and is
+  // deleted at DELETE ms a letter. Longer words (another language, your own)
+  // speed it all up so the run never takes more than BUDGET: WCAG 2.2.2 asks
+  // for a pause button for motion that lasts over five seconds.
   const TYPE = 65;
   const DELETE = 35;
   const HOLD = 750;
   const GAP = 200;
+  const BUDGET = 4500;
 
-  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  /** How long a run at full time would take, in ms. */
+  const runTime = (words: string[]) =>
+    GAP +
+    words.reduce(
+      (ms, w, i) => ms + w.length * TYPE + (i < words.length - 1 ? HOLD + w.length * DELETE + GAP : 0),
+      0
+    );
 
   async function run(root: HTMLElement, text: HTMLElement, words: string[]) {
+    const k = Math.min(1, BUDGET / runTime(words));
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms * k));
     root.dataset.running = 'true';
     text.textContent = '';
     await wait(GAP);

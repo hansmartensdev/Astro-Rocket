@@ -17,6 +17,7 @@ export const colors = /** @type {const} */ (['blue', 'sky', 'cyan', 'teal', 'eme
 
 /**
  * @type {{
+ *   language: 'en' | 'fr' | 'es' | 'nl',
  *   font: typeof fontPairs[number],
  *   color: typeof colors[number],
  *   colorSwitch: boolean,
@@ -36,6 +37,16 @@ export const colors = /** @type {const} */ (['blue', 'sky', 'cyan', 'teal', 'eme
  * }}
  */
 export const rocket = {
+  /**
+   * The site's language: 'en', 'fr', 'es' or 'nl'. It sets every word on the
+   * pages, the menus, the forms and their emails, dates and <html lang>, from
+   * src/i18n/translations/<language>.ts. Posts and projects come from the
+   * folder for the language: src/content/blog/<language>/ and
+   * src/content/projects/<language>/. The demo's posts and projects are in
+   * English, so another language starts with an empty blog and projects
+   * page until you add your own.
+   */
+  language: 'en',
   /**
    * The fonts of the whole site:
    *   'studio'     Inter Tight, with Instrument Serif for the accent words

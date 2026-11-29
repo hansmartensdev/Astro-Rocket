@@ -11,11 +11,14 @@ import { getLocale } from '@/i18n';
 import { getProjectUrl, type Project } from '@/lib/projects';
 
 interface Props {
+  /** The title's heading level: 3 under a section's h2 (the default), 2 directly under the page's h1. */
+  level?: 2 | 3;
   project: Project;
   tone?: 1 | 2 | 3;
 }
 
-const { project, tone = 1 } = Astro.props;
+const { project, tone = 1, level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
 const { data } = project;
 const href = data.placeholder ? undefined : getProjectUrl(project, getLocale(Astro));
 const Tag = href ? 'a' : 'div';
@@ -33,7 +36,7 @@ const Tag = href ? 'a' : 'div';
       )
     }
     <div class="rk-card__meta">
-      <h3>{data.title}</h3>
+      <Heading>{data.title}</Heading>
       <p>{data.description}</p>
     </div>
   </Tag>
@@ -87,7 +90,7 @@ const Tag = href ? 'a' : 'div';
   .rk-card__meta {
     padding: 14px 22px 24px;
   }
-  .rk-card__meta h3 {
+  .rk-card__meta :is(h2, h3) {
     margin: 0;
     font-size: 1.3rem;
     letter-spacing: -0.02em;

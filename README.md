@@ -1,6 +1,6 @@
 # Astro Rocket
 
-A free Astro theme for a web designer's or a studio's website: services, projects, a blog and a contact page, in eight colour themes a visitor can switch between, with four font pairs to choose from. Built on [Velocity](https://deployvelocity.com) 2.7 by Southwell Media.
+A free Astro theme for a web designer's or a studio's website: services, projects, a blog and a contact page, in eight colour themes a visitor can switch between, with four font pairs to choose from, in English, French, Spanish or Dutch. Built on [Velocity](https://deployvelocity.com) 2.7 by Southwell Media.
 
 Astro Rocket 3.0 is a new theme: a new design on a current Velocity. It keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
@@ -36,6 +36,7 @@ The theme's switches are in `src/config/rocket.config.mjs`. Each one is explaine
 
 | Setting | What it does |
 |---|---|
+| `language` | The site's language: `en`, `fr`, `es` or `nl` |
 | `font` | The font pair: `studio`, `editorial`, `grotesk` or `geometric` |
 | `color` | The colour theme visitors see first |
 | `colorSwitch` | The swatches in the header; `false` fixes the site on `color` |
@@ -93,7 +94,9 @@ The Docker files build the site and serve it with nginx, for a local preview of 
 
 ## Languages
 
-The site is in English. Velocity can add other languages: the `velocity-add-locale` skill (in `.agents/skills/`) adds one, with a translations file and translated addresses.
+A site has one language, `language` in `rocket.config.mjs`: English, French, Spanish or Dutch. Every word on the pages, the forms and their emails comes from `src/i18n/translations/<language>.ts`. Posts and projects come from the folder for the language (`src/content/blog/<language>/`, `src/content/projects/<language>/`); the demo's posts and projects are in English, so another language starts with an empty blog and projects page.
+
+For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill (in `.agents/skills/`) walks through it.
 
 ## Working with AI assistants
 

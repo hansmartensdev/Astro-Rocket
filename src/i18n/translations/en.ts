@@ -156,9 +156,12 @@ const en = {
       titleEnd: '& developer',
       /**
        * With effects.typing on, the accent word types these out in turn and
-       * stays on the last; titleAccent and titleEnd are then not shown.
+       * stays on the last, between `title` and `typingEnd`; titleAccent and
+       * titleEnd are then not shown. `title`, `titleEnd` and `typingEnd` may
+       * be empty ('') where a language puts the words the other way round.
        */
       typing: ['developer', 'studio', 'designer'],
+      typingEnd: '',
       lead: "A free, fast Astro 7 theme for a designer's or a studio's website: services, projects, a blog, and 8 colour themes your visitors can switch.",
       primary: 'Get it on GitHub',
       secondary: 'See the projects',

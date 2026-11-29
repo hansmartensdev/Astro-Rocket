@@ -8,9 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.0.0] — Unreleased
 
-<!-- Hans: the release's opening line, in your words. -->
+Astro Rocket began as a fork of the very first version of Velocity, Southwell Media's Astro starter. Velocity has since moved to version 2, and 3.0 rebuilds Rocket on it, so the theme now has Velocity's updates.
 
-Astro Rocket 3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by page, that keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. It is not an update to apply to a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
+3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by page, that keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. It isn't an update to apply to a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
 
 ### Added
 
@@ -21,6 +21,7 @@ Astro Rocket 3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by
 - **Covers the theme draws** for a post without a picture, from its `cover` word and `icon`.
 - **A double opt-in newsletter:** a signup gets an email with a link, and the address goes into Resend's contacts only after the click.
 - **An announcement bar** above the header, which visitors can close.
+- **Four languages:** `language` in `rocket.config.mjs` sets a site in English, French, Spanish or Dutch, every word translated. One language per site; posts and projects come from the folder for the language.
 - **Redirects** from 2.7's addresses that 3.0 doesn't have (`src/config/redirects.mjs`).
 
 ### Changed
@@ -37,7 +38,7 @@ Astro Rocket 3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by
 
 - **Cusdis** comments, the cursor trail, LetterGlitch, the hero grid and beam, the hero's scroll indicator, the Lighthouse score blocks, and the `Counter` and `ProjectGallery` components.
 - **Umami analytics.** Velocity's Google Analytics and Tag Manager settings remain.
-- **Dutch.** The site is in English; Velocity's `velocity-add-locale` skill adds a language.
+- **Several languages on one site with a language switcher**, as 2.7 offered for English and Dutch. 3.0 sets one language per site; Velocity's `velocity-add-locale` skill sets up several.
 - **Pagination** of the blog and the projects, and project tag pages.
 - **2.7's blog posts.** Four posts on setting up 3.0 replace them; their old addresses redirect.
 - **`llms.txt`** and the footer's newsletter form.
@@ -54,7 +55,7 @@ Astro Rocket 3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by
 6. **Comments:** move 2.7's `articleFeatures.comments` block from `site.config.ts` to `comments` in `rocket.config.mjs`. Its shape is the same, without `cusdis` and `emitMetadata`. A post's `comments: false` works as before.
 7. **Forms:** `RESEND_API_KEY` and `RESEND_FROM_EMAIL` keep their names. `RESEND_AUDIENCE_ID` becomes `RESEND_SEGMENT_ID`: Resend has renamed audiences to segments, and the ID is in its dashboard under Segments. The newsletter is now double opt-in, so new signups confirm by email; existing contacts are untouched. Set `SITE_URL`, which the confirmation link uses.
 8. **Settings that no longer exist:** `DEMO_DARK_MODE`, `PUBLIC_UMAMI_WEBSITE_ID`, `PUBLIC_UMAMI_SRC` and `NEWSLETTER_API_KEY` (which 2.7 never read). Remove them from your host's settings.
-9. **Words:** your page text goes in `src/i18n/translations/en.ts`, grouped by page. The homepage hero's typing words are `home.hero.typing`.
+9. **Words and language:** set `language` in `rocket.config.mjs`. Your page text goes in `src/i18n/translations/<language>.ts`, grouped by page; the homepage hero's typing words are `home.hero.typing`. A 2.7 site in Dutch moves its posts to `src/content/blog/nl/`.
 10. **Old addresses:** `src/config/redirects.mjs` already sends 2.7's demo posts, tags and projects onward. Add your own posts and pages that 3.0 doesn't have, or change the lines that point at the demo's.
 11. **Check:** `pnpm validate`, then `pnpm build && pnpm test:e2e`.
 

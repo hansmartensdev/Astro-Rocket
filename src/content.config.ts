@@ -1,10 +1,13 @@
 import { defineCollection, type SchemaContext } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
-import { defaultLocale, locales } from './i18n/locales.mjs';
+import { defaultLocale, languages } from './i18n/locales.mjs';
 import * as site from './config/collections';
 
-const locale = z.enum(locales).default(defaultLocale);
+// Astro Rocket: content in any of the theme's languages is valid, so the
+// English demo files don't break a build in another language; each language
+// shows only its own (lib/blog.ts, lib/projects.ts).
+const locale = z.enum(languages).default(defaultLocale);
 
 // src/config/collections.ts is the project's own file, which upgrades leave alone.
 // It can export siteCollections (extra collections) and blogFields (extra fields
