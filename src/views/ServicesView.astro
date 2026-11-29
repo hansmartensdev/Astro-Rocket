@@ -70,7 +70,7 @@ const questions = en.services.faq.items.map((_, i) => ({
 
   {
     services.map((s, i) => (
-      <section id={s.key} class="rk-section rk-sv" aria-labelledby={`rk-sv-${s.key}`}>
+      <section id={s.key} class:list={['rk-section rk-sv', i % 2 === 1 && 'rk-zebra']} aria-labelledby={`rk-sv-${s.key}`}>
         <div class:list={['rk-wrap rk-sv__card', i % 2 === 1 && 'rk-sv__card--flip']}>
           <div class="rk-sv__text">
             <p class="rk-sv__eyebrow">
@@ -108,16 +108,14 @@ const questions = en.services.faq.items.map((_, i) => ({
     ))
   }
 
-  <div class="rk-section">
-    <Steps
+  <Steps
       eyebrow={t('services.process.eyebrow')}
       title={t('services.process.title')}
       lead={t('services.process.lead')}
       items={steps}
       layout="row"
-      class="rk-sv-band"
+      tone="secondary"
     />
-  </div>
 
   <Faq
     eyebrow={t('services.faq.eyebrow')}
@@ -126,7 +124,6 @@ const questions = en.services.faq.items.map((_, i) => ({
     items={questions}
     layout="split"
     exclusive
-    class="rk-sv-band"
   />
 
   <ClosingBand />
@@ -275,10 +272,6 @@ const questions = en.services.faq.items.map((_, i) => ({
     color: var(--brand-ink);
   }
 
-  /* Velocity's bands without their own background, so the page shows. */
-  :global(.rk-sv-band) {
-    background: transparent !important;
-  }
 
   @media (max-width: 900px) {
     .rk-sv__card {

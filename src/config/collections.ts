@@ -7,6 +7,7 @@
  *   siteCollections  your own collections, by name
  *   blogFields       extra frontmatter fields for Velocity's blog
  */
+import type { SchemaContext } from 'astro:content';
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -71,3 +72,13 @@ const projects = defineCollection({
 });
 
 export const siteCollections = { projects };
+
+/**
+ * Extra blog fields: the cover the theme draws for a post without an
+ * `image` (site/PostCover.astro). `cover` is the word on it, `icon` the
+ * Lucide icon above the word.
+ */
+export const blogFields = (_context: SchemaContext) => ({
+  cover: z.string().max(30).optional(),
+  icon: z.string().optional(),
+});

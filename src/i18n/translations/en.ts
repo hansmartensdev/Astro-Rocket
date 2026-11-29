@@ -14,6 +14,7 @@ const en = {
   },
 
   meta: {
+    blog: { title: 'Blog', description: 'How to set up Astro Rocket and make it yours.' },
     services: {
       title: 'Services — Web Design, Development & Optimisation',
       description:
@@ -57,6 +58,10 @@ const en = {
     /** The credit beside the copyright: "Built with Astro Rocket by Hans Martens". */
     creditWith: 'Built with',
     creditBy: 'by',
+  },
+
+  blog: {
+    toc: 'On this page',
   },
 
   nav: {
@@ -337,6 +342,18 @@ const en = {
   },
 
   /** The About page (views/AboutView.astro): the theme's facts, checked against the code. */
+  /** The blog (views/BlogIndexView.astro, layouts/BlogLayout.astro). */
+  blogPage: {
+    eyebrow: 'Blog',
+    title: 'Notes and',
+    titleAccent: 'guides',
+    lead: 'How to set up Astro Rocket and make it yours.',
+    tags: 'Tags',
+    all: 'All posts',
+    tagTitle: 'Posts tagged',
+    keepReading: 'Keep reading',
+  },
+
   about: {
     eyebrow: 'About',
     title: 'Astro Rocket,',

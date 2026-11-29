@@ -59,7 +59,7 @@ const cardIcons = ['user', 'scale', 'refresh-cw'];
     </div>
   </section>
 
-  <section class="rk-section rk-ab-get" aria-labelledby="rk-ab-get">
+  <section class="rk-section rk-zebra rk-ab-get" aria-labelledby="rk-ab-get">
     <div class="rk-wrap">
       <div class="rk-head">
         <p class="rk-pill">{t('about.get.eyebrow')}</p>
@@ -112,7 +112,7 @@ const cardIcons = ['user', 'scale', 'refresh-cw'];
       items={questions}
       layout="split"
       exclusive
-      class="rk-ab-band"
+      tone="secondary"
     />
 
   <section class="rk-section" aria-labelledby="rk-ab-open">
@@ -246,9 +246,6 @@ const cardIcons = ['user', 'scale', 'refresh-cw'];
     color: inherit;
   }
 
-  :global(.rk-ab-band) {
-    background: transparent !important;
-  }
 
   .rk-ab-open {
     display: grid;

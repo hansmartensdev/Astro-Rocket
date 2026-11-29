@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
 
 const slug = getPostSlug(post);
 const alternates =
@@ -43,6 +43,9 @@ const alternates =
   tags={post.data.tags}
   slug={slug}
   readingTime={getPostReadingTime(post)}
+  cover={post.data.cover}
+  icon={post.data.icon}
+  headings={headings}
   alternates={alternates.length > 1 ? alternates : undefined}
 >
   <Content />

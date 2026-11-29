@@ -32,6 +32,7 @@ const projects = await getProjects(locale);
     </div>
   </section>
 
+  <section class="rk-section rk-zebra rk-pj-band" aria-labelledby="rk-pj-title">
   <div class="rk-wrap rk-pj">
     {
       projects.length > 0 ? (
@@ -45,6 +46,7 @@ const projects = await getProjects(locale);
       )
     }
   </div>
+  </section>
 
   <ClosingBand />
 </LandingLayout>
@@ -58,6 +60,10 @@ const projects = await getProjects(locale);
     font-size: clamp(2.8rem, 7vw, 5.8rem);
     line-height: 0.98;
     letter-spacing: -0.05em;
+  }
+  .rk-pj-band {
+    margin-top: 64px;
+    padding-top: 64px;
   }
   .rk-pj-grid {
     display: grid;

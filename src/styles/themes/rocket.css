@@ -285,3 +285,13 @@
   line-height: 1.55;
   color: var(--foreground-muted);
 }
+
+/* The zebra: sections take turns on the page colour and --background-secondary.
+   A section with rk-zebra is a full-width band in the second colour, with room
+   above and below. Velocity's sections (Steps, Faq) take tone="secondary" for
+   the same band. Text keeps 4.5:1 or more on it (muted 5.5:1, subtle 4.7:1,
+   brand text 4.5 to 5.5:1 in the eight themes). */
+.rk-zebra {
+  background: var(--background-secondary);
+  padding-bottom: clamp(80px, 10vw, 128px);
+}
