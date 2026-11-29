@@ -1,26 +1,24 @@
-import { type SVGAttributes, type Ref } from 'react';
-import { DynamicIcon, type IconName as LucideIconName } from 'lucide-react/dynamic';
-import { cn } from '@/lib/cn';
-import { brandIcon, type BrandIconName } from './brand-icons';
-
 /**
- * Icon for React islands: any Lucide icon by its kebab-case name, plus the brand
- * marks in brand-icons.ts. Lucide icons load on demand in the browser, one module
- * per icon, so they don't appear in server-rendered HTML. When an island needs
- * the icon in its first paint, import it by name instead:
+ * Icon component (React)
+ * UI icons  → Lucide  (lucide.dev)
+ * Brand/social icons → Simple Icons (simpleicons.org)
  *
- *   import { MapPin } from 'lucide-react';
+ * Same public API as before — callers pass the short name (e.g. "arrow-right",
+ * "github", "x-twitter"). This wrapper resolves it to the correct Iconify set.
  */
-export type IconName = LucideIconName | BrandIconName;
+import { Icon as IconifyIcon } from '@iconify/react';
+import { cn } from '@/lib/cn';
 
-interface IconProps extends Omit<SVGAttributes<SVGSVGElement>, 'ref'> {
-  ref?: Ref<SVGSVGElement>;
-  name: IconName;
+interface IconProps {
+  name: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
   strokeWidth?: number;
+  class?: string;
+  className?: string;
+  [key: string]: unknown;
 }
 
-const sizes = {
+const sizes: Record<string, string> = {
   xs: 'w-3 h-3',
   sm: 'w-4 h-4',
   md: 'w-5 h-5',
@@ -28,39 +26,48 @@ const sizes = {
   xl: 'w-8 h-8',
 };
 
-export function Icon({ ref, name, size = 'md', strokeWidth = 2, className, ...rest }: IconProps) {
-  const classes = cn(sizes[size], 'shrink-0', className);
-  const brand = brandIcon(name);
+/**
+ * Maps short legacy names → fully-qualified Iconify names.
+ * Social / brand icons use simple-icons; everything else uses lucide.
+ */
+const iconMap: Record<string, string> = {
+  // Social & brand → Simple Icons
+  github:           'simple-icons:github',
+  'x-twitter':      'simple-icons:x',
+  twitter:          'simple-icons:x',
+  instagram:        'simple-icons:instagram',
+  linkedin:         'simple-icons:linkedin',
+  bluesky:          'simple-icons:bluesky',
+  // Tech stack → Simple Icons
+  'brand-astro':      'simple-icons:astro',
+  'brand-tailwind':   'simple-icons:tailwindcss',
+  'brand-typescript': 'simple-icons:typescript',
+  'brand-react':      'simple-icons:react',
+  'brand-github':     'simple-icons:github',
+  'brand-vercel':     'simple-icons:vercel',
+  'brand-mdx':        'simple-icons:mdx',
+  'brand-claude':     'simple-icons:claude',
+};
 
-  if (!brand) {
-    return (
-      <DynamicIcon
-        ref={ref}
-        name={name as LucideIconName}
-        strokeWidth={strokeWidth}
-        className={classes}
-        aria-hidden="true"
-        {...rest}
-      />
-    );
-  }
+export function Icon({
+  name,
+  size = 'md',
+  strokeWidth = 2,
+  class: classProp,
+  className,
+  ...rest
+}: IconProps) {
+  const resolvedName = iconMap[name] ?? `lucide:${name}`;
+  const isSimpleIcon = resolvedName.startsWith('simple-icons:');
 
   return (
-    <svg
-      ref={ref}
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill={brand.filled ? 'currentColor' : 'none'}
-      stroke={brand.filled ? 'none' : 'currentColor'}
-      strokeWidth={brand.filled ? 0 : strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={classes}
+    <IconifyIcon
+      icon={resolvedName}
+      className={cn(sizes[size], 'shrink-0', classProp, className)}
       aria-hidden="true"
+      strokeWidth={isSimpleIcon ? undefined : strokeWidth}
       {...rest}
-    >
-      <path d={brand.path} />
-    </svg>
+    />
   );
 }
 

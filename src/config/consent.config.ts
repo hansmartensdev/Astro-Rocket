@@ -4,16 +4,12 @@ const consentConfig: ConsentConfig = {
   /** Bump to force re-consent when categories change */
   version: 1,
 
-  /** 'consent_mode_v2' = opt-in; scripts load with denied defaults, cookieless pings
-   *  'strict' = opt-in; scripts fully blocked until consent granted
-   *  'opt_out' = categories start as `defaultEnabled` says, with an opt-out button
-   *  instead of a banner. Set `defaultEnabled: true` on the categories to track
-   *  by default. Visitors in `optInRegions` (default: EEA, UK, Switzerland) still
-   *  start denied and see the banner. Check what your visitors' laws require. */
+  /** 'consent_mode_v2' = scripts load with denied defaults, cookieless pings
+   *  'strict' = scripts fully blocked until consent granted */
   mode: 'consent_mode_v2',
 
   /** localStorage key for stored preferences */
-  storageKey: 'velocity-consent',
+  storageKey: 'cookie-consent',
 
   categories: {
     necessary: {
@@ -56,6 +52,8 @@ const consentConfig: ConsentConfig = {
     settingsHeading: 'Privacy Settings',
     alwaysOnLabel: 'Always on',
     privacyPolicyLabel: 'Privacy Policy',
+    bannerAriaLabel: 'Cookie consent',
+    reopenerAriaLabel: 'Open cookie settings',
   },
 
   /** Milliseconds before banner slides in */

@@ -14,7 +14,7 @@ interface Props {
 }
 
 const {
-  command = 'npm create velocity-astro@latest',
+  command = 'npm create astro@latest',
   copiedText = 'Copied!',
   size = 'lg',
   class: className,
@@ -46,14 +46,15 @@ const sizes = {
   <span data-copy-icon class="ml-1 text-secondary">
     <Icon name="copy" size="sm" />
   </span>
-  <span data-check-icon class="ml-1 hidden text-success">
+  <span data-check-icon class="ml-1 hidden text-success-strong">
     <Icon name="check" size="sm" />
   </span>
 </button>
 
 <script>
   function initCopyButtons() {
-    document.querySelectorAll<HTMLButtonElement>('[data-npm-copy]').forEach((button) => {
+    const npmCopyButtons = document.querySelectorAll<HTMLButtonElement>('[data-npm-copy]');
+    npmCopyButtons.forEach((button) => {
       if (button.dataset.initialized) return;
       button.dataset.initialized = 'true';
 
@@ -63,7 +64,7 @@ const sizes = {
 
       if (!copyIcon || !checkIcon || !commandText) return;
 
-      const command = button.dataset.command || 'npm create velocity-astro@latest';
+      const command = button.dataset.command || 'npm create astro@latest';
       const copiedText = button.dataset.copied || 'Copied!';
 
       button.addEventListener('click', async () => {

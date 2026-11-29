@@ -1,10 +1,16 @@
-/// <reference types="vitest/config" />
-import { getViteConfig } from 'astro/config';
+import { defineConfig } from 'vitest/config';
+import { resolve } from 'path';
 
-// getViteConfig applies Astro's Vite setup, so `astro/zod`, `@/` aliases and
-// astro:* virtual modules resolve exactly as they do in the app.
-export default getViteConfig({
+export default defineConfig({
   test: {
-    include: ['tests/unit/**/*.test.ts'],
+    environment: 'node',
+  },
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, './src'),
+      // `astro:env/server` only exists during an Astro build; stub it so
+      // modules that import `site.config.ts` (e.g. `lib/blog`) load in tests.
+      'astro:env/server': resolve(__dirname, './src/test/stubs/astro-env-server.ts'),
+    },
   },
 });

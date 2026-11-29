@@ -17,6 +17,9 @@
  */
 import { cn } from '@/lib/cn';
 import Icon from '../../primitives/Icon/Icon.astro';
+import { t, getLocaleFromPath } from '@/i18n';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
 
 interface Tab {
   id: string;
@@ -333,7 +336,7 @@ const defaultTab = tabs.find(t => t.id === defaultValue);
       class="lg:col-span-4 flex flex-col gap-1"
       role="tablist"
       aria-orientation="vertical"
-      aria-label="Vertical tabs"
+      aria-label={t('common.verticalTabs', locale)}
     >
       {tabs.map((tab: Tab) => {
         const isActive = tab.id === defaultValue;
@@ -399,7 +402,8 @@ const defaultTab = tabs.find(t => t.id === defaultValue);
 
 <script>
   function initVerticalTabs() {
-    document.querySelectorAll<HTMLElement>('[data-vtabs]').forEach((container) => {
+    const vtabContainers = document.querySelectorAll<HTMLElement>('[data-vtabs]');
+    vtabContainers.forEach((container) => {
       if (container.dataset.vtabsInit) return;
       container.dataset.vtabsInit = 'true';
 
@@ -420,6 +424,7 @@ const defaultTab = tabs.find(t => t.id === defaultValue);
       const sheetOptions = container.querySelectorAll<HTMLButtonElement>('[data-vtab-sheet-option]');
 
       let isOpen = false;
+
       // Initialize content panels
       contentElements.forEach((el) => {
         const tabId = el.getAttribute('data-tab-content');
@@ -725,7 +730,7 @@ const defaultTab = tabs.find(t => t.id === defaultValue);
         trigger.addEventListener('keydown', (e) => {
           const triggersArray = Array.from(triggers);
           const currentIndex = triggersArray.indexOf(trigger);
-          let newIndex: number;
+          let newIndex = currentIndex;
 
           switch (e.key) {
             case 'ArrowUp':

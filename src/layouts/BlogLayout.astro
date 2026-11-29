@@ -1,21 +1,25 @@
 ---
-import type { ImageMetadata } from 'astro';
+import type { ImageMetadata, MarkdownHeading } from 'astro';
+import siteConfig from '@/config/site.config';
 import BaseLayout from './BaseLayout.astro';
-import SiteHeader from '@/components/site/SiteHeader.astro';
-import SiteFooter from '@/components/site/SiteFooter.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
-import JsonLd from '@/components/seo/JsonLd.astro';
+import ArticleHero from '@/components/blog/ArticleHero.astro';
 import ShareButtons from '@/components/blog/ShareButtons.astro';
-import Comments from '@/components/site/Comments.astro';
-import ReadingProgress from '@/components/site/ReadingProgress.astro';
-import { rocket } from '@/config/rocket.config.mjs';
-import PostCover from '@/components/site/PostCover.astro';
-import PostToc from '@/components/site/PostToc.astro';
-import ClosingBand from '@/components/site/ClosingBand.astro';
-import { getPosts, getPostSlug, getPostUrl, getPostReadingTime } from '@/lib/blog';
-import { tagSlug } from '@/lib/tags';
-import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
-import { createBlogPostSchema } from '@/lib/schema';
+import RelatedPosts from '@/components/blog/RelatedPosts.astro';
+import TableOfContents from '@/components/blog/TableOfContents.astro';
+import Comments from '@/components/blog/Comments.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { createBlogPostSchema, createFAQSchema } from '@/lib/schema';
+import { getBlogOgPath, getDefaultOgPath, isShareableImage } from '@/lib/og/svg';
+import { t, getLocaleFromPath, localizedPath, getLocales } from '@/i18n';
+import { getPostSlug, getBlogBaseUrl } from '@/lib/blog';
+import { getPostTranslations } from '@/lib/post-links';
+import BlogCta from '@/components/blog/BlogCta.astro';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
 
 interface Props {
   title: string;
@@ -25,380 +29,263 @@ interface Props {
   author?: string;
   image?: ImageMetadata;
   imageAlt?: string;
+  svgSlug?: string;
   tags?: string[];
   slug?: string;
-  readingTime?: number;
-  /** Astro Rocket: the drawn cover's word and icon (blogFields), and the
-   *  post's headings for the table of contents. */
-  cover?: string;
-  icon?: string;
-  headings?: { depth: number; slug: string; text: string }[];
-  /** false hides the comments on this post (rocket.config.mjs → comments). */
+  /** Canonical id of the post, used to resolve its translations across locales. */
+  uid?: string;
+  /** Optional FAQs — when provided, an FAQ JSON-LD schema is emitted alongside the BlogPosting schema. */
+  faqs?: Array<{ question: string; answer: string }>;
+  /** MDX headings — used by the optional table of contents */
+  headings?: MarkdownHeading[];
+  /** Per-post override: hide table of contents on this post */
+  toc?: boolean;
+  /** Per-post override: hide comments on this post */
   comments?: boolean;
-  /** hreflang alternates (translations of this post) */
-  alternates?: { locale: Locale; href: string }[];
+  /** Raw post body, forwarded to ArticleHero for the reading-time estimate. */
+  body?: string;
 }
 
 const {
   title,
-  readingTime,
   description,
   publishedAt,
   updatedAt,
   author = 'Team',
   image,
   imageAlt,
+  svgSlug,
   tags = [],
   slug = '',
-  cover,
-  icon,
+  uid,
+  faqs,
   headings = [],
-  comments = true,
-  alternates,
+  toc: tocOverride,
+  comments: commentsOverride,
+  body,
 } = Astro.props;
 
-const locale = getLocale(Astro);
-const t = useTranslations(locale);
-const blogHref = localizeRoute('blog', locale);
+// Resolve opt-in features (site config + per-post overrides).
+// Per-post override only fires when explicitly set to `false`, so authors
+// can hide the TOC/comments on a single post without changing site config.
+const tocConfig = siteConfig.articleFeatures?.toc;
+const commentsConfig = siteConfig.articleFeatures?.comments;
+const showToc = !!tocConfig?.enabled && tocOverride !== false;
+const showComments = !!commentsConfig?.enabled && commentsOverride !== false;
 
-// A post image becomes the social preview; otherwise SEO.astro uses the generated /og/<path>.png
-const ogImage = image?.src;
+// TOC layout: 'inline' (top-of-article card), 'sidebar' (xl+ sticky aside,
+// hidden below xl), or 'auto' (sidebar on xl+; inline opt-in elsewhere).
+// `sidebarActive` controls whether we render the wider grid wrapper.
+const tocLayout = tocConfig?.layout ?? 'auto';
+const sidebarActive = showToc && (tocLayout === 'sidebar' || tocLayout === 'auto');
+// Inline TOC is now opt-in: 'auto' shows only the desktop sidebar so the
+// mobile/landscape/tablet experience isn't dominated by a TOC card the
+// majority of visitors don't use. Posts that want the inline TOC visible
+// everywhere can set `toc.layout: 'inline'` in frontmatter.
+const inlineActive = showToc && tocLayout === 'inline';
+const sidebarOnLeft = (tocConfig?.sidebarPosition ?? 'right') === 'left';
+
+// `og:image` has to be a raster file. Social platforms render PNG/JPEG/WEBP/GIF
+// and nothing else, and the theme's blog covers are SVGs that take their colours
+// from CSS custom properties — fetched on their own, outside the page, every
+// fill resolves to nothing and the preview comes out blank. A post with a photo
+// or a screenshot keeps using it; anything else gets the card generated at build
+// time (see src/pages/og/blog/[slug].png.ts).
+const ogImage =
+  image && isShareableImage(image.src)
+    ? image.src
+    : slug
+      ? getBlogOgPath(getPostSlug(slug, locale))
+      : getDefaultOgPath();
+
+// The generated card shows the title and nothing else, so the cover's own alt
+// text would be describing a picture the preview never shows.
+const ogImageAlt = ogImage === image?.src ? imageAlt || title : title;
 
 const breadcrumbs = [
-  { label: t('nav.home'), href: localizeRoute('home', locale) },
-  { label: t('nav.blog'), href: blogHref },
+  { label: t('common.home', locale), href: localizedPath('/', locale) },
+  { label: t('blog.title', locale), href: getBlogBaseUrl(locale) },
   { label: title },
 ];
-
-// Related posts: the others sharing the most tags, then the newest.
-const related = (await getPosts(locale))
-  .filter((p) => getPostSlug(p) !== slug)
-  .map((p) => ({ p, shared: p.data.tags.filter((tag) => tags.includes(tag)).length }))
-  .sort((a, b) => b.shared - a.shared)
-  .slice(0, 3)
-  .map(({ p }) => p);
-const date = (d: Date) => d.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });
-const initials = author
-  .split(/\s+/)
-  .map((w) => w[0])
-  .slice(0, 2)
-  .join('');
 
 // Get full URL for sharing
 const fullUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
-// The post as structured data. Its image is the post's own, or the share card
-// generated for this page (the same address SEO.astro uses for og:image).
-const sharePath = Astro.url.pathname.replace(/^\/|\/$/g, '');
-const postSchema = createBlogPostSchema({
+const blogPostingSchema = createBlogPostSchema({
   title,
   description,
   url: fullUrl,
-  image: new URL(ogImage ?? `/og/${sharePath}.png`, Astro.site).toString(),
+  image: new URL(ogImage, Astro.site).toString(),
   datePublished: publishedAt,
   dateModified: updatedAt,
-  author: { name: author },
+  author: { name: author, url: siteConfig.url },
 });
+
+const faqSchema = faqs && faqs.length > 0 ? createFAQSchema(faqs) : null;
+const schemas = faqSchema ? [blogPostingSchema, faqSchema] : [blogPostingSchema];
+
+// Resolve this post's real per-locale URLs so the hreflang tags and the
+// LanguageSwitcher point at the correct translation — which may live at a
+// different slug — instead of blindly swapping the locale segment of the URL.
+// hreflang lists only verified translations; the switcher shows every locale,
+// falling back to a locale's blog index when this post has no translation
+// there, so switching language never lands on a 404.
+const postTranslations = await getPostTranslations(slug, locale, uid);
+const translationByLocale = new Map(postTranslations.map((tr) => [tr.locale, tr.url]));
+const languageAlternates = Object.fromEntries(
+  getLocales().map((loc) => [loc, translationByLocale.get(loc) ?? getBlogBaseUrl(loc)])
+);
 ---
 
 <BaseLayout
   title={title}
   description={description}
   image={ogImage}
-  imageAlt={imageAlt || title}
-  alternates={alternates}
+  imageAlt={ogImageAlt}
   article={{
     publishedTime: publishedAt,
     modifiedTime: updatedAt,
     authors: [author],
     tags,
   }}
+  extraSchemas={schemas}
+  localeAlternates={postTranslations}
 >
-  <SiteHeader slot="header" alternates={alternates} />
+  <Header
+    slot="header"
+    position="fixed"
+    shape="bar"
+    variant="solid"
+    size="lg"
+    showCta={false}
+    showScrollProgress
+    maxWidth="7xl"
+    languageAlternates={languageAlternates}
+  />
 
-  <JsonLd schema={postSchema} />
+  <div class="min-h-screen pt-16">
+  <!-- Article Hero -->
+  <ArticleHero
+    title={title}
+    description={description}
+    publishedAt={publishedAt}
+    updatedAt={updatedAt}
+    author={author}
+    tags={tags}
+    image={image}
+    imageAlt={imageAlt}
+    svgSlug={svgSlug}
+    body={body}
+  />
 
-  <header class="rk-post-head rk-wrap">
-    <div class="rk-post-head__glow" aria-hidden="true"></div>
-    <Breadcrumbs items={breadcrumbs} class="rk-post-crumbs" />
-    {
-      tags.length > 0 && (
-        <ul class="rk-post-tags" role="list">
-          {tags.map((tag) => (
-            <li>
-              <a href={localizePath(`/blog/tag/${tagSlug(tag)}/`, locale)}>{tag}</a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    <h1 class="rk-post-title">{title}</h1>
-    <p class="rk-lead">{description}</p>
-    <p class="rk-post-byline">
-      <span class="rk-post-avatar" aria-hidden="true">{initials}</span>
-      <span>
-        <strong>{author}</strong>
-        <span class="rk-post-date">
-          <time datetime={publishedAt.toISOString()}>{date(publishedAt)}</time>
-          {readingTime && <> · {t('blog.minRead', { minutes: readingTime })}</>}
-          {updatedAt && <> · {t('blog.updated', { date: date(updatedAt) })}</>}
-        </span>
-      </span>
-    </p>
-  </header>
+  <article class="pt-8 pb-[var(--space-section-md)]">
+    <div class:list={[
+      'mx-auto px-6 max-w-7xl',
+      sidebarActive && (sidebarOnLeft
+        ? 'xl:grid xl:grid-cols-[15rem_minmax(0,1fr)] xl:gap-10'
+        : 'xl:grid xl:grid-cols-[minmax(0,1fr)_15rem] xl:gap-10'),
+    ]}>
+      {sidebarActive && sidebarOnLeft && (
+        <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
+          <TableOfContents
+            headings={headings}
+            maxDepth={tocConfig?.maxDepth ?? 3}
+            minHeadings={tocConfig?.minHeadings ?? 3}
+            sticky
+          />
+        </aside>
+      )}
 
-  <div class="rk-wrap rk-post-cover">
-    <PostCover image={image} alt={imageAlt} word={cover} icon={icon} size="hero" />
-  </div>
+      <div class:list={['min-w-0 max-w-4xl w-full mx-auto', sidebarActive && 'xl:mx-0']}>
+      <!-- Breadcrumbs -->
+      <Breadcrumbs items={breadcrumbs} class="mb-8" />
 
-  {rocket.effects.readingProgress && <ReadingProgress target=".rk-post-main [data-pagefind-body]" />}
+      {sidebarActive && (
+        <div class="xl:hidden mb-10">
+          <TableOfContents
+            headings={headings}
+            maxDepth={tocConfig?.maxDepth ?? 3}
+            minHeadings={tocConfig?.minHeadings ?? 3}
+            collapsible
+          />
+        </div>
+      )}
 
-  <article class="rk-wrap rk-post-grid">
-    <div class="rk-post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
-    <div class="rk-post-main">
-      <!-- Article Content (indexed by Pagefind) -->
-      <div
-        data-pagefind-body
-        data-pagefind-meta={`title:${title}`}
-        class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-700 hover:prose-a:text-brand-600 prose-code:before:content-none prose-code:after:content-none [&_:not(pre)>code]:rounded [&_:not(pre)>code]:bg-brand-50 [&_:not(pre)>code]:px-1 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-medium [&_:not(pre)>code]:text-brand-800 prose-pre:border prose-pre:border-border dark:prose-invert dark:prose-a:text-brand-300 dark:hover:prose-a:text-brand-200 dark:[&_:not(pre)>code]:bg-brand-900/40 dark:[&_:not(pre)>code]:text-brand-200 max-w-none"
-      >
-        <slot />
+      {inlineActive && (
+        <div class="mb-10 rounded-xl border border-border bg-background-secondary p-5">
+          <TableOfContents
+            headings={headings}
+            maxDepth={tocConfig?.maxDepth ?? 3}
+            minHeadings={tocConfig?.minHeadings ?? 3}
+          />
+        </div>
+      )}
+
+      <!-- Article Content -->
+      <!--
+        The reading surface is framed like the TOC card beside it: same
+        corner radius, same surface. The border stays neutral rather than
+        brand-tinted — an accent suits a small card, but reads as
+        decoration around a full-length article, and the neutral token
+        behaves the same in every colour theme. The frame
+        starts at `sm` so a phone held upright keeps the full screen
+        width for the text.
+      -->
+      <div class="sm:rounded-xl sm:border sm:border-border sm:bg-card sm:p-8 lg:p-10">
+        <div
+          class="prose prose-lg max-w-none"
+          data-reveal-content
+        >
+          <slot />
+        </div>
       </div>
 
-      <footer class="rk-post-foot">
-        <a href={blogHref} class="rk-post-back">← {t('blog.backToBlog')}</a>
+      <!-- Share buttons (centered, above the divider) -->
+      <div class="mt-12 flex justify-center" data-reveal>
         <ShareButtons title={title} url={fullUrl} />
+      </div>
+
+      <!-- Article Footer -->
+      <footer class="border-border mt-12 border-t pt-8 flex justify-center" data-reveal>
+        <Button href={getBlogBaseUrl(locale)} variant="brand-outline" size="sm">
+          <Icon name="arrow-left" size="sm" />
+          {t('blog.backToBlog', locale)}
+        </Button>
       </footer>
-      {comments && <Comments title={title} />}
+      </div>
+
+      {sidebarActive && !sidebarOnLeft && (
+        <aside class="hidden xl:block" aria-label={t('blog.tableOfContents', locale)}>
+          <TableOfContents
+            headings={headings}
+            maxDepth={tocConfig?.maxDepth ?? 3}
+            minHeadings={tocConfig?.minHeadings ?? 3}
+            sticky
+          />
+        </aside>
+      )}
     </div>
-    <aside class="rk-post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
   </article>
 
-  {
-    related.length > 0 && (
-      <section class="rk-section rk-zebra" aria-labelledby="rk-post-related">
-        <div class="rk-wrap">
-          <div class="rk-head">
-            <h2 id="rk-post-related" class="rk-h2">
-              {t('blogPage.keepReading')}
-            </h2>
-          </div>
-          <ul class="rk-post-related" role="list">
-            {related.map((p, i) => (
-              <li>
-                <a href={getPostUrl(p)} class="rk-post-card" data-spot>
-                  <PostCover image={p.data.image} alt={p.data.imageAlt} word={p.data.cover} icon={p.data.icon} tone={((i % 3) + 1) as 1 | 2 | 3} class="rk-post-card__cover" />
-                  <span class="rk-post-card__text">
-                    <span class="rk-post-card__meta">
-                      {date(p.data.publishedAt)} · {t('blog.minRead', { minutes: getPostReadingTime(p) })}
-                    </span>
-                    <span class="rk-post-card__title">{p.data.title}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+  {showComments && (
+    <Comments />
+  )}
 
-  <ClosingBand />
+  <!-- Related Posts -->
+  {tags.length > 0 && (
+    <div class="mx-auto max-w-7xl px-6" data-reveal>
+      <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+    </div>
+  )}
 
-  <SiteFooter slot="footer" background="secondary" showCopyright={false} />
+  <!-- Closing CTA -->
+  <BlogCta
+    locale={locale}
+    sectionClass="relative z-10 py-[var(--space-section-md)] bg-background-secondary"
+    maxWidth="7xl"
+    glitch={slug.endsWith('letter-glitch-astro-7')}
+  />
+  </div>
+
+  <Footer slot="footer" layout="columns" background="default" maxWidth="7xl" />
 </BaseLayout>
-
-<style>
-  .rk-post-head {
-    position: relative;
-    padding-top: 3.5rem;
-    text-align: center;
-  }
-  .rk-post-head > :not(.rk-post-head__glow) {
-    position: relative;
-  }
-  .rk-post-head__glow {
-    position: absolute;
-    width: 760px;
-    height: 760px;
-    left: 50%;
-    top: -520px;
-    transform: translateX(-50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, color-mix(in oklch, var(--brand-500) 38%, transparent), transparent 66%);
-    filter: blur(40px);
-    pointer-events: none;
-  }
-  :global(.dark) .rk-post-head__glow {
-    opacity: 0.7;
-  }
-  .rk-post-head :global(.rk-post-crumbs) {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 24px;
-  }
-  .rk-post-tags {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rk-post-tags a {
-    display: inline-block;
-    padding: 5px 12px;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background: var(--color-card);
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--color-foreground-muted);
-    text-decoration: none;
-  }
-  .rk-post-tags a:hover {
-    color: var(--color-foreground);
-    border-color: var(--brand-500);
-  }
-  .rk-post-tags a:focus-visible,
-  .rk-post-back:focus-visible,
-  .rk-post-card:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
-  }
-  .rk-post-title {
-    max-width: 980px;
-    margin: 20px auto 0;
-    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
-    line-height: 1;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-  }
-  .rk-post-byline {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    margin: 28px 0 0;
-    text-align: left;
-    font-size: 15px;
-  }
-  .rk-post-byline strong {
-    display: block;
-    color: var(--color-foreground);
-  }
-  .rk-post-date {
-    color: var(--color-foreground-muted);
-  }
-  .rk-post-avatar {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: var(--brand-fill);
-    color: var(--brand-ink);
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .rk-post-cover {
-    margin-top: 48px;
-  }
-
-  .rk-post-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 240px;
-    gap: 64px;
-    margin-top: 56px;
-  }
-  .rk-post-main {
-    max-width: 760px;
-    min-width: 0;
-  }
-  .rk-post-toc-inline {
-    display: none;
-  }
-  .rk-post-toc-aside {
-    position: relative;
-  }
-  .rk-post-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    margin-top: 48px;
-    padding-top: 28px;
-    border-top: 1px solid var(--color-border);
-  }
-  .rk-post-back {
-    font-weight: 600;
-    color: var(--brand-text);
-    text-decoration: none;
-  }
-
-  .rk-post-related {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .rk-post-card {
-    display: grid;
-    height: 100%;
-    border: 1px solid var(--color-card-border);
-    border-radius: var(--theme-radius-xl);
-    background: var(--color-card);
-    color: inherit;
-    text-decoration: none;
-  }
-  .rk-post-card :global(.rk-post-card__cover) {
-    margin: 10px;
-    width: auto;
-    height: 180px;
-  }
-  .rk-post-card__text {
-    display: grid;
-    gap: 6px;
-    padding: 6px 20px 22px;
-  }
-  .rk-post-card__meta {
-    font-size: 14px;
-    color: var(--color-foreground-muted);
-  }
-  .rk-post-card__title {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    font-weight: var(--theme-heading-weight);
-    letter-spacing: -0.02em;
-    line-height: 1.25;
-  }
-
-  @media (max-width: 1100px) {
-    .rk-post-grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
-    }
-    .rk-post-toc-aside {
-      display: none;
-    }
-    .rk-post-toc-inline {
-      display: block;
-    }
-    .rk-post-main {
-      max-width: none;
-    }
-  }
-  @media (max-width: 900px) {
-    .rk-post-related {
-      grid-template-columns: 1fr;
-    }
-  }
-  @media (max-width: 639px) {
-    .rk-post-head {
-      padding-top: 2rem;
-    }
-  }
-</style>

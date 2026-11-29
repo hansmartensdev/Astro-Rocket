@@ -1,50 +1,145 @@
-# Agent Guide
+# Working in this codebase
 
-Instructions for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this project.
+Astro Rocket is a starter theme. You are almost certainly here to help someone
+build **their** website on top of it, not to develop the theme itself. This file
+tells you where everything lives and which conventions to follow, so you can
+make changes that fit rather than changes that merely work.
 
-This project is built on [Velocity](https://github.com/southwellmedia/velocity). Read and follow @.agents/velocity.md before changing code. Velocity upgrades keep that file current, so put your own rules here instead.
+## The shape of the project
 
-Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-site` (set up or rebuild the whole site from a brief), `velocity-add-page`, `velocity-add-component`, `velocity-add-content`, `velocity-add-locale`, `velocity-connect-forms` and `velocity-rebrand`. If your tool doesn't load skills automatically, read the matching `SKILL.md` before starting the task.
+```
+src/config/          Site settings — start here for almost any request
+src/content/         The site's content (Markdown/MDX/JSON collections)
+src/i18n/            All user-facing interface text, per language
+src/components/      44 components, grouped by purpose
+src/pages/           Routes; a file here is a URL
+src/layouts/         Page shells the routes render into
+src/lib/             Helpers for blog, projects, tags, SEO, themes
+src/styles/          Design tokens and the eight colour themes
+component-registry.json   Machine-readable catalogue of every component
+```
 
-## Project notes
+**Read `component-registry.json` first.** It lists every component with its
+category, purpose and props. It is the fastest way to find out whether the
+thing you are about to build already exists — it usually does.
 
-<!-- This file is yours. Upgrades won't change it. Add project-specific rules here. -->
+It is also the only source for the component count. Every number in the
+README and in the site copy is derived from it, and
+`src/__tests__/component-count.test.ts` fails if they drift apart. The figure
+used to be 57, taken from another theme's documentation; nothing checked it,
+so it survived in six places while the showcase page's own badge said 50+.
+Do not write a component count you have not counted from this file.
 
-This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `README.md` describes it for people; these notes are the rules that keep a change in line with it.
+## Where to make a change
 
-### Settings
+| The request | The file |
+|---|---|
+| Site name, logo, social links, contact details | `src/config/site.config.ts` |
+| Navigation menus | `src/config/nav.config.ts` |
+| Languages | `src/config/i18n.config.ts` |
+| Cookie-consent behaviour | `src/config/consent.config.ts` |
+| Any interface text, including `aria-label`, `alt`, `placeholder` and `title` | `src/i18n/en.json` (and other locales) |
+| A blog post | a new `.mdx` file in `src/content/blog/<locale>/` |
+| A project | a new `.mdx` file in `src/content/projects/<locale>/` |
+| Colours | `src/styles/themes/*.css` — eight themes, tokens only |
 
-- The theme's switches are in `src/config/rocket.config.mjs`: `language`, `font`, `color`, `colorSwitch`, `announcement`, `comments`, `effects` and `showcase`, each explained there. It's plain JavaScript because `astro.config.mjs` reads it (the fonts depend on `font`); keep it that way, with the JSDoc type above `rocket` in step.
-- A setting that turns a page off removes its route from `routes` in `nav.config.ts` and its links, and the page builds nothing (`getStaticPaths` returns `[]`), as `showcase` does. Follow that for a new switch.
-- Old addresses go in `src/config/redirects.mjs`; `tests/e2e/redirects.spec.ts` checks each one lands on a page that exists.
+**Page copy is not in the page files.** Text lives in `src/i18n/en.json` and is
+read through `t()`. Editing a heading usually means editing JSON, not `.astro`.
+If a page appears to have hard-coded text, check the locale file first.
 
-### Languages
+## Before a feature goes in
 
-- A site has one language, `rocket.language`; `src/i18n/locales.mjs` reads it. The words are in `src/i18n/translations/<language>.ts` (en, fr, es, nl). A new key goes in all four files; `nl.ts` also carries Velocity's `ui.ts` strings, which ship for en, es and fr only. Arrays keep the English length: views map over `en`'s arrays by index.
-- Headings built from parts (`title` + accent word, the hero's `title` + typed word + `typingEnd`) may have an empty part, so each language can keep its own word order. Render the parts so an empty one leaves no stray space.
-- Content schemas accept all four languages (`languages` in `locales.mjs`), so English demo files don't break a build in another language; each language shows only its own folder.
+**Two questions, before the merge and not after.** Does a general user of this
+theme need it? Does the theme need it? A working contribution answers neither,
+and a feature merged on the strength of working code arrives with a
+maintenance surface nobody agreed to carry.
 
-### Colour and contrast
+Answering no is not a rejection of the contributor. It is cheaper for everyone
+than a feature the theme carries and nobody maintains.
 
-- Never write a brand shade for text or a fill whose text sits on it. Use the roles in `src/styles/themes/rocket-colors.css`, which hold for all eight colours in both modes: `--brand-text` for brand-coloured text (4.5:1 on the page and on `--background-secondary`), `--brand-fill` and `--brand-fill-hover` for a filled surface, `--brand-ink` for the text on it. A fixed shade such as `brand-600` fails in sky, cyan, teal or emerald.
-- Sections take turns on the page colour and `--background-secondary` (the zebra): give a section `rk-zebra`, or Velocity's `tone="secondary"` for Steps and Faq. In dark mode, cards on a zebra band are a step lighter (`rocket.css`).
-- Check a visual change in all eight colours and both modes: axe in every colour, not only the default blue.
+## Conventions worth keeping
 
-### Pages and posts
+- **Use existing components.** Check the registry before writing a new one.
+  Components share one design language; a bespoke element breaks it.
+- **Use the design tokens.** Colours come from CSS custom properties defined in
+  `src/styles/`. Never hard-code a hex value — it will not follow the colour
+  theme, and it will fail the contrast checks.
+- **Every locale file stays in step.** Adding a key to `en.json` means adding it
+  to every other locale, or that language falls back mid-page.
+- **Motion respects `prefers-reduced-motion`.** Anything animated must stop for
+  visitors who ask it to.
+- **Images go through `astro:assets`.** Use the `<Image>` component so sizes and
+  formats are generated at build time.
+- **Zero JavaScript unless it earns its place.** Astro ships none by default;
+  reach for a `<script>` only when the interaction genuinely needs one.
 
-- Posts render after the page's Content Security Policy is made (`deferRender` in `src/content.config.ts`), so a component used inside a post can't have a `<style>` block: its styles would be blocked. Use Tailwind classes or a global stylesheet (`YouTube.astro` and Velocity's `VideoEmbed` do).
-- A component that loads from another host adds that host to the policy with `Astro.csp.insertScriptResource()`, and stylesheets with `Astro.csp.insertStyleResource({ resource, kind: 'element' })`: this site's policy reads stylesheets from `style-src-elem`, so a resource without `kind: 'element'` doesn't let them in. The comment components (`site/CommentsGiscus.astro`, `site/CommentsArtalk.astro`) do both.
-- The homepage hero's heading must stay one `<h1>`: "Astro Rocket —" on the first line, the accent on the second. When typing is on, its phrases (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), end on the same words as `titleAccent`, and reach screen readers as a list.
+## Commit messages
 
-### Motion
+This repository is public. Its history is read by people deciding whether to
+trust the theme, so a commit message is part of the product.
 
-- Every effect has a switch in `rocket.config.mjs` → `effects` and stands still under reduced motion. Keep both for a new one. Motion that runs longer than five seconds needs a pause button, as the running row of tools (`site/Ticker.astro`) has.
+- **Describe the change and why the design is what it is.** A maintainer
+  reading this in a year needs the reasoning behind a decision, not an account
+  of how it was reached.
+- **Never narrate the process.** No first-person account of what was tried,
+  what was missed, or what was learned. "The gate is scoped to the demo
+  deployment" belongs here; "I only tested two states" does not.
+- **Assistant trailers stay.** A commit written with an assistant ends with a
+  `Co-Authored-By` line naming it and a `Claude-Session` link to the session
+  that produced it. The tooling adds both and they are kept, so the authorship
+  recorded on a commit matches who wrote it. This file asked for them to be
+  stripped until 2026-09-05, while 218 commits on `main` carried them; the rule
+  now says what the history does.
+- **Present tense, describing the code after the change.** "Scope demo content
+  to the demo deployment", not "Fixed the demo leaking".
+- **The subject names the change; it does not argue for it.** "Rewrite the
+  README overview", not "Say what Astro Rocket is before saying what is inside
+  it". No comparisons, no "not X but Y", no reasoning in the title — that is
+  what the body is for. Somebody scanning the history wants to know what each
+  commit did.
+- **Keep the subject line to 72 characters, and prefer 50.** GitHub builds a
+  pull request's title from the subject and cuts it at that length, moving what
+  is left into the description — so an over-long subject opens the pull request
+  with a fragment like "…arsing". The body is where detail belongs; it has no
+  limit.
 
-### Forms
+## Checks
 
-- The contact form and the newsletter send through Resend from the Actions in `src/actions/index.ts` (`src/lib/resend.ts`), after the rate limit in `src/lib/rate-limit.ts`. The newsletter is double opt-in: `src/pages/api/newsletter.ts` takes the click on `/newsletter/`. Keep it that way.
-- Without a way to deliver, production refuses a submission. The end-to-end tests start a stand-in endpoint (`playwright.config.ts`) so the forms deliver there.
+- **A check is not finished until it has failed once on purpose.** Write it,
+  run it against the broken state it exists to catch, watch it go red, then fix
+  the code and watch it go green. A check only ever run against working code is
+  an assumption with a green tick on it.
+- **Verify the path that fails, not only the path that works.** A container CI
+  job whose readiness loop ended in `sleep` passed while the container was
+  dead, and an export service with no `SITE_URL` argument shipped localhost
+  canonical tags with both build-time guards silent. Both were tested only in
+  the state where everything works.
 
-### Velocity's files
+## Commands
 
-Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `content.config.ts` (content in any of the four languages), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches; `ignoreCommand: "exit 1"` so every other push builds, whatever the Vercel dashboard's Ignored Build Step says), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.
+```bash
+pnpm dev          # development server
+pnpm build        # production build — run before declaring work finished
+pnpm check        # astro check, TypeScript, ESLint and Prettier
+pnpm test         # Vitest unit tests
+pnpm fix          # apply ESLint and Prettier fixes
+```
+
+`pnpm build` is the real test. It runs `astro check`, the content-collection
+schemas and the link validation, and it fails on problems a dev server hides.
+
+## Things that are easy to get wrong
+
+- **Content collections are schema-checked.** Frontmatter that does not match
+  `src/content.config.ts` fails the build. Read the schema before adding fields.
+- **Drafts are filtered in production only.** `draft: true` still renders in
+  `pnpm dev`, so verify with a build.
+- **A draft is unreachable.** Linking to a drafted post or project produces a
+  404 in production. Check inbound links before drafting something.
+- **The theme supports multiple languages.** Locale-prefixed routes are
+  generated automatically; do not create `src/pages/<locale>/` files by hand.
+
+## Before you finish
+
+Run `pnpm build`. Then confirm what you changed is actually visible on the page
+you changed it on — not merely that the command exited without an error.

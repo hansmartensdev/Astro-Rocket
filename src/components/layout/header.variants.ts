@@ -9,25 +9,28 @@ export const headerVariants = cva('z-50', {
     },
     variant: {
       default: 'bg-background/80 backdrop-blur-lg border-b border-border/50',
-      solid: 'bg-background border-b border-border',
+      solid: 'bg-background border-b border-border-strong',
       transparent: 'bg-transparent',
     },
     shape: {
-      bar: 'w-full',
-      floating: 'rounded-2xl transition-[background,border-color,box-shadow] duration-300',
+      bar: 'w-full transition-[background,border-color,box-shadow,backdrop-filter] duration-300',
+      floating: 'rounded-2xl',
     },
   },
   compoundVariants: [
     // Floating + fixed: centered with gap
-    { shape: 'floating', position: 'fixed', class: '!left-1/2 !right-auto -translate-x-1/2 w-[calc(100%-2rem)] max-w-4xl mt-4' },
+    { shape: 'floating', position: 'fixed', class: '!left-1/2 !right-auto -translate-x-1/2 w-[calc(100%-3rem)] max-w-6xl mt-4 animate-header-drop' },
     // Floating + sticky: centered with gap
-    { shape: 'floating', position: 'sticky', class: '!top-4 mx-auto max-w-4xl' },
+    { shape: 'floating', position: 'sticky', class: '!top-4 mx-auto max-w-6xl' },
     // Floating + static: centered
-    { shape: 'floating', position: 'static', class: 'mx-auto max-w-4xl' },
-    // Floating + transparent: glass effect
-    { shape: 'floating', variant: 'transparent', class: 'bg-white/[0.06] backdrop-blur-xl border border-white/[0.08]' },
+    { shape: 'floating', position: 'static', class: 'mx-auto max-w-6xl' },
+    // Floating + transparent: frosted glass. The backdrop blur is for
+    // readability, not for looks — at rest this header sits over a hero, and
+    // whatever the hero draws behind the nav links is detail beside small
+    // text. Clear glass looks better and reads worse.
+    { shape: 'floating', variant: 'transparent', class: 'bg-white/[0.08] backdrop-blur-md border border-white/[0.1]' },
     // Floating + default: semi-transparent with blur
-    { shape: 'floating', variant: 'default', class: '!bg-background/80 backdrop-blur-xl !border border-border/50 !border-b-border/50' },
+    { shape: 'floating', variant: 'default', class: '!bg-background/90 backdrop-blur-xl !border border-border/50 !border-b-border/50' },
     // Floating + solid: opaque
     { shape: 'floating', variant: 'solid', class: '!bg-background !border border-border !border-b-border' },
   ],
@@ -39,7 +42,7 @@ export const headerVariants = cva('z-50', {
 });
 
 export const headerInnerVariants = cva(
-  'flex items-center justify-between',
+  'flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr]',
   {
     variants: {
       size: {
@@ -49,7 +52,7 @@ export const headerInnerVariants = cva(
       },
       shape: {
         bar: 'mx-auto max-w-6xl px-6',
-        floating: 'px-4',
+        floating: 'px-6',
       },
     },
     defaultVariants: {

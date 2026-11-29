@@ -1,20 +1,37 @@
 ---
-// velocity-single-language: tag pages are built for the default locale from its posts' tags.
-/**
- * A tag's page (default locale): /blog/tag/<slug>/, the posts with that tag.
- * Content lives in src/views/BlogIndexView.astro.
- */
-import BlogIndexView from '@/views/BlogIndexView.astro';
+import BlogTagView from '@/components/blog/views/BlogTagView.astro';
 import { defaultLocale } from '@/i18n';
-import { getPosts } from '@/lib/blog';
-import { tagSlug } from '@/lib/tags';
+import {
+  BLOG_TAG_CLOUD_LIMIT,
+  collectTags,
+  collectTopTags,
+  getPublishedPosts,
+  tagToSlug,
+} from '@/lib/blog';
 
+// Tag archive pages for the default locale. Additional locales are served by
+// `src/pages/[locale]/blog/tag/[tag].astro`, which renders the same view.
 export async function getStaticPaths() {
-  const tags = [...new Set((await getPosts(defaultLocale)).flatMap((p) => p.data.tags))];
-  return tags.map((tag) => ({ params: { tag: tagSlug(tag) }, props: { tag } }));
+  const posts = await getPublishedPosts(defaultLocale);
+  const tags = collectTags(posts);
+  const topTags = collectTopTags(posts, BLOG_TAG_CLOUD_LIMIT);
+
+  return tags.map((tag) => {
+    const postsForTag = posts.filter((p) => p.data.tags.includes(tag));
+    // Make sure the active tag is always present in the cloud, even if
+    // it's not popular enough to make the top N; otherwise the user
+    // lands on a tag page that doesn't visually acknowledge the tag.
+    const visibleTags = topTags.includes(tag)
+      ? topTags
+      : [tag, ...topTags.slice(0, BLOG_TAG_CLOUD_LIMIT - 1)];
+    return {
+      params: { tag: tagToSlug(tag) },
+      props: { tag, posts: postsForTag, visibleTags },
+    };
+  });
 }
 
-const { tag } = Astro.props as { tag: string };
+const { tag, posts, visibleTags } = Astro.props;
 ---
 
-<BlogIndexView locale={defaultLocale} tag={tag} />
+<BlogTagView locale={defaultLocale} tag={tag} posts={posts} visibleTags={visibleTags} />

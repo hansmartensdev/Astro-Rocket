@@ -5,8 +5,8 @@
  * Uses Header + Footer with content page configuration
  */
 import BaseLayout from './BaseLayout.astro';
-import SiteHeader from '@/components/site/SiteHeader.astro';
-import SiteFooter from '@/components/site/SiteFooter.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
 
 interface Props {
   title?: string;
@@ -15,11 +15,19 @@ interface Props {
   imageAlt?: string;
   noindex?: boolean;
   nofollow?: boolean;
-  /** Include this page in the Pagefind site search index (default: true) */
-  searchable?: boolean;
+  showScrollProgress?: boolean;
+  eagerReveal?: boolean;
+  /**
+   * Footer background. Set this to the opposite of the page's last section so
+   * the zebra pattern (bg-background ↔ bg-background-secondary) stays intact:
+   * - last section `bg-background`           → footer `secondary`
+   * - last section `bg-background-secondary` → footer `default`
+   */
+  footerBackground?: 'default' | 'secondary' | 'invert';
 }
 
-const { title, description, image, imageAlt, noindex, nofollow, searchable = true } = Astro.props;
+const { title, description, image, imageAlt, noindex, nofollow, showScrollProgress = false, eagerReveal = false, footerBackground = 'default' } = Astro.props;
+
 ---
 
 <BaseLayout
@@ -29,13 +37,22 @@ const { title, description, image, imageAlt, noindex, nofollow, searchable = tru
   imageAlt={imageAlt}
   noindex={noindex}
   nofollow={nofollow}
+  eagerReveal={eagerReveal}
 >
-  <SiteHeader slot="header" />
+  <Header
+    slot="header"
+    position="fixed"
+    shape="bar"
+    variant="solid"
+    size="lg"
+    showActiveState
+    showCta={false}
+    showScrollProgress={showScrollProgress}
+  />
 
-  <!-- BaseLayout already renders <main>; this wrapper only offsets the fixed header -->
-  <div class="min-h-screen pt-(--header-offset)" data-pagefind-body={searchable ? '' : undefined}>
+  <main class="min-h-screen pt-16">
     <slot />
-  </div>
+  </main>
 
-  <SiteFooter slot="footer" />
+  <Footer slot="footer" layout="columns" background={footerBackground} />
 </BaseLayout>

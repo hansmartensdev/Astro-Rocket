@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://velocity.dev/component-registry.schema.json",
-  "title": "Velocity Component Registry",
-  "description": "Schema for the Velocity component registry",
+  "$id": "https://github.com/hansmartensdev/astro--rocket/component-registry.schema.json",
+  "title": "Astro Rocket Component Registry",
+  "description": "Schema for the Astro Rocket component registry",
   "type": "object",
   "required": ["version", "categories", "utilities", "components"],
   "properties": {
@@ -82,29 +82,11 @@
     },
     "component": {
       "type": "object",
-      "required": ["name", "description", "category", "files", "dependencies", "premium", "example"],
+      "required": ["name", "category", "files", "dependencies", "premium"],
       "properties": {
         "name": {
           "type": "string",
           "description": "Display name of the component"
-        },
-        "description": {
-          "type": "string",
-          "minLength": 1,
-          "description": "One line: what the component is for. Shown in .agents/components.md"
-        },
-        "useInstead": {
-          "type": "array",
-          "items": {
-            "type": "string",
-            "minLength": 1
-          },
-          "description": "Short notes steering agents to the right component or approach (e.g. \"Use Button with href for links styled as buttons\")"
-        },
-        "example": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Short, valid Astro usage snippet that imports the component by its real path and uses real props"
         },
         "category": {
           "type": "string",

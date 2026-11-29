@@ -10,6 +10,9 @@
  * </Tabs>
  */
 import { cn } from '@/lib/cn';
+import { t, getLocaleFromPath } from '@/i18n';
+
+const locale = getLocaleFromPath(Astro.url.pathname);
 
 interface Tab {
   id: string;
@@ -27,7 +30,7 @@ const { tabs, defaultValue = tabs[0]?.id, class: className } = Astro.props;
 
 <div class={cn('w-full', className)} data-tabs data-default={defaultValue}>
   <!-- Tab List -->
-  <div class="flex border-b border-border" role="tablist" aria-label="Tabs">
+  <div class="flex border-b border-border" role="tablist" aria-label={t('common.tabs', locale)}>
     {tabs.map((tab) => (
       <button
         type="button"
@@ -58,7 +61,8 @@ const { tabs, defaultValue = tabs[0]?.id, class: className } = Astro.props;
 
 <script>
   function initTabs() {
-    document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((container) => {
+    const tabContainers = document.querySelectorAll<HTMLElement>('[data-tabs]');
+    tabContainers.forEach((container) => {
       if (container.dataset.tabsInit) return;
       container.dataset.tabsInit = 'true';
 
@@ -116,7 +120,7 @@ const { tabs, defaultValue = tabs[0]?.id, class: className } = Astro.props;
         trigger.addEventListener('keydown', (e) => {
           const triggersArray = Array.from(triggers);
           const currentIndex = triggersArray.indexOf(trigger);
-          let newIndex: number;
+          let newIndex = currentIndex;
 
           switch (e.key) {
             case 'ArrowLeft':
