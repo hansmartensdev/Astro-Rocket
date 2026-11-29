@@ -32,7 +32,7 @@ Elements with `data-spot` are glass: a little see-through, with the light behind
 The animations are Astro Rocket 2.7's, in `src/components/fx/Motion.astro`:
 
 - when a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in when a visitor arrives from elsewhere (not when moving between the site's own pages);
-- below the hero, sections, tiles and cards rise into view as you scroll to them, once. Cards in a row come in one after another; cards already on the first screen rise in just after the hero.
+- below the hero, every piece of a page rises into view as it's scrolled to, once: each heading, paragraph, list and picture of a post or project, each card and tile, each link and line. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the first screen rises in just after the hero.
 
 In your own markup:
 
