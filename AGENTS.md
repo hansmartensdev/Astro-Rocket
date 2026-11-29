@@ -9,3 +9,36 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 ## Project notes
 
 <!-- This file is yours. Upgrades won't change it. Add project-specific rules here. -->
+
+This project is Astro Rocket 3.0, a theme by Hans Martens on Velocity 2.7.4. `README.md` describes it for people; these notes are the rules that keep a change in line with it.
+
+### Settings
+
+- The theme's switches are in `src/config/rocket.config.mjs`: `font`, `color`, `colorSwitch`, `announcement`, `comments`, `effects` and `showcase`, each explained there. It's plain JavaScript because `astro.config.mjs` reads it (the fonts depend on `font`); keep it that way, with the JSDoc type above `rocket` in step.
+- A setting that turns a page off removes its route from `routes` in `nav.config.ts` and its links, and the page builds nothing (`getStaticPaths` returns `[]`), as `showcase` does. Follow that for a new switch.
+- Old addresses go in `src/config/redirects.mjs`; `tests/e2e/redirects.spec.ts` checks each one lands on a page that exists.
+
+### Colour and contrast
+
+- Never write a brand shade for text or a fill whose text sits on it. Use the roles in `src/styles/themes/rocket-colors.css`, which hold for all eight colours in both modes: `--brand-text` for brand-coloured text (4.5:1 on the page and on `--background-secondary`), `--brand-fill` and `--brand-fill-hover` for a filled surface, `--brand-ink` for the text on it. A fixed shade such as `brand-600` fails in sky, cyan, teal or emerald.
+- Sections take turns on the page colour and `--background-secondary` (the zebra): give a section `rk-zebra`, or Velocity's `tone="secondary"` for Steps and Faq. In dark mode, cards on a zebra band are a step lighter (`rocket.css`).
+- Check a visual change in all eight colours and both modes: axe in every colour, not only the default blue.
+
+### Pages and posts
+
+- Posts render after the page's Content Security Policy is made (`deferRender` in `src/content.config.ts`), so a component used inside a post can't have a `<style>` block: its styles would be blocked. Use Tailwind classes or a global stylesheet (`YouTube.astro` and Velocity's `VideoEmbed` do).
+- A component that loads from another host adds that host to the policy with `Astro.csp.insertScriptResource()`, and stylesheets with `Astro.csp.insertStyleResource({ resource, kind: 'element' })`: this site's policy reads stylesheets from `style-src-elem`, so a resource without `kind: 'element'` doesn't let them in. The comment components (`site/CommentsGiscus.astro`, `site/CommentsArtalk.astro`) do both.
+- The homepage hero's heading must stay one `<h1>`; the typing words (`site/TypingWords.astro`) run once, in under five seconds (WCAG 2.2.2), and give screen readers the words as a list.
+
+### Motion
+
+- Every effect has a switch in `rocket.config.mjs` → `effects` and stands still under reduced motion. Keep both for a new one. Motion that runs longer than five seconds needs a pause button, as the running row of tools (`site/Ticker.astro`) has.
+
+### Forms
+
+- The contact form and the newsletter send through Resend from the Actions in `src/actions/index.ts` (`src/lib/resend.ts`), after the rate limit in `src/lib/rate-limit.ts`. The newsletter is double opt-in: `src/pages/api/newsletter.ts` takes the click on `/newsletter/`. Keep it that way.
+- Without a way to deliver, production refuses a submission. The end-to-end tests start a stand-in endpoint (`playwright.config.ts`) so the forms deliver there.
+
+### Velocity's files
+
+Rocket changes some files Velocity owns, on purpose, and `npm run check:agent` lists them (`ownership/edited`): `BaseLayout.astro` and `theme-script.js` (the font pair and the colour before first paint), `BlogLayout.astro` (the post in Rocket's design), `playwright.config.ts` (the stand-in endpoint), `vercel.json` (no deploys from `claude/*` branches), and accessibility fixes in `Progress`, `Toast` and the Badge's `brand` variant. A Velocity upgrade replaces them; reapply each change after one.

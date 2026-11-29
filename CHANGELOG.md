@@ -6,7 +6,62 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
+## [3.0.0] — Unreleased
+
+<!-- Hans: the release's opening line, in your words. -->
+
+Astro Rocket 3.0 is a new theme on Velocity 2.7.4: a new design, rebuilt page by page, that keeps 2.7's name, its eight colour themes and its projects, and brings over most of its features. It is not an update to apply to a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
+
+### Added
+
+- **A new design:** a light page with a floating pill header, accent words in italic, cards in a bento grid, and sections that take turns on two background colours; a dark mode beside it.
+- **Four font pairs** (`font` in `src/config/rocket.config.mjs`): Studio, Editorial, Grotesk and Geometric. Only the chosen pair is built into the site.
+- **One settings file**, `src/config/rocket.config.mjs`: the font, the colour, the colour swatches, the announcement bar, comments, the effects and the components page.
+- **Pages:** Services; a projects overview with a page per project; About and Contact in the new design; a blog with a featured post, tag pages and the newsletter signup; a confirmation page for the newsletter.
+- **Covers the theme draws** for a post without a picture, from its `cover` word and `icon`.
+- **A double opt-in newsletter:** a signup gets an email with a link, and the address goes into Resend's contacts only after the click.
+- **An announcement bar** above the header, which visitors can close.
+- **Redirects** from 2.7's addresses that 3.0 doesn't have (`src/config/redirects.mjs`).
+
+### Changed
+
+- **Velocity 2.7.4** under the theme, with its components, its Content Security Policy, its tests and its `check:agent`.
+- **The forms** send through Resend's REST API from Astro Actions, with no SDK, and keep 2.7's rate limit of five submissions a minute per address. Without a way to deliver, a live site refuses a submission instead of losing it.
+- **Comments** come from Giscus or Artalk, set in `rocket.config.mjs` → `comments`, and load when a reader scrolls near them.
+- **YouTube videos** load nothing from YouTube before the reader presses play; 2.7 fetched the thumbnail from YouTube on page load. `<YouTube id title />` keeps 2.7's import path and props.
+- **The effects:** the typing word moved to the homepage hero and types its words once, in under five seconds. The running row of tools, the back-to-top ring and the reading-progress bar are each on a switch in `rocket.config.mjs` → `effects`. A pointer light on cards is new.
+- **Page transitions** use the browser's own view transitions instead of Astro's client router.
+- **The components page** shows each component in a card with its description and code from `component-registry.json`.
+
+### Removed
+
+- **Cusdis** comments, the cursor trail, LetterGlitch, the hero grid and beam, the hero's scroll indicator, the Lighthouse score blocks, and the `Counter` and `ProjectGallery` components.
+- **Umami analytics.** Velocity's Google Analytics and Tag Manager settings remain.
+- **Dutch.** The site is in English; Velocity's `velocity-add-locale` skill adds a language.
+- **Pagination** of the blog and the projects, and project tag pages.
+- **2.7's blog posts.** Four posts on setting up 3.0 replace them; their old addresses redirect.
+- **`llms.txt`** and the footer's newsletter form.
+
+### Migrating from 2.7
+
+3.0 changes nearly every file, so merging it into a 2.7 site would conflict throughout. Start from 3.0 and bring your own parts across:
+
+1. **Start from 3.0:** clone it into a new folder, `pnpm install`, `cp .env.example .env`.
+2. **Who you are:** copy your name, description, address, email and social links from 2.7's `src/config/site.config.ts` into 3.0's. The logo in the header and footer is `src/components/site/RocketMark.astro`; the share images use `src/assets/branding/logomark.svg`, and the favicon is `public/favicon.svg`.
+3. **Colour:** 2.7 set the first colour in `src/layouts/BaseLayout.astro` (`data-theme="blue"`). In 3.0 it's `color` in `rocket.config.mjs`. The eight names are the same.
+4. **Projects:** copy `src/content/projects/en/` and their pictures across. The fields are 2.7's. Remove `placeholder: true` from a project that should get its own page.
+5. **Blog posts:** copy them into `src/content/blog/en/`. These 2.7 fields are no longer read, and a post that still has them builds as before: `svgSlug`, `uid`, `faqs` and `toc`. In an `.mdx` post, Velocity's components keep their import paths, and so does `YouTube`. An import of `ProjectGallery`, `Counter`, `LetterGlitch`, `LighthouseScoresGrid` or `PostLink` has to go.
+6. **Comments:** move 2.7's `articleFeatures.comments` block from `site.config.ts` to `comments` in `rocket.config.mjs`. Its shape is the same, without `cusdis` and `emitMetadata`. A post's `comments: false` works as before.
+7. **Forms:** `RESEND_API_KEY` and `RESEND_FROM_EMAIL` keep their names. `RESEND_AUDIENCE_ID` becomes `RESEND_SEGMENT_ID`: Resend has renamed audiences to segments, and the ID is in its dashboard under Segments. The newsletter is now double opt-in, so new signups confirm by email; existing contacts are untouched. Set `SITE_URL`, which the confirmation link uses.
+8. **Settings that no longer exist:** `DEMO_DARK_MODE`, `PUBLIC_UMAMI_WEBSITE_ID`, `PUBLIC_UMAMI_SRC` and `NEWSLETTER_API_KEY` (which 2.7 never read). Remove them from your host's settings.
+9. **Words:** your page text goes in `src/i18n/translations/en.ts`, grouped by page. The homepage hero's typing words are `home.hero.typing`.
+10. **Old addresses:** `src/config/redirects.mjs` already sends 2.7's demo posts, tags and projects onward. Add your own posts and pages that 3.0 doesn't have, or change the lines that point at the demo's.
+11. **Check:** `pnpm validate`, then `pnpm build && pnpm test:e2e`.
+
+## 2.7, after 2.7.0 — never released
+
+These changes were on 2.7's main branch after 2.7.0 and were never released. 3.0 replaced the code they describe; the rate limit and reading the Resend settings at request time came along.
+
 
 ### Changed
 
