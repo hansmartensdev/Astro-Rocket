@@ -94,20 +94,28 @@
 
     mark(main);
     const fold = innerHeight;
-    const io = new IntersectionObserver(
-      (entries) => {
+    // As in Astro Rocket 2.7: a piece starts once it's 15% of the screen above
+    // the bottom edge, with 15% of it showing, so its rise plays in front of
+    // the reader instead of being hidden by the scroll as it peeks in at the
+    // bottom. A piece taller than most of the screen (a long code block, a
+    // large picture) starts as soon as any of it is there.
+    const reveal = (entries: IntersectionObserverEntry[], obs: IntersectionObserver) => {
         // Cards that come into view together go one after another.
         let together = 0;
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target as HTMLElement;
-          io.unobserve(el);
+          obs.unobserve(el);
           if ('rvCard' in el.dataset) el.style.transitionDelay = `${Math.min(together++, 4) * 100}ms`;
           el.classList.add('rv-in');
         }
-      },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
-    );
+      };
+    const shortObs = new IntersectionObserver((entries) => reveal(entries, shortObs), { rootMargin: '0px 0px -15% 0px', threshold: 0.15 });
+    const tallObs = new IntersectionObserver((entries) => reveal(entries, tallObs), { rootMargin: '0px 0px -15% 0px', threshold: 0 });
+    const io = {
+      observe: (el: Element) => (el.getBoundingClientRect().height > innerHeight * 0.85 ? tallObs : shortObs).observe(el),
+      unobserve: (el: Element) => { shortObs.unobserve(el); tallObs.unobserve(el); },
+    };
     // Cards on the first screen, counted across the page, so they rise one
     // after another just after the hero.
     let onScreen = 0;
@@ -157,7 +165,16 @@
       wait(el);
     }
     for (const prose of main.querySelectorAll<HTMLElement>('[data-reveal-content]')) {
-      for (const child of prose.children) wait(child as HTMLElement);
+      for (const child of prose.children as HTMLCollectionOf<HTMLElement>) {
+        // As in Astro Orbit: a list taller than half the screen comes in item
+        // by item, or its last items would arrive long before the reader.
+        if (/^(UL|OL)$/.test(child.tagName) && child.children.length > 2 && child.getBoundingClientRect().height > innerHeight * 0.5) {
+          child.setAttribute('data-reveal-items', '');
+          for (const item of child.children) wait(item as HTMLElement);
+        } else {
+          wait(child);
+        }
+      }
     }
 
     // A jump to a #section: that section, and everything above it, is shown
@@ -316,10 +333,13 @@
   }
 
   /* The text of posts and projects: shorter and lighter. */
-  [data-reveal-content] > .rv {
+  /* Only while waiting: once in (.rv-in), the piece goes all the way up. */
+  [data-reveal-content] > .rv:not(.rv-in),
+  [data-reveal-items] > .rv:not(.rv-in) {
     translate: 0 56px;
   }
-  [data-reveal-content] > .rv.rv-in {
+  [data-reveal-content] > .rv.rv-in,
+  [data-reveal-items] > .rv.rv-in {
     transition:
       opacity 0.7s var(--rv-ease),
       translate 0.9s var(--rv-ease);

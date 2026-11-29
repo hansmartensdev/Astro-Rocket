@@ -27,10 +27,10 @@ It's built to stay light:
 Every animation uses one easing curve, `cubic-bezier(0.16, 1, 0.3, 1)`: it starts fast and comes to rest without bouncing. The system is the one Astro Rocket 2.7 had, in `src/components/fx/Motion.astro`.
 
 - **The hero.** The badge, the heading, the line under it and the buttons slide up 80px one after another, 90ms apart. The heading only rises and doesn't fade, so the page's largest text is there at once.
-- **The header.** It drops in from above, 150ms after the hero starts.
-- **Sections.** Headings and blocks below the first screen slide up 96px and fade in as they come into view, once. In two-column sections, such as the services, the text and the card come in from their own side; on a phone they come up from below.
-- **Cards.** Rows of cards and steps come in one after another, 100ms apart.
-- **Posts and projects.** Paragraphs, headings, code and pictures rise one by one as you read, with a shorter movement.
+- **The header.** It drops in from above, 150ms after the hero starts, when you arrive on the site. Moving between its pages, it stays where it is.
+- **Sections.** Every heading, block and link below the hero slides up 96px and fades in as it comes into view, once. What's already on the first screen rises in just after the hero. In two-column sections, such as the services, the text and the card come in from their own side; on a phone they come up from below.
+- **Cards.** Each card comes in when it comes into view itself; cards that come in together, side by side, follow one another 100ms apart.
+- **Posts and projects.** Paragraphs, headings, code and pictures rise 56px one by one as you read, once they're a little way up the screen; a long list comes in item by item.
 - **Jumps.** A link to a section further down the page shows that section at once, instead of animating it mid-jump.
 
 Besides these:
