@@ -430,6 +430,17 @@ const fr: SiteStrings = {
     },
   },
   projectsPage: {
+    /** The gallery in a project's split hero (site/ProjectCarousel.astro). */
+    gallery: {
+      roledescription: 'galerie',
+      slide: 'image',
+      position: '{n} sur {total}',
+      previous: 'Image précédente',
+      next: 'Image suivante',
+      choose: 'Choisir une image',
+      goTo: "Aller à l'image {n}",
+      label: '{title} : images',
+    },
     title: 'Projets',
     description:
       'Une sélection de réalisations : sites web, outils et projets open source créés par Astro Rocket.',

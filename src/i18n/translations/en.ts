@@ -415,6 +415,17 @@ const en = {
   /** The projects overview and a project's page (views/ProjectsIndexView.astro,
    *  views/ProjectView.astro): Rocket 2.7's text. */
   projectsPage: {
+    /** The gallery in a project's split hero (site/ProjectCarousel.astro). */
+    gallery: {
+      roledescription: 'gallery',
+      slide: 'slide',
+      position: '{n} of {total}',
+      previous: 'Previous picture',
+      next: 'Next picture',
+      choose: 'Choose a picture',
+      goTo: 'Go to picture {n}',
+      label: '{title}: pictures',
+    },
     title: 'Projects',
     description: 'Selected work — websites, tools, and open-source projects built by Astro Rocket.',
     heroBadge: 'Selected work',

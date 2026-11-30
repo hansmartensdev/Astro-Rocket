@@ -7,7 +7,23 @@ tone: violet
 tags: ["Astro", "TypeScript", "Tailwind CSS", "Open Source"]
 services: ["Design System", "Component Library", "Open Source"]
 url: "https://astrorocket.dev"
+urlLabel: "View the demo"
 repo: "https://github.com/hansmartensdev/Astro-Rocket"
+icon: "rocket"
+# The pictures in the project page's split hero, to swipe through. A slide
+# can also be a video in public/ with a poster picture:
+#  - video: "/videos/demo.mp4"
+#    poster: "../../../assets/projects/astro-rocket-blue.jpg"
+#    alt: "What the video shows"
+gallery:
+  - src: "../../../assets/projects/astro-rocket-blue.jpg"
+    alt: "The Astro Rocket homepage in dark mode in Blue, the default colour: 'Astro Rocket — Web Designer & Developer' in the hero"
+  - src: "../../../assets/projects/astro-rocket-indigo.jpg"
+    alt: "The same homepage in Indigo"
+  - src: "../../../assets/projects/astro-rocket-violet.jpg"
+    alt: "The same homepage in Violet"
+  - src: "../../../assets/projects/astro-rocket-teal.jpg"
+    alt: "The same homepage in Teal"
 featured: true
 order: 0
 locale: en

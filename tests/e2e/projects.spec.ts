@@ -60,3 +60,16 @@ test('a tag page shows the projects with that tag', async ({ page }) => {
   await expect(page.locator('h1')).toHaveText(/^\s*#/);
   await expect(page.locator('.pj-grid > li')).toHaveCount(count);
 });
+
+test('the gallery beside a project title moves with its buttons', async ({ page }) => {
+  test.skip(!aurora.projects || !slugs.includes('astro-rocket'), 'no demo gallery');
+  await page.goto('/projects/astro-rocket');
+  const gallery = page.getByRole('region', { name: /pictures/ });
+  await expect(gallery).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View the demo' })).toBeVisible();
+  const current = gallery.locator('[data-carousel-current]');
+  await expect(current).toHaveText('1');
+  await gallery.getByRole('button', { name: 'Next picture' }).click();
+  await expect(current).toHaveText('2');
+  await expect(gallery.getByRole('tab').nth(1)).toHaveAttribute('aria-selected', 'true');
+});

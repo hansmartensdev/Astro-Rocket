@@ -29,11 +29,14 @@ interface Props {
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
+  /** Text on the left and the `media` slot (a project's gallery) on the
+   *  right, as Astro Rocket 2.7's project pages. */
+  split?: boolean;
   /** The heading's id, for the section's aria-labelledby. */
   id?: string;
 }
 
-const { badge, lines, lead, size = 'full', id = 'rk-hero-title' } = Astro.props;
+const { badge, lines, lead, size = 'full', id = 'rk-hero-title', split = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -49,7 +52,39 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   <span class="rk-hero__rim" aria-hidden="true"></span>
   {/* The lit line on the bottom edge, with its running flash. */}
   <EdgeLight side="bottom" />
-  <div class="rk-hero__inner">
+  <div class:list={['rk-hero__inner', split && 'rk-hero__inner--split']}>
+    {split ? (
+      <>
+        {/* The split hero of a project page: the text on the left, the
+            gallery (slot "media") on the right; one above the other on a
+            phone. */}
+        <div class="rk-hero__text">
+        {badge && <p class="rk-badge">{badge}</p>}
+        <h1 id={id} class="rk-hero__title">
+          {words.map((line) => (
+            <span class="rk-hero__line">
+              {line.map((x) => (
+                <>
+                  <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
+                </>
+              ))}
+            </span>
+          ))}
+        </h1>
+        {leadText && <p class="rk-hero__lead">{leadText}</p>}
+        {Astro.slots.has('actions') && (
+          <div class="rk-hero__actions">
+            <slot name="actions" />
+          </div>
+        )}
+        <slot />
+        </div>
+        <div class="rk-hero__media">
+          <slot name="media" />
+        </div>
+      </>
+    ) : (
+      <>
     {badge && <p class="rk-badge">{badge}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line) => (
@@ -69,6 +104,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       </div>
     )}
     <slot />
+      </>
+    )}
   </div>
 </section>
 
@@ -205,6 +242,32 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-hero--page .rk-hero__title {
     font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+  }
+
+  /* Split: the text left, the gallery right, from 1024px; below that, one
+     above the other. */
+  .rk-hero__inner--split {
+    display: grid;
+    gap: 48px;
+    width: 100%;
+    max-width: 72rem;
+    text-align: left;
+  }
+  .rk-hero__inner--split .rk-hero__lead {
+    margin-inline: 0;
+  }
+  .rk-hero__inner--split .rk-hero__actions {
+    justify-content: flex-start;
+  }
+  .rk-hero__inner--split .rk-hero__title {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+  }
+  @media (min-width: 1024px) {
+    .rk-hero__inner--split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 56px;
+    }
   }
 </style>
 
