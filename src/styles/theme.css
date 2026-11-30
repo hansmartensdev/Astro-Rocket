@@ -107,3 +107,17 @@
 :root {
   --theme-radius-button: 9999px;
 }
+
+/*
+ * The dividers that stand on their own in the content: above the footer's
+ * copyright, under a post's or a project's text, and above the related
+ * posts. 2px in the stronger border colour, so they read as a line, not a
+ * hairline. Section edges have their lit line (EdgeLight) instead; lines
+ * inside cards and tables stay as their components draw them.
+ */
+:root {
+  --rk-divider: 2px solid var(--color-border-strong);
+}
+.rk-divider {
+  border-top: var(--rk-divider);
+}

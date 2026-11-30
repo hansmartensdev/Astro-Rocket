@@ -34,7 +34,7 @@ const relatedPosts = (await getPosts(locale))
 ---
 
 {relatedPosts.length > 0 && (
-  <section class="border-t border-border pt-[var(--space-section-header)] mt-[var(--space-section-header)]" aria-labelledby="rp-title">
+  <section class="rk-divider pt-[var(--space-section-header)] mt-[var(--space-section-header)]" aria-labelledby="rp-title">
     <h2 id="rp-title" class="font-display text-2xl font-bold text-foreground mb-[var(--space-stack-lg)]">
       {t('blog.relatedPosts')}
     </h2>
