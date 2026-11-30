@@ -52,9 +52,14 @@ const facts = [
 
 // The split hero's gallery: the project's `gallery`, or else its hero or
 // cover picture as one slide. Without any, the cover the theme draws.
+// `gallery` can be missing although the schema defaults it: Astro clears its
+// content cache only when src/content.config.ts changes, not when the schema
+// in src/config/collections.ts does, so an entry cached before the field
+// existed (on a host that keeps the cache, such as Vercel) comes without it.
 const picture = data.hero ?? data.cover;
+const gallery: GallerySlide[] = data.gallery ?? [];
 const slides: GallerySlide[] =
-  data.gallery.length > 0 ? data.gallery : picture ? [{ src: picture, alt: data.coverAlt ?? data.title }] : [];
+  gallery.length > 0 ? gallery : picture ? [{ src: picture, alt: data.coverAlt ?? data.title }] : [];
 const firstPicture = slides.find((s) => 'src' in s) as { src: ImageMetadata } | undefined;
 
 const projectsHref = localizeRoute('projects', locale);
