@@ -526,6 +526,14 @@ const nl: SiteStrings & UIStrings = {
       'open-source': 'Open source',
     },
   },
+  /** The floating bar under a post (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Deel dit bericht',
+    share: 'Delen',
+    copy: 'Kopieer de link',
+    copied: 'De link is gekopieerd.',
+    shareOn: 'Delen op {network}',
+  },
   blogPage: {
     description:
       'De Astro Rocket-blog: praktische gidsen voor het instellen, configureren en bouwen met het thema.',

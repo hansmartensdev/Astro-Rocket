@@ -43,6 +43,8 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 - The docs are the `docs` collection (`src/config/collections.ts`): one Markdown file per page in `src/content/docs/`, English only, listed by `group` and `order` (`src/lib/docs.ts`); `index` is /docs/. `src/views/DocsView.astro` draws them with RocketHero and a Section. They're linked from the footer and the announcement bar, not the header's menu. They describe the theme, so check every claim in them against the code, and update the page when you change what it describes.
 - `/components` is `src/pages/components/[...slug].astro`: each component in a `Specimen`, whose name, description and code come from `component-registry.json`, then the page sections. The groups are in `src/lib/showcase.ts`.
 
+- A post has a floating share bar (`src/components/blog/ShareBar.astro`, after deployvelocity.com): the device's share menu, copy link, X and LinkedIn. It sits outside the sections, so no later section covers it, and it stores nothing.
+
 ### Forms
 
 - The contact form and the newsletter are Astro Actions in `src/actions/index.ts`. With `RESEND_API_KEY` they send through Resend (`src/lib/resend.ts`); with an endpoint set they forward JSON there; with neither, production refuses the submission. Keep the refusal: a form that drops a message without saying so is worse than one that shows an error.

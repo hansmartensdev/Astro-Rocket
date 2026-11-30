@@ -16,7 +16,7 @@ import Comments from '@/components/site/Comments.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import { getPostTagUrl } from '@/lib/blog';
 import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
-import ShareButtons from '@/components/blog/ShareButtons.astro';
+import ShareBar from '@/components/blog/ShareBar.astro';
 import RelatedPosts from '@/components/blog/RelatedPosts.astro';
 import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -170,7 +170,6 @@ const postSchema = createBlogPostSchema({
             <Icon name="arrow-left" size="sm" />
             {t('blog.backToBlog')}
           </a>
-          <ShareButtons title={title} url={fullUrl} />
         </div>
       </footer>
       </div>
@@ -200,6 +199,10 @@ const postSchema = createBlogPostSchema({
     primary={{ label: t('blogPage.cta.button'), href: localizePath('/blog/getting-started-with-astro-rocket/', locale) }}
     secondary={false}
   />
+  {/* Share, floating at the bottom of the screen while reading, as on
+      hansmartens.dev. Outside the sections: each section is a layer of its
+      own (z-10), and a later one would be drawn over the bar. */}
+  {slug && <ShareBar title={title} url={fullUrl} />}
 
   <SiteFooter slot="footer" background="secondary" showCopyright={false} />
 </BaseLayout>

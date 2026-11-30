@@ -487,6 +487,14 @@ const fr: SiteStrings = {
       'open-source': 'Open source',
     },
   },
+  /** The floating bar under a post (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Partager cet article',
+    share: 'Partager',
+    copy: 'Copier le lien',
+    copied: 'Le lien a été copié.',
+    shareOn: 'Partager sur {network}',
+  },
   blogPage: {
     description:
       "Le blog d'Astro Rocket : des guides pratiques pour installer, configurer et construire avec le thème.",

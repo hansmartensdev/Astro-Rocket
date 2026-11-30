@@ -1,0 +1,165 @@
+---
+/**
+ * ShareBar: a glass capsule floating at the bottom of the screen while a post
+ * is read, after deployvelocity.com's: the device's own share menu where
+ * there is one (a phone), copy the link, X and LinkedIn. It stores nothing.
+ *
+ * It slides in when the page opens and stands still under reduced motion.
+ * Render it outside the page's sections (each is a layer of its own, so a
+ * later section would cover it); `data-no-reveal` keeps Motion off it.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { getLocale, useTranslations } from '@/i18n';
+
+interface Props {
+  title: string;
+  /** The post's full address. */
+  url: string;
+}
+
+const { title, url } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+const x = `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+const linkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+---
+
+<aside class="share-bar" aria-label={t('shareBar.label')} data-share-bar data-no-reveal>
+  <button type="button" class="share-bar__icon" data-share-native data-title={title} data-url={url} hidden>
+    <Icon name="share" size="md" />
+    <span class="sr-only">{t('shareBar.share')}</span>
+  </button>
+  <button type="button" class="share-bar__icon" data-share-copy data-url={url} data-copied={t('shareBar.copied')}>
+    <Icon name="link" size="md" />
+    <span class="sr-only">{t('shareBar.copy')}</span>
+  </button>
+  <a class="share-bar__icon" href={x} target="_blank" rel="noopener noreferrer">
+    <Icon name="brand-x" size="sm" />
+    <span class="sr-only">{t('shareBar.shareOn', { network: 'X' })}</span>
+  </a>
+  <a class="share-bar__icon" href={linkedin} target="_blank" rel="noopener noreferrer">
+    <Icon name="linkedin" size="md" />
+    <span class="sr-only">{t('shareBar.shareOn', { network: 'LinkedIn' })}</span>
+  </a>
+  <span class="sr-only" role="status" data-share-status></span>
+</aside>
+
+<style>
+  .share-bar {
+    position: fixed;
+    z-index: 40;
+    left: 50%;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.375rem;
+    translate: -50% 0;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--color-card) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: var(--shadow-lg);
+    color: var(--color-foreground);
+    animation: share-bar-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+  .share-bar__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      scale 0.15s ease;
+  }
+  .share-bar__icon[hidden] {
+    display: none;
+  }
+  .share-bar__icon:hover {
+    background: color-mix(in oklch, var(--brand-500) 14%, transparent);
+  }
+  .share-bar__icon:active {
+    scale: 0.94;
+  }
+  .share-bar__icon:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .share-bar__icon[data-state='copied'] {
+    color: var(--brand-400);
+    background: color-mix(in oklch, var(--brand-500) 14%, transparent);
+  }
+  @keyframes share-bar-in {
+    from {
+      opacity: 0;
+      translate: -50% 1rem;
+    }
+  }
+  /* The narrowest phones (an iPhone SE): centred, the bar would reach the
+     back-to-top button in the corner, so it starts from the left edge. */
+  @media (max-width: 22rem) {
+    .share-bar {
+      left: max(1rem, env(safe-area-inset-left));
+      translate: 0 0;
+      animation-name: share-bar-in-left;
+    }
+  }
+  @keyframes share-bar-in-left {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .share-bar {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function initShareBar() {
+    document.querySelectorAll<HTMLElement>('[data-share-bar]').forEach((bar) => {
+      if (bar.dataset.ready) return;
+      bar.dataset.ready = 'true';
+      const status = bar.querySelector<HTMLElement>('[data-share-status]');
+      const say = (text: string) => {
+        if (status) status.textContent = text;
+      };
+
+      // The device's own share menu, where there is one.
+      const native = bar.querySelector<HTMLButtonElement>('[data-share-native]');
+      if (native && 'share' in navigator) {
+        native.hidden = false;
+        native.addEventListener('click', () => {
+          navigator.share({ title: native.dataset.title, url: native.dataset.url }).catch(() => {});
+        });
+      }
+
+      // Copy the link.
+      const copy = bar.querySelector<HTMLButtonElement>('[data-share-copy]');
+      copy?.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(copy.dataset.url ?? location.href);
+          copy.dataset.state = 'copied';
+          say(copy.dataset.copied ?? '');
+          setTimeout(() => delete copy.dataset.state, 1800);
+        } catch {
+          // Clipboard blocked: nothing to undo.
+        }
+      });
+    });
+  }
+
+  initShareBar();
+  document.addEventListener('astro:after-swap', initShareBar);
+</script>
