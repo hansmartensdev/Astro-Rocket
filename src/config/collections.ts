@@ -31,6 +31,23 @@ const projects = defineCollection({
        *  much wider than a card, so a 16:10 cover loses its top and bottom
        *  there. Without it the hero uses `cover`. Its alt is `coverAlt`. */
       hero: image().optional(),
+      /** Optional: the pictures and videos in the project page's split hero,
+       *  as a gallery to swipe through (src/lib/gallery.ts). A slide is
+       *  `src` (a picture in src/assets/) and `alt`, or `video` (a file in
+       *  public/, such as /videos/demo.mp4), `poster` (its picture until it
+       *  plays) and `alt`. Without a gallery the hero shows `hero` or
+       *  `cover`, and without those the cover the theme draws. */
+      gallery: z
+        .array(
+          z.union([
+            z.object({ src: image(), alt: z.string() }),
+            z.object({ video: z.string().startsWith('/'), poster: image(), alt: z.string() }),
+          ])
+        )
+        .default([]),
+      /** Optional: the icon above the title on the cover the theme draws, a
+       *  Lucide name (lucide.dev/icons) or a brand mark such as brand-astro. */
+      icon: z.string().optional(),
       /** Optional: the client or owner, shown in the facts. */
       client: z.string().optional(),
       /** What was done, shown in the project's facts. */
@@ -39,6 +56,9 @@ const projects = defineCollection({
       tags: z.array(z.string()).default([]),
       /** Optional: the live site and the code. */
       url: z.url().optional(),
+      /** Optional: the words on the button to `url`, such as "View the demo";
+       *  without it the button says "Visit the site". */
+      urlLabel: z.string().optional(),
       repo: z.url().optional(),
       /** The project shown large at the top of the overview. */
       featured: z.boolean().default(false),

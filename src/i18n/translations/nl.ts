@@ -469,6 +469,17 @@ const nl: SiteStrings & UIStrings = {
     },
   },
   projectsPage: {
+    /** The gallery in a project's split hero (site/ProjectCarousel.astro). */
+    gallery: {
+      roledescription: 'galerij',
+      slide: 'afbeelding',
+      position: '{n} van {total}',
+      previous: 'Vorige afbeelding',
+      next: 'Volgende afbeelding',
+      choose: 'Kies een afbeelding',
+      goTo: 'Ga naar afbeelding {n}',
+      label: '{title}: afbeeldingen',
+    },
     title: 'Projecten',
     description:
       'Geselecteerd werk — websites, tools en open-source projecten gebouwd door Astro Rocket.',

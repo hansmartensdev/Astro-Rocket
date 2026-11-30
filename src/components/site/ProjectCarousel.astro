@@ -1,0 +1,272 @@
+---
+/**
+ * ProjectCarousel: the gallery in a project page's split hero, as in Astro
+ * Rocket 2.7. Pictures and videos to swipe through (src/lib/gallery.ts).
+ *
+ * - Swiping is the browser's own scroll snapping; a small script adds the
+ *   previous and next buttons, the dots and the counter, and the arrow keys
+ *   when the gallery has focus.
+ * - The first picture loads at once, the rest lazily.
+ * - A video shows its poster and loads nothing until it's played
+ *   (`preload="none"`); swiping away from a playing video pauses it.
+ * - One picture is shown whole, at its own shape; a gallery and a video keep
+ *   a 16:9 frame.
+ */
+import { Image, getImage } from 'astro:assets';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { getLocale, useTranslations } from '@/i18n';
+import { isVideoSlide, type GallerySlide } from '@/lib/gallery';
+
+interface Props {
+  slides: GallerySlide[];
+  /** The gallery's name for screen readers. */
+  label: string;
+}
+
+const { slides, label } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+const k = (key: string, vars?: Record<string, string | number>) => t(`projectsPage.gallery.${key}` as never, vars as never);
+const id = `gallery-${Math.random().toString(36).slice(2, 9)}`;
+const several = slides.length > 1;
+const posters = await Promise.all(slides.map((s) => (isVideoSlide(s) ? getImage({ src: s.poster, width: 1280 }) : null)));
+---
+
+<div class="pc" data-carousel id={id} role="region" aria-roledescription={k('roledescription')} aria-label={label}>
+  <div class="pc__frame">
+    <div class="pc__track" data-carousel-track tabindex="0">
+      {
+        slides.map((slide, i) => (
+          <div
+            class="pc__slide"
+            role="group"
+            aria-roledescription={k('slide')}
+            aria-label={k('position', { n: i + 1, total: slides.length })}
+            data-carousel-slide
+          >
+            {isVideoSlide(slide) ? (
+              <video
+                class="pc__media pc__media--frame"
+                src={slide.video}
+                poster={posters[i]?.src}
+                controls
+                playsinline
+                preload="none"
+                aria-label={slide.alt}
+              />
+            ) : (
+              <Image
+                src={slide.src}
+                alt={slide.alt}
+                widths={[640, 960, 1280, 1600]}
+                sizes="(max-width: 1024px) 100vw, 640px"
+                class:list={['pc__media', several && 'pc__media--frame']}
+                loading={i === 0 ? 'eager' : 'lazy'}
+              />
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    several && (
+      <div class="pc__nav">
+        <button type="button" class="pc__arrow" data-carousel-prev aria-label={k('previous')} aria-controls={id}>
+          <Icon name="chevron-left" size="md" />
+        </button>
+        <div class="pc__dots" role="tablist" aria-label={k('choose')}>
+          {slides.map((_, i) => (
+            <button
+              type="button"
+              class="pc__dot"
+              role="tab"
+              data-carousel-dot
+              data-index={i}
+              aria-label={k('goTo', { n: i + 1 })}
+              aria-selected={i === 0 ? 'true' : 'false'}
+            >
+              <span />
+            </button>
+          ))}
+          <span class="pc__count" aria-hidden="true">
+            <span data-carousel-current>1</span> / {slides.length}
+          </span>
+        </div>
+        <button type="button" class="pc__arrow" data-carousel-next aria-label={k('next')} aria-controls={id}>
+          <Icon name="chevron-right" size="md" />
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .pc__frame {
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 30px 60px -20px rgb(0 0 0 / 0.6);
+    background: var(--color-card);
+  }
+  .pc__track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+  }
+  .pc__track::-webkit-scrollbar {
+    display: none;
+  }
+  .pc__track:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: -2px;
+  }
+  .pc__slide {
+    flex: none;
+    width: 100%;
+    scroll-snap-align: center;
+  }
+  .pc__media {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .pc__media--frame {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .pc__nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .pc__arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.06);
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .pc__arrow:hover {
+    border-color: var(--brand-400);
+    background: color-mix(in oklch, var(--brand-500) 18%, transparent);
+  }
+  .pc__arrow:focus-visible,
+  .pc__dot:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .pc__dots {
+    display: flex;
+    align-items: center;
+  }
+  /* The dot is 8px; its button is the 24px a finger needs. */
+  .pc__dot {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+  }
+  .pc__dot span {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.3);
+    transition:
+      width 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .pc__dot:hover span {
+    background: var(--brand-300);
+  }
+  .pc__dot[aria-selected='true'] span {
+    width: 18px;
+    background: var(--brand-400);
+  }
+  .pc__count {
+    margin-left: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-foreground-muted);
+  }
+</style>
+
+<script>
+  function initCarousels() {
+    document.querySelectorAll<HTMLElement>('[data-carousel]:not([data-carousel-ready])').forEach((root) => {
+      root.dataset.carouselReady = 'true';
+      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
+      const slides = [...root.querySelectorAll<HTMLElement>('[data-carousel-slide]')];
+      const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')];
+      const counter = root.querySelector<HTMLElement>('[data-carousel-current]');
+      if (!track || slides.length === 0) return;
+
+      const current = () => {
+        let best = 0;
+        let gap = Infinity;
+        slides.forEach((s, i) => {
+          const d = Math.abs(s.offsetLeft - track.scrollLeft);
+          if (d < gap) [gap, best] = [d, i];
+        });
+        return best;
+      };
+      const go = (i: number) => {
+        const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
+        if (s) track.scrollTo({ left: s.offsetLeft, behavior: 'smooth' });
+      };
+
+      root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => go(current() - 1));
+      root.querySelector('[data-carousel-next]')?.addEventListener('click', () => go(current() + 1));
+      dots.forEach((dot) => dot.addEventListener('click', () => go(Number(dot.dataset.index ?? 0))));
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          go(current() - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          go(current() + 1);
+        }
+      });
+
+      let wait = 0;
+      track.addEventListener(
+        'scroll',
+        () => {
+          window.clearTimeout(wait);
+          wait = window.setTimeout(() => {
+            const i = current();
+            dots.forEach((d, j) => d.setAttribute('aria-selected', String(i === j)));
+            if (counter) counter.textContent = String(i + 1);
+            // A video that's swiped away stops playing.
+            slides.forEach((s, j) => {
+              const v = s.querySelector('video');
+              if (v && j !== i && !v.paused) v.pause();
+            });
+          }, 80);
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  initCarousels();
+  document.addEventListener('astro:after-swap', initCarousels);
+</script>

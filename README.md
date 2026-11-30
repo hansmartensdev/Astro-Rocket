@@ -15,7 +15,7 @@ Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/h
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
-- **Projects:** tags, pages of twelve projects, and a page per project with its facts, its links and a table of contents.
+- **Projects:** tags, pages of twelve projects, and a page per project with its facts, its links, a gallery of pictures and videos beside its title, and a table of contents.
 - **Forms:** a contact form and a newsletter with double opt-in in the footer, both through Resend, with a limit of five submissions a minute per address.
 - **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and cards already on the first screen rise in just after the hero. Under reduced motion everything shows at once.
 - **An announcement bar** above the header, which visitors can close, or which always shows with `closable: false`.
@@ -80,7 +80,7 @@ The rest is where Velocity puts it:
 - `icon`: the icon above that word, a [Lucide](https://lucide.dev/icons) name or a brand mark such as `brand-astro`.
 - `comments: false` to hide the comments on that post.
 
-**Projects** are files in `src/content/projects/<language>/`; the file name is the address. The fields are described in `src/config/collections.ts`: `title`, `description`, `category` (`website`, `product` or `open-source`), `year`, `tone`, `tags`, an optional `cover` picture with `coverAlt`, a wider `hero` picture for the project's own page, `client`, `services`, `url`, `repo`, `featured` and `order`.
+**Projects** are files in `src/content/projects/<language>/`; the file name is the address. The fields are described in `src/config/collections.ts`: `title`, `description`, `category` (`website`, `product` or `open-source`), `year`, `tone`, `tags`, `icon`, an optional `cover` picture with `coverAlt`, a `hero` picture or a `gallery` of pictures and videos for the project's own page, `client`, `services`, `url`, `urlLabel`, `repo`, `featured` and `order`.
 
 The demo post "Writing posts and adding projects" shows both.
 

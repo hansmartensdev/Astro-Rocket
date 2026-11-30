@@ -3,18 +3,22 @@
  * A project's page: Rocket 2.7's page in the homepage's design. Rendered by
  * src/pages/projects/[...slug].astro and its localized twin.
  *
- * Top to bottom: the hero (category · year, the title, the description, the
- * facts, links to the site and the code, and the cover), breadcrumbs, the
+ * Top to bottom: the split hero, as in 2.7 (on the left category · year, the
+ * title, the description, the facts and the buttons to the site and the code;
+ * on the right the gallery, or the picture, or the drawn cover), breadcrumbs, the
  * project's text with its table of contents beside it (above it on a phone),
  * back to the projects, more projects, and the closing band. Copy is under
  * `projectsPage` in the translations.
  */
+import type { ImageMetadata } from 'astro';
 import { render } from 'astro:content';
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import RocketHero from '@/components/site/RocketHero.astro';
 import RocketProjectCard from '@/components/site/RocketProjectCard.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import ProjectCover from '@/components/fx/ProjectCover.astro';
+import ProjectCarousel from '@/components/site/ProjectCarousel.astro';
+import type { GallerySlide } from '@/lib/gallery';
 import PostToc from '@/components/fx/PostToc.astro';
 import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
@@ -46,6 +50,13 @@ const facts = [
   data.services.length > 0 && { label: k('services'), value: data.services.join(', ') },
 ].filter(Boolean) as { label: string; value: string }[];
 
+// The split hero's gallery: the project's `gallery`, or else its hero or
+// cover picture as one slide. Without any, the cover the theme draws.
+const picture = data.hero ?? data.cover;
+const slides: GallerySlide[] =
+  data.gallery.length > 0 ? data.gallery : picture ? [{ src: picture, alt: data.coverAlt ?? data.title }] : [];
+const firstPicture = slides.find((s) => 'src' in s) as { src: ImageMetadata } | undefined;
+
 const projectsHref = localizeRoute('projects', locale);
 const breadcrumbs = [
   { label: t('nav.home'), href: localizePath('/', locale) },
@@ -54,9 +65,10 @@ const breadcrumbs = [
 ];
 ---
 
-<LandingLayout title={data.title} description={data.description} image={data.cover?.src} imageAlt={data.coverAlt}>
+<LandingLayout title={data.title} description={data.description} image={(data.cover ?? firstPicture?.src)?.src} imageAlt={data.coverAlt}>
   <RocketHero
     size="page"
+    split
     id="pv-title"
     badge={`${k(`categories.${data.category}`)} · ${data.year}`}
     lines={[data.title]}
@@ -77,7 +89,7 @@ const breadcrumbs = [
         <div class="pv-links">
           {data.url && (
             <Button href={data.url} target="_blank" trailingIcon="arrow-up-right">
-              {k('visit')}
+              {data.urlLabel ?? k('visit')}
             </Button>
           )}
           {data.repo && (
@@ -88,14 +100,16 @@ const breadcrumbs = [
         </div>
       )
     }
-    <div class="pv-cover" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
-      <ProjectCover
-        tone={data.tone}
-        cover={data.hero ?? data.cover}
-        coverAlt={data.coverAlt}
-        label={data.title}
-        sizes="(max-width: 1200px) 100vw, 1152px"
-      />
+    <div slot="media" class="pv-media" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
+      {
+        slides.length > 0 ? (
+          <ProjectCarousel slides={slides} label={k('gallery.label').replace('{title}', data.title)} />
+        ) : (
+          <div class="pv-cover">
+            <ProjectCover tone={data.tone} label={data.title} icon={data.icon} sizes="(max-width: 1024px) 100vw, 640px" />
+          </div>
+        )
+      }
     </div>
   </RocketHero>
 
@@ -151,7 +165,7 @@ const breadcrumbs = [
   .pv-facts {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px 40px;
     margin: 36px 0 0;
   }
@@ -170,17 +184,15 @@ const breadcrumbs = [
   .pv-links {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 12px;
     margin-top: 32px;
   }
   .pv-cover {
     overflow: hidden;
-    max-width: 64rem;
-    height: clamp(240px, 38vw, 460px);
-    margin: 56px auto 0;
+    aspect-ratio: 16 / 10;
     border: 1px solid var(--color-card-border);
-    border-radius: 22px;
+    border-radius: 16px;
   }
   .pv-cover :global(.fx-cover) {
     height: 100%;

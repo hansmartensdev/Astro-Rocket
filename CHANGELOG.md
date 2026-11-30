@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **A double opt-in newsletter** in the footer: a signup gets an email with a link, and the address goes into Resend's contacts only after the click.
 - **An announcement bar** above the header, which visitors can close; `closable: false` leaves out the close button.
 - **Lit borders:** every border between the parts of a page is a line in the site's colour with a flash of light running over it, after deployvelocity.com (`EdgeLight`).
+- **The project page's split hero from 2.7,** with its gallery: the title, the facts and the buttons to the site and the code on the left, pictures and videos to swipe through on the right (`gallery` in a project's fields). `urlLabel` sets the words on the first button.
 - **Five new demo posts** on setting up the theme, with covers the theme draws from a word and an icon.
 
 ### Changed
@@ -53,7 +54,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 2. **Who you are:** copy your name, description, email and social links from 2.7's `src/config/site.config.ts` into 3.0's. Your GitHub link there becomes the GitHub icon in the header.
 3. **Colour:** 2.7 set the first colour in `src/layouts/BaseLayout.astro` (`data-theme="blue"`). In 3.0 it's `color` in `aurora.config.mjs`. Emerald, Cyan, Sky and Purple don't exist in 3.0.
 4. **Logo:** keep the letter badge, or set `letter: false` and put your `logo-full.svg`, `logo-full-dark.svg` and `public/favicon.svg` in place.
-5. **Projects:** copy them into `src/content/projects/en/`. Rename `image` to `cover` and `imageAlt` to `coverAlt`, and add a `category` (`website`, `product` or `open-source`) and a `year`, which 3.0 requires. `icon`, `gallery`, `meta`, `role`, `placeholder` and `toc` are no longer read.
+5. **Projects:** copy them into `src/content/projects/en/`. Rename `image` to `cover` and `imageAlt` to `coverAlt`, and add a `category` (`website`, `product` or `open-source`) and a `year`, which 3.0 requires. `icon` and `gallery` work as in 2.7; `meta`, `role`, `placeholder` and `toc` are no longer read.
 6. **Blog posts:** copy them into `src/content/blog/en/`. Give each a `category` (`product`, `engineering` or `writing`), and if you like a `cover` word and an `icon`. `svgSlug`, `faqs` and `toc` are no longer read; a post that still has them builds. An `.mdx` post that imports a removed component has to lose that import.
 7. **Comments:** move 2.7's `articleFeatures.comments` from `site.config.ts` to `comments` in `aurora.config.mjs`. A post's `comments: false` works as before.
 8. **Forms:** `RESEND_API_KEY` and `RESEND_FROM_EMAIL` keep their names. `RESEND_AUDIENCE_ID` becomes `RESEND_SEGMENT_ID`; the ID is in Resend's dashboard under Segments. New signups confirm by email; existing contacts are untouched. Set `SITE_URL`, which the confirmation link uses.

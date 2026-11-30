@@ -230,6 +230,32 @@
     .rk-hero__inner > .rk-hero__title {
       animation-name: rk-hero-rise;
     }
+    /* The split hero of a project page: the text's parts one after another,
+       the gallery beside it 300ms in, as in Astro Rocket 2.7. */
+    .rk-hero__inner--split > .rk-hero__text {
+      animation: none;
+    }
+    .rk-hero__text > * {
+      animation: rk-hero-up 1s var(--rv-ease) both;
+    }
+    .rk-hero__text > :nth-child(2) {
+      animation-delay: 90ms;
+    }
+    .rk-hero__text > :nth-child(3) {
+      animation-delay: 180ms;
+    }
+    .rk-hero__text > :nth-child(4) {
+      animation-delay: 270ms;
+    }
+    .rk-hero__text > :nth-child(n + 5) {
+      animation-delay: 360ms;
+    }
+    .rk-hero__text > .rk-hero__title {
+      animation-name: rk-hero-rise;
+    }
+    .rk-hero__inner--split > .rk-hero__media {
+      animation-delay: 300ms;
+    }
     /* The header drops in from above, just after the hero starts, when a
        visitor arrives; moving between this site's own pages it stays put
        (.nav-within, set by the layout's theme script). */
