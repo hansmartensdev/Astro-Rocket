@@ -23,9 +23,11 @@ const t = useTranslations(getLocale(Astro));
   aria-label={t('a11y.toggleTheme')}
   data-theme-toggle
 >
-  <!-- Sun icon (shown in dark mode) -->
+  <!-- Sun icon (shown in dark mode). The page's own mode picks the icon (the
+       class on <html>), not the nearest .dark: a header that is always dark
+       over a hero would otherwise show the sun in light mode too. -->
   <svg
-    class="h-5 w-5 hidden dark:block"
+    class="theme-toggle__sun h-5 w-5"
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
@@ -42,7 +44,7 @@ const t = useTranslations(getLocale(Astro));
 
   <!-- Moon icon (shown in light mode) -->
   <svg
-    class="h-5 w-5 block dark:hidden"
+    class="theme-toggle__moon h-5 w-5"
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 24 24"
@@ -57,6 +59,21 @@ const t = useTranslations(getLocale(Astro));
     />
   </svg>
 </button>
+
+<style>
+  .theme-toggle__sun {
+    display: none;
+  }
+  .theme-toggle__moon {
+    display: block;
+  }
+  :global(html.dark) .theme-toggle__sun {
+    display: block;
+  }
+  :global(html.dark) .theme-toggle__moon {
+    display: none;
+  }
+</style>
 
 <script>
   // Two states, per the site default: follow the default (nothing stored), or
