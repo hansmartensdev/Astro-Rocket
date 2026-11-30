@@ -1,0 +1,41 @@
+---
+/**
+ * NewsletterSignup: the newsletter card under each blog post
+ * (aurora.config.mjs → newsletter), the card hansmartens.dev uses. The form
+ * is Velocity's NewsletterForm, which sends through the newsletter Action:
+ * with RESEND_API_KEY set, a confirmation email first (double opt-in). The
+ * address counts only after its owner clicks the link in that email
+ * (src/pages/api/newsletter.ts). Copy is under `blog` in the translations.
+ */
+import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
+import { getLocale, useTranslations } from '@/i18n';
+
+const t = useTranslations(getLocale(Astro));
+---
+
+<aside class="nl-card" aria-labelledby="nl-heading" data-spot>
+  <div>
+    <h2 id="nl-heading" class="font-display text-foreground text-2xl font-bold tracking-[-0.02em]">{t('blog.subscribeTitle')}</h2>
+    <p class="text-foreground-secondary mt-2">{t('blog.subscribeText')}</p>
+  </div>
+  <NewsletterForm class="nl-card__form" />
+</aside>
+
+<style>
+  .nl-card {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px);
+    gap: 32px;
+    align-items: center;
+    padding: 32px;
+    border: 1px solid var(--color-card-border);
+    border-radius: 18px;
+    background: var(--color-card);
+  }
+  @media (max-width: 800px) {
+    .nl-card {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 24px;
+    }
+  }
+</style>

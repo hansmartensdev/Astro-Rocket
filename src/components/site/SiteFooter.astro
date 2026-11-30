@@ -2,7 +2,6 @@
 /**
  * SiteFooter: the footer on every page (every layout renders it).
  *
- * The newsletter signup above it (aurora.config.mjs → newsletter), then
  * Velocity's columns layout: the logo with the hero's line and the person's
  * own profiles (site.config.ts → socialLinks), then the groups of links
  * (Work, More, and The theme with the components page on), and underneath
@@ -15,7 +14,6 @@ import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
 import EdgeLight from '@/components/fx/EdgeLight.astro';
 import Monogram from '@/components/site/Monogram.astro';
-import NewsletterForm from '@/components/patterns/NewsletterForm.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
 import ColorSwitch from '@/components/site/ColorSwitch.astro';
 import { aurora } from '@/config/aurora.config.mjs';
@@ -74,23 +72,6 @@ const linkGroups = [
 
 {aurora.backToTop && <BackToTop />}
 
-{/* The newsletter, above the footer on every page (aurora.config.mjs →
-    newsletter). Double opt-in: the address counts only after its owner clicks
-    the link in the confirmation email (src/actions/index.ts, /newsletter/). */}
-{
-  aurora.newsletter && (
-    <section class="rk-news" aria-labelledby="rk-news-title">
-      <div class="rk-news__inner">
-        <div>
-          <h2 id="rk-news-title" class="rk-news__title">{t('blog.subscribeTitle')}</h2>
-          <p class="rk-news__text">{t('blog.subscribeText')}</p>
-        </div>
-        <NewsletterForm class="rk-news__form" />
-      </div>
-    </section>
-  )
-}
-
 <Footer
   {...Astro.props}
   class="relative"
@@ -118,36 +99,6 @@ const linkGroups = [
 </Footer>
 
 <style>
-  .rk-news {
-    border-top: 1px solid var(--color-border);
-    background: var(--color-background-secondary);
-  }
-  .rk-news__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    gap: 32px;
-    align-items: center;
-    max-width: 72rem;
-    margin-inline: auto;
-    padding: 48px 24px;
-  }
-  .rk-news__title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--color-foreground);
-  }
-  .rk-news__text {
-    margin: 8px 0 0;
-    color: var(--color-foreground-secondary);
-  }
-  @media (max-width: 899px) {
-    .rk-news__inner {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   /* The credit's links: underlined, so they read as links in the grey line. */
   .aurora-credit {
     color: var(--color-foreground);

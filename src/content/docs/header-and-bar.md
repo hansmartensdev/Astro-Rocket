@@ -7,7 +7,7 @@ order: 3
 
 ## The header
 
-The header floats above the page: the logo, the menu, the theme toggle, your GitHub icon and the "Get in touch" button. At the top of the page it has no background at all. As soon as the page scrolls, its capsule comes in: dark over the hero, in both modes, and in light mode light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
+The header floats above the page: the logo, the menu, the search icon, the theme toggle, your GitHub icon and the "Get in touch" button. The search icon opens the search page (`/search/`); on a phone, the menu has a search field too. At the top of the page it has no background at all. As soon as the page scrolls, its capsule comes in: dark over the hero, in both modes, and in light mode light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
 
 From 1024px wide the header shows the menu; narrower screens get a menu button. On a phone the menu opens as a panel (`src/components/site/MobileMenu.astro`): a search field, the pages with an icon each, and the header's button.
 

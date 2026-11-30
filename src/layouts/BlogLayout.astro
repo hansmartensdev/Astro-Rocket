@@ -18,6 +18,7 @@ import { getPostTagUrl } from '@/lib/blog';
 import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
 import ShareBar from '@/components/blog/ShareBar.astro';
 import RelatedPosts from '@/components/blog/RelatedPosts.astro';
+import NewsletterSignup from '@/components/blog/NewsletterSignup.astro';
 import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { createBlogPostSchema } from '@/lib/schema';
@@ -176,6 +177,13 @@ const postSchema = createBlogPostSchema({
       <aside class="post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
     </div>
   </article>
+  {/* New posts by email: the newsletter, under each post only
+      (aurora.config.mjs → newsletter). */}
+  {aurora.newsletter && (
+    <div class="mt-16">
+      <NewsletterSignup />
+    </div>
+  )}
   {comments && (
     <div class="mt-16">
       <Comments title={title} />

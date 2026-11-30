@@ -20,7 +20,7 @@ A message goes to `email` in `site.config.ts`. Each address can send five submis
 
 ## The newsletter
 
-The signup sits above the footer on every page (`newsletter` in the settings). It's double opt-in: a signup gets an email with a link to `/newsletter/`, and the address goes into Resend's contacts only after the click (`src/pages/api/newsletter.ts`).
+The signup sits under each blog post (`newsletter` in the settings). It's double opt-in: a signup gets an email with a link to `/newsletter/`, and the address goes into Resend's contacts only after the click (`src/pages/api/newsletter.ts`).
 
 ## Without Resend
 

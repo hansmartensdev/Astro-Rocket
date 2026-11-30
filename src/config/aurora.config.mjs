@@ -85,7 +85,7 @@ export const aurora = {
   backToTop: true,
 
   /**
-   * The newsletter sign-up above the footer, on every page. Double opt-in
+   * The newsletter sign-up under each blog post. Double opt-in
    * through Resend (RESEND_API_KEY): an address is added only after its owner
    * clicks the link in the confirmation email. false removes it.
    */

@@ -18,7 +18,7 @@ Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/h
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
 - **Projects:** tags, pages of twelve projects, and a page per project with its facts, its links, a gallery of pictures and videos beside its title, and a table of contents.
-- **Forms:** a contact form and a newsletter with double opt-in in the footer, both through Resend, with a limit of five submissions a minute per address.
+- **Forms:** a contact form and a newsletter with double opt-in under each blog post, both through Resend, with a limit of five submissions a minute per address.
 - **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and cards already on the first screen rise in just after the hero. Under reduced motion everything shows at once.
 - **An announcement bar** above the header, which visitors can close, or which always shows with `closable: false`.
 - **70 components** from Velocity (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
@@ -60,7 +60,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |
-| `newsletter` | `false` removes the newsletter signup from the footer |
+| `newsletter` | `false` removes the newsletter signup under each blog post |
 | `readingProgress` | `false` removes the reading bar from blog posts |
 | `backToTop` | `false` removes the back-to-top button with its progress ring |
 | `comments` | Comments under posts: `enabled`, `provider` (`'giscus'` or `'artalk'`) and its settings. A post with `comments: false` has none |
