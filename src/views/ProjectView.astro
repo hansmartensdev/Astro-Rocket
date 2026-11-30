@@ -24,7 +24,7 @@ import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
-import { getProjectLocale, getProjects, getProjectSlug, type Project } from '@/lib/projects';
+import { getProjectLocale, getProjects, type Project } from '@/lib/projects';
 import { localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
 
 interface Props {
@@ -105,7 +105,7 @@ const breadcrumbs = [
         </div>
       )
     }
-    <div slot="media" class="pv-media" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
+    <div slot="media" class="pv-media">
       {
         slides.length > 0 ? (
           <ProjectCarousel slides={slides} label={k('gallery.label').replace('{title}', data.title)} />
