@@ -20,10 +20,16 @@
  * links to the sections of the page, in the default slot.
  */
 import EdgeLight from '@/components/fx/EdgeLight.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 
 interface Props {
   /** The small pill above the heading. */
   badge?: string;
+  /** A pulsing light at the start of the pill (the homepage). */
+  pulse?: boolean;
+  /** An icon after the pill's text: a Lucide name or a brand mark such as
+   *  brand-astro. */
+  badgeIcon?: string;
   /** The heading's lines, one under the other. */
   lines: string[];
   /** The line under the heading. */
@@ -36,7 +42,7 @@ interface Props {
   id?: string;
 }
 
-const { badge, lines, lead, size = 'full', id = 'rk-hero-title', split = false } = Astro.props;
+const { badge, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -59,7 +65,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
             gallery (slot "media") on the right; one above the other on a
             phone. */}
         <div class="rk-hero__text">
-        {badge && <p class="rk-badge">{badge}</p>}
+        {badge && <p class="rk-badge">{pulse && <span class="rk-badge__pulse" aria-hidden="true" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
           {words.map((line) => (
             <span class="rk-hero__line">
@@ -85,7 +91,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       </>
     ) : (
       <>
-    {badge && <p class="rk-badge">{badge}</p>}
+    {badge && <p class="rk-badge">{pulse && <span class="rk-badge__pulse" aria-hidden="true" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line) => (
         <span class="rk-hero__line">
@@ -185,6 +191,60 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     font-size: 13px;
     font-weight: 500;
     color: var(--color-foreground);
+  }
+  /* The pulsing light: a dot in the site's colour with a ring that keeps
+     spreading out and fading. Under reduced motion the dot stays lit and
+     the ring is gone. */
+  .rk-badge__pulse {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--brand-400);
+    box-shadow: 0 0 10px var(--brand-400);
+    animation: rk-badge-glow 2s ease-in-out infinite;
+  }
+  .rk-badge__pulse::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--brand-400);
+    animation: rk-badge-pulse 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes rk-badge-pulse {
+    0% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: scale(3.4);
+    }
+  }
+  @keyframes rk-badge-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 6px var(--brand-400);
+    }
+    15% {
+      box-shadow:
+        0 0 14px var(--brand-400),
+        0 0 4px var(--brand-300);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rk-badge__pulse {
+      animation: none;
+    }
+    .rk-badge__pulse::after {
+      display: none;
+    }
+  }
+  .rk-badge__icon {
+    margin-left: -4px;
   }
   .rk-hero__title {
     margin: 0;
