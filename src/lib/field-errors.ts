@@ -107,16 +107,41 @@ function sync(field: Field) {
   else field.removeAttribute('aria-describedby');
 }
 
+// A press (mouse button, finger or pen) that hasn't been released yet. Leaving
+// a field by pressing the form's button blurs the field on the press; showing
+// its error then pushes the button down, the release lands where the button
+// was, and the browser drops the click: the form isn't sent. So while a press
+// lasts, a field's error waits until the click is done.
+let pressed = false;
+const waiting = new Set<Field>();
+
+function release() {
+  pressed = false;
+  if (waiting.size === 0) return;
+  const fields = [...waiting];
+  waiting.clear();
+  // The click fires in the same task as the release; a timeout runs after it.
+  setTimeout(() => requestAnimationFrame(() => fields.forEach(sync)));
+}
+
 function handle(event: Event) {
   const field = (event.target as Element | null)?.closest?.(FIELD) as Field | null;
+  if (!field) return;
+  if (pressed) {
+    waiting.add(field);
+    return;
+  }
   // :user-invalid updates after the event's default handling, so read it next frame.
-  if (field) requestAnimationFrame(() => sync(field));
+  requestAnimationFrame(() => sync(field));
 }
 
 export function initFieldErrors() {
   if (document.documentElement.dataset.fieldErrorsInit) return;
   document.documentElement.dataset.fieldErrorsInit = 'true';
   for (const type of ['input', 'change', 'focusout']) document.addEventListener(type, handle);
+  document.addEventListener('pointerdown', () => (pressed = true), true);
+  document.addEventListener('pointerup', release, true);
+  document.addEventListener('pointercancel', release, true);
   // `invalid` fires on submit and doesn't bubble, so listen in the capture phase.
   document.addEventListener('invalid', handle, true);
   document.addEventListener('reset', (event) => {

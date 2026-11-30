@@ -106,3 +106,26 @@ test('newsletter form subscribes via Astro Action', async ({ page }) => {
   await form.getByRole('button').click();
   await expect(form.locator('.newsletter-message')).toHaveText('Thanks for subscribing!');
 });
+
+test('a press on Send that ends a too-short message still sends the form', async ({ page }) => {
+  // Pressing the button blurs the message field, which then shows its error
+  // above the button. If the error came at once, the button would move from
+  // under the pointer before the release and the click would be lost.
+  await page.goto('/contact');
+  const form = page.locator('#contact-form');
+  await expect(form).toHaveAttribute('data-init', 'true');
+  await form.getByLabel('Name').fill('Ada');
+  await form.getByLabel('Email').fill('ada@example.com');
+  await form.getByLabel('Message').fill('Too short');
+  await form.evaluate((el: HTMLFormElement) => (el.noValidate = true));
+  const send = form.getByRole('button', { name: 'Send Message' });
+  await send.scrollIntoViewIfNeeded();
+  const box = await send.boundingBox();
+  if (!box) throw new Error('no button');
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(200);
+  await page.mouse.up();
+  await expect(page.locator('#form-message')).toHaveText(/at least 10 characters/);
+  await expect(form.getByText(/Use at least 10 characters/)).toBeVisible();
+});
