@@ -111,3 +111,11 @@
 :root.dark {
   --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 14%, var(--background-secondary)) 50%, transparent);
 }
+
+/*
+ * Every Button is round (Velocity's Button reads --theme-radius-button), so
+ * the buttons across the site match the homepage hero's pair.
+ */
+:root {
+  --theme-radius-button: 9999px;
+}

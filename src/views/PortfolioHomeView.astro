@@ -241,8 +241,8 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   }
   /* The hero's two buttons: round, each with an icon for where it leads
      (layers for the projects, or a person for About; a letter for contact)
-     and an arrow. A pair: both as wide as the wider one, side by side, and
-     on a phone held upright the second under the first. */
+     and an arrow. A pair: both as wide as the wider one side by side; on a phone
+     held upright the second under the first, both as wide as the screen. */
   .rk-hero-actions {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -256,9 +256,16 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   .rk-hero-actions :global(.rk-hero-secondary:hover) {
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5);
   }
+  /* On a phone held upright the pair stacks and fills the width of the
+     screen, inside the hero's margins, as Astro Aurora's buttons do. */
   @media (max-width: 639px) {
     .rk-hero-actions {
       grid-template-columns: 1fr;
+      width: 100%;
+    }
+    :global(.rk-hero__actions:has(.rk-hero-actions)) {
+      align-self: stretch;
+      width: 100%;
     }
   }
   /* The logos on the hero's dark ground: white on a lighter disc, so they
