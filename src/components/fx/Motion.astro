@@ -37,7 +37,7 @@
 
 <script>
   /** Parts that move by themselves and are left to their own animation. */
-  const SKIP = '.rk-hero, .rk-gal, [data-no-reveal]';
+  const SKIP = '.rk-hero, .rk-gal, [data-no-reveal], [data-post-intro]';
 
   function mark(main: HTMLElement) {
     // Section headings, with their eyebrow and lead when those sit with them.
@@ -256,6 +256,30 @@
     }
     .rk-hero__inner--split > .rk-hero__media {
       animation-delay: 300ms;
+    }
+    /* A blog post's top, which has no hero (layouts/BlogLayout.astro): the
+       breadcrumbs, the cover, then the category and date, the title, the
+       description and the author slide up one after another, as the hero's
+       parts do. The title only rises. */
+    [data-post-intro] > * {
+      animation: rk-hero-up 1s var(--rv-ease) both;
+    }
+    /* By name, not position: the breadcrumbs bring a script with them. */
+    .post-top > .post-cover {
+      animation-delay: 90ms;
+    }
+    header[data-post-intro] > :nth-child(1) {
+      animation-delay: 180ms;
+    }
+    header[data-post-intro] > :nth-child(2) {
+      animation-name: rk-hero-rise;
+      animation-delay: 270ms;
+    }
+    header[data-post-intro] > :nth-child(3) {
+      animation-delay: 360ms;
+    }
+    header[data-post-intro] > :nth-child(n + 4) {
+      animation-delay: 450ms;
     }
     /* The header drops in from above, just after the hero starts, when a
        visitor arrives; moving between this site's own pages it stays put

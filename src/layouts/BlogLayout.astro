@@ -122,12 +122,12 @@ const postSchema = createBlogPostSchema({
   {/* As Astro Aurora's post: the breadcrumbs and the cover, then the
       category, date and reading time, the title, the description and the
       author, left-aligned, on the page's own background. */}
-  <div class="post-top mx-auto max-w-6xl px-6">
+  <div class="post-top mx-auto max-w-6xl px-6" data-post-intro>
     <Breadcrumbs items={breadcrumbs} class="mb-6" />
     <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
   </div>
 
-  <header class="mx-auto max-w-6xl px-6 pt-10">
+  <header class="mx-auto max-w-6xl px-6 pt-10" data-post-intro>
     <p class="text-foreground-muted font-mono text-xs font-semibold tracking-[0.12em] uppercase">
       {t(`blogPage.categories.${category}`)} · <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>{readingTime && <> · {t('blog.minRead', { minutes: readingTime })}</>}
     </p>
@@ -154,7 +154,7 @@ const postSchema = createBlogPostSchema({
       </div>
 
       <!-- Article Footer: tags, sharing and the way back -->
-      <footer class="border-border mt-12 border-t pt-8">
+      <footer class="rk-divider mt-12 pt-8">
         {tags.length > 0 && (
           <ul class="post-tags" role="list" aria-label={t('blogPage.tags')}>
             {tags.map((tag) => (

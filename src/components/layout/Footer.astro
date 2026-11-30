@@ -267,7 +267,7 @@ function getSocialIcon(platform: string): string {
 
         {/* Bottom section */}
         {(showCopyright || legalLinks.length > 0) && (
-          <div class="mt-[var(--space-section-header)] pt-[var(--space-stack-lg)] border-t border-border flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-md)]">
+          <div class="rk-divider mt-[var(--space-section-header)] pt-[var(--space-stack-lg)] flex flex-col md:flex-row justify-between items-center gap-[var(--space-stack-md)]">
             {hasBottomSlot ? (
               <slot name="bottom" />
             ) : (
