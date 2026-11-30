@@ -310,6 +310,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-hero--page .rk-hero__title {
     font-size: clamp(2.4rem, 5.5vw, 4.5rem);
   }
+  /* On a phone held upright the heading wraps onto three to five lines;
+     the desktop's tight leading would press them together, so they get
+     more room there. */
+  @media (max-width: 639px) {
+    .rk-hero__title {
+      line-height: 1.1;
+    }
+  }
 
   /* Split: the text left, the gallery right, from 1024px; below that, one
      above the other. */
