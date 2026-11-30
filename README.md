@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, blue or violet, 4 languages, MIT licence." width="100%"></p>
+
 # Astro Rocket
 
 A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of two colours and one of four languages. Put your own name in place of "Astro Rocket" and change the text.
