@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [3.0.0] — 2026-11-29
+## [3.0.0] — 2026-11-30
 
 3.0 is a rebuild. Astro Rocket now runs on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), Hans Martens's other theme, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
 
@@ -33,8 +33,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **The design:** 2.7's layout, rebuilt on the new base with Aurora's light, glass cards and a header with no background at the top of the page.
 - **Colour:** two colours, Blue and Violet, set with `color` in `aurora.config.mjs`. Blue is the default and moves to a truer blue; Violet is Astro Aurora's.
+- **The buttons** are round. The homepage hero's two buttons each have an icon and are the same size; on a phone held upright they stack and fill the width.
+- **The hero's pill** has a pulsing light on the homepage and an icon on every other page.
+- **A blog post** is laid out as in Astro Aurora: the breadcrumbs and the cover at the top, then the category, date and reading time, the title, the description and the author, the text with its table of contents, and the related posts under it.
 - **Light and dark:** a button in the header switches between them. `defaultTheme` in `site.config.ts` sets the first visit: `'dark'` in the demo, `'light'` or `'system'`.
-- **The animations:** the hero's parts slide up one after another, the header drops in when a visitor arrives, and sections and cards rise into view as they're scrolled to, each card as a whole. `motion: false` turns them off.
+- **The animations:** the hero's parts slide up one after another, the header drops in when a visitor arrives, the top of a post slides in the same way, and sections and cards rise into view as they're scrolled to, each card as a whole. `motion: false` turns them off.
 - **The forms** are Astro Actions that send through Resend's REST API. 2.7's limit of five submissions a minute per address came along. Without a way to deliver, a live site refuses a submission instead of losing it.
 - **The newsletter's Resend setting** is `RESEND_SEGMENT_ID`: Resend has renamed audiences to segments.
 - **Comments** come from Giscus or Artalk, set in `aurora.config.mjs` → `comments`.
