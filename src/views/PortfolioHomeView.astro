@@ -229,4 +229,11 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     width: min(72rem, 100vw);
     margin-inline: calc(50% - min(36rem, 50vw));
   }
+  /* The logos on the hero's dark ground: white on a lighter disc, so they
+     stand out as much as the names beside them. */
+  .rk-hero-stack :global(.fx-ticker__logo) {
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+    color: var(--color-white);
+  }
 </style>

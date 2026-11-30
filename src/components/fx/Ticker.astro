@@ -112,7 +112,9 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
     background: color-mix(in oklch, var(--brand-500) 16%, transparent);
     color: var(--brand-300);
   }
-  :global(:root:not(.dark)) .fx-ticker__logo {
+  /* In light mode a darker blue, except where the ground stays dark in both
+     modes (a hero, marked .dark): there the logo keeps its dark-mode colour. */
+  :global(:root:not(.dark)) .fx-ticker__logo:not(:global(.dark *)) {
     color: var(--brand-700);
   }
   .fx-ticker__logo :global(svg) {
