@@ -25,7 +25,11 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 interface Props {
   /** The small pill above the heading. */
   badge?: string;
-  /** A pulsing light at the start of the pill (the homepage). */
+  /** An icon before the pill's text: a Lucide name or a brand mark. The
+   *  icon of what the page is about, as elsewhere on the site. */
+  icon?: string;
+  /** A pulsing light at the start of the pill (the homepage), in place of
+   *  the icon. */
   pulse?: boolean;
   /** An icon after the pill's text: a Lucide name or a brand mark such as
    *  brand-astro. */
@@ -42,7 +46,7 @@ interface Props {
   id?: string;
 }
 
-const { badge, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -65,7 +69,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
             gallery (slot "media") on the right; one above the other on a
             phone. */}
         <div class="rk-hero__text">
-        {badge && <p class="rk-badge">{pulse && <span class="rk-badge__pulse" aria-hidden="true" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
+        {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
           {words.map((line) => (
             <span class="rk-hero__line">
@@ -91,7 +95,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       </>
     ) : (
       <>
-    {badge && <p class="rk-badge">{pulse && <span class="rk-badge__pulse" aria-hidden="true" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
+    {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line) => (
         <span class="rk-hero__line">
@@ -245,6 +249,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-badge__icon {
     margin-left: -4px;
+  }
+  .rk-badge__lead {
+    color: var(--brand-300);
   }
   .rk-hero__title {
     margin: 0;

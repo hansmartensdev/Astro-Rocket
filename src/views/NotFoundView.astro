@@ -22,7 +22,7 @@ const quickLinks = getNavItems()
   description={t('notFound.text')}
   noindex
 >
-  <RocketHero size="page" id="nf-title" badge="404" lines={[t('notFound.heading')]} lead={t('notFound.text')}>
+  <RocketHero icon="compass" size="page" id="nf-title" badge="404" lines={[t('notFound.heading')]} lead={t('notFound.text')}>
     <Fragment slot="actions">
       <Button href={localizeRoute('home', locale)} size="lg" leadingIcon="arrow-left">{t('notFound.backHome')}</Button>
       <Button href={localizePath('/blog', locale)} variant="secondary" size="lg">{t('notFound.browseBlog')}</Button>
