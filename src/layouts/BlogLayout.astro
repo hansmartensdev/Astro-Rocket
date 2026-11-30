@@ -10,8 +10,6 @@ import Spotlight from '@/components/fx/Spotlight.astro';
 import ProjectCover from '@/components/fx/ProjectCover.astro';
 import PostToc from '@/components/fx/PostToc.astro';
 import ClosingCta from '@/components/fx/ClosingCta.astro';
-import Section from '@/components/site/Section.astro';
-import RocketHero from '@/components/site/RocketHero.astro';
 import ReadingProgress from '@/components/site/ReadingProgress.astro';
 import Motion from '@/components/fx/Motion.astro';
 import Comments from '@/components/site/Comments.astro';
@@ -121,31 +119,28 @@ const postSchema = createBlogPostSchema({
 
   {aurora.readingProgress && <ReadingProgress target="[data-pagefind-body]" />}
 
-  {/* The dark hero in the site's colour, as on every page; the post's cover
-      under its title. */}
-  <RocketHero
-    icon={iconFor(category, icon)}
-    size="page"
-    id="post-title"
-    badge={t(`blogPage.categories.${category}`)}
-    lines={[title]}
-    lead={description}
-  >
-    <p class="post-meta">
-      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
-      <span>{author}</span>
-      <span aria-hidden="true">·</span>
-      <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
-      {readingTime && <><span aria-hidden="true">·</span><span>{t('blog.minRead', { minutes: readingTime })}</span></>}
-    </p>
-    <div class="post-cover-frame">
-      <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
-    </div>
-  </RocketHero>
+  {/* As Astro Aurora's post: the breadcrumbs and the cover, then the
+      category, date and reading time, the title, the description and the
+      author, left-aligned, on the page's own background. */}
+  <div class="post-top mx-auto max-w-6xl px-6">
+    <Breadcrumbs items={breadcrumbs} class="mb-6" />
+    <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
+  </div>
 
-  <Section tone="secondary" aria-labelledby="post-title" inner="">
+  <header class="mx-auto max-w-6xl px-6 pt-10">
+    <p class="text-foreground-muted font-mono text-xs font-semibold tracking-[0.12em] uppercase">
+      {t(`blogPage.categories.${category}`)} · <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>{readingTime && <> · {t('blog.minRead', { minutes: readingTime })}</>}
+    </p>
+    <h1 id="post-title" class="font-display text-foreground mt-3 max-w-4xl text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-balance md:text-6xl">{title}</h1>
+    <p class="text-foreground-secondary mt-5 max-w-2xl text-lg">{description}</p>
+    <p class="post-author">
+      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
+      {author}
+    </p>
+  </header>
+
+  <div class="mx-auto max-w-6xl px-6 py-12">
   <article>
-    <Breadcrumbs items={breadcrumbs} class="mb-8" />
     <div class="post-grid">
       <div class="post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
       <div class="min-w-0">
@@ -187,7 +182,7 @@ const postSchema = createBlogPostSchema({
       <Comments title={title} />
     </div>
   )}
-  </Section>
+  </div>
 
   <!-- Related Posts -->
   {
@@ -208,19 +203,8 @@ const postSchema = createBlogPostSchema({
 </BaseLayout>
 
 <style>
-  .post-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 28px 0 0;
-    font-size: 15px;
-    color: var(--color-foreground-secondary);
-  }
-  .post-cover-frame {
-    max-width: 64rem;
-    margin: 48px auto 0;
+  .post-top {
+    padding-top: 40px;
   }
   .post-tags {
     display: flex;
