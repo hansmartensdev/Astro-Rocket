@@ -8,8 +8,8 @@
 
 @import './themes/midnight.css';
 
-/* Astro Rocket: four colours (blue, indigo, violet, teal), the brand scales
-   of Astro Rocket 2.7. The site's colour is `color` in
+/* Astro Rocket: two colours, blue (Astro Rocket 2.7's, held at a true blue)
+   and violet (Astro Aurora's). The site's colour is `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
    and the matching scale below colours the whole site. */
 :root,
@@ -28,41 +28,18 @@
   --brand-800: oklch(37.2% 0.15 265);
   --brand-900: oklch(26.5% 0.1 265);
 }
-[data-color="teal"] {
-  --brand-50: oklch(97.5% 0.02  190);
-  --brand-100: oklch(94.8% 0.04  190);
-  --brand-200: oklch(87.5% 0.09  190);
-  --brand-300: oklch(78.5% 0.136 190);
-  --brand-400: oklch(72.0% 0.125 189);
-  --brand-500: oklch(67.2% 0.116 190);
-  --brand-600: oklch(57.4% 0.099 189);
-  --brand-700: oklch(48.9% 0.085 189);
-  --brand-800: oklch(39.9% 0.069 189);
-  --brand-900: oklch(28.3% 0.049 190);
-}
-[data-color="indigo"] {
-  --brand-50: oklch(97.5% 0.02  264);
-  --brand-100: oklch(93.9% 0.030 250);
-  --brand-200: oklch(85.0% 0.076 254);
-  --brand-300: oklch(73.3% 0.138 259);
-  --brand-400: oklch(65.2% 0.185 262);
-  --brand-500: oklch(58.9% 0.224 263);
-  --brand-600: oklch(52%   0.22  264);
-  --brand-700: oklch(44%   0.18  264);
-  --brand-800: oklch(36%   0.14  264);
-  --brand-900: oklch(26%   0.09  264);
-}
 [data-color="violet"] {
-  --brand-50: oklch(97.5% 0.02  277);
-  --brand-100: oklch(94.1% 0.028 270);
-  --brand-200: oklch(84.7% 0.076 274);
-  --brand-300: oklch(73.4% 0.139 277);
-  --brand-400: oklch(65.2% 0.189 279);
-  --brand-500: oklch(59.9% 0.222 279);
-  --brand-600: oklch(53%   0.23  277);
-  --brand-700: oklch(45%   0.19  277);
-  --brand-800: oklch(36.5% 0.14  277);
-  --brand-900: oklch(26%   0.09  277);
+  /* Astro Aurora's violet (themes/midnight.css), a true purple. */
+  --brand-50: oklch(97% 0.015 295);
+  --brand-100: oklch(94% 0.035 295);
+  --brand-200: oklch(87% 0.07 295);
+  --brand-300: oklch(77% 0.13 295);
+  --brand-400: oklch(68% 0.2 295);
+  --brand-500: oklch(63% 0.25 295);
+  --brand-600: oklch(50% 0.22 295);
+  --brand-700: oklch(42% 0.18 295);
+  --brand-800: oklch(34% 0.14 295);
+  --brand-900: oklch(24% 0.1 295);
 }
 
 /*

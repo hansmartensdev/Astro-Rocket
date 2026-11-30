@@ -21,7 +21,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 ### Colour, logo and favicon
 
-- `color` is `'blue'`, `'indigo'`, `'violet'` or `'teal'`. `BaseLayout` puts it on `<html data-color>`, and `src/styles/theme.css` holds a brand scale for each. There's no colour switch for visitors; don't add one.
+- `color` is `'blue'` or `'violet'` (Astro Aurora's violet, hue 295). `BaseLayout` puts it on `<html data-color>`, and `src/styles/theme.css` holds a brand scale for each. There's no colour switch for visitors; don't add one.
 - `src/config/colors.mjs` holds the 600 and 800 shades of each colour as hex, for what can't read CSS: the browser's `theme-color`, the share images and the favicon. Change them with the scale in `theme.css`.
 - With `branding.logo.letter: true` in `site.config.ts`, the logo is the first letter of `name` in a badge (`src/components/site/Monogram.astro`), and `integrations/favicon.mjs` writes `favicon.svg` with the same letter and colour when the site builds. With `false`, the logo is the user's SVG files in `src/assets/branding/` and the favicon is their own `public/favicon.svg`, which the build leaves alone.
 

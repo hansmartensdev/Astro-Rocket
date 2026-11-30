@@ -10,7 +10,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one has a comme
 | Setting | What it does |
 |---------|--------------|
 | `language` | `'en'`, `'es'`, `'fr'` or `'nl'`: the language of the whole site. See [Languages](/docs/languages/). |
-| `color` | `'blue'`, `'indigo'`, `'violet'` or `'teal'`: the site's colour. See [Colour, fonts and logo](/docs/look/). |
+| `color` | `'blue'` or `'violet'`: the site's colour. See [Colour, fonts and logo](/docs/look/). |
 | `projects` | `false` removes the projects pages and their menu item. |
 | `docs` | `false` removes these docs and the links to them. They're for the theme's demo; turn them off on your own site. |
 | `motion` | `false` turns the animations off. See [The light and the animations](/docs/light/). |

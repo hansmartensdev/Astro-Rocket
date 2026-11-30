@@ -49,7 +49,7 @@ gallery:
 - One picture is shown whole at its own shape; several pictures and a video are shown at 16:9.
 - Without a `gallery`, the page shows the `hero` or `cover` picture, and without a picture, the drawn cover.
 
-The demo's Astro Rocket project has a gallery of its homepage in the four colours.
+The demo's Astro Rocket project has a gallery of its homepage in the two colours.
 
 ## Where projects show
 

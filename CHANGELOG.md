@@ -31,7 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 - **The design:** 2.7's layout, rebuilt on the new base with Aurora's light, glass cards and a header with no background at the top of the page.
-- **Colour:** four colours (Blue, Indigo, Violet and Teal), set with `color` in `aurora.config.mjs`. Blue is the default and moves to a truer blue.
+- **Colour:** two colours, Blue and Violet, set with `color` in `aurora.config.mjs`. Blue is the default and moves to a truer blue; Violet is Astro Aurora's.
 - **Light and dark:** a button in the header switches between them. `defaultTheme` in `site.config.ts` sets the first visit: `'dark'` in the demo, `'light'` or `'system'`.
 - **The animations:** the hero's parts slide up one after another, the header drops in when a visitor arrives, and sections and cards rise into view as they're scrolled to, each card as a whole. `motion: false` turns them off.
 - **The forms** are Astro Actions that send through Resend's REST API. 2.7's limit of five submissions a minute per address came along. Without a way to deliver, a live site refuses a submission instead of losing it.
@@ -41,7 +41,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Removed
 
-- **The colour selector** in the header, and four of the eight colours: Emerald, Cyan, Sky and Purple.
+- **The colour selector** in the header, and six of the eight colours: Indigo, Teal, Emerald, Cyan, Sky and Purple.
 - **The typed headline,** the Lighthouse score blocks, the cursor trail, and the hero's grid, beam and scroll indicator.
 - **Several languages on one site with a language switcher,** as 2.7 offered for English and Dutch. A 3.0 site has one language; Velocity's `velocity-add-locale` skill sets up several.
 - **Cusdis comments** and **Umami analytics.** Velocity's Google Analytics and Tag Manager settings remain.
@@ -53,7 +53,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 1. **Start from 3.0:** clone it into a new folder, `pnpm install`, `cp .env.example .env`.
 2. **Who you are:** copy your name, description, email and social links from 2.7's `src/config/site.config.ts` into 3.0's. Your GitHub link there becomes the GitHub icon in the header.
-3. **Colour:** 2.7 set the first colour in `src/layouts/BaseLayout.astro` (`data-theme="blue"`). In 3.0 it's `color` in `aurora.config.mjs`. Emerald, Cyan, Sky and Purple don't exist in 3.0.
+3. **Colour:** 2.7 set the first colour in `src/layouts/BaseLayout.astro` (`data-theme="blue"`). In 3.0 it's `color` in `aurora.config.mjs`: `'blue'` or `'violet'`. Indigo, Teal, Emerald, Cyan, Sky and Purple don't exist in 3.0; 2.7's Violet becomes Astro Aurora's, a purpler violet.
 4. **Logo:** keep the letter badge, or set `letter: false` and put your `logo-full.svg`, `logo-full-dark.svg` and `public/favicon.svg` in place.
 5. **Projects:** copy them into `src/content/projects/en/`. Rename `image` to `cover` and `imageAlt` to `coverAlt`, and add a `category` (`website`, `product` or `open-source`) and a `year`, which 3.0 requires. `icon` and `gallery` work as in 2.7; `meta`, `role`, `placeholder` and `toc` are no longer read.
 6. **Blog posts:** copy them into `src/content/blog/en/`. Give each a `category` (`product`, `engineering` or `writing`), and if you like a `cover` word and an `icon`. `svgSlug`, `faqs` and `toc` are no longer read; a post that still has them builds. An `.mdx` post that imports a removed component has to lose that import.
