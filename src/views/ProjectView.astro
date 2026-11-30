@@ -72,6 +72,7 @@ const breadcrumbs = [
 
 <LandingLayout title={data.title} description={data.description} image={(data.cover ?? firstPicture?.src)?.src} imageAlt={data.coverAlt}>
   <RocketHero
+    icon={data.icon ?? 'layers'}
     size="page"
     split
     id="pv-title"

@@ -96,6 +96,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   {/* ---------- Hero ---------- */}
   <RocketHero
     badge={t('portfolio.hero.badge')}
+    pulse
     lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
     lead={t('portfolio.hero.lead')}
   >
@@ -240,12 +241,11 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   }
   /* The hero's two buttons: round, each with an icon for where it leads
      (layers for the projects, or a person for About; a letter for contact)
-     and an arrow. Side by side; on a phone held upright the second goes
-     under the first, both as wide as the wider one. */
+     and an arrow. A pair: both as wide as the wider one, side by side, and
+     on a phone held upright the second under the first. */
   .rk-hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
   /* The second button's border: a fine light ring, like the ticker's logos,
@@ -258,8 +258,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   }
   @media (max-width: 639px) {
     .rk-hero-actions {
-      display: grid;
-      justify-content: center;
+      grid-template-columns: 1fr;
     }
   }
   /* The logos on the hero's dark ground: white on a lighter disc, so they

@@ -33,7 +33,7 @@ const t = useTranslations(locale);
     data-failed={t('newsletterPage.failed')}
     data-busy={t('newsletterPage.busy')}
   >
-    <RocketHero size="page" id="rk-nl-title" badge={t('newsletterPage.eyebrow')} lines={[t('newsletterPage.title')]}>
+    <RocketHero icon="mail-check" size="page" id="rk-nl-title" badge={t('newsletterPage.eyebrow')} lines={[t('newsletterPage.title')]}>
       <p class="rk-nl__text" data-confirm-text role="status" aria-live="polite">{t('newsletterPage.text')}</p>
       <form class="rk-nl__form" action="/api/newsletter" method="POST" data-confirm-form>
         <input type="hidden" name="token" value="" />

@@ -124,6 +124,7 @@ const postSchema = createBlogPostSchema({
   {/* The dark hero in the site's colour, as on every page; the post's cover
       under its title. */}
   <RocketHero
+    icon={iconFor(category, icon)}
     size="page"
     id="post-title"
     badge={t(`blogPage.categories.${category}`)}
