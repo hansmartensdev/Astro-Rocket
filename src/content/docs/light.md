@@ -21,7 +21,7 @@ Keep the graphics-chip check and the reduced-motion rule if you change it. In da
 
 ## The lit borders
 
-Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place, with a short flash of light that runs over it every seven seconds. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest and when it flashes, so they don't flash together. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain. Under reduced motion the line stands still.
+Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place, with a short flash of light that runs over it every seven seconds in dark mode. In light mode the line stands still. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest and when it flashes, so they don't flash together. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain. Under reduced motion the line stands still.
 
 ## The glass cards
 
