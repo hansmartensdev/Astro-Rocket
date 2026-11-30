@@ -47,6 +47,9 @@ const en = {
   },
 
   footer: {
+    /** The colour switch (site/ColorSwitch.astro). */
+    colour: 'Colour',
+    colours: { blue: 'Blue', violet: 'Violet' },
     backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Rocket by Hans Martens".
      *  It links to the theme and to its maker; MIT lets you remove it. */
@@ -473,6 +476,14 @@ const en = {
 
   /** The blog overview, its pages and tag pages, and a post's page
    *  (views/BlogIndexView.astro, layouts/BlogLayout.astro): Rocket 2.7's text. */
+  /** The floating bar under a post (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Share this post',
+    share: 'Share',
+    copy: 'Copy the link',
+    copied: 'The link was copied.',
+    shareOn: 'Share on {network}',
+  },
   blogPage: {
     description: 'The Astro Rocket blog: practical guides to setting up, configuring, and building with the theme.',
     heroBadge: 'All posts',

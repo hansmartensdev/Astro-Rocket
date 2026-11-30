@@ -42,6 +42,9 @@ const fr: SiteStrings = {
     github: 'Astro Rocket sur GitHub',
   },
   footer: {
+    /** The colour switch (site/ColorSwitch.astro). */
+    colour: 'Couleur',
+    colours: { blue: 'Bleu', violet: 'Violet' },
     backToTop: 'Retour en haut',
     creditWith: 'Réalisé avec',
     creditBy: 'par',
@@ -486,6 +489,14 @@ const fr: SiteStrings = {
       product: 'Produit',
       'open-source': 'Open source',
     },
+  },
+  /** The floating bar under a post (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Partager cet article',
+    share: 'Partager',
+    copy: 'Copier le lien',
+    copied: 'Le lien a été copié.',
+    shareOn: 'Partager sur {network}',
   },
   blogPage: {
     description:

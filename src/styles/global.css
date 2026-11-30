@@ -886,7 +886,8 @@
     color: var(--color-foreground-secondary);
   }
 
-  .prose a {
+  /* Links in the text; buttons in a .not-prose block keep their own look. */
+  .prose a:not(:where(.not-prose *)) {
     color: var(--color-foreground);
     text-decoration: underline;
     text-underline-offset: 2px;
@@ -894,7 +895,7 @@
     transition: text-decoration-color var(--transition-fast);
   }
 
-  .prose a:hover {
+  .prose a:not(:where(.not-prose *)):hover {
     text-decoration-color: var(--color-foreground);
   }
 

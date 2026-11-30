@@ -16,8 +16,9 @@
  *   analytics      none, unless PUBLIC_GA_MEASUREMENT_ID or PUBLIC_GTM_ID is
  *                  set (components/layout/Analytics.astro). If either is
  *                  ever set, this page must say so.
- *   storage        localStorage: the light/dark choice (theme) and a closed
- *                  announcement bar; no cookies
+ *   storage        localStorage: the light/dark choice (theme), a closed
+ *                  announcement bar, and with aurora.config → colorSwitch the
+ *                  chosen colour (color); no cookies
  *   fonts          self-hosted through Astro's Fonts API
  *
  * Read the whole text before you publish it, and change what doesn't match
@@ -123,6 +124,11 @@ const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
   closed. These choices stay on your device and aren't sent to me or anyone else. You can delete
   them by clearing this website's data in your browser.
 </p>
+{aurora.colorSwitch && (
+  <p>
+    If you choose a colour with the dots at the bottom of the page, your browser remembers it in the same way, so the next page opens in that colour.
+  </p>
+)}
 <p>
   The fonts are served from this website itself, so loading a page doesn't contact a font service.
 </p>

@@ -72,7 +72,7 @@ const prerenderLinks = (siteConfig as { speculation?: string }).speculation === 
 ---
 
 <!doctype html>
-<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={defaultTheme} data-color={aurora.color}>
+<html lang={getLocaleTag(locale)} class="scroll-smooth" data-default-theme={defaultTheme} data-color={aurora.color} data-color-switch={aurora.colorSwitch ? '' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
