@@ -7,7 +7,7 @@ order: 2
 
 ## The colour
 
-`color` in `src/config/aurora.config.mjs` picks one of two colours: `'blue'` (the default) or `'violet'`, Astro Aurora's violet. It colours the whole site: the buttons, the links, the hero, the moving light, the post covers, the logo and the favicon. There's no colour switch for visitors.
+`color` in `src/config/aurora.config.mjs` picks one of two colours: `'blue'` (the default) or `'violet'`, Astro Aurora's violet. It colours the whole site: the buttons, the links, the hero, the moving light, the post covers, the logo and the favicon. With `colorSwitch: true` (the demo), two dots in the footer let a visitor choose blue or violet. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. On your own site, `colorSwitch: false` keeps one colour.
 
 Each colour is a scale, `--brand-50` to `--brand-900`, in `src/styles/theme.css`, under `[data-color="blue"]` and `[data-color="violet"]`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
 

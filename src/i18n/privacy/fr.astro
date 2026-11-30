@@ -111,6 +111,11 @@ const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
   personne d'autre. Vous pouvez l'effacer en supprimant les données de ce site dans votre
   navigateur.
 </p>
+{aurora.colorSwitch && (
+  <p>
+    Si vous choisissez une couleur avec les points en bas de la page, votre navigateur la retient de la même façon, pour que la page suivante s'ouvre dans cette couleur.
+  </p>
+)}
 <p>
   Si vous fermez la barre en haut de la page, votre navigateur le retient aussi, pour qu'elle reste
   fermée. Cela reste également sur votre appareil, et vous pouvez l'effacer de la même façon.

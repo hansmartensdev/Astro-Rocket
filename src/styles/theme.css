@@ -28,6 +28,12 @@
   --brand-800: oklch(37.2% 0.15 265);
   --brand-900: oklch(26.5% 0.1 265);
 }
+/* The dots of the colour switch in the footer (site/ColorSwitch.astro): each
+   colour's 500 shade, whichever colour the page is in. */
+:root {
+  --rk-swatch-blue: oklch(60% 0.21 264);
+  --rk-swatch-violet: oklch(63% 0.25 295);
+}
 [data-color="violet"] {
   /* Astro Aurora's violet (themes/midnight.css), a true purple. */
   --brand-50: oklch(97% 0.015 295);

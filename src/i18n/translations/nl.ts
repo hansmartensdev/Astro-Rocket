@@ -49,6 +49,9 @@ const nl: SiteStrings & UIStrings = {
     docs: 'Documentatie',
   },
   footer: {
+    /** The colour switch (site/ColorSwitch.astro). */
+    colour: 'Kleur',
+    colours: { blue: 'Blauw', violet: 'Violet' },
     backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',

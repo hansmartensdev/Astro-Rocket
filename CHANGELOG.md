@@ -25,6 +25,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **An announcement bar** above the header, which visitors can close; `closable: false` leaves out the close button.
 - **Lit borders:** every border between the parts of a page is a line in the site's colour with a flash of light running over it, after deployvelocity.com (`EdgeLight`).
 - **The project page's split hero from 2.7,** with its gallery: the title, the facts and the buttons to the site and the code on the left, pictures and videos to swipe through on the right (`gallery` in a project's fields). `urlLabel` sets the words on the first button.
+- **A colour switch in the footer** for the demo (`colorSwitch` in `aurora.config.mjs`): two dots, blue and violet. The browser keeps the choice, and the privacy page says so when it's on. Off, a site keeps the one colour of `color`.
 - **A floating share bar under each post,** after deployvelocity.com: the device's own share menu (on a phone), copy the link, X and LinkedIn. It stores nothing.
 - **Five new demo posts** on setting up the theme, with covers the theme draws from a word and an icon.
 

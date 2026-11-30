@@ -42,6 +42,9 @@ const fr: SiteStrings = {
     github: 'Astro Rocket sur GitHub',
   },
   footer: {
+    /** The colour switch (site/ColorSwitch.astro). */
+    colour: 'Couleur',
+    colours: { blue: 'Bleu', violet: 'Violet' },
     backToTop: 'Retour en haut',
     creditWith: 'Réalisé avec',
     creditBy: 'par',
