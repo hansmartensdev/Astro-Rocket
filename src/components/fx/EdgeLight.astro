@@ -67,7 +67,7 @@ const vars = [at && `--edge-at: ${at}`, delay !== undefined && `--edge-delay: ${
     inset: 0;
     background: radial-gradient(
       ellipse 60% 100% at var(--edge-at, 50%) 50%,
-      oklch(96% 0.03 260),
+      oklch(96% 0.03 var(--rk-hue)),
       color-mix(in oklch, var(--brand-400) 85%, transparent) 30%,
       color-mix(in oklch, var(--brand-500) 35%, transparent) 100%
     );
