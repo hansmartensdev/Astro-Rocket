@@ -7,8 +7,8 @@
  * `at`) where it turns almost white, with a soft glow. Over it a short white
  * streak runs from left to right in about four seconds, rests for three and
  * runs again. The streak moves with a transform, so the browser doesn't
- * repaint the page for it, and under reduced motion it isn't shown: the line
- * stands still.
+ * repaint the page for it. It runs in dark mode only: in light mode, and
+ * under reduced motion, it isn't shown and the line stands still.
  *
  * Put it inside an element that is position: relative. Decorative only.
  */
@@ -92,8 +92,8 @@ const vars = [at && `--edge-at: ${at}`, delay !== undefined && `--edge-delay: ${
     transform: translateX(-12%);
   }
   /* On a light ground (light mode, outside the hero and the closing band,
-     which stay dark) a white spot and flash would vanish: there they're in
-     the site's colour. */
+     which stay dark) a white spot would vanish: there it's in the site's
+     colour. */
   :global(:root:not(.dark)) .fx-edge:not(:global(.dark) *, :global(.fx-band) *) .fx-edge__line {
     background: radial-gradient(
       ellipse 60% 100% at var(--edge-at, 50%) 50%,
@@ -103,9 +103,9 @@ const vars = [at && `--edge-at: ${at}`, delay !== undefined && `--edge-delay: ${
     );
     box-shadow: 0 0 14px color-mix(in oklch, var(--brand-500) 35%, transparent);
   }
-  :global(:root:not(.dark)) .fx-edge:not(:global(.dark) *, :global(.fx-band) *) .fx-edge__flash {
-    background: linear-gradient(90deg, transparent 0, var(--brand-500) 6%, transparent 12%, transparent 100%);
-    filter: none;
+  /* The flash runs in dark mode only: in light mode the lines stand still. */
+  :global(:root:not(.dark)) .fx-edge__track {
+    display: none;
   }
   @media (prefers-reduced-motion: no-preference) {
     .fx-edge__flash {
