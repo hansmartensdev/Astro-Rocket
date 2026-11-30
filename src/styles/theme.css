@@ -17,6 +17,10 @@
   /* Blue, held at a true blue hue (258–265) all the way up: the lighter
      shades of 2.7's scale leaned to azure (240–250), and the moving light,
      made of those shades, read as cyan or green. */
+  /* The colour's hue, for the places that mix their own tint of it: the
+     zebra's second background, the hero's dark ground, the lit lines and
+     the covers. */
+  --rk-hue: 264;
   --brand-50: oklch(97.5% 0.02 258);
   --brand-100: oklch(94.5% 0.03 260);
   --brand-200: oklch(87.1% 0.066 261);
@@ -36,6 +40,7 @@
 }
 [data-color="violet"] {
   /* Astro Aurora's violet (themes/midnight.css), a true purple. */
+  --rk-hue: 295;
   --brand-50: oklch(97% 0.015 295);
   --brand-100: oklch(94% 0.035 295);
   --brand-200: oklch(87% 0.07 295);
@@ -89,7 +94,7 @@
  * Section tone="secondary" uses it.
  */
 :root {
-  --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 12%, oklch(96% 0.008 264)) 70%, transparent);
+  --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 12%, oklch(96% 0.008 var(--rk-hue))) 70%, transparent);
 }
 :root.dark {
   --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 14%, var(--background-secondary)) 50%, transparent);

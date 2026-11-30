@@ -173,7 +173,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     background:
       radial-gradient(48% 52% at 70% 95%, color-mix(in oklch, var(--brand-500) 62%, transparent), transparent 70%),
       radial-gradient(42% 46% at 22% 100%, color-mix(in oklch, var(--brand-700) 70%, transparent), transparent 72%),
-      linear-gradient(to bottom, color-mix(in oklch, var(--brand-900) 70%, oklch(10% 0.02 260)), oklch(11% 0.02 260));
+      linear-gradient(to bottom, color-mix(in oklch, var(--brand-900) 70%, oklch(10% 0.02 var(--rk-hue))), oklch(11% 0.02 var(--rk-hue)));
   }
   .rk-hero::after {
     background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);

@@ -56,7 +56,7 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     overflow: hidden;
     /* Rocket: the default cover follows the colour theme. */
     --tone: var(--brand-500);
-    --ground: color-mix(in oklch, var(--brand-900) 55%, oklch(12% 0.02 260));
+    --ground: color-mix(in oklch, var(--brand-900) 55%, oklch(12% 0.02 var(--rk-hue)));
     background:
       linear-gradient(to bottom, transparent 55%, color-mix(in oklch, var(--ground) 70%, transparent)),
       linear-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px) 0 0 / 44px 44px,
