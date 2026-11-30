@@ -1,11 +1,10 @@
 ---
 /**
- * RelatedPosts: posts that share a tag with this one, in a <Section> of
- * their own with the blog's card (RocketPostCard), as on the blog page.
+ * RelatedPosts: posts that share a tag with this one, under the post as in
+ * Astro Aurora (a line above, the heading on the left), with the blog's
+ * card (RocketPostCard), as on the blog page.
  * Nothing renders when there are none.
  */
-import Section from '@/components/site/Section.astro';
-import SectionHead from '@/components/site/SectionHead.astro';
 import RocketPostCard from '@/components/site/RocketPostCard.astro';
 import { getLocale, useTranslations } from '@/i18n';
 import { getPosts, getPostSlug } from '@/lib/blog';
@@ -35,12 +34,14 @@ const relatedPosts = (await getPosts(locale))
 ---
 
 {relatedPosts.length > 0 && (
-  <Section aria-labelledby="rp-title">
-    <SectionHead id="rp-title" title={t('blog.relatedPosts')} />
+  <section class="border-t border-border pt-[var(--space-section-header)] mt-[var(--space-section-header)]" aria-labelledby="rp-title">
+    <h2 id="rp-title" class="font-display text-2xl font-bold text-foreground mb-[var(--space-stack-lg)]">
+      {t('blog.relatedPosts')}
+    </h2>
     <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
       {relatedPosts.map((post) => (
         <li><RocketPostCard post={post} /></li>
       ))}
     </ul>
-  </Section>
+  </section>
 )}

@@ -187,7 +187,9 @@ const postSchema = createBlogPostSchema({
   <!-- Related Posts -->
   {
     tags.length > 0 && (
-      <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+      <div class="mx-auto max-w-6xl px-6 pb-16">
+        <RelatedPosts currentSlug={slug} tags={tags} locale={locale} maxPosts={3} />
+      </div>
     )
   }
 
