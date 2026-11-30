@@ -20,7 +20,7 @@ import Monogram from '@/components/site/Monogram.astro';
 import MobileMenu from '@/components/site/MobileMenu.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import siteConfig from '@/config/site.config';
-import { getLocale, useTranslations } from '@/i18n';
+import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
 type Props = ComponentProps<typeof Header>;
 
@@ -29,9 +29,12 @@ const t = useTranslations(getLocale(Astro));
 // The GitHub icon goes to the person's own GitHub (site.config.ts →
 // socialLinks), not to the theme's; without one there's no icon.
 const github = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'github.com');
-const actions = github
-  ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }]
-  : [];
+// The search icon opens the search page (Pagefind); the phone menu has its
+// own search field as well.
+const actions = [
+  { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true },
+  ...(github ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }] : []),
+];
 ---
 
 <div class="aurora-top">

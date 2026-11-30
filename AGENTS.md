@@ -48,7 +48,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 ### Forms
 
 - The contact form and the newsletter are Astro Actions in `src/actions/index.ts`. With `RESEND_API_KEY` they send through Resend (`src/lib/resend.ts`); with an endpoint set they forward JSON there; with neither, production refuses the submission. Keep the refusal: a form that drops a message without saying so is worse than one that shows an error.
-- The newsletter is double opt-in: the signup mails a signed link, and `src/pages/api/newsletter.ts` adds the address to Resend only after the click. Keep it that way, and keep `src/i18n/privacy/` in step with what the site does with personal data.
+- The newsletter signup sits under each blog post (`NewsletterSignup` in `src/components/blog/`, `newsletter` in the settings), not on every page. It's double opt-in: the signup mails a signed link, and `src/pages/api/newsletter.ts` adds the address to Resend only after the click. Keep it that way, and keep `src/i18n/privacy/` in step with what the site does with personal data.
 - `src/lib/rate-limit.ts` allows five submissions a minute per address, per server instance.
 
 ### The light and the animations
@@ -65,7 +65,7 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 - The bar and the floating header are one sticky block: the bar scrolls away with the page, and the block sticks once the header reaches the top (`top` is minus the bar's height, `--announce-h`, which a ResizeObserver measures). The browser moves both, so they stay joined; don't move the header with a script, which lags on a phone.
 - At the top of the page the header has no background at all; its capsule comes in as soon as the page scrolls. Over the hero it is dark in both modes (`dark rk-dark-scope`); in light mode it turns light once the hero has scrolled away under it. SiteHeader's script only toggles these classes.
-- The header shows its menu from 1024px (`breakpoint: 'lg'` in `headerConfig`), with Home first. Its GitHub icon is the GitHub link in `siteConfig.socialLinks`; without one there's no icon.
+- The header shows its menu from 1024px (`breakpoint: 'lg'` in `headerConfig`), with Home first. Its search icon opens `/search/` (Pagefind); its GitHub icon is the GitHub link in `siteConfig.socialLinks`, and without one there's no icon.
 
 ### Post covers
 

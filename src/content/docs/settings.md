@@ -15,7 +15,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one has a comme
 | `projects` | `false` removes the projects pages and their menu item. |
 | `docs` | `false` removes these docs and the links to them. They're for the theme's demo; turn them off on your own site. |
 | `motion` | `false` turns the animations off. See [The light and the animations](/docs/light/). |
-| `newsletter` | `false` removes the newsletter signup above the footer. |
+| `newsletter` | `false` removes the newsletter signup under each blog post. |
 | `readingProgress` | `false` removes the reading bar from blog posts. |
 | `backToTop` | `false` removes the round button in the bottom-right corner that goes back to the top, with a ring that fills as the page scrolls. |
 | `comments` | Comments under posts, from Giscus or Artalk. See [Posts](/docs/posts/). |
