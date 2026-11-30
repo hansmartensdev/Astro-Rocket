@@ -167,12 +167,17 @@ const breadcrumbs = [
 
 <style>
   /* The facts under the description, in one row. */
+  /* The facts stay side by side on every screen; a long one, such as a list
+     of services, wraps within its own column. */
   .pv-facts {
     display: flex;
-    flex-wrap: wrap;
     justify-content: flex-start;
     gap: 12px 40px;
     margin: 36px 0 0;
+  }
+  .pv-facts > div {
+    flex: 0 1 auto;
+    min-width: 0;
   }
   .pv-facts dt {
     font-size: 12px;
