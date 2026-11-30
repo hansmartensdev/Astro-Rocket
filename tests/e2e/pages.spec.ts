@@ -176,7 +176,18 @@ test.describe('Content Security Policy', () => {
 });
 
 test('navigations prefetch internal links on hover', async ({ page }) => {
-  await page.goto('/');
+  // Prefetch starts when the pointer enters a link and stops when it leaves,
+  // so hover once the prefetch script listens and the header has finished
+  // dropping in: a link moving out from under the pointer cancels it.
+  await page.goto('/', { waitUntil: 'load' });
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => undefined))
+    )
+  );
   // The first link to another page: Home, the page itself, isn't prefetched.
   const link = page.locator('nav[aria-label="Main navigation"] a[href^="/"]:not([href*="#"]):not([aria-current])').first();
   const href = (await link.getAttribute('href')) ?? '';
