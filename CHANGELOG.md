@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **Every page's hero is a gradient with a grid of fine lines**, instead of the near-black ground with the moving light: on the homepage the site's 600 into black, on every other page the 600 into a very dark shade of the colour (its 900 mixed half with black). `ground` on `RocketHero` is 'gradient' by default; `'band'` gives the closing band's look and `'light'` the old one.
+- **Every page's hero is a gradient with a grid of fine lines**, instead of the near-black ground with the moving light: the site's 600 into a very dark shade of the colour (its 900 mixed half with black), on the homepage too. `ground` on `RocketHero` is 'gradient' by default; `'band'` gives the closing band's look and `'light'` the old one.
 - **Smaller project cards, three to a row:** the homepage shows three projects in one row, and the projects page three to a row.
 - **The demo has no colour switch** (`colorSwitch: false`): it shows violet, the default. The switch stays in the theme for sites that want it.
 - **The demo's announcement bar can't be closed** (`closable: false`), so it always shows. The privacy pages only say the browser keeps a closed bar when the bar has a close button.
