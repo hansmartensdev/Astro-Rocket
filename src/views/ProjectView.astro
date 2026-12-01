@@ -199,6 +199,17 @@ const breadcrumbs = [
     gap: 12px;
     margin-top: 32px;
   }
+  /* From 640px the two buttons are one size: two equal columns, each as
+     wide as the wider button. */
+  @media (min-width: 640px) {
+    .pv-links {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      width: max-content;
+    }
+  }
+
   .pv-cover {
     overflow: hidden;
     aspect-ratio: 16 / 10;
