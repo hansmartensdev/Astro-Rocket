@@ -74,7 +74,7 @@ const linkGroups = [
 
 <Footer
   {...Astro.props}
-  class="relative"
+  class="relative rk-footer"
   layout="columns"
   columns={4}
   linkGroups={linkGroups}
@@ -99,6 +99,11 @@ const linkGroups = [
 </Footer>
 
 <style>
+  /* Light mode: the footer has a plain ground of its own, so the page's dot
+     pattern stops above it. (Dark mode has no dots on the page.) */
+  :global(html:not(.dark) .rk-footer) {
+    background-color: var(--background);
+  }
   /* The credit's links: underlined, so they read as links in the grey line. */
   .aurora-credit {
     color: var(--color-foreground);
