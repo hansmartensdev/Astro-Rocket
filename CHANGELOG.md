@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Smaller project cards, three to a row:** the homepage shows three projects in one row, and the projects page three to a row.
 - **The demo has no colour switch** (`colorSwitch: false`): it shows violet, the default. The switch stays in the theme for sites that want it.
 - **The demo's announcement bar can't be closed** (`closable: false`), so it always shows. The privacy pages only say the browser keeps a closed bar when the bar has a close button.
 - **Violet is the default colour;** blue stays, and **orange** (Velocity's own) is the third, with warm greys. The footer's switch has three dots.
