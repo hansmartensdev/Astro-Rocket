@@ -22,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.0.0] — 2026-11-30
 
-3.0 is a rebuild. Astro Rocket now runs on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), Hans Martens's other theme, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
+3.0 is a rebuild. Astro Rocket now runs on the base of Astro Aurora, Hans Martens's other theme, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
 
 ### Added
 

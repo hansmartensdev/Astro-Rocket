@@ -33,7 +33,7 @@ It's MIT-licensed, [on GitHub](https://github.com/hansmartensdev/Astro-Rocket), 
 
 ## What changed in 3.0
 
-Version 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), my other theme: its moving light, its dot grid and its components. The content of 2.7 came along: the homepage sections in the same order, the Services page, the projects and the blog. The colour selector in the header, the typed headline, the glowing orbs, the Lighthouse rings and the magnetic buttons are gone.
+Version 3.0 is a rebuild on the base of Astro Aurora, my other theme: its moving light, its dot grid and its components. The content of 2.7 came along: the homepage sections in the same order, the Services page, the projects and the blog. The colour selector in the header, the typed headline, the glowing orbs, the Lighthouse rings and the magnetic buttons are gone.
 
 ## One colour, set in one file
 
