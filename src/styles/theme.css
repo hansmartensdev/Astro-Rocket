@@ -197,3 +197,11 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
     radial-gradient(50% 160% at 50% 0%, color-mix(in oklch, var(--brand-500) 28%, transparent), transparent 75%),
     linear-gradient(90deg, var(--brand-800), var(--brand-700) 50%, var(--brand-800)) !important;
 }
+
+/*
+ * Buttons are pills: every Button (and the buttons that read the same
+ * token) has fully rounded ends.
+ */
+:root {
+  --theme-radius-button: 9999px;
+}

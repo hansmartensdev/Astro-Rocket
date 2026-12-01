@@ -46,6 +46,14 @@ const actions = [
 </div>
 
 <style is:global>
+  /* Buttons are pills (--theme-radius-button in theme.css), so the header's
+     menu links, its icon buttons and the phone menu's links are too. */
+  .aurora-header .nav-link,
+  .aurora-header a.rounded-md,
+  .aurora-header button.rounded-md,
+  .mm-link {
+    border-radius: 9999px;
+  }
   :root {
     --announce-h: 0px;
   }
