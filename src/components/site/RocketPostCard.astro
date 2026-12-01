@@ -26,7 +26,7 @@ const category = t(`blogPage.categories.${data.category}`);
 const date = data.publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 ---
 
-<a href={getPostUrl(post)} class:list={['rpo', featured && 'rpo--featured']} data-spot>
+<a href={getPostUrl(post)} class:list={['rpo', 'rk-glass', featured && 'rpo--featured']} data-spot>
   <span class="rpo__cover">
     <ProjectCover
       tone={toneFor(data.category)}

@@ -11,6 +11,11 @@
  *
  * size 'md' (default): icon, title and text. 'sm': icon and one bold line.
  * Pass `href` to make the whole tile a link.
+ *
+ * `glass`: the same tile on the glass ground (`.rk-glass` in theme.css): a
+ * see-through ground with the light blurred behind it, a faint sheen, a lit
+ * top edge, a fine neutral border and a deep soft shadow, in dark and light
+ * mode. Only the ground changes; the layout stays centred.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/cn';
@@ -23,9 +28,11 @@ interface Props extends HTMLAttributes<'div'> {
   titleTag?: 'h3' | 'h4' | 'p';
   href?: string;
   size?: 'sm' | 'md';
+  /** The glass ground instead of the tertiary ground and brand border. */
+  glass?: boolean;
 }
 
-const { icon, number, title, titleTag = 'h3', href, size = 'md', class: className, ...attrs } = Astro.props;
+const { icon, number, title, titleTag = 'h3', href, size = 'md', glass = false, class: className, ...attrs } = Astro.props;
 const Element = href ? 'a' : 'div';
 const TitleTag = titleTag;
 const hasBody = Astro.slots.has('default');
@@ -33,7 +40,8 @@ const hasBody = Astro.slots.has('default');
 
 <Element
   class={cn(
-    'bg-background-tertiary flex h-full flex-col items-center rounded-xl border border-brand-500/40 text-center shadow-lg transition-all duration-200 hover:-translate-y-1 hover:border-brand-500/80 hover:shadow-xl',
+    'flex h-full flex-col items-center rounded-xl text-center transition-all duration-200 hover:-translate-y-1',
+    glass ? 'rk-glass' : 'bg-background-tertiary border border-brand-500/40 shadow-lg hover:border-brand-500/80 hover:shadow-xl',
     size === 'sm' ? 'justify-center gap-2 p-5' : 'gap-3 p-6',
     !href && 'cursor-default',
     className,

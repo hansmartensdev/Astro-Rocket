@@ -24,7 +24,7 @@ const t = useTranslations(getProjectLocale(project) as Locale);
 const Title = level === 2 ? 'h2' : 'h3';
 ---
 
-<a href={getProjectUrl(project)} class="rpc" data-spot>
+<a href={getProjectUrl(project)} class="rpc rk-glass" data-spot>
   <span class="rpc__cover" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
     <ProjectCover
       tone={data.tone}

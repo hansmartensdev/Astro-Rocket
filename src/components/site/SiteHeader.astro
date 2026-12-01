@@ -75,17 +75,27 @@ const actions = [
     margin-top: 12px;
     width: calc(100% - 2rem);
   }
-  /* At rest at the top: no capsule at all, only the logo, the menu and the
-     buttons on the hero. The capsule fades in as soon as the page scrolls.
+  /* A glass capsule, after deployvelocity.com's header, at rest and on
+     scroll, over the hero and on a dark page: dark tinted glass with a lit
+     top edge, the page (the light and the dots) blurred behind it, and a
+     soft shadow. In light mode below the hero the light capsule stays.
      In the base layer: the header's own colours are !important Tailwind
      utilities, and for !important rules an earlier layer wins. */
   @layer base {
-    .aurora-top .aurora-header.rk-header-rest {
-      background-color: transparent !important;
-      border-color: transparent !important;
-      box-shadow: none !important;
-      -webkit-backdrop-filter: none !important;
-      backdrop-filter: none !important;
+    .aurora-top .aurora-header {
+      border-radius: 1rem !important;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .aurora-top .aurora-header.rk-header-rest,
+    .aurora-top .aurora-header.dark,
+    html.dark .aurora-top .aurora-header {
+      background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
+      border-color: rgb(255 255 255 / 0.12) !important;
+      box-shadow:
+        inset 0 1px 0 rgb(255 255 255 / 0.12),
+        0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
+      backdrop-filter: blur(22px) saturate(1.6) !important;
     }
   }
   .aurora-bar[hidden] {

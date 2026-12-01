@@ -36,6 +36,9 @@ interface Props {
   badgeIcon?: string;
   /** The heading's lines, one under the other. */
   lines: string[];
+  /** The last line in a filled block of the site's colour, and the lines
+   *  before it a softer grey, as the key words on deployvelocity.com. */
+  highlight?: boolean;
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
@@ -46,7 +49,7 @@ interface Props {
   id?: string;
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -60,6 +63,15 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
+  {/* The second pattern, below the dots: a fine grid of lines, seen only in
+      an oval low in the hero, its lines tinted with the site's colour. */}
+  <span class="rk-hero__grid" aria-hidden="true"></span>
+  {/* A strip of glass across the bottom of the hero, under the tools: the
+      light and the grid blur behind it. */}
+  <span class="rk-hero__glass" aria-hidden="true"></span>
+  {/* The sides darker: one smooth shade over the light, so the colour
+      shows clearly only in the middle. */}
+  <span class="rk-hero__side" aria-hidden="true"></span>
   {/* The lit line on the bottom edge, with its running flash. */}
   <EdgeLight side="bottom" />
   <div class:list={['rk-hero__inner', split && 'rk-hero__inner--split']}>
@@ -71,13 +83,15 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
         <div class="rk-hero__text">
         {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
-          {words.map((line) => (
-            <span class="rk-hero__line">
-              {line.map((x) => (
-                <>
-                  <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
-                </>
-              ))}
+          {words.map((line, li) => (
+            <span class:list={['rk-hero__line', highlight && (li === words.length - 1 ? 'rk-hero__line--mark' : 'rk-hero__line--soft')]}>
+              <span class="rk-hero__words">
+                {line.map((x) => (
+                  <>
+                    <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
+                  </>
+                ))}
+              </span>
             </span>
           ))}
         </h1>
@@ -97,13 +111,15 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       <>
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
-      {words.map((line) => (
-        <span class="rk-hero__line">
-          {line.map((x) => (
-            <>
-              <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
-            </>
-          ))}
+      {words.map((line, li) => (
+        <span class:list={['rk-hero__line', highlight && (li === words.length - 1 ? 'rk-hero__line--mark' : 'rk-hero__line--soft')]}>
+          <span class="rk-hero__words">
+            {line.map((x) => (
+              <>
+                <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
+              </>
+            ))}
+          </span>
         </span>
       ))}
     </h1>
@@ -169,17 +185,87 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     width: 100%;
     height: calc(100% + 100px);
   }
+  /* The hero's still ground, after deployvelocity.com's: near-black, with
+     one wide, soft diagonal band of the site's colour. The canvas draws the
+     moving light over it; without a graphics chip (and in Lighthouse) this
+     is the light, and it doesn't move. */
   .rk-hero::before {
     background:
-      radial-gradient(48% 52% at 70% 95%, color-mix(in oklch, var(--brand-500) 62%, transparent), transparent 70%),
-      radial-gradient(42% 46% at 22% 100%, color-mix(in oklch, var(--brand-700) 70%, transparent), transparent 72%),
-      linear-gradient(to bottom, color-mix(in oklch, var(--brand-900) 70%, oklch(10% 0.02 var(--rk-hue))), oklch(11% 0.02 var(--rk-hue)));
+      linear-gradient(
+        160deg,
+        transparent 22%,
+        color-mix(in oklch, var(--brand-700) 26%, transparent) 42%,
+        color-mix(in oklch, var(--brand-500) 22%, transparent) 52%,
+        color-mix(in oklch, var(--brand-700) 22%, transparent) 62%,
+        transparent 80%
+      ),
+      linear-gradient(to bottom, oklch(10% 0.006 var(--rk-hue)), oklch(8% 0.004 var(--rk-hue)));
   }
   .rk-hero::after {
     background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);
     background-size: 22px 22px;
-    -webkit-mask-image: radial-gradient(70% 60% at 50% 25%, #000, rgb(0 0 0 / 0.4) 50%, transparent 90%);
-    mask-image: radial-gradient(70% 60% at 50% 25%, #000, rgb(0 0 0 / 0.4) 50%, transparent 90%);
+    /* A column in the centre of the hero, as on deployvelocity.com: the
+       dots at the top, flowing down into the grid of lines; the sides stay
+       clear, only the blurred light, like glass. */
+    -webkit-mask-image: radial-gradient(36% 50% at 50% 0%, #000 25%, transparent 100%);
+    mask-image: radial-gradient(36% 50% at 50% 0%, #000 25%, transparent 100%);
+  }
+  /* The grid of lines, after deployvelocity.com's hero: 40px squares, the
+     lines a gradient of the site's colour drawn through a mask of the grid,
+     faded out towards the edges. Decorative and still. */
+  .rk-hero__grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* The lower part of the centre column, fading out upwards and sideways. */
+    -webkit-mask-image: radial-gradient(34% 62% at 50% 92%, #000 18%, transparent 80%);
+    mask-image: radial-gradient(34% 62% at 50% 92%, #000 18%, transparent 80%);
+  }
+  .rk-hero__grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.14;
+    background: linear-gradient(100deg, var(--brand-600) 18%, var(--brand-400) 50%, var(--brand-200) 82%);
+    -webkit-mask-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px);
+    mask-image: linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px);
+    -webkit-mask-size: 40px 40px;
+    mask-size: 40px 40px;
+  }
+  /* The glass strip: tinted glass rather than frosted, as on
+     deployvelocity.com: a soft dark tint and only a light blur, so the beams
+     behind it stay recognisable; it fades in from above, with no hard edge. */
+  .rk-hero__glass {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 30%;
+    z-index: -1;
+    pointer-events: none;
+    background: oklch(12% 0.012 var(--rk-hue) / 0.42);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent, #000 45%);
+  }
+  /* The sides, after deployvelocity.com's hero: one smooth shade over the
+     whole hero (and up behind the header, where its ground reaches), dark
+     at the left and right and clear in the middle. A gradient only, no
+     blur: a blurred pane draws a visible edge where it ends. */
+  .rk-hero__side {
+    position: absolute;
+    inset: -100px 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      oklch(9% 0.006 var(--rk-hue) / 0.7) 0%,
+      oklch(9% 0.006 var(--rk-hue) / 0.35) 18%,
+      transparent 36%,
+      transparent 64%,
+      oklch(9% 0.006 var(--rk-hue) / 0.35) 82%,
+      oklch(9% 0.006 var(--rk-hue) / 0.7) 100%
+    );
   }
   .rk-badge {
     display: inline-flex;
@@ -267,6 +353,29 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-word {
     display: inline-block;
+  }
+  /* highlight: the lines before the last in a softer grey, and the last in
+     a filled block of the site's colour, its words in white. */
+  .rk-hero__line--soft {
+    color: color-mix(in oklch, var(--color-foreground) 62%, transparent);
+  }
+  .rk-hero__line--mark {
+    margin-top: 0.16em;
+  }
+  /* The block covers the letters, not the font's whole line box: its top and
+     bottom are trimmed, so it never touches the line above. */
+  .rk-hero__line--mark .rk-hero__words {
+    display: inline;
+    padding: 0 0.12em 0 0.1em;
+    border-radius: 0.1em;
+    background: linear-gradient(to bottom, transparent 14%, var(--brand-600) 14%, var(--brand-600) 94%, transparent 94%);
+    color: #fff;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  /* The block covers the whole last word, its full stop included. */
+  .rk-hero__line--mark .rk-word:last-child {
+    margin-right: 0;
   }
   .rk-hero__lead {
     max-width: 40rem;

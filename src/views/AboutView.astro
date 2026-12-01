@@ -77,8 +77,8 @@ const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) =
       </div>
       {paragraphs.map((p) => <p class="text-lg leading-relaxed text-foreground-muted">{p}</p>)}
     </div>
-    <Card variant="elevated" padding="lg" class="flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
-      <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-400">{t('portfolio.about.statsIntro')}</p>
+    <Card variant="elevated" padding="lg" class="rk-glass flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
+      <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-300">{t('portfolio.about.statsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
           <strong class="font-display text-4xl font-bold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
@@ -92,9 +92,9 @@ const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) =
 
   <Section aria-labelledby="ab-how">
     <SectionHead id="ab-how" icon="list-checks" badge={k('how.eyebrow')} title={k('how.title')} />
-    <div class="grid gap-6 sm:grid-cols-3">
+    <div class="rk-glass-stage grid gap-6 sm:grid-cols-3">
       {principles.map((p, i) => (
-        <ProofTile icon={p.icon} title={p.title} data-reveal data-reveal-delay={i || undefined}>{p.body}</ProofTile>
+        <ProofTile glass icon={p.icon} title={p.title} data-reveal data-reveal-delay={i || undefined}>{p.body}</ProofTile>
       ))}
     </div>
   </Section>

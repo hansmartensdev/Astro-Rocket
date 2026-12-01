@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A calmer design in dark mode, after deployvelocity.com:** a near-black page with one calm light in two tints, a dark veil over each section and a darker reading veil on posts and project pages; the hero's own ribbon of light that slowly bends, darker at the sides, with the dots and a grid of lines; the homepage heading's last line highlighted; glass cards and a glass header at rest and on scroll. Light mode keeps its look, with frosted glass cards.
 - **A search icon in the header** opens the search page. Before, only the phone menu led to search.
 - **The newsletter signup moved from above the footer to under each blog post**, as a card (`src/components/blog/NewsletterSignup.astro`). `newsletter: false` still removes it.
 - **The flash on the section borders runs in dark mode only.** In light mode the lines stand still.
