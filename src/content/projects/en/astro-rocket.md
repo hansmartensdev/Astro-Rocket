@@ -17,7 +17,7 @@ icon: "rocket"
 #    alt: "What the video shows"
 gallery:
   - src: "../../../assets/projects/astro-rocket-violet.jpg"
-    alt: "The Astro Rocket homepage in dark mode in Violet, the default: 'Astro Rocket — Web Designer & Developer' in the hero, violet at the top fading to black, with a grid of fine lines"
+    alt: "The Astro Rocket homepage in dark mode in Violet, the default: 'Astro Rocket — Web Designer & Developer' in the hero, violet at the top fading into a very dark violet, with a grid of fine lines"
   - src: "../../../assets/projects/astro-rocket-blue.jpg"
     alt: "The same homepage in Blue"
 featured: true
