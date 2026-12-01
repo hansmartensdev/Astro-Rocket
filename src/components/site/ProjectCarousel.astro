@@ -200,6 +200,30 @@ const posters = await Promise.all(slides.map((s) => (isVideoSlide(s) ? getImage(
     width: 18px;
     background: var(--brand-400);
   }
+  /* On a light page (a project's page in light mode) the buttons and dots
+     are drawn for a light ground: white buttons with a brand edge and brand
+     arrows, grey dots and the current one in the brand's 600. The frame
+     gets a softer shadow and a fine edge. */
+  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__frame {
+    box-shadow:
+      0 0 0 1px var(--color-card-border),
+      0 24px 48px -24px rgb(0 0 0 / 0.25);
+  }
+  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__arrow {
+    border-color: var(--brand-300);
+    background: #fff;
+    color: var(--brand-700);
+  }
+  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__arrow:hover {
+    border-color: var(--brand-500);
+    background: var(--brand-50);
+  }
+  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__dot span {
+    background: var(--color-foreground-subtle);
+  }
+  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__dot[aria-selected='true'] span {
+    background: var(--brand-600);
+  }
   .pc__count {
     margin-left: 10px;
     font-size: 12px;
