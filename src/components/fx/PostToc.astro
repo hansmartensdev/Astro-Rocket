@@ -9,6 +9,7 @@
  * it's a <details> above the text that opens and closes. Shown only when a
  * post has two or more headings.
  */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { getLocale, useTranslations } from '@/i18n';
 
 interface Props {
@@ -38,7 +39,7 @@ const headings = all.filter((h) => h.depth === 2 || h.depth === 3);
       </nav>
     ) : (
       <details class="toc toc--inline">
-        <summary>{t('blogPage.toc')}</summary>
+        <summary><Icon name="chevron-right" size="sm" class="toc__chevron" />{t('blogPage.toc')}</summary>
         <ol role="list">
           {headings.map((h) => (
             <li class:list={[h.depth === 3 && 'toc__sub']}>
@@ -56,6 +57,11 @@ const headings = all.filter((h) => h.depth === 2 || h.depth === 3);
     border-radius: 14px;
     background: var(--color-card);
     font-size: 14px;
+  }
+  /* In dark mode the card's edge is in the site's colour, so the table of
+     contents stands out from the dark page. */
+  :global(.dark) .toc {
+    border-color: color-mix(in oklch, var(--brand-500) 55%, transparent);
   }
   .toc--aside {
     position: sticky;
@@ -104,9 +110,25 @@ const headings = all.filter((h) => h.depth === 2 || h.depth === 3);
   .toc--inline {
     padding: 14px 18px;
   }
+  /* The fold-out's own arrow, a chevron with space before the words, which
+     turns down when it is open (the browser's marker is hidden). */
   .toc--inline summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     margin: 0;
     cursor: pointer;
+    list-style: none;
+  }
+  .toc--inline summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc--inline :global(.toc__chevron) {
+    flex: none;
+    transition: transform 150ms ease;
+  }
+  .toc--inline[open] :global(.toc__chevron) {
+    transform: rotate(90deg);
   }
   .toc--inline[open] summary {
     margin-bottom: 10px;
