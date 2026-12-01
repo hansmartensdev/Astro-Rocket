@@ -149,3 +149,24 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
   // Re-run if a project adds <ClientRouter /> back (guarded against double init).
   document.addEventListener('astro:after-swap', initSearch);
 </script>
+
+<style>
+  /* The search field in the hero: the brand's 900 with a soft edge in the
+     site's colour (its 400 at 60%, as the table of contents in dark mode),
+     brighter when it has focus. The placeholder is a step lighter than the
+     muted grey, so it keeps 4.5:1 on the 900. The hero is dark in both
+     modes, so the text typed in it is light in both, and so is the
+     browser's own clear button (color-scheme). */
+  #search-form :global(#search-query) {
+    color-scheme: dark;
+    background-color: var(--brand-900);
+    color: oklch(97% 0.01 var(--rk-hue));
+    border-color: color-mix(in oklch, var(--brand-400) 60%, transparent);
+  }
+  #search-form :global(#search-query:focus) {
+    border-color: var(--brand-400);
+  }
+  #search-form :global(#search-query::placeholder) {
+    color: var(--color-foreground-secondary);
+  }
+</style>
