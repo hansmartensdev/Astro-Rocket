@@ -207,3 +207,21 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 :root {
   --theme-radius-button: 9999px;
 }
+
+/*
+ * In light mode the primary colour is the brand's 600 instead of near-black,
+ * so every primary button (and the labels and icons that use the colour) is
+ * in the site's colour, with white text and the 700 on hover. Dark mode, and
+ * the parts that stay dark in both modes (the hero, the header over it), keep
+ * their own primary.
+ */
+:root:not(.dark) {
+  --primary: var(--brand-600);
+  --primary-hover: var(--brand-700);
+  --primary-foreground: oklch(99% 0.005 var(--rk-hue));
+}
+/* Their hover goes a step darker (the 700) instead of see-through, which
+   would lighten them and lower the contrast. */
+:root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *):hover {
+  background-color: var(--primary-hover);
+}
