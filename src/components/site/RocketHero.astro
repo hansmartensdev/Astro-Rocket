@@ -60,6 +60,9 @@ interface Props {
 
 const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient' } = Astro.props;
 const gradient = gradientProp || ground === 'gradient';
+// Every page but the homepage: the gradient ends in the site's deep colour,
+// not in black.
+const deep = !gradientProp && ground === 'gradient';
 const band = !gradient && ground === 'band';
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
@@ -68,7 +71,7 @@ let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
-<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient', band && 'rk-hero--band']} data-light-rise aria-labelledby={id}>
+<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient', deep && 'rk-hero--deep', band && 'rk-hero--band']} data-light-rise aria-labelledby={id}>
   {/* Aurora's moving light, inside the hero (fx/LightField draws it). */}
   {!gradient && !band && <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>}
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
@@ -249,6 +252,12 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     background: rgb(255 255 255 / 0.07);
     -webkit-mask-size: 44px 44px;
     mask-size: 44px 44px;
+  }
+  /* Every page but the homepage: from the brand's 600 at the top into a very
+     dark shade of it (the 900 mixed half with black, a "975"), so the hero
+     stays in the site's colour all the way down. */
+  .rk-hero--deep::before {
+    background: linear-gradient(to bottom, var(--brand-600) 0%, color-mix(in oklch, var(--brand-900) 50%, black) 100%);
   }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
