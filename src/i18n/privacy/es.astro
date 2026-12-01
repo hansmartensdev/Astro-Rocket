@@ -18,6 +18,9 @@ interface Props {
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
 const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
+// The bar's close button keeps a closed bar in the browser; with closable: false
+// there's no button and nothing is kept.
+const barClosable = aurora.announcement.show && aurora.announcement.closable !== false;
 ---
 
 <p>
@@ -115,11 +118,13 @@ const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
     Si eliges un color con los puntos al pie de la página, tu navegador lo recuerda de la misma manera, para que la siguiente página se abra en ese color.
   </p>
 )}
-<p>
-  Si cierras la barra de la parte superior de la página, tu navegador también lo recuerda, para que
-  la barra siga cerrada. Eso también se queda en tu dispositivo, y puedes borrarlo de la misma
-  manera.
-</p>
+{barClosable && (
+  <p>
+    Si cierras la barra de la parte superior de la página, tu navegador también lo recuerda, para que
+    la barra siga cerrada. Eso también se queda en tu dispositivo, y puedes borrarlo de la misma
+    manera.
+  </p>
+)}
 <p>
   Las fuentes tipográficas se sirven desde este mismo sitio web, así que al cargar una página no se
   contacta con ningún servicio de fuentes.
