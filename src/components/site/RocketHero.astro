@@ -229,6 +229,28 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
+  /* The primary (white) button gets the same thin light edge, just
+     outside it, so the pair matches. */
+  /* Both buttons in the hero get the same frame: a thin light ring with a
+     small gap of the hero's colour inside it, drawn inside the button so
+     the white button and the glass one stay exactly the same size. */
+  .rk-hero :global(.bg-primary),
+  .rk-hero :global(.bg-secondary) {
+    border-color: transparent !important;
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.55),
+      inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent) !important;
+  }
+  /* The white button's text and icons in the site's colour. */
+  .rk-hero :global(.bg-primary) {
+    color: var(--brand-700) !important;
+  }
+  .rk-hero :global(.bg-primary:hover),
+  .rk-hero :global(.bg-secondary:hover) {
+    box-shadow:
+      inset 0 0 0 1px rgb(255 255 255 / 0.8),
+      inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent) !important;
+  }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket
      2.7's hero. The other layers stay out of it. */
@@ -485,6 +507,21 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     gap: 12px;
     margin-top: 40px;
   }
+  /* From 640px a pair of buttons is one size: two equal columns, each as
+     wide as the wider button. */
+  @media (min-width: 640px) {
+    .rk-hero__actions {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      width: max-content;
+      margin-inline: auto;
+    }
+    .rk-hero__inner--split .rk-hero__actions {
+      margin-inline: 0;
+    }
+  }
+
   /* Scrolling away: the hero sinks back and blurs while the page comes up. */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
