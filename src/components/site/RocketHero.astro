@@ -51,9 +51,14 @@ interface Props {
    *  black at the bottom, with a grid of fine lines; no moving light, dots or
    *  shades. */
   gradient?: boolean;
+  /** The ground of every other hero: 'band', the closing band's look (the
+   *  site's deep colour with two glows and a grid of fine lines), or
+   *  'light', the near-black ground with the moving light. */
+  ground?: 'band' | 'light';
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient = false } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient = false, ground = 'band' } = Astro.props;
+const band = !gradient && ground === 'band';
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -61,9 +66,9 @@ let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
-<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient']} data-light-rise aria-labelledby={id}>
+<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient', band && 'rk-hero--band']} data-light-rise aria-labelledby={id}>
   {/* Aurora's moving light, inside the hero (fx/LightField draws it). */}
-  {!gradient && <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>}
+  {!gradient && !band && <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>}
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
@@ -216,6 +221,32 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       oklch(11% 0.02 var(--rk-hue)) 72%,
       oklch(8% 0.004 var(--rk-hue)) 100%
     );
+  }
+  /* The band ground (ground="band", the default): the closing band's look,
+     as on the "Let's talk" band at the foot of each page: the site's 900
+     shade, a softer glow of the 600 at the top right and of the 700 at the bottom
+     left, and a grid of fine light lines, strongest towards the right. */
+  .rk-hero--band::before {
+    background:
+      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
+      radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
+      var(--brand-900);
+  }
+  .rk-hero--band .rk-hero__glass,
+  .rk-hero--band .rk-hero__side,
+  .rk-hero--band::after {
+    display: none;
+  }
+  .rk-hero--band .rk-hero__grid {
+    inset: -100px 0 0;
+    -webkit-mask-image: radial-gradient(75% 85% at 72% 40%, #000 15%, transparent 75%);
+    mask-image: radial-gradient(75% 85% at 72% 40%, #000 15%, transparent 75%);
+  }
+  .rk-hero--band .rk-hero__grid::before {
+    opacity: 1;
+    background: rgb(255 255 255 / 0.07);
+    -webkit-mask-size: 44px 44px;
+    mask-size: 44px 44px;
   }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
