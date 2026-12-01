@@ -215,6 +215,20 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       ),
       linear-gradient(to bottom, oklch(10% 0.006 var(--rk-hue)), oklch(8% 0.004 var(--rk-hue)));
   }
+  /* The secondary buttons in the hero are see-through white glass, as the
+     second button in the closing band: a light tint with a thin white edge,
+     the hero's colour showing through. */
+  .rk-hero {
+    --color-secondary: rgb(255 255 255 / 0.1);
+    --color-secondary-hover: rgb(255 255 255 / 0.18);
+    --color-secondary-foreground: #fff;
+    --color-border: rgb(255 255 255 / 0.28);
+    --color-border-strong: rgb(255 255 255 / 0.5);
+  }
+  .rk-hero :global(.bg-secondary) {
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket
      2.7's hero. The other layers stay out of it. */
