@@ -47,9 +47,13 @@ interface Props {
   split?: boolean;
   /** The heading's id, for the section's aria-labelledby. */
   id?: string;
+  /** Astro Rocket 2.7's ground: the brand's 600 shade at the top, fading to
+   *  black at the bottom, with a grid of fine lines; no moving light, dots or
+   *  shades. */
+  gradient?: boolean;
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -57,9 +61,9 @@ let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
-<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`]} data-light-rise aria-labelledby={id}>
+<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient']} data-light-rise aria-labelledby={id}>
   {/* Aurora's moving light, inside the hero (fx/LightField draws it). */}
-  <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>
+  {!gradient && <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>}
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
@@ -200,6 +204,38 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
         transparent 80%
       ),
       linear-gradient(to bottom, oklch(10% 0.006 var(--rk-hue)), oklch(8% 0.004 var(--rk-hue)));
+  }
+  /* The gradient ground (gradient): the brand's 600 at the top, behind the
+     header too, through the 800 into black at the bottom, as Astro Rocket
+     2.7's hero. The other layers stay out of it. */
+  .rk-hero--gradient::before {
+    background: linear-gradient(
+      to bottom,
+      var(--brand-600) 0%,
+      color-mix(in oklch, var(--brand-800) 85%, black) 38%,
+      oklch(11% 0.02 var(--rk-hue)) 72%,
+      oklch(8% 0.004 var(--rk-hue)) 100%
+    );
+  }
+  .rk-hero--gradient .rk-hero__glass,
+  .rk-hero--gradient .rk-hero__side,
+  .rk-hero--gradient::after {
+    display: none;
+  }
+  /* A grid of fine light lines over the gradient, the whole width, from
+     behind the header down, fading out towards the black at the bottom. */
+  .rk-hero--gradient .rk-hero__grid {
+    inset: -100px 0 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%);
+  }
+  .rk-hero--gradient .rk-hero__grid::before {
+    opacity: 1;
+    background: rgb(255 255 255 / 0.09);
+    -webkit-mask-size: 48px 48px;
+    mask-size: 48px 48px;
+    -webkit-mask-position: center top;
+    mask-position: center top;
   }
   .rk-hero::after {
     background-image: radial-gradient(circle at center, rgb(255 255 255 / 0.16) 1px, transparent 1.4px);

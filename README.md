@@ -13,7 +13,7 @@ Astro Rocket 3.0 is a rebuild on the base of Astro Aurora, which is built on [Ve
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
 - **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own. Every border between the parts of a page is a lit line, with a flash of light running over it in dark mode. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
-- **Three colours:** Violet from Astro Aurora (the default), Blue, or Orange from Velocity, set in one file. The logo and the favicon are the first letter of the site's name in a badge in that colour, or your own logo.
+- **Two colours:** Violet from Astro Aurora (the default) or Blue, set in one file. The logo and the favicon are the first letter of the site's name in a badge in that colour, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
@@ -56,7 +56,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `color` | The site's colour: `'blue'` or `'violet'` |
-| `colorSwitch` | `true` shows three dots in the footer for visitors to choose the colour; `false` (the demo) keeps one |
+| `colorSwitch` | `true` shows two dots in the footer for visitors to choose the colour; `false` (the demo) keeps one |
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |

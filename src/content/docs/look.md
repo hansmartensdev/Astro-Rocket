@@ -1,15 +1,15 @@
 ---
 title: Colour, fonts and logo
-description: The three colours, the typefaces, and the letter logo or your own.
+description: The two colours, the typefaces, and the letter logo or your own.
 group: Make it yours
 order: 2
 ---
 
 ## The colour
 
-`color` in `src/config/aurora.config.mjs` picks one of three colours: `'violet'` (the default), Astro Aurora's violet, `'blue'`, or `'orange'`, Velocity's own orange. With orange, the greys of the page are warm too. It colours the whole site: the buttons, the links, the hero, the moving light, the post covers, the logo and the favicon. With `colorSwitch: true`, three dots in the footer let a visitor choose violet, blue or orange. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. `colorSwitch: false`, as in the demo, keeps one colour.
+`color` in `src/config/aurora.config.mjs` picks one of two colours: `'violet'` (the default), Astro Aurora's violet, or `'blue'`. It colours the whole site: the buttons, the links, the hero, the moving light, the post covers, the logo and the favicon. With `colorSwitch: true`, two dots in the footer let a visitor choose violet or blue. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. `colorSwitch: false`, as in the demo, keeps one colour.
 
-Each colour is a scale, `--brand-50` to `--brand-900`, in `src/styles/theme.css`, under `[data-color="violet"]`, `[data-color="blue"]` and `[data-color="orange"]`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
+Each colour is a scale, `--brand-50` to `--brand-900`, in `src/styles/theme.css`, under `[data-color="violet"]` and `[data-color="blue"]`. `src/config/colors.mjs` holds the 600 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour, the share images and the favicon. Change them together with the scale.
 
 In dark mode the light never gets brighter than `MAX_LUM` in `src/components/fx/LightField.astro`, so grey text keeps 4.5:1 over it. Measure the contrast after changing a scale.
 

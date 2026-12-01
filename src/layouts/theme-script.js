@@ -24,7 +24,7 @@
   if ('colorSwitch' in root.dataset) {
     try {
       const color = localStorage.getItem('color');
-      if (color === 'blue' || color === 'violet' || color === 'orange') root.dataset.color = color;
+      if (color === 'blue' || color === 'violet') root.dataset.color = color;
     } catch {
       /* site data blocked: the site's colour */
     }
