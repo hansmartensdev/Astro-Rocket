@@ -53,8 +53,8 @@ The demo's Astro Rocket project has a gallery of its homepage in the two colours
 
 ## Where projects show
 
-- The homepage shows the first four, two to a row.
-- `/projects/` shows them all, twelve to a page, with the tags above.
+- The homepage shows the first three, in one row.
+- `/projects/` shows them all, three to a row and twelve to a page, with the tags above.
 - A project's page shows its facts, its links, its gallery or cover, its text with a table of contents, and two more projects.
 
 `projects: false` in the settings removes all of it.

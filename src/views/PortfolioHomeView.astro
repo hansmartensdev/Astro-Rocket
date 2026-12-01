@@ -7,7 +7,7 @@
  * stack strip at its foot, then the sections, each a <Section> taking turns
  * on the two page backgrounds, with a <SectionHead> and tiles or cards:
  * services (three tiles), working together (four tiles and a button), the
- * projects (four cards), the quotes (two cards), about (the text beside four
+ * projects (three cards in a row), the quotes (two cards), about (the text beside four
  * facts), the latest posts (three cards), and the closing band.
  *
  * All copy is in src/i18n/translations/<locale>.ts under `portfolio`.
@@ -155,8 +155,8 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   {projects.length > 0 && (
     <Section id="work" tone="secondary" aria-labelledby="rk-projects">
       <SectionHead id="rk-projects" icon="layers" badge={t('portfolio.work.eyebrow')} title={t('portfolio.work.title')} />
-      <ul class="grid gap-6 md:grid-cols-2" role="list">
-        {projects.slice(0, 4).map((p) => (
+      <ul class="grid gap-6 md:grid-cols-3" role="list">
+        {projects.slice(0, 3).map((p) => (
           <li><RocketProjectCard project={p} /></li>
         ))}
       </ul>
