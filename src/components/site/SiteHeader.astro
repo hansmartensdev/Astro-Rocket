@@ -54,6 +54,16 @@ const actions = [
   .mm-link {
     border-radius: 9999px;
   }
+  /* Where the header is dark (dark mode, or over the hero), its light button
+     takes the hero heading's pale tint (the brand's 200) with its text in the
+     brand's 700, as the hero's button: at least 5.2:1; the 100 on hover. */
+  :is(.dark .aurora-header, .aurora-header.dark) .bg-primary {
+    background-color: var(--brand-200);
+    color: var(--brand-700);
+  }
+  :is(.dark .aurora-header, .aurora-header.dark) .bg-primary:hover {
+    background-color: var(--brand-100);
+  }
   :root {
     --announce-h: 0px;
   }

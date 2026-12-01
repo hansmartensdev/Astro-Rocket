@@ -241,9 +241,15 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       inset 0 0 0 1px rgb(255 255 255 / 0.55),
       inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent) !important;
   }
-  /* The white button's text and icons in the site's colour. */
+  /* The light button: the heading's pale tint (the brand's 200) with its
+     text and icons in the brand's 700, at least 5.2:1 in violet and blue;
+     a shade lighter on hover (the 100, at least 6.5:1). */
   .rk-hero :global(.bg-primary) {
+    background-color: var(--brand-200) !important;
     color: var(--brand-700) !important;
+  }
+  .rk-hero :global(.bg-primary:hover) {
+    background-color: var(--brand-100) !important;
   }
   .rk-hero :global(.bg-primary:hover),
   .rk-hero :global(.bg-secondary:hover) {
