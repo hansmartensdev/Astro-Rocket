@@ -104,7 +104,6 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     <div slot="actions" class="rk-hero-actions">
       <Button
         size="lg"
-        class="rounded-full"
         href={localizeRoute(aurora.projects ? 'projects' : 'about', locale)}
         leadingIcon={aurora.projects ? 'layers' : 'user'}
         trailingIcon="arrow-right"
@@ -113,7 +112,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       </Button>
       <Button
         size="lg"
-        class="rk-hero-secondary rounded-full"
+        class="rk-hero-secondary"
         variant="secondary"
         href={localizeRoute('contact', locale)}
         leadingIcon="mail"
@@ -172,7 +171,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     <SectionHead id="rk-quotes" icon="quote" badge={t('portfolio.quotes.eyebrow')} title={t('portfolio.quotes.title')} />
     <div class="grid gap-6 md:grid-cols-2">
       {quotes.map((q, i) => (
-        <Card variant="elevated" padding="lg" class="h-full" data-spot data-reveal data-reveal-delay={i || undefined}>
+        <Card variant="elevated" padding="lg" class="rk-glass h-full" data-spot data-reveal data-reveal-delay={i || undefined}>
           <figure class="flex h-full flex-col gap-4">
             <blockquote class="flex-1 leading-relaxed text-foreground-muted">{q.quote}</blockquote>
             <figcaption class="flex items-center gap-3 border-t border-border pt-4">
@@ -202,7 +201,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       <p class="mb-8 text-lg leading-relaxed text-foreground-muted">{t('portfolio.about.body2')}</p>
       <Button variant="outline" href={localizeRoute('about', locale)} trailingIcon="arrow-right" class="self-start">{t('portfolio.about.more')}</Button>
     </div>
-    <Card variant="elevated" padding="lg" class="flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
+    <Card variant="elevated" padding="lg" class="rk-glass flex h-full flex-col" data-spot data-reveal data-reveal-delay="1">
       <p class="mb-5 text-center text-sm font-bold text-brand-600 dark:text-brand-400">{t('portfolio.about.statsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>

@@ -29,7 +29,7 @@ const folder = entry.files[0].replace(/\/[^/]+$/, '/');
 const example = (entry.example ?? '').split('---').pop()?.trim() ?? '';
 ---
 
-<article class="spec" id={id} data-spot>
+<article class="spec rk-glass" id={id} data-spot>
   <div class:list={['spec__stage', wide && 'spec__stage--wide']}>
     <slot />
   </div>

@@ -1,5 +1,5 @@
 /**
- * The two colours as plain hex values, for the places that can't read the
+ * The colours as plain hex values, for the places that can't read the
  * CSS scales in src/styles/theme.css: the favicon (drawn at build time) and
  * the browser's theme colour and share images (site.config.ts →
  * branding.colors.themeColor). Each is that colour's --brand-600 and
@@ -11,4 +11,5 @@
 export const colorHex = {
   blue: { 600: '#275de6', 800: '#18368e' },
   violet: { 600: '#7235d0', 800: '#401f77' },
+  orange: { 600: '#c13000', 800: '#751b00' },
 };

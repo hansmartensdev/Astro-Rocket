@@ -1,6 +1,6 @@
 ---
 title: "Astro Rocket Theme"
-description: "My free, open-source Astro 7 theme: a ready-made website for a freelance web designer or developer, with 70 components, two colours and four languages."
+description: "My free, open-source Astro 7 theme: a ready-made website for a freelance web designer or developer, with 70 components, three colours and four languages."
 category: open-source
 year: 2026
 tone: violet
@@ -17,7 +17,7 @@ icon: "rocket"
 #    alt: "What the video shows"
 gallery:
   - src: "../../../assets/projects/astro-rocket-blue.jpg"
-    alt: "The Astro Rocket homepage in dark mode in Blue, the default colour: 'Astro Rocket — Web Designer & Developer' in the hero"
+    alt: "The Astro Rocket homepage in dark mode in Blue: 'Astro Rocket — Web Designer & Developer' in the hero"
   - src: "../../../assets/projects/astro-rocket-violet.jpg"
     alt: "The same homepage in Violet"
 featured: true
@@ -37,7 +37,7 @@ Version 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/hansma
 
 ## One colour, set in one file
 
-There are two colours: Blue, and Violet from Astro Aurora. You pick one with `color` in `src/config/aurora.config.mjs`; Blue is the default. The colour runs through the buttons, the links, the hero, the post covers and the browser's address bar on a phone, and through the letter badge that is the logo and the favicon. The badge shows the first letter of the site's name. To use your own logo instead, set `letter` to `false` in `src/config/site.config.ts` and add your own files. More in [Choose your colour](/blog/choose-your-colour/).
+There are three colours: Violet from Astro Aurora, Blue, and Orange from Velocity. You pick one with `color` in `src/config/aurora.config.mjs`; Violet is the default. The colour runs through the buttons, the links, the hero, the post covers and the browser's address bar on a phone, and through the letter badge that is the logo and the favicon. The badge shows the first letter of the site's name. To use your own logo instead, set `letter` to `false` in `src/config/site.config.ts` and add your own files. More in [Choose your colour](/blog/choose-your-colour/).
 
 ## The hero
 

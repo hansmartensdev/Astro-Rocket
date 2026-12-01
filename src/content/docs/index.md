@@ -5,7 +5,7 @@ group: Start
 order: 1
 ---
 
-Astro Rocket is a free theme for Astro 7: a ready-made website for a freelance web designer or developer. It has a homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of two colours and one of four languages. You put your own name in place of "Astro Rocket" and change the text.
+Astro Rocket is a free theme for Astro 7: a ready-made website for a freelance web designer or developer. It has a homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of three colours and one of four languages. You put your own name in place of "Astro Rocket" and change the text.
 
 It's built on [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. From Velocity it has 70 components, a strict Content Security Policy, light and dark mode, search with Pagefind, forms with Astro Actions, share images made at build time, structured data and a sitemap.
 

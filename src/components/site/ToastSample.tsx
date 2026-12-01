@@ -23,7 +23,7 @@ function Buttons() {
         <button
           key={kind.label}
           type="button"
-          className="border-border bg-background text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="border-border bg-background text-foreground hover:bg-secondary focus-visible:ring-ring inline-flex items-center justify-center rounded-md border px-4 py-2 text-sm font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
           onClick={() => toast({ variant: kind.variant, title: kind.title, description: kind.description })}
         >
           {kind.label}
