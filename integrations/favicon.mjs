@@ -1,8 +1,9 @@
 /**
  * Astro Rocket: the favicon, written after every build.
  *
- * The first letter of the site's name, white on a rounded square in the
- * site's colour: the same badge as the logo in the header
+ * The first letter of the site's name (or, while the name is still the
+ * theme's own, Lucide's rocket: src/config/brand-mark.mjs), white on a
+ * rounded square in the site's colour: the same badge as the logo in the header
  * (site/Monogram.astro). The name and the colour come from the built
  * homepage (its og:site_name and the data-color on <html>), so they are the
  * ones in site.config.ts and aurora.config.mjs, and the favicon follows them
@@ -20,6 +21,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { colorHex } from '../src/config/colors.mjs';
+import { showsRocket } from '../src/config/brand-mark.mjs';
 
 export default function favicon() {
   return {
@@ -42,7 +44,13 @@ export default function favicon() {
         const color = html.match(/<html[^>]*\sdata-color="([a-z]+)"/)?.[1] ?? 'blue';
         const hex = colorHex[color] ?? colorHex.blue;
         const letter = name.trim().charAt(0).toUpperCase() || 'A';
-        const { buildFaviconSvg } = await import('../src/lib/favicon/svg.ts');
+        const { buildFaviconSvg, buildFaviconIconSvg } = await import('../src/lib/favicon/svg.ts');
+        if (showsRocket(name)) {
+          const { Rocket } = await import('lucide');
+          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(Rocket, hex[600], '#ffffff', 48, hex[800]));
+          logger.info(`favicon.svg: the rocket in ${color}`);
+          return;
+        }
         await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, hex[600], '#ffffff', 48, hex[800]));
         logger.info(`favicon.svg: "${letter}" in ${color}`);
       },

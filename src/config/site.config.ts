@@ -50,7 +50,8 @@ export interface SiteConfig {
     /** Logo alt text for accessibility */
     logo: {
       alt: string;
-      /** true: the first letter of `name` in a badge (logo and favicon).
+      /** true: the first letter of `name` in a badge (logo and favicon); a
+       *  rocket while `name` is still "Astro Rocket".
        *  false: your own logo files from src/assets/branding/ and your own
        *  public/favicon.svg. */
       letter: boolean;
@@ -90,7 +91,8 @@ const siteConfig: SiteConfig = {
     bing: BING_SITE_VERIFICATION,
   },
   // Branding. The logo is the first letter of `name` in a badge in the
-  // site's colour, and so is the favicon (drawn when the site builds). For
+  // site's colour, and so is the favicon (drawn when the site builds).
+  // While `name` is still "Astro Rocket" the badge shows a rocket instead. For
   // your own logo: set `letter` to false, put your SVG files in
   // src/assets/branding/ (logo-full.svg and logo-full-dark.svg, with the
   // name in them) and your own icon in public/favicon.svg.

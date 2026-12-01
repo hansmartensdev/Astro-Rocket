@@ -16,6 +16,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **No black buttons in light mode:** the primary colour is the brand's 600 in light mode (white text, the 700 on hover), so primary buttons and the labels that use the colour are in the site's colour. "Back to blog" under a post is an outline button, as "All projects" under a project.
 - **Framed buttons on the Services page:** the button under each service has the frame of a project's hero buttons (`rk-framed` in `theme.css`): glass with a tint of the site's colour in dark mode, white with brand text in light mode.
 - **The phone menu follows the page's mode:** opened over the hero in light mode it's light, as the header further down the page; closed, the header is dark over the hero again.
+- **A rocket in the logo:** while `name` in `site.config.ts` is still "Astro Rocket", the badge in the header and the footer and the favicon show Lucide's rocket; with your own name they show its first letter (`src/config/brand-mark.mjs`).
+- **The site name in the brand colour in light mode**, beside the badge in the header and the footer.
 - **Smaller project cards, three to a row:** the homepage shows three projects in one row, and the projects page three to a row.
 - **The demo has no colour switch** (`colorSwitch: false`): it shows violet, the default. The switch stays in the theme for sites that want it.
 - **The demo's announcement bar can't be closed** (`closable: false`), so it always shows. The privacy pages only say the browser keeps a closed bar when the bar has a close button.
