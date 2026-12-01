@@ -123,6 +123,10 @@ const postSchema = createBlogPostSchema({
   {/* As Astro Aurora's post: the breadcrumbs and the cover, then the
       category, date and reading time, the title, the description and the
       author, left-aligned, on the page's own background. */}
+  {/* Dark mode: the post sits on a reading veil, the darkest layer over the
+      light (after deployvelocity.com's "dim" sections), so the light glows
+      through it softly and never shines straight behind the text. */}
+  <div class="rk-read">
   <div class="post-top mx-auto max-w-6xl px-6" data-post-intro>
     <Breadcrumbs items={breadcrumbs} class="mb-6" />
     <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
@@ -191,6 +195,8 @@ const postSchema = createBlogPostSchema({
   )}
   </div>
 
+  </div>
+
   <!-- Related Posts -->
   {
     tags.length > 0 && (
@@ -216,6 +222,24 @@ const postSchema = createBlogPostSchema({
 </BaseLayout>
 
 <style>
+  :global(html.dark:has(.fx-light)) .rk-read {
+    position: relative;
+    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+  }
+  /* The veil reaches up behind the announcement bar and the header too, so
+     no band of the bright light shows above the post (on a phone it was a
+     strip of about 1.5cm). */
+  :global(html.dark:has(.fx-light)) .rk-read::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 240px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+  }
   .post-top {
     padding-top: 40px;
   }

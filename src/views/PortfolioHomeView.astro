@@ -97,6 +97,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   <RocketHero
     badge={t('portfolio.hero.badge')}
     pulse
+    highlight
     lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
     lead={t('portfolio.hero.lead')}
   >
@@ -139,9 +140,9 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   {/* ---------- Work with me: four tiles and the button ---------- */}
   <Section aria-labelledby="rk-work-with-me">
     <SectionHead id="rk-work-with-me" icon="handshake" badge={t('portfolio.workWithMe.eyebrow')} title={t('portfolio.workWithMe.title')} lead={t('portfolio.workWithMe.lead')} />
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="rk-glass-stage grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {workCards.map((c, i) => (
-        <ProofTile icon={c.icon} title={c.title} data-reveal data-reveal-delay={i || undefined}>
+        <ProofTile glass icon={c.icon} title={c.title} data-reveal data-reveal-delay={i || undefined}>
           {c.body}
         </ProofTile>
       ))}
