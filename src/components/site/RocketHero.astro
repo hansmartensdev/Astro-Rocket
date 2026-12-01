@@ -224,11 +224,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   /* The band ground (ground="band", the default): the closing band's look,
      as on the "Let's talk" band at the foot of each page: the site's 900
-     shade, a glow of the 600 at the top right and of the 700 at the bottom
+     shade, a softer glow of the 600 at the top right and of the 700 at the bottom
      left, and a grid of fine light lines, strongest towards the right. */
   .rk-hero--band::before {
     background:
-      radial-gradient(70% 90% at 88% 8%, var(--brand-600) 0%, transparent 62%),
+      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
       radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
       var(--brand-900);
   }
