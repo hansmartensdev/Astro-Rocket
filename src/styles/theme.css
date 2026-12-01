@@ -191,13 +191,13 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
   --color-foreground-muted: oklch(84% 0.015 285);
 }
 
-/* The announcement bar a step darker than the hero's top below it: the
-   brand's 800 at the sides and 700 in the middle, with a soft glow, so it
-   stays in the site's colour and still reads as its own strip. */
+/* The announcement bar darker than the hero's top below it (the 700): the
+   brand's 900 at the sides and 800 in the middle, with a soft glow, so it
+   stays in the site's colour and reads as its own strip. */
 :is([data-color="violet"], [data-color="blue"]) .fx-announce {
   background:
-    radial-gradient(50% 160% at 50% 0%, color-mix(in oklch, var(--brand-500) 28%, transparent), transparent 75%),
-    linear-gradient(90deg, var(--brand-800), var(--brand-700) 50%, var(--brand-800)) !important;
+    radial-gradient(50% 160% at 50% 0%, color-mix(in oklch, var(--brand-500) 18%, transparent), transparent 75%),
+    linear-gradient(90deg, var(--brand-900), var(--brand-800) 50%, var(--brand-900)) !important;
 }
 
 /*
@@ -206,4 +206,22 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
  */
 :root {
   --theme-radius-button: 9999px;
+}
+
+/*
+ * In light mode the primary colour is the brand's 600 instead of near-black,
+ * so every primary button (and the labels and icons that use the colour) is
+ * in the site's colour, with white text and the 700 on hover. Dark mode, and
+ * the parts that stay dark in both modes (the hero, the header over it), keep
+ * their own primary.
+ */
+:root:not(.dark) {
+  --primary: var(--brand-600);
+  --primary-hover: var(--brand-700);
+  --primary-foreground: oklch(99% 0.005 var(--rk-hue));
+}
+/* Their hover goes a step darker (the 700) instead of see-through, which
+   would lighten them and lower the contrast. */
+:root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *):hover {
+  background-color: var(--primary-hover);
 }
