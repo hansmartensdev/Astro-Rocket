@@ -90,6 +90,11 @@ const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: cla
   html.dark:has(.fx-light) .rk-section.rk-section--read {
     background-color: oklch(8% 0.004 var(--rk-hue) / 0.85) !important;
   }
+  /* In light mode it is the page's plain ground, so the dot pattern stays
+     out from behind the text. */
+  html:not(.dark) .rk-section.rk-section--read {
+    background-color: var(--background) !important;
+  }
 
   /* The section's light, after deployvelocity.com (dark mode only): a soft
      glow from the top that slowly brightens and fades, the dot grid in an

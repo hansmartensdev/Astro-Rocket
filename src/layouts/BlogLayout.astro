@@ -240,6 +240,13 @@ const postSchema = createBlogPostSchema({
     pointer-events: none;
     background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
   }
+  /* Light mode: the post sits on the page's own plain ground, so the dot
+     pattern and the light stay outside it and the text doesn't slide over
+     them while reading. */
+  :global(html:not(.dark)) .rk-read {
+    position: relative;
+    background-color: var(--background);
+  }
   .post-top {
     padding-top: 40px;
   }
