@@ -518,6 +518,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     .rk-hero__title {
       line-height: 1.1;
     }
+    /* On a phone held upright the pill sits as far below the header as on
+       the homepage: the same 72px at the top as the full hero. */
+    .rk-hero--page {
+      padding-top: 72px;
+    }
   }
 
   /* Split: the text left, the gallery right, from 1024px; below that, one
