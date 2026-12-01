@@ -13,7 +13,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **Smaller project cards, three to a row:** the homepage shows three projects in one row, and the projects page three to a row.
 - **The demo has no colour switch** (`colorSwitch: false`): it shows violet, the default. The switch stays in the theme for sites that want it.
 - **The demo's announcement bar can't be closed** (`closable: false`), so it always shows. The privacy pages only say the browser keeps a closed bar when the bar has a close button.
-- **Violet is the default colour;** blue stays, and **orange** (Velocity's own) is the third, with warm greys. The footer's switch has three dots.
+- **Violet is the default colour;** blue stays the second one.
+- **The homepage hero is a gradient again**, as in 2.7: the brand's 600 at the top through dark violet into black, with a grid of fine lines, without the highlighted line (`gradient` on `RocketHero`). The other pages keep their hero. The announcement bar is darker in violet.
 - **Every card is glass:** tiles, cards on Services and Contact, the docs' page buttons, the newsletter card and the components page's cards. `ProofTile` is glass unless `glass={false}`.
 - **Buttons have rounded corners again** (Velocity's own radius) instead of being round, so they sit next to the highlighted heading without competing with it.
 - **A calmer design in dark mode, after deployvelocity.com:** a near-black page with one calm light in two tints, a dark veil over each section and a darker reading veil on posts and project pages; the hero's own ribbon of light that slowly bends, darker at the sides, with the dots and a grid of lines; the homepage heading's last line highlighted; glass cards and a glass header at rest and on scroll. Light mode keeps its look, with frosted glass cards.

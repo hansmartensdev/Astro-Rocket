@@ -51,7 +51,7 @@ const nl: SiteStrings & UIStrings = {
   footer: {
     /** The colour switch (site/ColorSwitch.astro). */
     colour: 'Kleur',
-    colours: { blue: 'Blauw', violet: 'Violet', orange: 'Oranje' },
+    colours: { blue: 'Blauw', violet: 'Violet' },
     backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',

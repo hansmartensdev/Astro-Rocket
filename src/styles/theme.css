@@ -8,9 +8,8 @@
 
 @import './themes/midnight.css';
 
-/* Astro Rocket: three colours, violet (Astro Aurora's, the default), blue
-   (Astro Rocket 2.7's, held at a true blue) and orange (Velocity's own
-   default). The site's colour is `color` in
+/* Astro Rocket: two colours, violet (Astro Aurora's, the default) and blue
+   (Astro Rocket 2.7's, held at a true blue). The site's colour is `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
    and the matching scale below colours the whole site. */
 :root,
@@ -38,24 +37,6 @@
 :root {
   --rk-swatch-blue: oklch(60% 0.21 264);
   --rk-swatch-violet: oklch(63% 0.25 295);
-  --rk-swatch-orange: oklch(62.5% 0.22 38);
-}
-[data-color="orange"] {
-  /* Velocity's default brand scale (its src/styles/tokens/primitives.css,
-     --brand-hue 38, MIT), the orange of deployvelocity.com. Warm light keeps
-     two clear tones on near-black, deep brown to gold, so the beams read as
-     a calm glow. */
-  --rk-hue: 38;
-  --brand-50: oklch(97.5% 0.02 45);
-  --brand-100: oklch(94.8% 0.04 45);
-  --brand-200: oklch(87.5% 0.08 45);
-  --brand-300: oklch(77.8% 0.14 45);
-  --brand-400: oklch(68.5% 0.19 40);
-  --brand-500: oklch(62.5% 0.22 38);
-  --brand-600: oklch(53.2% 0.19 38);
-  --brand-700: oklch(45.5% 0.16 38);
-  --brand-800: oklch(37.2% 0.13 38);
-  --brand-900: oklch(26.5% 0.09 38);
 }
 
 [data-color="violet"] {
@@ -118,11 +99,6 @@
 }
 :root.dark {
   --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 14%, var(--background-secondary)) 50%, transparent);
-}
-/* With orange, light mode's bands are the warm grey, without the colour, as on
-   deployvelocity.com: an orange tint over a whole band reads as peach. */
-:root[data-color="orange"]:not(.dark) {
-  --rk-alt: color-mix(in oklch, var(--background-tertiary) 70%, transparent);
 }
 
 /*
@@ -213,114 +189,11 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
   --color-foreground-muted: oklch(84% 0.015 285);
 }
 
-/* Orange (Velocity's colour), as on deployvelocity.com: the announcement
-   bar a gradient from the deep to the light orange, the same two tones as
-   the hero's beams, with dark text and a black label; the highlighted words
-   in the bright orange. */
-[data-color="orange"] .fx-announce {
-  background: linear-gradient(90deg, var(--brand-600), var(--brand-500) 50%, var(--brand-400)) !important;
-  color: #1c0b02 !important;
-}
-[data-color="orange"] .fx-announce .fx-announce__tag {
-  background: #120a06 !important;
-  color: #fff !important;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 11.5px;
-}
-[data-color="orange"] .fx-announce .fx-announce__more {
-  color: rgb(28 11 2 / 0.82) !important;
-}
-[data-color="orange"] .fx-announce .fx-announce__divider {
-  background: rgb(28 11 2 / 0.35) !important;
-}
-[data-color="orange"] .fx-announce .fx-announce__link:focus-visible {
-  outline-color: #1c0b02 !important;
-}
-/* The logo's badge in the bright orange (500 to 600): the 600 to 800 of the
-   other colours turns brown in orange. White on the 500 keeps 3.6:1, enough
-   for the large, bold letter. */
-[data-color="orange"] .rk-mono__badge,
-[data-color="orange"] .author-mark--logo {
-  background: linear-gradient(135deg, var(--brand-500), var(--brand-600)) !important;
-}
-[data-color="orange"] .rk-hero__line--mark .rk-hero__words {
-  background: linear-gradient(to bottom, transparent 14%, var(--brand-500) 14%, var(--brand-500) 94%, transparent 94%) !important;
-}
-
-/* Orange's greys: warm neutrals, as on deployvelocity.com. The theme's greys
-   (themes/midnight.css) are tinted with violet's hue 285; next to orange
-   that reads cold, so with orange every grey takes a warm tint (hue 50) at
-   about half the strength. Generated from midnight.css: when a grey changes
-   there, change it here too. */
-html[data-color="orange"] {
-  --background: oklch(99% 0.0033 50);
-  --background-secondary: oklch(97% 0.0055 50);
-  --background-tertiary: oklch(94.5% 0.00825 50);
-  --background-elevated: oklch(99.5% 0.0022 50);
-  --foreground: oklch(16% 0.0165 50);
-  --foreground-secondary: oklch(30% 0.01375 50);
-  --foreground-muted: oklch(42% 0.011 50);
-  --foreground-subtle: oklch(52% 0.00825 50);
-  --border: oklch(90% 0.0099 50);
-  --border-strong: oklch(82% 0.01375 50);
-  --border-subtle: oklch(95% 0.0055 50);
-  --primary: oklch(16% 0.0165 50);
-  --primary-hover: oklch(22% 0.0165 50);
-  --primary-foreground: oklch(99% 0.0033 50);
-  --secondary: oklch(94.5% 0.00825 50);
-  --secondary-hover: oklch(90% 0.0099 50);
-  --secondary-foreground: oklch(16% 0.0165 50);
-  --muted: oklch(94.5% 0.00825 50);
-  --muted-foreground: oklch(52% 0.00825 50);
-  --card: oklch(99% 0.0033 50);
-  --card-border: oklch(90% 0.0099 50);
-  --input-bg: oklch(99.5% 0.0022 50);
-  --input-border: oklch(82% 0.01375 50);
-  --gradient-start: oklch(96% 0.0066 50);
-  --gradient-end: oklch(99% 0.0033 50);
-  --surface-invert: oklch(14% 0.022 50);
-  --surface-invert-secondary: oklch(18% 0.01925 50);
-  --surface-invert-tertiary: oklch(24% 0.0165 50);
-  --on-invert: oklch(95% 0.0055 50);
-  --on-invert-secondary: oklch(80% 0.011 50);
-  --on-invert-muted: oklch(65% 0.00825 50);
-  --border-invert: oklch(24% 0.0165 50);
-  --border-invert-strong: oklch(32% 0.01375 50);
-}
-html.dark[data-color="orange"],
-html[data-color="orange"] .dark {
-  --background: oklch(10% 0.022 50);
-  --background-secondary: oklch(14% 0.01925 50);
-  --background-tertiary: oklch(18% 0.0165 50);
-  --background-elevated: oklch(14% 0.01925 50);
-  --foreground: oklch(94% 0.0066 50);
-  --foreground-secondary: oklch(75% 0.011 50);
-  --foreground-muted: oklch(76% 0.0099 50); /* AA on cards and over the page's light (fx/LightField) */
-  --foreground-subtle: oklch(72% 0.00825 50); /* AA on cards and over the page's light */
-  --border: oklch(20% 0.01925 50);
-  --border-strong: oklch(28% 0.0165 50);
-  --border-subtle: oklch(14% 0.01925 50);
-  --primary: oklch(94% 0.0066 50);
-  --primary-hover: oklch(85% 0.0099 50);
-  --primary-foreground: oklch(10% 0.022 50);
-  --secondary: oklch(18% 0.0165 50);
-  --secondary-hover: oklch(24% 0.0154 50);
-  --secondary-foreground: oklch(90% 0.00825 50);
-  --muted: oklch(18% 0.0165 50);
-  --muted-foreground: oklch(60% 0.0099 50);
-  --card: oklch(14% 0.01925 50);
-  --card-border: oklch(20% 0.01925 50);
-  --input-bg: oklch(14% 0.01925 50);
-  --input-border: oklch(28% 0.0165 50);
-  --gradient-start: oklch(10% 0.022 50);
-  --gradient-end: oklch(14% 0.01925 50);
-  --surface-invert: oklch(14% 0.01925 50);
-  --surface-invert-secondary: oklch(18% 0.0165 50);
-  --surface-invert-tertiary: oklch(24% 0.0154 50);
-  --on-invert: oklch(94% 0.0066 50);
-  --on-invert-secondary: oklch(75% 0.011 50);
-  --on-invert-muted: oklch(62% 0.0099 50);
-  --border-invert: oklch(24% 0.0154 50);
-  --border-invert-strong: oklch(32% 0.01375 50);
+/* The announcement bar darker than the theme's, in the deep shade of the
+   site's colour with a soft glow in the middle, so it sits apart from the
+   homepage hero's bright top below it. */
+:is([data-color="violet"], [data-color="blue"]) .fx-announce {
+  background:
+    radial-gradient(50% 160% at 50% 0%, color-mix(in oklch, var(--brand-500) 28%, transparent), transparent 75%),
+    linear-gradient(90deg, color-mix(in oklch, var(--brand-900) 70%, black), var(--brand-900) 50%, color-mix(in oklch, var(--brand-900) 70%, black)) !important;
 }

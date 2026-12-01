@@ -9,7 +9,7 @@ order: 1
 
 Behind the whole page runs a slow, moving light, drawn with a small WebGL shader by `src/components/fx/LightField.astro`. In dark mode it's calm, after deployvelocity.com: a near-black ground with a wide band and a thin, light beam in two tints of the site's colour, lit in one place at a time; scrolling turns the bands and moves where the light is, and a soft glow follows the pointer. Each section lies over it as a dark veil, posts and project write-ups on a darker reading veil, so text stays readable. In light mode the light is a pale wash.
 
-The hero draws its own light: one soft ribbon and a lighter beam that drift through each other and slowly bend, on a near-black ground darker at the sides, with the dots high in the middle, a grid of lines lower down and a tinted strip under the tools. Its heading can end in a highlighted line (`highlight` on `RocketHero`), as on the demo's homepage.
+The hero draws its own light: one soft ribbon and a lighter beam that drift through each other and slowly bend, on a near-black ground darker at the sides, with the dots high in the middle, a grid of lines lower down and a tinted strip under the tools. Its heading can end in a highlighted line (`highlight` on `RocketHero`). The demo's homepage uses `gradient` instead, as Astro Rocket 2.7's hero: the brand's 600 shade at the top through dark violet into black, with a grid of fine lines and no moving light.
 
 The hero has a light of its own, drawn the same way, so it looks the same in dark and light mode. The sections let the page's light through, and the second background, `--rk-alt` in `src/styles/theme.css`, is a see-through tint, so the light shows across the whole page.
 
