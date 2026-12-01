@@ -57,7 +57,7 @@
     "astro": "7.4.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "fontkit": "^2.0.4",
+    "fontkit": "^3.0.0",
     "lucide": "^1.83.0",
     "lucide-react": "^1.83.0",
     "react": "^19.3.1",
