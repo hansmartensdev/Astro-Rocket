@@ -119,3 +119,15 @@ const ways = [
     </div>
   </Section>
 </LandingLayout>
+
+<style>
+  /* In light mode the form's send button is the brand's colour instead of
+     black; in dark mode it stays the white primary button. */
+  :global(html:not(.dark) .ct__form #submit-button) {
+    background-color: var(--brand-600);
+    color: #fff;
+  }
+  :global(html:not(.dark) .ct__form #submit-button:hover) {
+    background-color: var(--brand-700);
+  }
+</style>
