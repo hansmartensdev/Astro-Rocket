@@ -21,7 +21,7 @@ For another font: install its `@fontsource-variable` package, register it in `as
 
 ## The logo
 
-With `letter: true` under `branding.logo` in `site.config.ts`, the logo is the first letter of your `name` in a badge in the site's colour, and the build writes the favicon with the same letter and colour.
+With `letter: true` under `branding.logo` in `site.config.ts`, the logo is the first letter of your `name` in a badge in the site's colour, and the build writes the favicon with the same letter and colour. While `name` is still the theme's own, "Astro Rocket", the badge and the favicon show a rocket instead; put in your own name and they show its first letter.
 
 For your own logo, set `letter` to `false` and put your files in `src/assets/branding/`:
 

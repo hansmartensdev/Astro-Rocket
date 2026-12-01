@@ -168,11 +168,14 @@ const actions = [
       queued = false;
       // Looked up each time: this script runs before the page's content.
       const hero = document.querySelector<HTMLElement>('.rk-hero');
-      const over = !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
+      // With the phone menu open the header follows the page's mode: in light
+      // mode the menu and the header above it are light, even over the hero.
+      const open = !!header.querySelector('[aria-controls][aria-expanded="true"]');
+      const over = !open && !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
       header.classList.toggle('dark', over);
       header.classList.toggle('rk-dark-scope', over);
-      // At rest: the top of the page, not yet scrolled.
-      header.classList.toggle('rk-header-rest', !!hero && scrollY < 8);
+      // At rest: the top of the page, not yet scrolled, and the menu closed.
+      header.classList.toggle('rk-header-rest', !open && !!hero && scrollY < 8);
     };
     const queue = () => {
       if (!queued) {
@@ -181,6 +184,10 @@ const actions = [
       }
     };
     addEventListener('scroll', queue, { passive: true });
+    // Opening or closing the phone menu flips its aria-expanded.
+    header.querySelectorAll('[aria-controls][aria-expanded]').forEach((button) =>
+      new MutationObserver(queue).observe(button, { attributes: true, attributeFilter: ['aria-expanded'] }),
+    );
     addEventListener('resize', queue);
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, { once: true });
     else update();

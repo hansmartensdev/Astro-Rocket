@@ -2,7 +2,8 @@
 /**
  * Monogram: Astro Rocket's logo in the header and footer, as in Rocket 2.7.
  * The first letter of the site's name (site.config.ts) on a square in the
- * brand colour, beside the name. It follows the colour theme, so it changes
+ * brand colour, beside the name. While the name is still the theme's own,
+ * "Astro Rocket", the square shows a rocket instead (config/brand-mark.mjs). It follows the colour theme, so it changes
  * with the rest of the site. The favicon is the same badge, drawn when the
  * site builds (integrations/favicon.mjs).
  *
@@ -16,6 +17,8 @@
  */
 import siteConfig from '@/config/site.config';
 import Logo from '@/components/ui/marketing/Logo/Logo.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { showsRocket } from '@/config/brand-mark.mjs';
 import { getLocale, localizeRoute } from '@/i18n';
 
 interface Props {
@@ -24,12 +27,13 @@ interface Props {
 
 const { class: className } = Astro.props;
 const letter = siteConfig.name.charAt(0).toUpperCase();
+const rocket = showsRocket(siteConfig.name);
 const home = localizeRoute('home', getLocale(Astro));
 ---
 
 {siteConfig.branding.logo.letter ? (
   <a href={home} class:list={['rk-mono', className]} data-letter-logo>
-    <span class="rk-mono__badge" aria-hidden="true">{letter}</span>
+    <span class="rk-mono__badge" aria-hidden="true">{rocket ? <Icon name="rocket" class="rk-mono__icon" /> : letter}</span>
     <span class="rk-mono__name">{siteConfig.name}</span>
   </a>
 ) : (
@@ -51,6 +55,11 @@ const home = localizeRoute('home', getLocale(Astro));
     color: var(--color-foreground);
     text-decoration: none;
     border-radius: 8px;
+  }
+  /* In light mode the name is in the site's colour (the brand's 600), except
+     where the logo sits on a dark ground, such as the header over the hero. */
+  :global(:root:not(.dark)) .rk-mono:not(:global(.dark *)) .rk-mono__name {
+    color: var(--brand-600);
   }
   .rk-mono-link {
     display: inline-flex;
@@ -75,5 +84,9 @@ const home = localizeRoute('home', getLocale(Astro));
     color: #fff;
     font-size: 1.1rem;
     line-height: 1;
+  }
+  .rk-mono__badge :global(.rk-mono__icon) {
+    width: 18px;
+    height: 18px;
   }
 </style>
