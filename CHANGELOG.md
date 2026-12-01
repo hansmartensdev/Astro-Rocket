@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The demo has no colour switch** (`colorSwitch: false`): it shows violet, the default. The switch stays in the theme for sites that want it.
 - **The demo's announcement bar can't be closed** (`closable: false`), so it always shows. The privacy pages only say the browser keeps a closed bar when the bar has a close button.
 - **Violet is the default colour;** blue stays, and **orange** (Velocity's own) is the third, with warm greys. The footer's switch has three dots.
 - **Every card is glass:** tiles, cards on Services and Contact, the docs' page buttons, the newsletter card and the components page's cards. `ProofTile` is glass unless `glass={false}`.

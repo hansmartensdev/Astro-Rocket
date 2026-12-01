@@ -32,10 +32,9 @@ export const aurora = {
   /**
    * The colour switch in the footer: three dots, violet, blue and orange, for a visitor
    * to choose from. The browser keeps the choice, and the privacy page says
-   * so. The demo shows it; on a site of your own, `false` keeps the one
-   * colour above.
+   * so. `false`, as in the demo, keeps the one colour above.
    */
-  colorSwitch: true,
+  colorSwitch: false,
 
   /**
    * The portfolio: a /projects overview and a page per project, from the
