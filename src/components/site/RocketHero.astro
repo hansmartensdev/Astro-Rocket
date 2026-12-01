@@ -320,6 +320,18 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       linear-gradient(to right, rgb(0 0 0 / 0.25) 0%, #000 30%, #000 70%, rgb(0 0 0 / 0.25) 100%);
     mask-composite: intersect;
   }
+  /* On a desktop the grid shows only in the middle: it fades out fully
+     towards the left and right edges. */
+  @media (min-width: 1024px) {
+    .rk-hero--gradient .rk-hero__grid {
+      -webkit-mask-image:
+        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%),
+        linear-gradient(to right, transparent 8%, #000 32%, #000 68%, transparent 92%);
+      mask-image:
+        linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%),
+        linear-gradient(to right, transparent 8%, #000 32%, #000 68%, transparent 92%);
+    }
+  }
   .rk-hero--gradient .rk-hero__grid::before {
     opacity: 1;
     background: rgb(255 255 255 / 0.09);
