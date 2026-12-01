@@ -189,11 +189,11 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
   --color-foreground-muted: oklch(84% 0.015 285);
 }
 
-/* The announcement bar darker than the theme's, in the deep shade of the
-   site's colour with a soft glow in the middle, so it sits apart from the
-   homepage hero's bright top below it. */
+/* The announcement bar a step darker than the hero's top below it: the
+   brand's 800 at the sides and 700 in the middle, with a soft glow, so it
+   stays in the site's colour and still reads as its own strip. */
 :is([data-color="violet"], [data-color="blue"]) .fx-announce {
   background:
     radial-gradient(50% 160% at 50% 0%, color-mix(in oklch, var(--brand-500) 28%, transparent), transparent 75%),
-    linear-gradient(90deg, color-mix(in oklch, var(--brand-900) 70%, black), var(--brand-900) 50%, color-mix(in oklch, var(--brand-900) 70%, black)) !important;
+    linear-gradient(90deg, var(--brand-800), var(--brand-700) 50%, var(--brand-800)) !important;
 }
