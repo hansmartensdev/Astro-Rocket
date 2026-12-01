@@ -152,6 +152,9 @@ export const aurora = {
     // Set show to false on your own site.
     show: true,
     mobile: true,
+    // No close button: the demo always opens with the bar, and nothing is
+    // kept in the browser.
+    closable: false,
     id: 'rocket-demo',
     items: [
       { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first' },

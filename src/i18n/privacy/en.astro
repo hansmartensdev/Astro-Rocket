@@ -17,8 +17,9 @@
  *                  set (components/layout/Analytics.astro). If either is
  *                  ever set, this page must say so.
  *   storage        localStorage: the light/dark choice (theme), a closed
- *                  announcement bar, and with aurora.config → colorSwitch the
- *                  chosen colour (color); no cookies
+ *                  announcement bar unless announcement.closable is false,
+ *                  and with aurora.config → colorSwitch the chosen colour
+ *                  (color); no cookies
  *   fonts          self-hosted through Astro's Fonts API
  *
  * Read the whole text before you publish it, and change what doesn't match
@@ -36,6 +37,9 @@ interface Props {
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
 const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
+// The bar's close button keeps a closed bar in the browser; with closable: false
+// there's no button and nothing is kept.
+const barClosable = aurora.announcement.show && aurora.announcement.closable !== false;
 ---
 
 <p>
@@ -119,11 +123,16 @@ const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
 <h2>Cookies and storage</h2>
 <p>
   This website sets no cookies. If you choose light or dark mode with the button in the header, your
-  browser remembers that choice in its local storage, so the next page opens in the same mode. If
-  you close the bar at the top of the page, your browser remembers that too, so the bar stays
-  closed. These choices stay on your device and aren't sent to me or anyone else. You can delete
-  them by clearing this website's data in your browser.
+  browser remembers that choice in its local storage, so the next page opens in the same mode. It
+  stays on your device and isn't sent to me or anyone else. You can delete it by clearing this
+  website's data in your browser.
 </p>
+{barClosable && (
+  <p>
+    If you close the bar at the top of the page, your browser remembers that too, so the bar stays
+    closed. That stays on your device as well, and you can delete it the same way.
+  </p>
+)}
 {aurora.colorSwitch && (
   <p>
     If you choose a colour with the dots at the bottom of the page, your browser remembers it in the same way, so the next page opens in that colour.

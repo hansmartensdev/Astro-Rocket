@@ -21,6 +21,7 @@ It's set in `announcement` in `src/config/aurora.config.mjs`:
 announcement: {
   show: true,
   mobile: true,
+  closable: false,
   id: 'rocket-demo',
   items: [
     { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first' },

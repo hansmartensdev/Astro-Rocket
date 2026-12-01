@@ -15,6 +15,9 @@ interface Props {
 const { host } = Astro.props;
 const mail = `mailto:${siteConfig.email}`;
 const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
+// The bar's close button keeps a closed bar in the browser; with closable: false
+// there's no button and nothing is kept.
+const barClosable = aurora.announcement.show && aurora.announcement.closable !== false;
 ---
 
 <p>
@@ -112,10 +115,12 @@ const comments = aurora.comments.enabled ? aurora.comments.provider : undefined;
     Als je met de bolletjes onderaan de pagina een kleur kiest, onthoudt je browser die op dezelfde manier, zodat de volgende pagina in die kleur opent.
   </p>
 )}
-<p>
-  Als je de balk bovenaan de pagina sluit, onthoudt je browser dat ook, zodat de balk gesloten
-  blijft. Ook dat blijft op je apparaat, en je verwijdert het op dezelfde manier.
-</p>
+{barClosable && (
+  <p>
+    Als je de balk bovenaan de pagina sluit, onthoudt je browser dat ook, zodat de balk gesloten
+    blijft. Ook dat blijft op je apparaat, en je verwijdert het op dezelfde manier.
+  </p>
+)}
 <p>
   De lettertypen komen van deze website zelf, dus bij het laden van een pagina wordt geen
   lettertypedienst benaderd.

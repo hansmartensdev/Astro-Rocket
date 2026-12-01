@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The demo's announcement bar can't be closed** (`closable: false`), so it always shows. The privacy pages only say the browser keeps a closed bar when the bar has a close button.
 - **Violet is the default colour;** blue stays, and **orange** (Velocity's own) is the third, with warm greys. The footer's switch has three dots.
 - **Every card is glass:** tiles, cards on Services and Contact, the docs' page buttons, the newsletter card and the components page's cards. `ProofTile` is glass unless `glass={false}`.
 - **Buttons have rounded corners again** (Velocity's own radius) instead of being round, so they sit next to the highlighted heading without competing with it.
