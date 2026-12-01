@@ -101,9 +101,10 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
     white-space: nowrap;
     color: var(--color-foreground);
   }
-  /* In a hero the words take the hero heading's pale tint (the brand's 200). */
+  /* In a hero the words are the grey of the text under the heading, so they
+     step back behind it. */
   :global(.rk-hero) .fx-ticker__list li {
-    color: var(--brand-200);
+    color: var(--color-foreground-secondary);
   }
   /* A tool's logo, in the theme colour on a soft disc. */
   .fx-ticker__logo {

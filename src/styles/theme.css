@@ -31,6 +31,7 @@
   --brand-700: oklch(45.5% 0.19 265);
   --brand-800: oklch(37.2% 0.15 265);
   --brand-900: oklch(26.5% 0.1 265);
+  --brand-950: oklch(19% 0.075 265);
 }
 /* The dots of the colour switch in the footer (site/ColorSwitch.astro): each
    colour's 500 shade, whichever colour the page is in. */
@@ -52,6 +53,7 @@
   --brand-700: oklch(42% 0.18 295);
   --brand-800: oklch(34% 0.14 295);
   --brand-900: oklch(24% 0.1 295);
+  --brand-950: oklch(17% 0.075 295);
 }
 
 /*

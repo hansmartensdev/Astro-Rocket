@@ -241,15 +241,15 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       inset 0 0 0 1px rgb(255 255 255 / 0.55),
       inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent) !important;
   }
-  /* The light button: the heading's pale tint (the brand's 200) with its
-     text and icons in the brand's 700, at least 5.2:1 in violet and blue;
-     a shade lighter on hover (the 100, at least 6.5:1). */
+  /* The light button: the heading's faint tint (the brand's 100) with its
+     text and icons in the brand's 700, at least 6.5:1 in violet and blue;
+     a shade lighter on hover (the 50). */
   .rk-hero :global(.bg-primary) {
-    background-color: var(--brand-200) !important;
+    background-color: var(--brand-100) !important;
     color: var(--brand-700) !important;
   }
   .rk-hero :global(.bg-primary:hover) {
-    background-color: var(--brand-100) !important;
+    background-color: var(--brand-50) !important;
   }
   .rk-hero :global(.bg-primary:hover),
   .rk-hero :global(.bg-secondary:hover) {
@@ -295,11 +295,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     -webkit-mask-size: 44px 44px;
     mask-size: 44px 44px;
   }
-  /* Every page but the homepage: from the brand's 600 at the top into a very
+  /* Every page: from the brand's 700 at the top into a very
      dark shade of it (the 900 mixed half with black, a "975"), so the hero
      stays in the site's colour all the way down. */
   .rk-hero--deep::before {
-    background: linear-gradient(to bottom, var(--brand-600) 0%, color-mix(in oklch, var(--brand-900) 50%, black) 100%);
+    background: linear-gradient(to bottom, var(--brand-700) 0%, color-mix(in oklch, var(--brand-900) 50%, black) 100%);
   }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
@@ -307,11 +307,18 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     display: none;
   }
   /* A grid of fine light lines over the gradient, the whole width, from
-     behind the header down, fading out towards the black at the bottom. */
+     behind the header down, fading out towards the black at the bottom and
+     washed out towards the left and right edges (the two fades multiply). */
   .rk-hero--gradient .rk-hero__grid {
     inset: -100px 0 0;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%);
-    mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%);
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%),
+      linear-gradient(to right, rgb(0 0 0 / 0.25) 0%, #000 30%, #000 70%, rgb(0 0 0 / 0.25) 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%),
+      linear-gradient(to right, rgb(0 0 0 / 0.25) 0%, #000 30%, #000 70%, rgb(0 0 0 / 0.25) 100%);
+    mask-composite: intersect;
   }
   .rk-hero--gradient .rk-hero__grid::before {
     opacity: 1;
@@ -466,10 +473,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.045em;
-    /* The brand's 200, a pale tint of the site's colour rather than white.
-       The hero is dark in both modes; it keeps at least 5.2:1 against the
+    /* The brand's 100, a faint tint of the site's colour rather than white.
+       The hero is dark in both modes; it keeps at least 6.4:1 against the
        lightest part of the hero behind it (violet and blue). */
-    color: var(--brand-200);
+    color: var(--brand-100);
   }
   .rk-hero__line {
     display: block;
