@@ -229,6 +229,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
   }
+  /* The primary (white) button gets the same thin light edge, just
+     outside it, so the pair matches. */
+  .rk-hero :global(.bg-primary) {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.28);
+  }
+  .rk-hero :global(.bg-primary:hover) {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5);
+  }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket
      2.7's hero. The other layers stay out of it. */
