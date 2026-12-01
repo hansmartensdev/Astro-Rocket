@@ -6,7 +6,7 @@ A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made webs
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
-Astro Rocket 3.0 is a rebuild on the base of [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora), which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
+Astro Rocket 3.0 is a rebuild on the base of Astro Aurora, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
 ## What's in it
 
@@ -132,6 +132,6 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Credits and licence
 
-Astro Rocket is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Astro Aurora](https://github.com/hansmartensdev/Astro-Aurora) and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+Astro Rocket is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on Astro Aurora and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
 
 MIT licence, see [LICENSE](LICENSE).
