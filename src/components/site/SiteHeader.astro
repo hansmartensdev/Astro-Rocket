@@ -50,6 +50,14 @@ const actions = [
     --announce-h: 0px;
   }
 
+  /* The header's hover ground (the icons, the menu's links): see-through
+     white glass instead of black while the header is dark, over the hero
+     and in dark mode, as the glass buttons in the hero. */
+  .aurora-top .aurora-header.dark,
+  html.dark .aurora-top .aurora-header {
+    --color-secondary: rgb(255 255 255 / 0.12);
+  }
+
   /* The header's button shows on tablets and desktops. A phone, upright
      (narrower than 640px) or on its side (lower than 500px), leaves it out:
      the phone menu has it. */
