@@ -51,13 +51,15 @@ interface Props {
    *  black at the bottom, with a grid of fine lines; no moving light, dots or
    *  shades. */
   gradient?: boolean;
-  /** The ground of every other hero: 'band', the closing band's look (the
-   *  site's deep colour with two glows and a grid of fine lines), or
-   *  'light', the near-black ground with the moving light. */
-  ground?: 'band' | 'light';
+  /** The ground when `gradient` isn't set: 'gradient' (the default), the
+   *  same as the homepage's; 'band', the closing band's look (the site's
+   *  deep colour with two glows and a grid of fine lines); or 'light', the
+   *  near-black ground with the moving light. */
+  ground?: 'gradient' | 'band' | 'light';
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient = false, ground = 'band' } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient' } = Astro.props;
+const gradient = gradientProp || ground === 'gradient';
 const band = !gradient && ground === 'band';
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
@@ -222,7 +224,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       oklch(8% 0.004 var(--rk-hue)) 100%
     );
   }
-  /* The band ground (ground="band", the default): the closing band's look,
+  /* The band ground (ground="band"): the closing band's look,
      as on the "Let's talk" band at the foot of each page: the site's 900
      shade, a softer glow of the 600 at the top right and of the 700 at the bottom
      left, and a grid of fine light lines, strongest towards the right. */
