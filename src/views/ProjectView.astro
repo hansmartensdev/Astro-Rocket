@@ -1,19 +1,20 @@
 ---
 /**
- * A project's page: Rocket 2.7's page in the homepage's design. Rendered by
- * src/pages/projects/[...slug].astro and its localized twin.
+ * A project's page, built as a blog post (BlogLayout): no hero, on the
+ * page's own background, so the screenshots never sit on the site's colour.
+ * Rendered by src/pages/projects/[...slug].astro and its localized twin.
  *
- * Top to bottom: the split hero, as in 2.7 (on the left category · year, the
- * title, the description, the facts and the buttons to the site and the code;
- * on the right the gallery, or the picture, or the drawn cover), breadcrumbs, the
- * project's text with its table of contents beside it (above it on a phone),
- * back to the projects, more projects, and the closing band. Copy is under
+ * Top to bottom: the breadcrumbs and the gallery where a post has its cover
+ * (ProjectCarousel: the project's `gallery`, or its hero or cover picture;
+ * without any, the drawn cover, ProjectCover); the category · year, the
+ * title, the description, the facts and the buttons to the site and the
+ * code; the write-up with its table of contents beside it (above it on a phone), back to the projects, more
+ * projects, and the closing band. Copy is under
  * `projectsPage` in the translations.
  */
 import type { ImageMetadata } from 'astro';
 import { render } from 'astro:content';
 import LandingLayout from '@/layouts/LandingLayout.astro';
-import RocketHero from '@/components/site/RocketHero.astro';
 import RocketProjectCard from '@/components/site/RocketProjectCard.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import ProjectCover from '@/components/fx/ProjectCover.astro';
@@ -71,76 +72,78 @@ const breadcrumbs = [
 ---
 
 <LandingLayout title={data.title} description={data.description} image={(data.cover ?? firstPicture?.src)?.src} imageAlt={data.coverAlt}>
-  <RocketHero
-    icon={data.icon ?? 'layers'}
-    size="page"
-    split
-    id="pv-title"
-    badge={`${k(`categories.${data.category}`)} · ${data.year}`}
-    lines={[data.title]}
-    lead={data.description}
-  >
-    <dl class="pv-facts" aria-label={k('facts')}>
-      {
-        facts.map((f) => (
-          <div>
-            <dt>{f.label}</dt>
-            <dd>{f.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    {
-      (data.url || data.repo) && (
-        <div class="pv-links">
-          {data.url && (
-            <Button href={data.url} target="_blank" trailingIcon="arrow-up-right">
-              {data.urlLabel ?? k('visit')}
-            </Button>
-          )}
-          {data.repo && (
-            <Button href={data.repo} target="_blank" variant="secondary" leadingIcon="github">
-              {k('code')}
-            </Button>
-          )}
-        </div>
-      )
-    }
-    <div slot="media" class="pv-media">
+  {/* As a blog post (BlogLayout): no hero, on the page's own background.
+      The breadcrumbs and the gallery in the cover's place, then the category
+      and year, the title, the description, the facts and the buttons, then
+      the write-up with its table of contents. */}
+  <div class="rk-read">
+    <div class="post-top mx-auto max-w-6xl px-6" data-post-intro>
+      <Breadcrumbs items={breadcrumbs} class="mb-6" />
       {
         slides.length > 0 ? (
           <ProjectCarousel slides={slides} label={k('gallery.label').replace('{title}', data.title)} />
         ) : (
-          <div class="pv-cover">
-            <ProjectCover tone={data.tone} label={data.title} icon={data.icon} sizes="(max-width: 1024px) 100vw, 640px" />
-          </div>
+          <ProjectCover tone={data.tone} label={data.title} icon={data.icon} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
         )
       }
     </div>
-  </RocketHero>
 
-  <Section tone="secondary" class="rk-section--read" aria-labelledby="pv-title" inner="">
-  <article>
-    <Breadcrumbs items={breadcrumbs} class="pv-crumbs" />
-    <div class="pv-grid">
-      <div class="pv-toc-inline"><PostToc headings={headings} variant="inline" /></div>
-      <div class="min-w-0">
-        <div
-          data-pagefind-body
-          class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 max-w-none"
-        >
-          <Content />
+    <header class="mx-auto max-w-6xl px-6 pt-10" data-post-intro>
+      <p class="text-foreground-muted font-mono text-xs font-semibold tracking-[0.12em] uppercase">
+        {k(`categories.${data.category}`)} · {data.year}
+      </p>
+      <h1 id="pv-title" class="font-display text-foreground mt-3 max-w-4xl text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-balance md:text-6xl">{data.title}</h1>
+      <p class="text-foreground-secondary mt-5 max-w-2xl text-lg">{data.description}</p>
+      <dl class="pv-facts" aria-label={k('facts')}>
+        {
+          facts.map((f) => (
+            <div>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {
+        (data.url || data.repo) && (
+          <div class="post-buttons pv-links">
+            {data.url && (
+              <Button href={data.url} target="_blank" trailingIcon="arrow-up-right">
+                {data.urlLabel ?? k('visit')}
+              </Button>
+            )}
+            {data.repo && (
+              <Button href={data.repo} target="_blank" variant="secondary" leadingIcon="github">
+                {k('code')}
+              </Button>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="mx-auto max-w-6xl px-6 py-12">
+      <article aria-labelledby="pv-title">
+        <div class="post-grid">
+          <div class="post-toc-inline"><PostToc headings={headings} variant="inline" /></div>
+          <div class="min-w-0">
+            <div
+              data-pagefind-body
+              class="prose prose-lg prose-headings:font-display prose-headings:font-bold prose-a:text-brand-600 hover:prose-a:text-brand-500 dark:prose-invert dark:prose-a:text-brand-400 dark:hover:prose-a:text-brand-300 max-w-none"
+            >
+              <Content />
+            </div>
+            <div class="pv-back">
+              <Button href={projectsHref} variant="outline" leadingIcon="arrow-left">
+                {k('back')}
+              </Button>
+            </div>
+          </div>
+          <aside class="post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
         </div>
-        <div class="pv-back">
-          <Button href={projectsHref} variant="outline" leadingIcon="arrow-left">
-            {k('back')}
-          </Button>
-        </div>
-      </div>
-      <aside class="pv-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
+      </article>
     </div>
-  </article>
-  </Section>
+  </div>
 
   {
     more.length > 0 && (
@@ -167,11 +170,53 @@ const breadcrumbs = [
 </LandingLayout>
 
 <style>
+  /* The reading veil, as on a blog post (BlogLayout). */
+  :global(html.dark:has(.fx-light)) .rk-read {
+    position: relative;
+    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+  }
+  :global(html.dark:has(.fx-light)) .rk-read::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 240px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+  }
+  :global(html:not(.dark)) .rk-read {
+    position: relative;
+    background-color: var(--background);
+  }
+  .post-top {
+    padding-top: 40px;
+  }
+  :global(.post-cover) {
+    height: clamp(220px, 34vw, 400px);
+    border: 1px solid var(--color-card-border);
+    border-radius: 22px;
+  }
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    gap: 56px;
+    align-items: start;
+  }
+  .post-toc-aside {
+    align-self: stretch;
+  }
+  .post-toc-inline {
+    display: none;
+  }
+
   /* The facts under the description, in one row. */
   /* The facts stay side by side on every screen; a long one, such as a list
      of services, wraps within its own column. */
   .pv-facts {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-start;
     gap: 12px 40px;
     margin: 36px 0 0;
@@ -209,45 +254,20 @@ const breadcrumbs = [
       width: max-content;
     }
   }
-
-  .pv-cover {
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    border: 1px solid var(--color-card-border);
-    border-radius: 16px;
-  }
-  .pv-cover :global(.fx-cover) {
-    height: 100%;
-  }
-  :global(.pv-crumbs) {
-    margin-bottom: 32px;
-  }
-  .pv-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 250px;
-    gap: 56px;
-    align-items: start;
-  }
-  .pv-toc-aside {
-    align-self: stretch;
-  }
-  .pv-toc-inline {
-    display: none;
-  }
   .pv-back {
     margin-top: 48px;
     padding-top: 32px;
     border-top: var(--rk-divider);
   }
   @media (max-width: 1100px) {
-    .pv-grid {
+    .post-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
-    .pv-toc-aside {
+    .post-toc-aside {
       display: none;
     }
-    .pv-toc-inline {
+    .post-toc-inline {
       display: block;
     }
   }

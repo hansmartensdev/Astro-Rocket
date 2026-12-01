@@ -32,7 +32,7 @@ The fields are described in `src/config/collections.ts`:
 
 ## The gallery
 
-A project's page opens with its text on the left and a gallery on the right, as in Astro Rocket 2.7. Each slide is a picture in `src/assets/` or a video in `public/`:
+A project's page is built like a blog post, on the page's own background: under the breadcrumbs comes the gallery, where a post has its cover, then the title, the facts and the buttons, then the text. Each slide is a picture in `src/assets/` or a video in `public/`:
 
 ```yaml
 gallery:
