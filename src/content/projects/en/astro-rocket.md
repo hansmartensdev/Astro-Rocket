@@ -16,10 +16,10 @@ icon: "rocket"
 #    poster: "../../../assets/projects/astro-rocket-blue.jpg"
 #    alt: "What the video shows"
 gallery:
-  - src: "../../../assets/projects/astro-rocket-blue.jpg"
-    alt: "The Astro Rocket homepage in dark mode in Blue: 'Astro Rocket — Web Designer & Developer' in the hero"
   - src: "../../../assets/projects/astro-rocket-violet.jpg"
-    alt: "The same homepage in Violet"
+    alt: "The Astro Rocket homepage in dark mode in Violet, the default: 'Astro Rocket — Web Designer & Developer' in the hero, violet at the top fading to black, with a grid of fine lines"
+  - src: "../../../assets/projects/astro-rocket-blue.jpg"
+    alt: "The same homepage in Blue"
 featured: true
 order: 0
 locale: en
