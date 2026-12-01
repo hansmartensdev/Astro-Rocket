@@ -96,7 +96,7 @@ const groups = docGroups
       <nav class="docs-pager" aria-label="Previous and next page">
         {
           prev ? (
-            <a href={getDocUrl(prev)} class="docs-pager__link" data-spot>
+            <a href={getDocUrl(prev)} class="docs-pager__link rk-glass" data-spot>
               <span class="docs-pager__dir">
                 <Icon name="arrow-left" size="sm" /> Previous
               </span>
@@ -108,7 +108,7 @@ const groups = docGroups
         }
         {
           next && (
-            <a href={getDocUrl(next)} class="docs-pager__link docs-pager__link--next" data-spot>
+            <a href={getDocUrl(next)} class="docs-pager__link docs-pager__link--next rk-glass" data-spot>
               <span class="docs-pager__dir">
                 Next <Icon name="arrow-right" size="sm" />
               </span>

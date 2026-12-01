@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Violet is the default colour;** blue stays, and **orange** (Velocity's own) is the third, with warm greys. The footer's switch has three dots.
+- **Every card is glass:** tiles, cards on Services and Contact, the docs' page buttons, the newsletter card and the components page's cards. `ProofTile` is glass unless `glass={false}`.
+- **Buttons have rounded corners again** (Velocity's own radius) instead of being round, so they sit next to the highlighted heading without competing with it.
 - **A calmer design in dark mode, after deployvelocity.com:** a near-black page with one calm light in two tints, a dark veil over each section and a darker reading veil on posts and project pages; the hero's own ribbon of light that slowly bends, darker at the sides, with the dots and a grid of lines; the homepage heading's last line highlighted; glass cards and a glass header at rest and on scroll. Light mode keeps its look, with frosted glass cards.
 - **A search icon in the header** opens the search page. Before, only the phone menu led to search.
 - **The newsletter signup moved from above the footer to under each blog post**, as a card (`src/components/blog/NewsletterSignup.astro`). `newsletter: false` still removes it.

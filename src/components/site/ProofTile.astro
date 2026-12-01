@@ -28,11 +28,12 @@ interface Props extends HTMLAttributes<'div'> {
   titleTag?: 'h3' | 'h4' | 'p';
   href?: string;
   size?: 'sm' | 'md';
-  /** The glass ground instead of the tertiary ground and brand border. */
+  /** The glass ground (the default); false gives the tertiary ground and
+   *  brand border. */
   glass?: boolean;
 }
 
-const { icon, number, title, titleTag = 'h3', href, size = 'md', glass = false, class: className, ...attrs } = Astro.props;
+const { icon, number, title, titleTag = 'h3', href, size = 'md', glass = true, class: className, ...attrs } = Astro.props;
 const Element = href ? 'a' : 'div';
 const TitleTag = titleTag;
 const hasBody = Astro.slots.has('default');

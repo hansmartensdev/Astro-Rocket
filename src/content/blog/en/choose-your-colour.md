@@ -1,6 +1,6 @@
 ---
 title: "Choose Your Colour"
-description: "Astro Rocket comes in blue and violet. One setting colours the whole site."
+description: "Astro Rocket comes in violet, blue and orange. One setting colours the whole site."
 publishedAt: 2026-11-25
 author: "Hans Martens"
 category: product
@@ -10,7 +10,7 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Rocket has two colours: blue, and violet from Astro Aurora. Blue is the default. You choose one in `src/config/aurora.config.mjs`:
+Astro Rocket has three colours: violet from Astro Aurora, blue, and orange from Velocity. Violet is the default. You choose one in `src/config/aurora.config.mjs`:
 
 ```js
 color: 'violet',
@@ -27,6 +27,8 @@ Everything that has a colour on the site:
 - the browser's theme colour and the share images
 
 ## In dark and light mode
+
+With orange, the page's greys are warm as well, and the announcement bar and the hero's highlighted line follow deployvelocity.com's style.
 
 Each colour is a scale of ten shades, from very light to very dark, in `src/styles/theme.css`. The site picks a shade for each place, so text keeps its contrast in dark and in light mode: white text sits on the darker shades, and coloured text on a dark page uses the lighter ones.
 

@@ -60,7 +60,7 @@ const ways = [
   />
 
   <Section tone="secondary" aria-labelledby="ct-form-title" inner="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
-    <Card variant="elevated" padding="lg" class="ct__form" data-spot data-reveal>
+    <Card variant="elevated" padding="lg" class="rk-glass ct__form" data-spot data-reveal>
       <h2 id="ct-form-title" class="mb-6 font-display text-2xl font-bold text-foreground">{t('contact.form.title')}</h2>
       <ContactForm
         submitLabel={t('contact.form.submit')}
@@ -86,7 +86,7 @@ const ways = [
           ways.map((w) => (
             <li>
               <a
-                class:list={[cardVariants({ variant: 'elevated', padding: 'sm', hover: true }), 'block']}
+                class:list={[cardVariants({ variant: 'elevated', padding: 'sm', hover: true }), 'block rk-glass']}
                 href={w.href}
                 target={w.href.startsWith('http') ? '_blank' : undefined}
                 rel={w.href.startsWith('http') ? 'noopener noreferrer' : undefined}
@@ -106,7 +106,7 @@ const ways = [
           ))
         }
         <li>
-          <Card variant="elevated" padding="sm" data-spot>
+          <Card variant="elevated" padding="sm" class="rk-glass" data-spot>
             <span class="flex items-center gap-4">
               <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
                 <Icon name="map-pin" size="md" />
