@@ -460,7 +460,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.045em;
-    color: var(--color-foreground);
+    /* The brand's 200, a pale tint of the site's colour rather than white.
+       The hero is dark in both modes; it keeps at least 5.2:1 against the
+       lightest part of the hero behind it (violet and blue). */
+    color: var(--brand-200);
   }
   .rk-hero__line {
     display: block;
