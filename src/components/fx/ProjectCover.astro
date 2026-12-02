@@ -109,6 +109,25 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     --glow-2: oklch(44% 0.11 165);
     --ground: oklch(27% 0.065 165);
   }
+  /* Light mode: the same band two steps lighter, so the covers don't sit
+     as dark blocks on the light page. The ground is halfway between the
+     brand's 600 and 700, the glows the 400 and halfway between the 500 and
+     600. The word, the icon, the corner marks and the grid stay white. */
+  :global(html:not(.dark)) .fx-cover {
+    --glow-1: var(--brand-400);
+    --glow-2: color-mix(in oklch, var(--brand-500), var(--brand-600));
+    --ground: color-mix(in oklch, var(--brand-600), var(--brand-700));
+  }
+  :global(html:not(.dark)) .fx-cover--magenta {
+    --glow-1: oklch(68% 0.2 330);
+    --glow-2: oklch(58% 0.24 330);
+    --ground: oklch(46% 0.2 330);
+  }
+  :global(html:not(.dark)) .fx-cover--emerald {
+    --glow-1: oklch(68% 0.11 165);
+    --glow-2: oklch(58% 0.13 165);
+    --ground: oklch(46% 0.11 165);
+  }
   .fx-cover__img {
     position: absolute;
     inset: 0;
