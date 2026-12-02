@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Tag rows stay still:** the tags in the blog's and the projects' heroes, the search page's topics and the tags under a post no longer slide in (`data-no-reveal`).
 - **Covers in the band's look:** the covers the theme draws for posts and projects, on the cards and on their own pages, have the "Let's talk" band's look: a deep ground with a glow at the top right and a softer one at the bottom left, instead of the gradient from top to foot. Magenta and emerald posts keep their own tone.
 - **The grid is back on a post's own cover:** the drawn cover at the top of a post, and at the top of a project without a gallery or picture, has its grid of fine lines again (`grid` on `ProjectCover`); the cards stay without it.
 - **One light colour in the hero:** the heading, the main hero button, the header's button over the hero, the announcement bar's tag and the main button under a project in dark mode share one soft silver (a light grey with a trace of the site's colour). The buttons and the tag have a soft gradient, a thin edge and dark text (13.6:1), after 2.7's light button.

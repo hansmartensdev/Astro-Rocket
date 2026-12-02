@@ -60,7 +60,7 @@ const lead = tag
   <RocketHero icon={tag ? 'tag' : 'layers'} size="page" id="pj-title" badge={badge} lines={[heading]} lead={lead}>
     {
       tags.length > 0 && (
-        <nav class="pj-tags" aria-label={k('tags')}>
+        <nav class="pj-tags" aria-label={k('tags')} data-no-reveal>
           {tag && (
             <a href={localizeRoute('projects', locale)} class="pj-tag">
               <Icon name="arrow-left" size="sm" />
