@@ -61,7 +61,7 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
 ---
 
 <LandingLayout title={t('search.title')} description={t('search.description')} noindex>
-  <RocketHero size="page" id="search-title" lines={[t('search.title')]}>
+  <RocketHero ground="band" grid={false} size="page" id="search-title" lines={[t('search.title')]}>
     <form id="search-form" role="search" class="mx-auto mt-8 max-w-2xl" action={localizeRoute('search', locale)} method="get" data-messages={messages}>
       <label for="search-query" class="sr-only">{t('search.label')}</label>
       <SearchInput id="search-query" name="q" placeholder={t('search.placeholder')} size="lg" autocomplete="off" />
