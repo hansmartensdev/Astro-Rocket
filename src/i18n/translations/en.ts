@@ -590,6 +590,17 @@ const en = {
   search: {
     description: 'Search this site.',
     placeholder: 'Search this site…',
+    topicsBadge: 'Topics',
+    topicsTitle: 'Browse by topic',
+    topicsLead: 'What the posts and projects are about.',
+    filterLabel: 'Show',
+    filterAll: 'All',
+    filterPosts: 'Posts',
+    filterProjects: 'Projects',
+    filterPages: 'Pages',
+    typePost: 'Post',
+    typeProject: 'Project',
+    typePage: 'Page',
   },
 };
 

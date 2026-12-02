@@ -614,6 +614,17 @@ const fr: SiteStrings = {
   search: {
     description: 'Recherchez sur ce site.',
     placeholder: 'Rechercher sur ce site…',
+    topicsBadge: 'Sujets',
+    topicsTitle: 'Parcourir par sujet',
+    topicsLead: 'De quoi parlent les articles et les projets.',
+    filterLabel: 'Afficher',
+    filterAll: 'Tout',
+    filterPosts: 'Articles',
+    filterProjects: 'Projets',
+    filterPages: 'Pages',
+    typePost: 'Article',
+    typeProject: 'Projet',
+    typePage: 'Page',
   },
 };
 
