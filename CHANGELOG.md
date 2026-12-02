@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **The phone menu follows the page's mode:** opened over the hero in light mode it's light, as the header further down the page; closed, the header is dark over the hero again.
 - **A project's page is built as a blog post:** no hero, on the page's own background, so the screenshots never sit on the site's colour. Under the breadcrumbs comes the gallery, where a post has its cover (the drawn cover without one), then the category and year, the title, the description, the facts and the buttons, then the text. The carousel's buttons and dots get a light look in light mode.
 - **The search field** on the search page is the brand's 900 with a soft edge in the site's colour, a lighter placeholder (7:1) and light text and clear button in both modes.
+- **No grid in the homepage's hero:** `grid` on `RocketHero` (on by default) is off on the homepage.
 - **The hero's grid only in the middle on a desktop:** from 1024px it fades out fully towards the left and right edges.
 - **A rocket in the logo:** while `name` in `site.config.ts` is still "Astro Rocket", the badge in the header and the footer and the favicon show Lucide's rocket; with your own name they show its first letter (`src/config/brand-mark.mjs`).
 - **The site name in the brand colour in light mode**, beside the badge in the header and the footer.
