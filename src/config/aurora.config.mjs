@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'violet', colorSwitch: boolean, projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'blue' | 'violet' | 'emerald', colorSwitch: boolean, projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string }[] } }} */
 export const aurora = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -22,15 +22,15 @@ export const aurora = {
   language: 'en',
 
   /**
-   * The site's colour: 'blue' or 'violet' (Astro Aurora's). It colours the
-   * whole site: the logo, the buttons, links, the moving light, the hero and
-   * the pictures of posts and projects. The scales are in
+   * The site's colour: 'violet' (Astro Aurora's), 'blue' or 'emerald'. It
+   * colours the whole site: the logo, the buttons, links, the hero, the lit
+   * borders and the drawn covers of posts and projects. The scales are in
    * src/styles/theme.css.
    */
   color: 'violet',
 
   /**
-   * The colour switch in the footer: two dots, violet and blue, for a visitor
+   * The colour switch in the footer: three dots, blue, violet and emerald, for a visitor
    * to choose from. The browser keeps the choice, and the privacy page says
    * so. `false`, as in the demo, keeps the one colour above.
    */
