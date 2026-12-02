@@ -17,9 +17,13 @@ icon: "rocket"
 #    alt: "What the video shows"
 gallery:
   - src: "../../../assets/projects/astro-rocket-violet.jpg"
-    alt: "The Astro Rocket homepage in dark mode in Violet, the default: 'Astro Rocket — Web Designer & Developer' in the hero, with soft violet lights on a deep violet ground, the two buttons and the row of tools"
+    alt: "The Astro Rocket homepage in Violet, the default, in dark mode, on a MacBook and an iPhone: the announcement bar, the header, and 'Astro Rocket — Web Designer & Developer' in the hero, with the two buttons and the row of tools"
+  - src: "../../../assets/projects/astro-rocket-violet-projects.jpg"
+    alt: "The 'Projects I've built' section in Violet in light mode, on a MacBook and an iPhone, with the drawn violet covers of the demo's projects"
   - src: "../../../assets/projects/astro-rocket-blue.jpg"
-    alt: "The same homepage in Blue"
+    alt: "The same homepage in Blue in dark mode, on a MacBook and an iPhone"
+  - src: "../../../assets/projects/astro-rocket-blue-projects.jpg"
+    alt: "The 'Projects I've built' section in Blue in light mode, on a MacBook and an iPhone"
 featured: true
 order: 0
 locale: en

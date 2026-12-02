@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The demo project's gallery:** four pictures of the theme on a MacBook and an iPhone, the homepage and the projects in Violet and in Blue, on a light ground in the same colour, so the devices stand out.
 - **No lines between the sections:** the lit lines under the hero, between the sections, above the closing band and above the footer are gone, in light and dark mode. Each part has its own background, and the change of background is the border. `EdgeLight` and the `edge` prop of `Section` and `ClosingCta` are removed. The divider above the footer's copyright stays.
 - **More projects:** a project's page shows the three projects that follow it, three in a row. With fewer, the cards keep that size and sit in the middle.
 - **The README's banner:** violet, with "3 colours" and the three colours' dots, and without the moving light and the dots that are gone from the theme.
