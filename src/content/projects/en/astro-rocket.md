@@ -33,7 +33,7 @@ It's MIT-licensed, [on GitHub](https://github.com/hansmartensdev/Astro-Rocket), 
 
 ## What changed in 3.0
 
-Version 3.0 is a rebuild on the base of Astro Aurora, my other theme: its moving light, its dot grid and its components. The content of 2.7 came along: the homepage sections in the same order, the Services page, the projects and the blog. The colour selector in the header, the typed headline, the glowing orbs, the Lighthouse rings and the magnetic buttons are gone.
+Version 3.0 is a rebuild on the base of Astro Aurora, my other theme, and its components. The content of 2.7 came along: the homepage sections in the same order, the Services page, the projects and the blog. The colour selector in the header, the typed headline, the glowing orbs, the Lighthouse rings and the magnetic buttons are gone.
 
 ## One colour, set in one file
 
@@ -41,7 +41,7 @@ There are three colours: Violet from Astro Aurora, Blue, and Emerald, a deep gre
 
 ## The hero
 
-Every page opens with the same dark hero in the site's colour, in light mode and in dark mode. Behind it, a light moves slowly over a grid of dots. The light only runs on a device with a graphics chip, and it stands still for a visitor who has asked their device for reduced motion.
+Every page opens with the same dark hero in the site's colour, in light mode and in dark mode, with a fine lit line along its bottom edge. Nothing moves behind it: the page stays calm.
 
 ## Light and dark
 
@@ -49,7 +49,7 @@ The demo opens in dark mode. The button in the header switches to light, and the
 
 ## The animations
 
-When a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in. Below the hero, sections and cards rise into view as you scroll to them, some from the side. With reduced motion everything is there at once, and `motion: false` in `aurora.config.mjs` turns the animations off. More in [The moving light and the animations](/blog/the-moving-light-and-the-animations/).
+When a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in. Below the hero, sections and cards rise into view as you scroll to them. With reduced motion everything is there at once, and `motion: false` in `aurora.config.mjs` turns the animations off. More in [The animations](/blog/the-animations/).
 
 ## What's in it
 
