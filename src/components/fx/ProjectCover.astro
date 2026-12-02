@@ -4,8 +4,8 @@
  *
  * A project's cover. With a `cover` picture it shows that; without one the
  * theme draws a cover in the project's tone (violet, which is the site's
- * colour, magenta or emerald): a gradient from top to foot with four
- * corner marks, and the project's name in large type with `label`, with `icon` (a Lucide name or a brand
+ * colour, magenta or emerald) in the Let's talk band's look: a deep ground
+ * with two soft glows and four corner marks, and the project's name in large type with `label`, with `icon` (a Lucide name or a brand
  * mark such as brand-astro) above it. Decorative when it's drawn; a picture gets its alt.
  */
 import type { ImageMetadata } from 'astro';
@@ -56,12 +56,16 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     display: grid;
     place-items: center;
     overflow: hidden;
-    /* After Astro Orbit's cards: the site's colour from top to foot, a step
-       under the brand's 600 at the top into a very dark shade at the foot,
-       with four corner marks (no grid). */
-    --top: color-mix(in oklch, var(--brand-600) 86%, black);
-    --foot: var(--brand-950);
-    background: linear-gradient(to bottom, var(--top), var(--foot));
+    /* The Let's talk band's look (fx/ClosingBand): a deep ground with a
+       glow at the top right and a softer one at the bottom left. */
+    --glow-1: var(--brand-600);
+    --glow-2: var(--brand-700);
+    --ground: var(--brand-900);
+    --band:
+      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--glow-1) 65%, transparent) 0%, transparent 62%),
+      radial-gradient(80% 90% at 6% 100%, var(--glow-2) 0%, transparent 66%),
+      var(--ground);
+    background: var(--band);
   }
   /* With `grid` (a post's own page): a grid of fine light lines, 44px apart,
      over the gradient. */
@@ -69,7 +73,7 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     background:
       linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
       linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
-      linear-gradient(to bottom, var(--top), var(--foot));
+      var(--band);
   }
   /* The corner marks: a thin light frame with rounded corners, drawn only at
      its four corners. */
@@ -96,12 +100,14 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     display: none;
   }
   .fx-cover--magenta {
-    --top: oklch(48% 0.22 330);
-    --foot: oklch(15% 0.06 330);
+    --glow-1: oklch(50% 0.22 330);
+    --glow-2: oklch(42% 0.18 330);
+    --ground: oklch(24% 0.1 330);
   }
   .fx-cover--emerald {
-    --top: oklch(46% 0.12 165);
-    --foot: oklch(15% 0.04 165);
+    --glow-1: oklch(52% 0.13 165);
+    --glow-2: oklch(44% 0.11 165);
+    --ground: oklch(27% 0.065 165);
   }
   .fx-cover__img {
     position: absolute;
