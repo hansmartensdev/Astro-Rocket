@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The README's banner:** violet, with "3 colours" and the three colours' dots, and without the moving light and the dots that are gone from the theme.
+- **The animations post:** "The Moving Light and the Animations" is now "The Animations" at `/blog/the-animations/`, without the light, the side reveals and the scroll effects that are gone; the old address redirects (`src/config/redirects.mjs`). The Astro Rocket project's text no longer mentions the moving light or the dot grid.
 - **The footer's line in light mode:** the line above the copyright in the dark footer is now dark mode's dark line in light mode too, instead of light mode's light grey (`--rk-divider` is worked out again in `.rk-dark-scope`).
 - **Lighter covers in light mode:** the covers the theme draws, on the cards and on a post's or project's own page, are the same band one step lighter in light mode (the ground the brand's 800, the glows the 500 and the 600). White text keeps 12:1 on the violet ground. Dark mode is unchanged.
 - **A dark footer in both modes:** in light mode the footer is now the same as in dark mode, on the dark blue-grey of dark mode's page, with the same light text.

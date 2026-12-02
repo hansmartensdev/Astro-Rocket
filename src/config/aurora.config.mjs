@@ -64,7 +64,7 @@ export const aurora = {
    * slide up one after another, the header drops in, and sections, cards and
    * the text of posts move into place as they scroll into view, once. Only
    * what's below the first screen waits. Visitors who ask for reduced motion
-   * see no movement. false turns them off; the moving light keeps moving.
+   * see no movement. false turns them off.
    */
   motion: true,
 

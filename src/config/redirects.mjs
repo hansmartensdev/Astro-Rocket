@@ -6,6 +6,8 @@
  * These are the 25 blog posts of Astro Rocket 2.7, which 3.0 replaced with
  * new posts: each goes to the blog. A site that never ran 2.7 can empty
  * this list. Add your own old addresses here as '/old/': '/new/'.
+ *
+ * The post about the moving light became The Animations when the light went.
  */
 export const redirects = {
   '/blog/animations-in-astro-rocket/': '/blog/',
@@ -33,4 +35,5 @@ export const redirects = {
   '/blog/umami-analytics/': '/blog/',
   '/blog/updating-astro-rocket/': '/blog/',
   '/blog/youtube-embeds/': '/blog/',
+  '/blog/the-moving-light-and-the-animations/': '/blog/the-animations/',
 };

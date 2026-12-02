@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, blue or violet, 4 languages, MIT licence." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, 3 colours, 4 languages, MIT licence." width="100%"></p>
 
 # Astro Rocket
 
@@ -56,7 +56,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
 | `color` | The site's colour: `'violet'`, `'blue'` or `'emerald'` |
-| `colorSwitch` | `true` shows two dots in the footer for visitors to choose the colour; `false` (the demo) keeps one |
+| `colorSwitch` | `true` shows three dots in the footer for visitors to choose the colour; `false` (the demo) keeps one |
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |
