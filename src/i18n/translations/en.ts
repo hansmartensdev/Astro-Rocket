@@ -544,7 +544,7 @@ const en = {
       title: 'What every website I build gets',
       items: [
         { icon: 'zap', title: 'Fast pages', body: 'Pages load quickly on every phone and connection. I leave scripts out unless a page needs them, and check every site with Lighthouse.' },
-        { icon: 'accessibility', title: 'Built for everyone', body: 'Text people can read, buttons people can reach, and pages that work with a keyboard or a screen reader.' },
+        { icon: 'users', title: 'Built for everyone', body: 'Text people can read, buttons people can reach, and pages that work with a keyboard or a screen reader.' },
         { icon: 'wrench', title: 'Easy to look after', body: 'Clean code on Astro 7 and Tailwind CSS 4, so the site is easy to change and to keep up to date.' },
       ],
     },
