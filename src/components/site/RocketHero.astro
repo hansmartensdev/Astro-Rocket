@@ -42,8 +42,8 @@ interface Props {
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
-  /** The grid of fine lines over the ground. On by default; the homepage
-   *  switches it off. */
+  /** The grid of fine lines over the ground. Off by default, on for the
+   *  band's look; a page can switch it on. */
   grid?: boolean;
   /** Text on the left and the `media` slot (a project's gallery) on the
    *  right, as Astro Rocket 2.7's project pages. */
@@ -61,7 +61,8 @@ interface Props {
   ground?: 'gradient' | 'band' | 'light';
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid = true } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid: gridProp } = Astro.props;
+const grid = gridProp ?? ground === 'band';
 const gradient = gradientProp || ground === 'gradient';
 // Every page but the homepage: the gradient ends in the site's deep colour,
 // not in black.
