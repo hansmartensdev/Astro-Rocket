@@ -13,7 +13,7 @@ Every page opens with the same hero (`ground="gradient"`, the default on `Rocket
 
 ## The lit borders
 
-Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place. It stands still. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest. In dark mode a section's line grows out from its bright spot once, as the section scrolls into view; under reduced motion it's simply there. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain.
+There are no lines between the parts of a page. The hero, the sections, the closing band and the footer each have their own background, and the change of background marks the border. The divider above the footer's copyright stays.
 
 In dark mode the page's own background, the darker half of the zebra, is a dark blue-grey rather than near-black, so the page doesn't feel heavy; the second background and the cards stay a step lighter.
 

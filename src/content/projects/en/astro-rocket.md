@@ -41,7 +41,7 @@ There are three colours: Violet from Astro Aurora, Blue, and Emerald, a deep gre
 
 ## The hero
 
-Every page opens with the same dark hero in the site's colour, in light mode and in dark mode, with a fine lit line along its bottom edge. Nothing moves behind it: the page stays calm.
+Every page opens with the same dark hero in the site's colour, in light mode and in dark mode, with a soft glow under its bottom edge. The sections below take turns on two quiet backgrounds, without lines between them. Nothing moves behind it: the page stays calm.
 
 ## Light and dark
 

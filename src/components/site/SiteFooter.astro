@@ -12,7 +12,6 @@
  */
 import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
-import EdgeLight from '@/components/fx/EdgeLight.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
 import ColorSwitch from '@/components/site/ColorSwitch.astro';
@@ -74,7 +73,7 @@ const linkGroups = [
 
 <Footer
   {...Astro.props}
-  class="relative rk-footer dark rk-dark-scope"
+  class="relative rk-footer dark rk-dark-scope border-t-0"
   layout="columns"
   columns={4}
   linkGroups={linkGroups}
@@ -82,8 +81,6 @@ const linkGroups = [
   socialLinks={social}
   showCopyright
 >
-  {/* The lit line on the footer's top border, as on every border. */}
-  <EdgeLight slot="edge" side="top" at="74%" />
   <Monogram slot="logo" />
   <Fragment slot="bottom">
     <p class="text-sm text-foreground-muted">

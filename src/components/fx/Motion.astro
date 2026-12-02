@@ -77,7 +77,7 @@
     const MARKED = '[data-reveal], [data-reveal-children], [data-reveal-content]';
     const cover = (node: Element) => {
       for (const c of [...node.children]) {
-        if (c.matches('script, style, template, [aria-hidden="true"], .fx-edge, form, [data-no-reveal]') || c.matches(MARKED)) continue;
+        if (c.matches('script, style, template, [aria-hidden="true"], form, [data-no-reveal]') || c.matches(MARKED)) continue;
         if (c.querySelector(MARKED)) cover(c);
         else c.setAttribute('data-reveal', '');
       }
