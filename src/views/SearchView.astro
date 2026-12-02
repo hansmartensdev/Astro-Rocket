@@ -15,13 +15,9 @@ import LandingLayout from '@/layouts/LandingLayout.astro';
 import RocketHero from '@/components/site/RocketHero.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
-import RocketPostCard from '@/components/site/RocketPostCard.astro';
 import SearchInput from '@/components/patterns/SearchInput.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
-import Card from '@/components/ui/data-display/Card/Card.astro';
-import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { aurora } from '@/config/aurora.config.mjs';
-import { navItems, routes } from '@/config/nav.config';
 import { getPosts, getPostTags, getPostTagUrl } from '@/lib/blog';
 import { getProjects, getProjectTags, getTagUrl } from '@/lib/projects';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
@@ -34,18 +30,14 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 
 // Before anything is typed the page offers its own way in: the topics of
-// the posts and projects, the site's pages and the newest posts. All of it
+// the posts and projects (the pages are in the menu and the footer, the
+// posts and projects on the homepage and their own pages). All of it
 // comes from the content and the menu, so there's nothing to write by hand.
 const posts = await getPosts(locale);
 const projects = aurora.projects ? await getProjects(locale) : [];
 const byCount = <T extends { count: number }>(list: T[]) => [...list].sort((a, b) => b.count - a.count).slice(0, 12);
 const postTags = byCount(getPostTags(posts));
 const projectTags = byCount(getProjectTags(projects));
-const latest = posts.slice(0, 3);
-const pages = [
-  ...[...navItems].sort((a, b) => a.order - b.order).filter((item) => item.route),
-  ...('docs' in routes ? [{ label: 'nav.docs', route: 'docs' as const, icon: 'book-open', order: 9 }] : []),
-].map((item) => ({ label: t(item.label as never), icon: item.icon ?? 'file-text', href: localizeRoute(item.route!, locale) }));
 
 // What a result is, from the start of its address: a post, a project or a page.
 const blogPath = localizeRoute('blog', locale);
@@ -76,7 +68,8 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
     </form>
   </RocketHero>
   {/* The results, while something is typed: a filter row and a card per
-      result, with what it is (post, project or page). Hidden until then. */}
+      result, with what it is (post, project or page). Hidden until then.
+      When nothing is found it says so, and the topics show below. */}
   <Section tone="secondary" id="search-results-section" hidden>
     <div class="flex flex-col gap-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
@@ -89,15 +82,10 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
         </div>
       </div>
       <ol id="search-results" class="grid gap-4 md:grid-cols-2"></ol>
-      <div id="search-empty" class="flex flex-col items-center gap-4 text-center" hidden>
-        <p class="max-w-xl text-foreground-secondary">{t('search.noResultsHelp')}</p>
-        <Button href={localizeRoute('contact', locale)} variant="primary" trailingIcon="arrow-right">{t('search.contact')}</Button>
-      </div>
     </div>
   </Section>
 
-  {/* Before anything is typed (and when nothing is found): the topics, the
-      pages and the newest posts. */}
+  {/* Before anything is typed (and when nothing is found): the topics. */}
   {(postTags.length > 0 || projectTags.length > 0) && (
     <Section tone="secondary" data-search-browse>
       <SectionHead icon="tags" badge={t('search.topicsBadge')} title={t('search.topicsTitle')} lead={t('search.topicsLead')} />
@@ -119,32 +107,6 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
           </div>
         )}
       </div>
-    </Section>
-  )}
-  <Section tone="default" data-search-browse>
-    <SectionHead icon="layout-grid" badge={t('search.pagesBadge')} title={t('search.pagesTitle')} />
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {pages.map((page) => (
-        <li>
-          <Card href={page.href} variant="elevated" padding="sm" class="rk-glass group h-full" data-spot>
-            <span class="flex items-center gap-4">
-              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
-                <Icon name={page.icon} size="md" />
-              </span>
-              <span class="font-semibold text-foreground">{page.label}</span>
-              <Icon name="arrow-right" size="sm" class="ml-auto text-brand-600 transition-transform group-hover:translate-x-1 dark:text-brand-300" aria-hidden="true" />
-            </span>
-          </Card>
-        </li>
-      ))}
-    </ul>
-  </Section>
-  {latest.length > 0 && (
-    <Section tone="secondary" data-search-browse>
-      <SectionHead icon="pen-line" badge={t('search.latestBadge')} title={t('search.latestTitle')} />
-      <ul class="grid gap-6 md:grid-cols-3">
-        {latest.map((post) => <li><RocketPostCard post={post} /></li>)}
-      </ul>
     </Section>
   )}
 </LandingLayout>
@@ -185,7 +147,6 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
       text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 
     const section = document.getElementById('search-results-section');
-    const empty = document.getElementById('search-empty');
     const filters = document.getElementById('search-filters');
     const browse = document.querySelectorAll<HTMLElement>('[data-search-browse]');
     const typeOf = (url: string) => {
@@ -209,7 +170,14 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
     });
     const show = (results: boolean, found: boolean) => {
       section!.hidden = !results;
-      empty!.hidden = found;
+      // Nothing found: the topics come back under this section, which then
+      // takes the page's own background, so the zebra keeps taking turns,
+      // and its line is centred.
+      section!.classList.toggle('rk-section--alt', found);
+      section!.classList.toggle('bg-[var(--rk-alt)]', found);
+      section!.classList.toggle('bg-transparent', !found);
+      status!.classList.toggle('w-full', !found);
+      status!.classList.toggle('text-center', !found);
       if (filters) filters.hidden = !found;
       browse.forEach((el) => (el.hidden = results && found));
     };
@@ -234,7 +202,6 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
       if (!pf) {
         status!.textContent = msg.unavailable;
         show(true, false);
-        empty!.hidden = true;
         return;
       }
 

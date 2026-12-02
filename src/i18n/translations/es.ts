@@ -614,10 +614,6 @@ const es: SiteStrings = {
     topicsBadge: 'Temas',
     topicsTitle: 'Explora por tema',
     topicsLead: 'De qué tratan los artículos y los proyectos.',
-    pagesBadge: 'Páginas',
-    pagesTitle: 'Encuentra una página',
-    latestBadge: 'Blog',
-    latestTitle: 'Últimos artículos',
     filterLabel: 'Mostrar',
     filterAll: 'Todo',
     filterPosts: 'Artículos',
@@ -626,8 +622,6 @@ const es: SiteStrings = {
     typePost: 'Artículo',
     typeProject: 'Proyecto',
     typePage: 'Página',
-    noResultsHelp: 'Prueba otra palabra, explora los temas o pregúntame directamente.',
-    contact: 'Contacta conmigo',
   },
 };
 

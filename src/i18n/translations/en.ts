@@ -593,10 +593,6 @@ const en = {
     topicsBadge: 'Topics',
     topicsTitle: 'Browse by topic',
     topicsLead: 'What the posts and projects are about.',
-    pagesBadge: 'Pages',
-    pagesTitle: 'Find a page',
-    latestBadge: 'Blog',
-    latestTitle: 'Latest posts',
     filterLabel: 'Show',
     filterAll: 'All',
     filterPosts: 'Posts',
@@ -605,8 +601,6 @@ const en = {
     typePost: 'Post',
     typeProject: 'Project',
     typePage: 'Page',
-    noResultsHelp: 'Try another word, browse the topics, or ask me directly.',
-    contact: 'Get in touch',
   },
 };
 

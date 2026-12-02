@@ -617,10 +617,6 @@ const fr: SiteStrings = {
     topicsBadge: 'Sujets',
     topicsTitle: 'Parcourir par sujet',
     topicsLead: 'De quoi parlent les articles et les projets.',
-    pagesBadge: 'Pages',
-    pagesTitle: 'Trouver une page',
-    latestBadge: 'Blog',
-    latestTitle: 'Derniers articles',
     filterLabel: 'Afficher',
     filterAll: 'Tout',
     filterPosts: 'Articles',
@@ -629,8 +625,6 @@ const fr: SiteStrings = {
     typePost: 'Article',
     typeProject: 'Projet',
     typePage: 'Page',
-    noResultsHelp: 'Essayez un autre mot, parcourez les sujets ou demandez-moi directement.',
-    contact: 'Me contacter',
   },
 };
 
