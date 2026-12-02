@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **The grid is back on a post's own cover:** the drawn cover at the top of a post has its grid of fine lines again (`grid` on `ProjectCover`); the cards stay without it.
+- **The grid is back on a post's own cover:** the drawn cover at the top of a post, and at the top of a project without a gallery or picture, has its grid of fine lines again (`grid` on `ProjectCover`); the cards stay without it.
 - **One light colour in the hero:** the heading, the main hero button, the header's button over the hero, the announcement bar's tag and the main button under a project in dark mode share one soft silver (a light grey with a trace of the site's colour). The buttons and the tag have a soft gradient, a thin edge and dark text (13.6:1), after 2.7's light button.
 - **A real search page:** before anything is typed it shows the posts' and projects' topics. Results are cards with what each one is (post, project or page) and the matching words marked, with filters for posts, projects and pages; when nothing is found it says so, with the topics below. In all four languages.
 - **A third colour, emerald:** `color: 'emerald'` gives the whole site a deep green (hue 163): its scale in `theme.css`, its hex shades in `colors.mjs` for the favicon and share images, a third dot in the colour switch, and its name in all four languages. White text keeps 4.9:1 on its buttons. The closing band's and the covers' fixed violet tints now follow the site's colour (`--rk-hue`).

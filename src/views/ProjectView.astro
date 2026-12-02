@@ -83,7 +83,7 @@ const breadcrumbs = [
         slides.length > 0 ? (
           <ProjectCarousel slides={slides} label={k('gallery.label').replace('{title}', data.title)} />
         ) : (
-          <ProjectCover tone={data.tone} label={data.title} icon={projectIcon(project)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
+          <ProjectCover tone={data.tone} label={data.title} icon={projectIcon(project)} sizes="(max-width: 1200px) 100vw, 1152px" grid class="post-cover" />
         )
       }
     </div>
