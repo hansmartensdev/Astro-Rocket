@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **More projects:** a project's page shows the three projects that follow it, three in a row. With fewer, the cards keep that size and sit in the middle.
 - **The README's banner:** violet, with "3 colours" and the three colours' dots, and without the moving light and the dots that are gone from the theme.
 - **The animations post:** "The Moving Light and the Animations" is now "The Animations" at `/blog/the-animations/`, without the light, the side reveals and the scroll effects that are gone; the old address redirects (`src/config/redirects.mjs`). The Astro Rocket project's text no longer mentions the moving light or the dot grid.
 - **The footer's line in light mode:** the line above the copyright in the dark footer is now dark mode's dark line in light mode too, instead of light mode's light grey (`--rk-divider` is worked out again in `.rk-dark-scope`).
