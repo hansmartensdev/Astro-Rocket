@@ -586,6 +586,11 @@ const en = {
       linkedin: 'LinkedIn',
     },
   },
+  // The search page's line and its field: the whole site, not only articles.
+  search: {
+    description: 'Search this site.',
+    placeholder: 'Search this site…',
+  },
 };
 
 export type SiteStrings = typeof en;
