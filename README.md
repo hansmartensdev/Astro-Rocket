@@ -2,7 +2,7 @@
 
 # Astro Rocket
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of two colours and one of four languages. Put your own name in place of "Astro Rocket" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of three colours and one of four languages. Put your own name in place of "Astro Rocket" and change the text.
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
