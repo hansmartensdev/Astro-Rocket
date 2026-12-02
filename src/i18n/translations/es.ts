@@ -559,7 +559,7 @@ const es: SiteStrings = {
           body: 'Las páginas cargan rápido en cualquier teléfono y conexión. Dejo fuera los scripts salvo que una página los necesite, y reviso cada sitio con Lighthouse.',
         },
         {
-          icon: 'accessibility',
+          icon: 'users',
           title: 'Hecho para todos',
           body: 'Texto que se puede leer, botones que se pueden alcanzar y páginas que funcionan con teclado o con un lector de pantalla.',
         },

@@ -601,7 +601,7 @@ const nl: SiteStrings & UIStrings = {
           body: "Pagina's laden snel op elke telefoon en verbinding. Ik laat scripts weg tenzij een pagina ze nodig heeft, en controleer elke site met Lighthouse.",
         },
         {
-          icon: 'accessibility',
+          icon: 'users',
           title: 'Voor iedereen gemaakt',
           body: "Tekst die mensen kunnen lezen, knoppen die ze kunnen bereiken, en pagina's die werken met een toetsenbord of een schermlezer.",
         },
