@@ -94,9 +94,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
 
 <LandingLayout title={t('meta.portfolio.title')} description={t('meta.portfolio.description')}>
   {/* ---------- Hero ---------- */}
-  {/* The homepage's hero without the grid of lines. */}
   <RocketHero
-    grid={false}
     badge={t('portfolio.hero.badge')}
     pulse
     lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
