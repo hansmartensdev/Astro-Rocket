@@ -1,33 +1,27 @@
 ---
-title: The light and the animations
-description: Aurora's moving light and dots, the glass cards, and Astro Rocket's animations, and how they stay light on a phone.
+title: The page, the cards and the animations
+description: The calm page, the lit borders, the cards and Astro Rocket's animations.
 group: The theme
 order: 1
 ---
 
-## The moving light
+## A calm page
 
-Behind the whole page runs a slow, moving light, drawn with a small WebGL shader by `src/components/fx/LightField.astro`. In dark mode it's calm, after deployvelocity.com: a near-black ground with a wide band and a thin, light beam in two tints of the site's colour, lit in one place at a time; scrolling turns the bands and moves where the light is, and a soft glow follows the pointer. Each section lies over it as a dark veil, posts and project write-ups on a darker reading veil, so text stays readable. In light mode the light is a pale wash.
+Behind the page is its own plain background, set by `src/components/fx/LightField.astro`. Nothing moves or glows behind it: the moving light, its still glow and the dot pattern are gone, so the page is calm. The rhythm comes from the sections, which take turns on two backgrounds (the zebra): a `default` section is the page's own background, a `secondary` one the second background, `--rk-alt` in `src/styles/theme.css`, a quiet solid shade with a hint of the site's colour, in both modes.
 
-Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, without a pattern (`grid` on `RocketHero` adds a grid of fine lines); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look. With `ground="light"` the hero draws its own light instead: one soft ribbon and a lighter beam that drift through each other and slowly bend, on a near-black ground darker at the sides, with the dots high in the middle, a grid of lines lower down and a tinted strip under the tools. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
-
-The hero has a light of its own, drawn the same way, so it looks the same in dark and light mode. The sections let the page's light through, and the second background, `--rk-alt` in `src/styles/theme.css`, is a see-through tint, so the light shows across the whole page.
-
-The light is kept light:
-
-- it runs only on a device with a graphics chip (`src/scripts/gpu.ts`). Without one, and in Lighthouse, the page shows a still light instead and draws nothing;
-- it draws at half the screen's resolution, at most 30 frames a second, and only while the tab is visible;
-- under reduced motion it draws one still frame.
-
-Keep the graphics-chip check and the reduced-motion rule if you change it. In dark mode the light never gets brighter than `MAX_LUM`, so grey text keeps 4.5:1 over it.
+Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, without a pattern (`grid` on `RocketHero` adds a grid of fine lines); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
 
 ## The lit borders
 
-Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place, with a short flash of light that runs over it every seven seconds in dark mode. In light mode the line stands still. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest and when it flashes, so they don't flash together. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain. Under reduced motion the line stands still.
+Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place. It stands still. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest. In dark mode a section's line grows out from its bright spot once, as the section scrolls into view; under reduced motion it's simply there. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain.
 
-## The glass cards
+## The cards
 
-Elements with `data-spot` are glass: a little see-through, with the light behind them blurred. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them. The tiles and cards on every page have it.
+Cards and tiles (elements with `data-spot`) have an edge in the site's colour, so they stand out from both backgrounds. In dark mode they're solid and one shade lighter than the sections; grey text on them keeps at least 6.9:1. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them.
+
+A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
+
+The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are a gradient in the site's colour with four corner marks, the word and the icon, without a grid.
 
 ## The animations
 

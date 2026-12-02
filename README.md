@@ -11,7 +11,7 @@ Astro Rocket 3.0 is a rebuild on the base of Astro Aurora, which is built on [Ve
 ## What's in it
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
-- **Aurora's moving light and dots** behind the whole page, the light bright in dark mode and pale in light mode. The hero is dark in the site's colour in both modes, with a light of its own. Every border between the parts of a page is a lit line, with a flash of light running over it in dark mode. The light runs only on a device with a graphics chip and stands still under reduced motion; other devices, and Lighthouse, get a still light.
+- **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour; in dark mode they're solid and one shade lighter than the sections. The hero is dark in the site's colour in both modes. Every border between the parts of a page is a still lit line.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
 - **Two colours:** Violet from Astro Aurora (the default) or Blue, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.

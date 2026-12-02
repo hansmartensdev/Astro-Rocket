@@ -76,8 +76,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
 <section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient', deep && 'rk-hero--deep', band && 'rk-hero--band']} data-light-rise aria-labelledby={id}>
-  {/* Aurora's moving light, inside the hero (fx/LightField draws it). */}
-  {!gradient && !band && <canvas class="fx-light__canvas rk-hero__light" data-light-canvas data-light-own aria-hidden="true"></canvas>}
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>

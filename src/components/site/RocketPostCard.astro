@@ -7,6 +7,7 @@
  * blog overview, in a list (`<li>` around it).
  */
 import ProjectCover from '@/components/fx/ProjectCover.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { getPostLocale, getPostReadingTime, getPostUrl, type BlogPost } from '@/lib/blog';
 import { iconFor, toneFor } from '@/lib/post-tone';
 import { useTranslations, type Locale } from '@/i18n';
@@ -42,6 +43,7 @@ const date = data.publishedAt.toLocaleDateString(locale, { day: 'numeric', month
     </span>
     <Title class="rpo__title">{data.title}</Title>
     <span class="rpo__desc">{data.description}</span>
+    <span class="rpo__more" aria-hidden="true">{t('blogPage.readMore')}<Icon name="arrow-right" class="h-4 w-4" /></span>
   </span>
 </a>
 
@@ -76,7 +78,9 @@ const date = data.publishedAt.toLocaleDateString(locale, { day: 'numeric', month
     }
   }
   .rpo__meta {
-    display: block;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 20px 22px 24px;
   }
   .rpo__eyebrow {
@@ -125,6 +129,27 @@ const date = data.publishedAt.toLocaleDateString(locale, { day: 'numeric', month
     }
     .rpo--featured .rpo__meta {
       padding: 20px 22px 24px;
+    }
+  }
+  .rpo__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brand-600);
+  }
+  :global(.dark) .rpo__more {
+    color: var(--brand-300);
+  }
+  .rpo__more :global(svg) {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rpo:hover .rpo__more :global(svg) {
+      transform: translateX(4px);
     }
   }
 </style>

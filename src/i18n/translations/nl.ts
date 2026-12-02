@@ -472,6 +472,7 @@ const nl: SiteStrings & UIStrings = {
     },
   },
   projectsPage: {
+    readMore: 'Bekijk het project',
     /** The gallery in a project's split hero (site/ProjectCarousel.astro). */
     gallery: {
       roledescription: 'galerij',
@@ -538,6 +539,7 @@ const nl: SiteStrings & UIStrings = {
     shareOn: 'Delen op {network}',
   },
   blogPage: {
+    readMore: 'Lees het artikel',
     description:
       'De Astro Rocket-blog: praktische gidsen voor het instellen, configureren en bouwen met het thema.',
     heroBadge: 'Alle berichten',

@@ -430,6 +430,7 @@ const es: SiteStrings = {
     },
   },
   projectsPage: {
+    readMore: 'Ver el proyecto',
     /** The gallery in a project's split hero (site/ProjectCarousel.astro). */
     gallery: {
       roledescription: 'galería',
@@ -496,6 +497,7 @@ const es: SiteStrings = {
     shareOn: 'Compartir en {network}',
   },
   blogPage: {
+    readMore: 'Leer el artículo',
     description:
       'El blog de Astro Rocket: guías prácticas para instalar, configurar y construir con el tema.',
     heroBadge: 'Todos los artículos',
