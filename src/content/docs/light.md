@@ -27,7 +27,7 @@ Cards and tiles (elements with `data-spot`) have an edge in the site's colour, s
 
 A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
 
-The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) have the "Let's talk" band's look, a deep ground in the site's colour with two soft glows, and four corner marks, the word and the icon. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines.
+The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) have the "Let's talk" band's look, a deep ground in the site's colour with two soft glows, and four corner marks, the word and the icon. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines. In light mode the cover is the same band two steps lighter (the ground halfway between the brand's 600 and 700), so it doesn't sit as a dark block on the light page; the word, the icon and the marks stay white.
 
 ## The animations
 
