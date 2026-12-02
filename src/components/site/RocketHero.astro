@@ -619,4 +619,32 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   ::view-transition-new(rk-hero-text) {
     animation: none;
   }
+  /* The homepage hero (size 'full') on a tablet or a desktop: the closing
+     band's look, as the "Let's talk" band (the brand's 900 with a glow of
+     the 600 at the top right and of the 700 at the bottom left). Phones keep
+     the gradient, upright and sideways: narrower than 768px, or lower than
+     540px when held sideways. */
+  @media (min-width: 768px) and (min-height: 540px) {
+    .rk-hero--full.rk-hero--deep::before {
+      background:
+        radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
+        radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
+        var(--brand-900);
+    }
+    .rk-hero--full.rk-hero--deep::after,
+    .rk-hero--full.rk-hero--deep .rk-hero__glass,
+    .rk-hero--full.rk-hero--deep .rk-hero__side {
+      display: none;
+    }
+  }
+  /* An upright tablet: the hero is only as tall as its content, so the
+     first section shows below it instead of a tall, empty ground. (This
+     block is global, so the selector repeats a class to beat the scoped
+     .rk-hero rule.) */
+  @media (min-width: 768px) and (orientation: portrait) {
+    .rk-hero.rk-hero--full.rk-hero--full {
+      min-height: auto;
+      padding-bottom: 96px;
+    }
+  }
 </style>

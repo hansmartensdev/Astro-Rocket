@@ -45,4 +45,4 @@ In your own markup:
 | `data-reveal-children` | Its children come in one after another |
 | `data-no-reveal` | Never hidden or moved |
 
-Under reduced motion nothing is hidden or moved, and a jump to an anchor shows the section at once. `motion: false` in the settings turns the animations off.
+Rows of tags, in the blog's and the projects' heroes, on the search page and under a post, stay still. Under reduced motion nothing is hidden or moved, and a jump to an anchor shows the section at once. `motion: false` in the settings turns the animations off.

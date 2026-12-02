@@ -161,7 +161,7 @@ const postSchema = createBlogPostSchema({
       <!-- Article Footer: tags, sharing and the way back -->
       <footer class="rk-divider mt-12 pt-8">
         {tags.length > 0 && (
-          <ul class="post-tags" role="list" aria-label={t('blogPage.tags')}>
+          <ul class="post-tags" role="list" aria-label={t('blogPage.tags')} data-no-reveal>
             {tags.map((tag) => (
               <li><a href={getPostTagUrl(tag, locale)}>#{tag}</a></li>
             ))}

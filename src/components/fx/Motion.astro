@@ -227,6 +227,11 @@
     .rk-hero__inner > :nth-child(n + 6) {
       animation-delay: 450ms;
     }
+    /* A row of tags in the hero stays still: pills sliding up looked
+       restless. */
+    .rk-hero__inner > [data-no-reveal][data-no-reveal] {
+      animation: none;
+    }
     .rk-hero__inner > .rk-hero__title {
       animation-name: rk-hero-rise;
     }
