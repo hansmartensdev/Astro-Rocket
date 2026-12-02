@@ -6,14 +6,14 @@ A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made webs
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
-Astro Rocket 3.0 is a rebuild on the base of Astro Aurora, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
+Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
 ## What's in it
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour; in dark mode they're solid and one shade lighter than the sections. The hero is dark in the site's colour in both modes. Every border between the parts of a page is a still lit line.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
-- **Three colours:** Violet from Astro Aurora (the default), Blue or Emerald, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
+- **Three colours:** Violet (the default), Blue or Emerald, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon when a post has no picture, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
@@ -132,6 +132,6 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Credits and licence
 
-Astro Rocket is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on Astro Aurora and on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
+Astro Rocket is made by [Hans Martens](https://hansmartens.dev), built with [Claude Code](https://www.anthropic.com/claude-code). It's built on [Velocity](https://github.com/southwellmedia/velocity) by [Southwell Media](https://southwellmedia.com), published under the MIT licence.
 
 MIT licence, see [LICENSE](LICENSE).
