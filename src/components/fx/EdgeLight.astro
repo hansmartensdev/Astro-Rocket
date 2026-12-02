@@ -64,8 +64,9 @@ const vars = at ? `--edge-at: ${at}` : '';
     box-shadow: 0 0 18px color-mix(in oklch, var(--brand-500) 55%, transparent);
   }
   /* On a light ground (light mode, outside the hero and the closing band,
-     which stay dark) a white spot would vanish: there it's in the site's
-     colour. */
+     which stay dark) the near-white spot would vanish into the page, so
+     some borders seemed to have no line: there the line is in the site's
+     colour, brightest (the 600) at the same spot. */
   :global(:root:not(.dark)) .fx-edge:not(:global(.dark) *, :global(.fx-band) *) .fx-edge__line {
     background: radial-gradient(
       ellipse 60% 100% at var(--edge-at, 50%) 50%,

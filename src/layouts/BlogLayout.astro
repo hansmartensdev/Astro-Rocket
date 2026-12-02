@@ -221,7 +221,7 @@ const postSchema = createBlogPostSchema({
 <style>
   :global(html.dark:has(.fx-light)) .rk-read {
     position: relative;
-    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+    background-color: var(--background);
   }
   /* The veil reaches up behind the announcement bar and the header too, so
      no band of the bright light shows above the post (on a phone it was a
@@ -235,7 +235,7 @@ const postSchema = createBlogPostSchema({
     height: 240px;
     z-index: -1;
     pointer-events: none;
-    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+    background-color: var(--background);
   }
   /* Light mode: the post sits on the page's own plain ground, so the dot
      pattern and the light stay outside it and the text doesn't slide over

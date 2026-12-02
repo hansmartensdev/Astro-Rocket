@@ -173,7 +173,7 @@ const breadcrumbs = [
   /* The reading veil, as on a blog post (BlogLayout). */
   :global(html.dark:has(.fx-light)) .rk-read {
     position: relative;
-    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+    background-color: var(--background);
   }
   :global(html.dark:has(.fx-light)) .rk-read::before {
     content: '';
@@ -184,7 +184,7 @@ const breadcrumbs = [
     height: 240px;
     z-index: -1;
     pointer-events: none;
-    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85);
+    background-color: var(--background);
   }
   :global(html:not(.dark)) .rk-read {
     position: relative;

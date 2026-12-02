@@ -217,31 +217,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       ),
       linear-gradient(to bottom, oklch(10% 0.006 var(--rk-hue)), oklch(8% 0.004 var(--rk-hue)));
   }
-  /* The secondary buttons in the hero are see-through white glass, as the
-     second button in the closing band: a light tint with a thin white edge,
-     the hero's colour showing through. */
+  /* The secondary buttons in the hero are outlines: a light edge on the
+     hero's own colour, a faint white tint on hover. */
   .rk-hero {
     --color-secondary: rgb(255 255 255 / 0.1);
     --color-secondary-hover: rgb(255 255 255 / 0.18);
     --color-secondary-foreground: #fff;
     --color-border: rgb(255 255 255 / 0.28);
     --color-border-strong: rgb(255 255 255 / 0.5);
-  }
-  .rk-hero :global(.bg-secondary) {
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-  /* The primary (white) button gets the same thin light edge, just
-     outside it, so the pair matches. */
-  /* Both buttons in the hero get the same frame: a thin light ring with a
-     small gap of the hero's colour inside it, drawn inside the button so
-     the white button and the glass one stay exactly the same size. */
-  .rk-hero :global(.bg-primary),
-  .rk-hero :global(.bg-secondary) {
-    border-color: transparent !important;
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.55),
-      inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent) !important;
   }
   /* The light button: the heading's faint tint (the brand's 100) with its
      text and icons in the brand's 700, at least 6.5:1 in violet and blue;
@@ -252,12 +235,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-hero :global(.bg-primary:hover) {
     background-color: var(--brand-50) !important;
-  }
-  .rk-hero :global(.bg-primary:hover),
-  .rk-hero :global(.bg-secondary:hover) {
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.8),
-      inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent) !important;
   }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket

@@ -15,6 +15,12 @@ Every page opens with the same hero (`ground="gradient"`, the default on `Rocket
 
 Every border between the parts of a page, under the hero, between sections, above the closing band and above the footer, is a lit line in the site's colour, brightest in one place. It stands still. `src/components/fx/EdgeLight.astro` draws it. The borders take turns on where the line is brightest. In dark mode a section's line grows out from its bright spot once, as the section scrolls into view; under reduced motion it's simply there. `edge={false}` on a `Section` or on `ClosingCta` leaves a border plain.
 
+In dark mode the page's own background, the darker half of the zebra, is a dark blue-grey rather than near-black, so the page doesn't feel heavy; the second background and the cards stay a step lighter.
+
+## The buttons
+
+A page has two kinds of button. The primary one is solid: on a light page in the site's 600, in the hero, the header and dark mode's project buttons in the pale 100 with its text in the 700. The secondary one is an outline on a transparent ground. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. Outline buttons on the page have an edge in the site's colour in both modes, and in light mode their text too; in the hero and the closing band they're light.
+
 ## The cards
 
 Cards and tiles (elements with `data-spot`) have an edge in the site's colour, so they stand out from both backgrounds. In dark mode they're solid and one shade lighter than the sections; grey text on them keeps at least 6.9:1. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them.
