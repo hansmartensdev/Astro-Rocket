@@ -21,13 +21,16 @@ interface Props {
   /** An icon above the label (Lucide name or brand mark). */
   icon?: string;
   sizes?: string;
+  /** The grid of fine lines over the drawn cover: on for a post's own page,
+   *  off on the cards. */
+  grid?: boolean;
   class?: string;
 }
 
-const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width: 900px) 100vw, 560px', class: className } = Astro.props;
+const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width: 900px) 100vw, 560px', grid = false, class: className } = Astro.props;
 ---
 
-<div class:list={['fx-cover', `fx-cover--${tone}`, className]}>
+<div class:list={['fx-cover', `fx-cover--${tone}`, grid && 'fx-cover--grid', className]}>
   {
     cover ? (
       <Image src={cover} alt={coverAlt} widths={[480, 800, 1200, 1600]} sizes={sizes} class="fx-cover__img" />
@@ -59,6 +62,14 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     --top: color-mix(in oklch, var(--brand-600) 86%, black);
     --foot: var(--brand-950);
     background: linear-gradient(to bottom, var(--top), var(--foot));
+  }
+  /* With `grid` (a post's own page): a grid of fine light lines, 44px apart,
+     over the gradient. */
+  .fx-cover--grid {
+    background:
+      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 44px 44px,
+      linear-gradient(to bottom, var(--top), var(--foot));
   }
   /* The corner marks: a thin light frame with rounded corners, drawn only at
      its four corners. */
