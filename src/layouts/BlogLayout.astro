@@ -129,7 +129,7 @@ const postSchema = createBlogPostSchema({
   <div class="rk-read">
   <div class="post-top mx-auto max-w-6xl px-6" data-post-intro>
     <Breadcrumbs items={breadcrumbs} class="mb-6" />
-    <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" class="post-cover" />
+    <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" grid class="post-cover" />
   </div>
 
   <header class="mx-auto max-w-6xl px-6 pt-10" data-post-intro>

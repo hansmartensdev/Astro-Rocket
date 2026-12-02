@@ -27,7 +27,7 @@ Cards and tiles (elements with `data-spot`) have an edge in the site's colour, s
 
 A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
 
-The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are a gradient in the site's colour with four corner marks, the word and the icon, without a grid.
+The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are a gradient in the site's colour with four corner marks, the word and the icon. On the cards they have no grid; a post's own page shows its cover with a grid of fine lines.
 
 ## The animations
 
