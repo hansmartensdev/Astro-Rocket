@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A dark footer in both modes:** in light mode the footer is now the same as in dark mode, on the dark blue-grey of dark mode's page, with the same light text.
 - **The homepage hero on tablets and desktops:** it has the "Let's talk" band's look from 768px wide and 540px high; phones keep the gradient, upright and sideways. On an upright tablet the hero is only as tall as its content, so the first section shows below it.
 - **Tag rows stay still:** the tags in the blog's and the projects' heroes, the search page's topics and the tags under a post no longer slide in (`data-no-reveal`).
 - **Covers in the band's look:** the covers the theme draws for posts and projects, on the cards and on their own pages, have the "Let's talk" band's look: a deep ground with a glow at the top right and a softer one at the bottom left, instead of the gradient from top to foot. Magenta and emerald posts keep their own tone.

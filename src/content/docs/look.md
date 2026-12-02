@@ -13,6 +13,8 @@ Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 
+The hero, the closing band and the footer stay dark in light mode too. The footer has dark mode's dark blue-grey and its light text, so it's the same in both modes (`src/components/site/SiteFooter.astro`).
+
 ## The fonts
 
 Astro Rocket uses Manrope for text, Outfit for headings and JetBrains Mono for code, served from the site itself. They're registered in `fonts` in `astro.config.mjs`, and `src/styles/themes/default.css` maps them (`--theme-font-sans`, `--theme-font-display`, `--theme-font-mono`).
