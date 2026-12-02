@@ -418,6 +418,7 @@ const en = {
   /** The projects overview and a project's page (views/ProjectsIndexView.astro,
    *  views/ProjectView.astro): Rocket 2.7's text. */
   projectsPage: {
+    readMore: 'View the project',
     /** The gallery in a project's split hero (site/ProjectCarousel.astro). */
     gallery: {
       roledescription: 'gallery',
@@ -485,6 +486,7 @@ const en = {
     shareOn: 'Share on {network}',
   },
   blogPage: {
+    readMore: 'Read the post',
     description: 'The Astro Rocket blog: practical guides to setting up, configuring, and building with the theme.',
     heroBadge: 'All posts',
     heroDescription: 'Everything you need to know about Astro Rocket, explained in practical guides.',

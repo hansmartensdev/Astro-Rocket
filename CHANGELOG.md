@@ -10,6 +10,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A calm page:** the moving light behind the page is gone, and so are the dots, the sections' veils and glows, and the light in the `ground="light"` hero. The sections take turns on two quiet backgrounds (the zebra) in both modes: `--rk-alt` is now a solid shade with a hint of the site's colour.
+- **Cards with an edge in the site's colour,** so they stand out from the zebra. In dark mode they're solid and one shade lighter than the sections instead of glass, and the drifting glow behind a row of cards is gone. Grey text on them keeps at least 6.9:1.
+- **Still border lines:** the lit lines between the parts of a page no longer have a flash running over them. `delay` on `EdgeLight`, and in `edge` on `Section` and `ClosingCta`, is gone.
+- **Covers without the grid:** the covers the theme draws for posts and projects are the gradient with the corner marks, the word and the icon.
+- **The closing band is centred:** its eyebrow, heading, line and buttons.
+- **"Read the post" and "View the project"** with an arrow at the foot of every post and project card, in all four languages.
 - **Every page's hero is a gradient with a grid of fine lines**, instead of the near-black ground with the moving light: the site's 700 into a very dark shade of the colour (its 900 mixed half with black), on the homepage too. `ground` on `RocketHero` is 'gradient' by default; `'band'` gives the closing band's look and `'light'` the old one.
 - **Softer whites in the hero:** the heading is the brand's 100 instead of near-white; the light button in the hero and the header, and the announcement bar's tag, are the brand's 100 with brand text (the 50 on hover); the ticker's words and logos in the hero are the grey of the text under the heading.
 - **A darker announcement bar:** the brand's 900 at the sides and 800 in the middle, with a soft glow, so it stands apart from the hero's 700 top.

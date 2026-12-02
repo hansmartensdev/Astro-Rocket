@@ -5,10 +5,10 @@
  * backgrounds, which sections take in turns (the zebra). Inside, one width:
  * max-w-6xl. The same in dark and light mode: only the colour tokens differ.
  *
- * Aurora's moving light (fx/LightField) runs behind the page: a 'default'
- * section is clear, so the light shows through it; a 'secondary' one is a
- * band of the second background (--rk-alt in theme.css, a see-through tint of
- * the site's colour), so the light shows across the whole page.
+ * The zebra, in both modes: a 'default' section is the page's own
+ * background, a 'secondary' one the second background (--rk-alt in
+ * theme.css, a quiet shade with a hint of the site's colour). Nothing moves
+ * or glows behind them.
  */
 import type { HTMLAttributes } from 'astro/types';
 import EdgeLight from '@/components/fx/EdgeLight.astro';
@@ -19,10 +19,10 @@ interface Props extends HTMLAttributes<'section'> {
   tone?: 'default' | 'secondary';
   /** Classes for the inner column. */
   inner?: string;
-  /** The lit line with its running flash (fx/EdgeLight) on the top border.
-   *  On by default: sections take turns on where it's brightest and when it
-   *  flashes. Or give `at` and `delay`, or false for none. */
-  edge?: boolean | { at?: string; delay?: number };
+  /** The lit line (fx/EdgeLight) on the top border. On by default:
+   *  sections take turns on where it's brightest. Or give `at`, or false
+   *  for none. */
+  edge?: boolean | { at?: string };
 }
 
 const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: className, ...attrs } = Astro.props;
@@ -38,9 +38,6 @@ const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: cla
   {...attrs}
 >
   {edge && <EdgeLight side="top" class="rk-edge" {...(edge === true ? {} : edge)} />}
-  {/* Dark mode: the section's own light at its top, a glow and the dots,
-      which come in as the section scrolls into view. */}
-  <span class="rk-sec-light" aria-hidden="true"><span class="rk-sec-glow"></span><span class="rk-sec-dots"></span></span>
   <div class={cn('mx-auto max-w-6xl px-6', inner)}>
     <slot />
   </div>
@@ -48,119 +45,27 @@ const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: cla
 
 <style is:global>
   /* Sections take turns, as on deployvelocity.com: the line brightest in
-     the middle, then on the right, then on the left, each flashing at its
-     own moment. The first section under the hero draws the hero's edge: its
+     the middle, then on the right, then on the left. The first section under the hero draws the hero's edge: its
      line sits above the section's see-through background, where the hero's
      own would be covered (RocketHero hides its own line then), so it starts
      the turns in the middle. The closing band and the footer carry on with
      the left and the right. */
   main > section:nth-of-type(3n + 2) > .rk-edge:not([style]) {
     --edge-at: 50%;
-    --edge-delay: 0s;
   }
   main > section:nth-of-type(3n) > .rk-edge:not([style]) {
     --edge-at: 74%;
-    --edge-delay: -4.6s;
   }
   main > section:nth-of-type(3n + 1) > .rk-edge:not([style]) {
     --edge-at: 26%;
-    --edge-delay: -2.3s;
   }
   main > .rk-hero + section > .rk-edge:not([style]) {
     --edge-at: 50%;
-    --edge-delay: 0s;
   }
 
-  /* Veils, after deployvelocity.com. In dark mode the moving light behind
-     the page is bright, and each section lies over it like tinted glass, so
-     the light shows through it softened and the text stays readable: a
-     plain section is a dark veil, a section on the second background a
-     lighter one, so the bands of light show through it more. Both are
-     neutral near-black, so the colour stays in the light. In light mode
-     the sections keep their grounds. */
-  html.dark:has(.fx-light) .rk-section {
-    background-color: oklch(8% 0.004 var(--rk-hue) / 0.6) !important;
-  }
-  html.dark:has(.fx-light) .rk-section--alt {
-    background-color: oklch(7% 0.004 var(--rk-hue) / 0.48) !important;
-  }
-  /* A section of long text to read (a project's write-up) gets the reading
-     veil, as a post does: the darkest layer, so the light only glows
-     through it softly. */
-  html.dark:has(.fx-light) .rk-section.rk-section--read {
-    background-color: oklch(8% 0.004 var(--rk-hue) / 0.85) !important;
-  }
-  /* In light mode it is the page's plain ground, so the dot pattern stays
-     out from behind the text. */
-  html:not(.dark) .rk-section.rk-section--read {
-    background-color: var(--background) !important;
-  }
-
-  /* The section's light, after deployvelocity.com (dark mode only): a soft
-     glow from the top that slowly brightens and fades, the dot grid in an
-     oval under the line, and the line itself growing out from its bright
-     spot as the section scrolls into view (.is-in, set by the script
-     below). The spot takes turns with the line: middle, right, left. */
-  .rk-section {
-    --sec-at: 50%;
-  }
-  main > section:nth-of-type(3n) {
-    --sec-at: 74%;
-  }
-  main > section:nth-of-type(3n + 1) {
-    --sec-at: 26%;
-  }
-  main > .rk-hero + section {
-    --sec-at: 50%;
-  }
-  .rk-sec-light {
-    display: none;
-  }
-  html.dark .rk-sec-light {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .rk-sec-light > span {
-    position: absolute;
-    display: block;
-    opacity: 0;
-    transition: opacity 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .rk-sec-glow {
-    top: 0;
-    left: var(--sec-at);
-    width: min(75rem, 130%);
-    height: 35rem;
-    translate: -50% 0;
-    background: radial-gradient(
-      ellipse 50% 100% at 50% 0%,
-      color-mix(in oklch, var(--brand-300) 14%, transparent),
-      color-mix(in oklch, var(--brand-500) 7%, transparent) 42%,
-      transparent 72%
-    );
-  }
-  .rk-sec-dots {
-    inset: 0 0 auto;
-    height: 37.5rem;
-    background-image: radial-gradient(rgb(255 255 255 / 0.22) 1px, transparent 1.5px);
-    background-size: 22px 22px;
-    background-position: top;
-    -webkit-mask-image: radial-gradient(ellipse 38% 85% at var(--sec-at) 0%, #000, transparent 76%);
-    mask-image: radial-gradient(ellipse 38% 85% at var(--sec-at) 0%, #000, transparent 76%);
-    transition-delay: 0.2s;
-  }
-  .rk-section.is-in .rk-sec-light > span {
-    opacity: 1;
-  }
+  /* The lit line grows out from its bright spot as the section scrolls
+     into view (.is-in, set by the script below). Dark mode only. */
   @media (prefers-reduced-motion: no-preference) {
-    .rk-section.is-in .rk-sec-glow {
-      animation: rk-sec-breathe 9s ease-in-out infinite;
-    }
-    /* The line grows out from its bright spot. */
     html.dark .rk-section > .rk-edge .fx-edge__line {
       transform-origin: var(--edge-at, 50%) 50%;
       scale: 0.2 1;
@@ -172,21 +77,11 @@ const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: cla
       opacity: 1;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .rk-sec-light > span {
-      opacity: 1;
-      transition: none;
-    }
-  }
-  @keyframes rk-sec-breathe {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.72; }
-  }
 </style>
 
 <script>
-  // Marks a section .is-in when it scrolls into view, once; its light
-  // then comes in. Without IntersectionObserver every section is in.
+  // Marks a section .is-in when it scrolls into view, once; its lit line
+  // then grows in. Without IntersectionObserver every section is in.
   function initSectionLight() {
     const sections = document.querySelectorAll<HTMLElement>('.rk-section:not([data-sec-init])');
     if (!sections.length) return;

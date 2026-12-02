@@ -91,16 +91,15 @@
 }
 
 /*
- * The zebra's second background, as in 2.7: a tint of the site's colour,
- * clearly apart from the page. It is see-through, so Aurora's moving light
- * (fx/LightField) shows across the whole page, in the bands too.
- * Section tone="secondary" uses it.
+ * The zebra's second background: a quiet shade with a hint of the site's
+ * colour, solid in both modes, so the sections take turns clearly in dark
+ * mode too. Section tone="secondary" uses it.
  */
 :root {
-  --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 12%, oklch(96% 0.008 var(--rk-hue))) 70%, transparent);
+  --rk-alt: color-mix(in oklch, var(--brand-500) 6%, oklch(98% 0.004 var(--rk-hue)));
 }
 :root.dark {
-  --rk-alt: color-mix(in oklch, color-mix(in oklch, var(--brand-500) 14%, var(--background-secondary)) 50%, transparent);
+  --rk-alt: color-mix(in oklch, var(--brand-500) 9%, oklch(17% 0.012 var(--rk-hue)));
 }
 
 /*
@@ -136,13 +135,6 @@
 .rk-glass:hover {
   border-color: rgb(255 255 255 / 0.2) !important;
 }
-/* Over the moving light, LightField makes every [data-spot] card 78% solid;
-   glass cards stay see-through. */
-html:has(.fx-light) .rk-glass[data-spot] {
-  background-color: oklch(13% 0.005 var(--rk-hue) / 0.5) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
-}
 html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
   background-color: color-mix(in oklch, var(--color-card) 55%, transparent) !important;
 }
@@ -158,30 +150,6 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 }
 :root:not(.dark) .rk-glass:hover {
   border-color: color-mix(in oklch, var(--brand-500) 35%, transparent) !important;
-}
-
-/* Behind a row of glass cards, in dark mode: a large, very blurred glow of
-   two soft blobs in the site's colour that drifts slowly, so the glass has
-   something to show through. Under reduced motion it stands still. */
-.rk-glass-stage {
-  position: relative;
-  isolation: isolate;
-}
-.dark .rk-glass-stage::before {
-  content: '';
-  position: absolute;
-  inset: -6% -4%;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(46% 40% at 26% 30%, color-mix(in oklch, var(--brand-400) 18%, transparent), transparent 72%),
-    radial-gradient(40% 38% at 74% 66%, color-mix(in oklch, var(--brand-300) 12%, transparent), transparent 72%);
-  filter: blur(70px);
-  animation: rk-glass-drift 22s ease-in-out infinite alternate;
-}
-@keyframes rk-glass-drift {
-  from { transform: translate(-3%, -2%) scale(1); }
-  to { transform: translate(4%, 3%) scale(1.08); }
 }
 
 /* Text on the see-through glass in dark mode is a step lighter, so it keeps
@@ -300,4 +268,29 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 }
 :root:not(.dark) .post-buttons .bg-secondary:hover {
   background-color: var(--brand-50) !important;
+}
+
+/*
+ * Cards (Velocity's Card with data-spot, and the tiles) have an edge in the
+ * site's colour, so they stand out from the zebra in both modes.
+ */
+html.dark [data-spot] {
+  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent) !important;
+}
+html:not(.dark) [data-spot] {
+  border-color: var(--brand-300) !important;
+}
+
+/*
+ * Dark mode: cards are solid and one shade lighter than the sections (a
+ * blue-grey with a hint of the site's colour), so they stand above both
+ * zebra colours. The glass look, made for the moving light, is gone, and
+ * so is the drifting glow behind a row of cards. Grey text on them keeps
+ * at least 6.9:1.
+ */
+html.dark :is([data-spot], .rk-glass):is([data-spot], .rk-glass) {
+  background-color: color-mix(in oklch, var(--brand-500) 8%, oklch(19% 0.013 var(--rk-hue))) !important;
+  background-image: none !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }

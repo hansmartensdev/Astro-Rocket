@@ -2,13 +2,14 @@
 /**
  * A project as a card: the cover (the project's picture, or the cover the
  * theme draws in the site's colour), category · year, the title and the
- * description, all one link to the project's page. Used on the projects
+ * description and "View the project" with an arrow, all one link to the project's page. Used on the projects
  * overview and under a project, in a list (`<li>` around it).
  *
  * The cover carries a view-transition name, so in browsers with view
  * transitions it moves into the project page's hero when the card is opened.
  */
 import ProjectCover from '@/components/fx/ProjectCover.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { getProjectLocale, getProjectSlug, getProjectUrl, type Project } from '@/lib/projects';
 import { useTranslations, type Locale } from '@/i18n';
 
@@ -37,6 +38,7 @@ const Title = level === 2 ? 'h2' : 'h3';
     <span class="rpc__eyebrow">{t(`projectsPage.categories.${data.category}`)} · {data.year}</span>
     <Title class="rpc__title">{data.title}</Title>
     <span class="rpc__desc">{data.description}</span>
+    <span class="rpc__more" aria-hidden="true">{t('projectsPage.readMore')}<Icon name="arrow-right" class="h-4 w-4" /></span>
   </span>
 </a>
 
@@ -71,7 +73,9 @@ const Title = level === 2 ? 'h2' : 'h3';
     }
   }
   .rpc__meta {
-    display: block;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 20px 22px 24px;
   }
   .rpc__eyebrow {
@@ -91,5 +95,26 @@ const Title = level === 2 ? 'h2' : 'h3';
     margin-top: 8px;
     line-height: 1.6;
     color: var(--color-foreground-secondary);
+  }
+  .rpc__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--brand-600);
+  }
+  :global(.dark) .rpc__more {
+    color: var(--brand-300);
+  }
+  .rpc__more :global(svg) {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .rpc:hover .rpc__more :global(svg) {
+      transform: translateX(4px);
+    }
   }
 </style>

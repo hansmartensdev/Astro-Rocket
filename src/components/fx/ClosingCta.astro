@@ -4,7 +4,7 @@
  *
  * The call to action at the foot of every page: the closing band (the
  * site's colour, glows, grid and grain) with a heading, a line and two
- * buttons. Text comes from `closingContact` in the translations: the first
+ * buttons, all centred. Text comes from `closingContact` in the translations: the first
  * button goes to contact, the second to the projects (or the blog when
  * projects are off).
  *
@@ -24,9 +24,9 @@ interface Props {
   primary?: { label: string; href: string };
   /** false: only the first button. */
   secondary?: { label: string; href: string } | false;
-  /** The lit line with its running flash (fx/EdgeLight) on the top edge:
-   *  on by default; where it's brightest and when it flashes, or false. */
-  edge?: { at?: string; delay?: number } | false;
+  /** The lit line (fx/EdgeLight) on the top edge: on by default; where
+   *  it's brightest, or false. */
+  edge?: { at?: string } | false;
 }
 
 const own = Astro.props;
@@ -44,22 +44,22 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
 ---
 
 <ClosingBand>
-  {own.edge !== false && <EdgeLight slot="edge" side="top" inside at={own.edge?.at ?? '26%'} delay={own.edge?.delay ?? 1.2} />}
+  {own.edge !== false && <EdgeLight slot="edge" side="top" inside at={own.edge?.at ?? '26%'} />}
   <section
     aria-labelledby="closing-heading"
-    class="mx-auto max-w-6xl px-6 py-[var(--space-section)]"
+    class="mx-auto max-w-6xl px-6 py-[var(--space-section)] text-center"
   >
     <p class="text-foreground-muted text-xs font-semibold tracking-[0.1em] uppercase">
       {own.eyebrow ?? t(`${k}.eyebrow`)}
     </p>
     <h2
       id="closing-heading"
-      class="font-display text-foreground mt-3 max-w-3xl text-5xl leading-[1.02] font-bold tracking-[-0.03em] text-balance md:text-6xl"
+      class="font-display text-foreground mx-auto mt-3 max-w-3xl text-5xl leading-[1.02] font-bold tracking-[-0.03em] text-balance md:text-6xl"
     >
       {own.title ?? t(`${k}.title`)}
     </h2>
-    <p class="text-foreground-secondary mt-5 max-w-xl text-lg">{own.lead ?? t(`${k}.lead`)}</p>
-    <div class="mt-9 flex flex-wrap gap-3">
+    <p class="text-foreground-secondary mx-auto mt-5 max-w-xl text-lg">{own.lead ?? t(`${k}.lead`)}</p>
+    <div class="mt-9 flex flex-wrap justify-center gap-3">
       <Button size="lg" href={primary.href}>
         {primary.label}
       </Button>

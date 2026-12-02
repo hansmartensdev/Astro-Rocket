@@ -14,7 +14,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one has a comme
 | `colorSwitch` | `true` shows two dots in the footer for visitors to choose violet or blue; `false` keeps the one colour. The demo has it off. |
 | `projects` | `false` removes the projects pages and their menu item. |
 | `docs` | `false` removes these docs and the links to them. They're for the theme's demo; turn them off on your own site. |
-| `motion` | `false` turns the animations off. See [The light and the animations](/docs/light/). |
+| `motion` | `false` turns the animations off. See [The page, the cards and the animations](/docs/light/). |
 | `newsletter` | `false` removes the newsletter signup under each blog post. |
 | `readingProgress` | `false` removes the reading bar from blog posts. |
 | `backToTop` | `false` removes the round button in the bottom-right corner that goes back to the top, with a ring that fills as the page scrolls. |
