@@ -55,14 +55,16 @@ const actions = [
     border-radius: 9999px;
   }
   /* Where the header is dark (dark mode, or over the hero), its light button
-     takes the hero button's faint tint (the brand's 100) with its text in the
-     brand's 700, as the hero's button: at least 6.5:1; the 50 on hover. */
+     is the hero's: a neutral light grey with a soft gradient, a thin grey
+     edge and near-black text, as in Astro Rocket 2.7; lighter on hover. */
   :is(.dark .aurora-header, .aurora-header.dark) .bg-primary {
-    background-color: var(--brand-100);
-    color: var(--brand-700);
+    background-color: oklch(89% 0.009 var(--rk-hue));
+    background-image: linear-gradient(oklch(91% 0.008 var(--rk-hue)), oklch(87% 0.01 var(--rk-hue)));
+    border-color: oklch(82% 0.012 var(--rk-hue));
+    color: oklch(10% 0.015 var(--rk-hue));
   }
   :is(.dark .aurora-header, .aurora-header.dark) .bg-primary:hover {
-    background-color: var(--brand-50);
+    background-image: linear-gradient(oklch(94% 0.007 var(--rk-hue)), oklch(90% 0.009 var(--rk-hue)));
   }
   :root {
     --announce-h: 0px;

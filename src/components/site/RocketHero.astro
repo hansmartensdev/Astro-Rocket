@@ -226,15 +226,18 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     --color-border: rgb(255 255 255 / 0.28);
     --color-border-strong: rgb(255 255 255 / 0.5);
   }
-  /* The light button: the heading's faint tint (the brand's 100) with its
-     text and icons in the brand's 700, at least 6.5:1 in violet and blue;
-     a shade lighter on hover (the 50). */
+  /* The light button, as in Astro Rocket 2.7: a neutral light grey with
+     only a trace of the site's colour, a soft gradient from top to bottom,
+     a thin grey edge and near-black text (13.8:1 at its darker end); a
+     step lighter on hover. */
   .rk-hero :global(.bg-primary) {
-    background-color: var(--brand-100) !important;
-    color: var(--brand-700) !important;
+    background-color: oklch(89% 0.009 var(--rk-hue)) !important;
+    background-image: linear-gradient(oklch(91% 0.008 var(--rk-hue)), oklch(87% 0.01 var(--rk-hue))) !important;
+    border-color: oklch(82% 0.012 var(--rk-hue)) !important;
+    color: oklch(10% 0.015 var(--rk-hue)) !important;
   }
   .rk-hero :global(.bg-primary:hover) {
-    background-color: var(--brand-50) !important;
+    background-image: linear-gradient(oklch(94% 0.007 var(--rk-hue)), oklch(90% 0.009 var(--rk-hue))) !important;
   }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket

@@ -19,7 +19,7 @@ In dark mode the page's own background, the darker half of the zebra, is a dark 
 
 ## The buttons
 
-A page has two kinds of button. The primary one is solid: on a light page in the site's 600, in the hero, the header and dark mode's project buttons in the pale 100 with its text in the 700. The secondary one is an outline on a transparent ground. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. Outline buttons on the page have an edge in the site's colour in both modes, and in light mode their text too; in the hero and the closing band they're light.
+A page has two kinds of button. The primary one is solid: on a light page in the site's 600, in the hero, the header and dark mode's project buttons a neutral light grey with a soft gradient, a thin grey edge and near-black text, as in Astro Rocket 2.7. The secondary one is an outline on a transparent ground. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. Outline buttons on the page have an edge in the site's colour in both modes, and in light mode their text too; in the hero and the closing band they're light.
 
 ## The cards
 

@@ -228,16 +228,18 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 }
 
 /* --- The buttons under a project's or post's title (a `post-buttons` row) ---
-   The main button is solid: in dark mode the pale tint of the hero's
-   button (the brand's 100, its text the 700), in light mode the brand's
-   600 (the primary colour). The second one is an outline (Button's
+   The main button is solid: in dark mode the hero's light grey button
+   (a soft gradient, a thin grey edge, near-black text), in light mode the
+   brand's 600 (the primary colour). The second one is an outline (Button's
    `secondary`). */
 .dark .post-buttons .bg-primary {
-  background-color: var(--brand-100);
-  color: var(--brand-700);
+  background-color: oklch(89% 0.009 var(--rk-hue));
+  background-image: linear-gradient(oklch(91% 0.008 var(--rk-hue)), oklch(87% 0.01 var(--rk-hue)));
+  border-color: oklch(82% 0.012 var(--rk-hue));
+  color: oklch(10% 0.015 var(--rk-hue));
 }
 .dark .post-buttons .bg-primary:hover {
-  background-color: var(--brand-50) !important;
+  background-image: linear-gradient(oklch(94% 0.007 var(--rk-hue)), oklch(90% 0.009 var(--rk-hue)));
 }
 
 /*

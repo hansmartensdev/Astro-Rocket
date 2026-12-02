@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The light buttons as in 2.7:** the main hero button, the header's button over the hero and the main button under a project in dark mode are a neutral light grey with a soft gradient, a thin grey edge and near-black text (13.8:1), instead of the brand's palest tint.
 - **A real search page:** before anything is typed it shows the posts' and projects' topics. Results are cards with what each one is (post, project or page) and the matching words marked, with filters for posts, projects and pages; when nothing is found it says so, with the topics below. In all four languages.
 - **A third colour, emerald:** `color: 'emerald'` gives the whole site a deep green (hue 163): its scale in `theme.css`, its hex shades in `colors.mjs` for the favicon and share images, a third dot in the colour switch, and its name in all four languages. White text keeps 4.9:1 on its buttons. The closing band's and the covers' fixed violet tints now follow the site's colour (`--rk-hue`).
 - **The search field says "Search this site…"** instead of "Search articles and pages…", in all four languages.
