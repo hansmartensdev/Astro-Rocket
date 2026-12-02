@@ -14,7 +14,16 @@
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import RocketHero from '@/components/site/RocketHero.astro';
 import Section from '@/components/site/Section.astro';
+import SectionHead from '@/components/site/SectionHead.astro';
+import RocketPostCard from '@/components/site/RocketPostCard.astro';
 import SearchInput from '@/components/patterns/SearchInput.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
+import Card from '@/components/ui/data-display/Card/Card.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { navItems, routes } from '@/config/nav.config';
+import { getPosts, getPostTags, getPostTagUrl } from '@/lib/blog';
+import { getProjects, getProjectTags, getTagUrl } from '@/lib/projects';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 
 interface Props {
@@ -24,7 +33,30 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
+// Before anything is typed the page offers its own way in: the topics of
+// the posts and projects, the site's pages and the newest posts. All of it
+// comes from the content and the menu, so there's nothing to write by hand.
+const posts = await getPosts(locale);
+const projects = aurora.projects ? await getProjects(locale) : [];
+const byCount = <T extends { count: number }>(list: T[]) => [...list].sort((a, b) => b.count - a.count).slice(0, 12);
+const postTags = byCount(getPostTags(posts));
+const projectTags = byCount(getProjectTags(projects));
+const latest = posts.slice(0, 3);
+const pages = [
+  ...[...navItems].sort((a, b) => a.order - b.order).filter((item) => item.route),
+  ...('docs' in routes ? [{ label: 'nav.docs', route: 'docs' as const, icon: 'book-open', order: 9 }] : []),
+].map((item) => ({ label: t(item.label as never), icon: item.icon ?? 'file-text', href: localizeRoute(item.route!, locale) }));
+
+// What a result is, from the start of its address: a post, a project or a page.
+const blogPath = localizeRoute('blog', locale);
+const projectsPath = aurora.projects ? localizeRoute('projects', locale) : '';
+
 const messages = JSON.stringify({
+  typePost: t('search.typePost'),
+  typeProject: t('search.typeProject'),
+  typePage: t('search.typePage'),
+  blogPath,
+  projectsPath,
   resultOne: t('search.resultOne'),
   resultMany: t('search.resultMany'),
   noResults: t('search.noResults'),
@@ -43,10 +75,78 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
       <SearchInput id="search-query" name="q" placeholder={t('search.placeholder')} size="lg" autocomplete="off" />
     </form>
   </RocketHero>
-  <Section tone="secondary" inner="max-w-3xl">
-    <p id="search-status" class="text-sm text-foreground-muted" aria-live="polite"></p>
-    <ol id="search-results" class="mt-4 space-y-4"></ol>
+  {/* The results, while something is typed: a filter row and a card per
+      result, with what it is (post, project or page). Hidden until then. */}
+  <Section tone="secondary" id="search-results-section" hidden>
+    <div class="flex flex-col gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p id="search-status" class="text-sm text-foreground-muted" aria-live="polite"></p>
+        <div class="flex flex-wrap gap-2" role="group" aria-label={t('search.filterLabel')} id="search-filters">
+          <Button size="sm" variant="outline" data-filter="all" aria-pressed="true">{t('search.filterAll')}</Button>
+          <Button size="sm" variant="outline" data-filter="post" aria-pressed="false">{t('search.filterPosts')}</Button>
+          {aurora.projects && <Button size="sm" variant="outline" data-filter="project" aria-pressed="false">{t('search.filterProjects')}</Button>}
+          <Button size="sm" variant="outline" data-filter="page" aria-pressed="false">{t('search.filterPages')}</Button>
+        </div>
+      </div>
+      <ol id="search-results" class="grid gap-4 md:grid-cols-2"></ol>
+      <div id="search-empty" class="flex flex-col items-center gap-4 text-center" hidden>
+        <p class="max-w-xl text-foreground-secondary">{t('search.noResultsHelp')}</p>
+        <Button href={localizeRoute('contact', locale)} variant="primary" trailingIcon="arrow-right">{t('search.contact')}</Button>
+      </div>
+    </div>
   </Section>
+
+  {/* Before anything is typed (and when nothing is found): the topics, the
+      pages and the newest posts. */}
+  {(postTags.length > 0 || projectTags.length > 0) && (
+    <Section tone="secondary" data-search-browse>
+      <SectionHead icon="tags" badge={t('search.topicsBadge')} title={t('search.topicsTitle')} lead={t('search.topicsLead')} />
+      <div class="flex flex-col items-center gap-6">
+        {postTags.length > 0 && (
+          <div class="flex flex-col items-center gap-3">
+            <p class="text-xs font-semibold tracking-[0.1em] text-foreground-muted uppercase">{t('search.filterPosts')}</p>
+            <ul class="flex flex-wrap justify-center gap-2">
+              {postTags.map((tag) => <li><Button href={getPostTagUrl(tag.slug, locale)} size="sm" variant="outline">{tag.name}</Button></li>)}
+            </ul>
+          </div>
+        )}
+        {projectTags.length > 0 && (
+          <div class="flex flex-col items-center gap-3">
+            <p class="text-xs font-semibold tracking-[0.1em] text-foreground-muted uppercase">{t('search.filterProjects')}</p>
+            <ul class="flex flex-wrap justify-center gap-2">
+              {projectTags.map((tag) => <li><Button href={getTagUrl(tag.slug, locale)} size="sm" variant="outline">{tag.name}</Button></li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </Section>
+  )}
+  <Section tone="default" data-search-browse>
+    <SectionHead icon="layout-grid" badge={t('search.pagesBadge')} title={t('search.pagesTitle')} />
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {pages.map((page) => (
+        <li>
+          <Card href={page.href} variant="elevated" padding="sm" class="rk-glass group h-full" data-spot>
+            <span class="flex items-center gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
+                <Icon name={page.icon} size="md" />
+              </span>
+              <span class="font-semibold text-foreground">{page.label}</span>
+              <Icon name="arrow-right" size="sm" class="ml-auto text-brand-600 transition-transform group-hover:translate-x-1 dark:text-brand-300" aria-hidden="true" />
+            </span>
+          </Card>
+        </li>
+      ))}
+    </ul>
+  </Section>
+  {latest.length > 0 && (
+    <Section tone="secondary" data-search-browse>
+      <SectionHead icon="pen-line" badge={t('search.latestBadge')} title={t('search.latestTitle')} />
+      <ul class="grid gap-6 md:grid-cols-3">
+        {latest.map((post) => <li><RocketPostCard post={post} /></li>)}
+      </ul>
+    </Section>
+  )}
 </LandingLayout>
 
 <script>
@@ -84,6 +184,36 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
     const fill = (text: string, vars: Record<string, string | number>) =>
       text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m));
 
+    const section = document.getElementById('search-results-section');
+    const empty = document.getElementById('search-empty');
+    const filters = document.getElementById('search-filters');
+    const browse = document.querySelectorAll<HTMLElement>('[data-search-browse]');
+    const typeOf = (url: string) => {
+      const path = new URL(url, location.href).pathname;
+      if (msg.projectsPath && path.startsWith(msg.projectsPath) && path !== msg.projectsPath) return 'project';
+      if (path.startsWith(msg.blogPath) && path !== msg.blogPath) return 'post';
+      return 'page';
+    };
+    let filter = 'all';
+    const applyFilter = () => {
+      list!.querySelectorAll<HTMLElement>('li[data-type]').forEach((li) => {
+        li.hidden = filter !== 'all' && li.dataset.type !== filter;
+      });
+      filters?.querySelectorAll<HTMLElement>('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    };
+    filters?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-filter]');
+      if (!b) return;
+      filter = b.dataset.filter ?? 'all';
+      applyFilter();
+    });
+    const show = (results: boolean, found: boolean) => {
+      section!.hidden = !results;
+      empty!.hidden = found;
+      if (filters) filters.hidden = !found;
+      browse.forEach((el) => (el.hidden = results && found));
+    };
+
     let runId = 0;
 
     async function run(query: string) {
@@ -96,40 +226,53 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
       list!.replaceChildren();
       if (!query.trim()) {
         status!.textContent = '';
+        show(false, true);
         return;
       }
 
       const pf = await loadPagefind();
       if (!pf) {
         status!.textContent = msg.unavailable;
+        show(true, false);
+        empty!.hidden = true;
         return;
       }
 
       const search = await pf.debouncedSearch(query);
       if (!search || id !== runId) return; // superseded by a newer query
-
-      const results = await Promise.all(search.results.slice(0, 10).map((r) => r.data()));
+      const results = await Promise.all(search.results.slice(0, 30).map((r) => r.data()));
       if (id !== runId) return;
 
       const count = search.results.length;
       status!.textContent = count
         ? fill(count === 1 ? msg.resultOne : msg.resultMany, { count, query })
         : fill(msg.noResults, { query });
+      show(true, count > 0);
 
+      const labels: Record<string, string> = { post: msg.typePost, project: msg.typeProject, page: msg.typePage };
       for (const result of results) {
+        const type = typeOf(result.url);
         const li = document.createElement('li');
-        li.className = 'rounded-lg border border-border p-4 transition-colors hover:bg-background-secondary';
+        li.dataset.type = type;
         const a = document.createElement('a');
         a.href = result.url;
-        a.className = 'font-display text-lg font-semibold text-foreground hover:text-brand-600';
-        a.textContent = result.meta.title ?? result.url;
-        const p = document.createElement('p');
-        p.className = 'mt-1 text-sm text-foreground-muted [&_mark]:bg-brand-100 [&_mark]:text-foreground dark:[&_mark]:bg-brand-900/50';
+        a.className = 'search-hit rk-glass';
+        a.setAttribute('data-spot', '');
+        const tag = document.createElement('span');
+        tag.className = 'search-hit__type';
+        tag.textContent = labels[type];
+        const title = document.createElement('span');
+        title.className = 'search-hit__title';
+        title.textContent = result.meta.title ?? result.url;
+        const p = document.createElement('span');
+        p.className = 'search-hit__excerpt';
         // Pagefind excerpts are HTML-escaped page text with <mark> highlights.
         p.innerHTML = result.excerpt;
-        li.append(a, p);
+        a.append(tag, title, p);
+        li.append(a);
         list!.append(li);
       }
+      applyFilter();
     }
 
     form.addEventListener('submit', (e) => {
@@ -168,5 +311,58 @@ Astro.csp?.insertScriptResource("'wasm-unsafe-eval'");
   }
   #search-form :global(#search-query::placeholder) {
     color: var(--color-foreground-secondary);
+  }
+  /* A result: a card as the others (data-spot gives its edge), with what
+     it is in a small pill, the title and the matching text. */
+  :global(.search-hit) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    padding: 20px 22px;
+    border: 1px solid var(--color-card-border);
+    border-radius: 18px;
+    background: var(--color-card);
+    color: inherit;
+    text-decoration: none;
+  }
+  :global(.search-hit:focus-visible) {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 3px;
+  }
+  :global(.search-hit__type) {
+    align-self: flex-start;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: color-mix(in oklch, var(--brand-500) 14%, transparent);
+    color: var(--brand-700);
+  }
+  :global(.dark .search-hit__type) {
+    color: var(--brand-200);
+  }
+  :global(.search-hit__title) {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-foreground);
+  }
+  :global(.search-hit__excerpt) {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-foreground-secondary);
+  }
+  :global(.search-hit__excerpt mark) {
+    background: color-mix(in oklch, var(--brand-500) 22%, transparent);
+    color: var(--color-foreground);
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+  /* The filter in use: filled in the site's colour. */
+  #search-filters :global([aria-pressed='true']) {
+    background-color: var(--brand-600);
+    border-color: var(--brand-600);
+    color: #fff;
   }
 </style>

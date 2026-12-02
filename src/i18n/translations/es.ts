@@ -611,6 +611,23 @@ const es: SiteStrings = {
   search: {
     description: 'Busca en este sitio.',
     placeholder: 'Buscar en este sitio…',
+    topicsBadge: 'Temas',
+    topicsTitle: 'Explora por tema',
+    topicsLead: 'De qué tratan los artículos y los proyectos.',
+    pagesBadge: 'Páginas',
+    pagesTitle: 'Encuentra una página',
+    latestBadge: 'Blog',
+    latestTitle: 'Últimos artículos',
+    filterLabel: 'Mostrar',
+    filterAll: 'Todo',
+    filterPosts: 'Artículos',
+    filterProjects: 'Proyectos',
+    filterPages: 'Páginas',
+    typePost: 'Artículo',
+    typeProject: 'Proyecto',
+    typePage: 'Página',
+    noResultsHelp: 'Prueba otra palabra, explora los temas o pregúntame directamente.',
+    contact: 'Contacta conmigo',
   },
 };
 
