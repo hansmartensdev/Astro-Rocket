@@ -10,6 +10,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A lighter dark mode:** the page's own background, the darker half of the zebra, is a dark blue-grey (L 17%) instead of near-black. Posts and projects sit on it too; the second background and the cards stay a step lighter.
+- **Solid and outline buttons:** the primary button is solid only, without the frame inside it; the secondary is an outline on a transparent ground, without tint or blur. Both have a 1px border, so a pair is exactly the same size. The Services page's buttons are plain outlines (`rk-framed` is gone).
+- **Outline buttons in the site's colour:** on the page their edge is in the site's colour in both modes, and their text in light mode; in the hero and the closing band they stay light.
 - **A calm page:** the moving light behind the page is gone, and so are the dots, the sections' veils and glows, and the light in the `ground="light"` hero. The sections take turns on two quiet backgrounds (the zebra) in both modes: `--rk-alt` is now a solid shade with a hint of the site's colour.
 - **Cards with an edge in the site's colour,** so they stand out from the zebra. In dark mode they're solid and one shade lighter than the sections instead of glass, and the drifting glow behind a row of cards is gone. Grey text on them keeps at least 6.9:1.
 - **Still border lines:** the lit lines between the parts of a page no longer have a flash running over them. `delay` on `EdgeLight`, and in `edge` on `Section` and `ClosingCta`, is gone.

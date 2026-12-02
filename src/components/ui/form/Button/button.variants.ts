@@ -14,10 +14,13 @@ export const buttonVariants = cva(
       variant: {
         brand:
           'bg-brand-fill text-brand-ink hover:bg-brand-fill-hover focus-visible:ring-brand-600 active:scale-[0.98]',
+        // A transparent border, so it's exactly the size of the outline button.
         primary:
-          'bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.98]',
+          'border border-transparent bg-primary text-primary-foreground hover:bg-primary/90 active:scale-[0.98]',
+        // Astro Rocket: the second button is an outline on a see-through
+        // ground; the primary one is the only solid button.
         secondary:
-          'bg-secondary text-secondary-foreground border border-border hover:bg-secondary-hover hover:border-border-strong active:scale-[0.98]',
+          'border border-border-strong bg-transparent text-foreground hover:bg-secondary active:scale-[0.98]',
         outline:
           'border border-border bg-transparent text-foreground hover:bg-secondary hover:border-border-strong active:scale-[0.98]',
         ghost:

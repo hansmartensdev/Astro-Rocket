@@ -103,6 +103,15 @@
 }
 
 /*
+ * Dark mode: the page's own background (the 'default' sections of the zebra)
+ * is a dark blue-grey instead of near-black, still darker than --rk-alt and
+ * the cards, so the sections keep taking turns. Grey text on it keeps 7.6:1.
+ */
+html.dark:root {
+  --background: oklch(17% 0.03 var(--rk-hue));
+}
+
+/*
  * The dividers that stand on their own in the content: above the footer's
  * copyright, under a post's or a project's text, and above the related
  * posts. 2px in the stronger border colour, so they read as a line, not a
@@ -194,79 +203,16 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
   background-color: var(--primary-hover);
 }
 
-/*
- * A framed button in a section (`rk-framed` on a Button), as the buttons in
- * a project's hero: a thin ring with a small band of the site's colour
- * inside it, drawn inside the button so it doesn't grow. Used for the
- * Services page's buttons. In dark mode it's glass with a tint of the
- * site's colour; in light mode white with the brand's text.
- */
-.rk-framed {
-  border-color: transparent !important;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.55),
-    inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent);
-}
-.dark .rk-framed {
-  background-color: color-mix(in oklch, var(--brand-500) 18%, transparent);
-  color: var(--brand-50);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.dark .rk-framed:hover {
-  background-color: color-mix(in oklch, var(--brand-500) 28%, transparent) !important;
-}
-:root:not(.dark) .rk-framed {
-  background-color: #fff;
-  color: var(--brand-700);
-  box-shadow:
-    inset 0 0 0 1px var(--brand-300),
-    inset 0 0 0 4px color-mix(in oklch, var(--brand-100) 80%, transparent);
-}
-:root:not(.dark) .rk-framed:hover {
-  background-color: var(--brand-50) !important;
-}
-
-/* --- Framed buttons on a light page (a `post-buttons` row) ---
-   A project's page and posts use them for their buttons.
-   The project page's buttons: the hero's frame (a thin light ring with a
-   small gap of the site's colour inside it, drawn inside the button) and
-   its colours. In dark mode they match the project hero exactly: the main
-   button in the pale tint (the brand's 100, its text the 700), the second
-   one glass with a tint of the site's colour, as the hero's shows it. A post sits on the page's own background, so in light mode the
-   main one is the brand's 600 with white text and the second one white with
-   brand text, in the same frame. */
-.post-buttons .bg-primary,
-.post-buttons .bg-secondary {
-  border-color: transparent;
-  box-shadow:
-    inset 0 0 0 1px rgb(255 255 255 / 0.55),
-    inset 0 0 0 4px color-mix(in oklch, var(--brand-900) 60%, transparent);
-}
+/* --- The buttons under a project's or post's title (a `post-buttons` row) ---
+   The main button is solid: in dark mode the pale tint of the hero's
+   button (the brand's 100, its text the 700), in light mode the brand's
+   600 (the primary colour). The second one is an outline (Button's
+   `secondary`). */
 .dark .post-buttons .bg-primary {
   background-color: var(--brand-100);
   color: var(--brand-700);
 }
 .dark .post-buttons .bg-primary:hover {
-  background-color: var(--brand-50) !important;
-}
-.dark .post-buttons .bg-secondary {
-  background-color: color-mix(in oklch, var(--brand-500) 18%, transparent);
-  color: var(--brand-50);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-.dark .post-buttons .bg-secondary:hover {
-  background-color: color-mix(in oklch, var(--brand-500) 28%, transparent) !important;
-}
-:root:not(.dark) .post-buttons .bg-secondary {
-  background-color: #fff;
-  color: var(--brand-700);
-  box-shadow:
-    inset 0 0 0 1px var(--brand-300),
-    inset 0 0 0 4px color-mix(in oklch, var(--brand-100) 80%, transparent);
-}
-:root:not(.dark) .post-buttons .bg-secondary:hover {
   background-color: var(--brand-50) !important;
 }
 
@@ -293,4 +239,27 @@ html.dark :is([data-spot], .rk-glass):is([data-spot], .rk-glass) {
   background-image: none !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+
+/*
+ * Dark mode: outline buttons on the page (Button's `secondary` and
+ * `outline`) have an edge in the site's colour, as the cards do, so they
+ * don't fade into the dark ground. In the hero and the closing band they
+ * keep their light edge.
+ */
+html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *) {
+  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
+}
+html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *):hover {
+  border-color: var(--brand-400);
+}
+/* Light mode: the same outline buttons have an edge in the site's colour,
+   as the cards (the 300), the 500 on hover, and their text and icon in the
+   brand's 700. */
+html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark) *) {
+  border-color: var(--brand-300);
+  color: var(--brand-700);
+}
+html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark) *):hover {
+  border-color: var(--brand-500);
 }
