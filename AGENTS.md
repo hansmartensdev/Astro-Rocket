@@ -68,4 +68,4 @@ Step-by-step skills for common tasks are in `.agents/skills/`: `velocity-start-s
 
 ### Post covers
 
-- `ProjectCover` draws a post's cover from its `cover` word and `icon` (a Lucide name or a brand mark such as `brand-astro`); without an `icon` the category's comes from `src/lib/post-tone.ts`. Product posts are in the site's colour, engineering emerald, writing magenta. The icon and the word scale with the cover's width (container query units).
+- `ProjectCover` draws a post's cover from its `cover` word and `icon` (a Lucide name or a brand mark such as `brand-astro`); without an `icon` the category's comes from `src/lib/post-tone.ts`. Product posts are in the site's colour, engineering emerald, writing magenta. A project's cover is drawn the same way, from its title and `icon`; without an `icon` its category's comes from `projectIcon` in `src/lib/projects.ts`. The icon and the word scale with the cover's width (container query units).

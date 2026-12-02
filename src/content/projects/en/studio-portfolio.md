@@ -2,6 +2,7 @@
 title: "Studio Portfolio"
 description: "Complete redesign of a creative studio's portfolio — fast, focused, and built to convert visitors into clients."
 category: website
+icon: "palette"
 year: 2026
 tone: violet
 client: "Your Client Name"

@@ -2,6 +2,7 @@
 title: "Component Library"
 description: "An open-source set of accessible, themeable UI components — built with Astro and Tailwind CSS, documented with live examples."
 category: product
+icon: "blocks"
 year: 2026
 tone: violet
 tags: ["Astro", "TypeScript", "Tailwind CSS", "Open Source"]

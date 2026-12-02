@@ -2,6 +2,7 @@
 title: "Documentation Site"
 description: "Developer docs for an open-source CLI tool — versioned content, full-text search, and a clean reading experience across all screen sizes."
 category: product
+icon: "book-open"
 year: 2026
 tone: violet
 tags: ["Astro", "MDX", "Tailwind CSS", "Open Source"]
