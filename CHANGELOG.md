@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A third colour, emerald:** `color: 'emerald'` gives the whole site a deep green (hue 163): its scale in `theme.css`, its hex shades in `colors.mjs` for the favicon and share images, a third dot in the colour switch, and its name in all four languages. White text keeps 4.9:1 on its buttons. The closing band's and the covers' fixed violet tints now follow the site's colour (`--rk-hue`).
 - **The search field says "Search this site…"** instead of "Search articles and pages…", in all four languages.
 - **An icon on every project card:** like the posts, each project's drawn cover shows an icon above its name: its own `icon`, or one for its category (`projectIcon` in `src/lib/projects.ts`: a globe for websites, a package for products, code for open source). The demo's projects each have their own icon.
 - **The closing band's button on hover in light mode:** it turned the page's dark brand colour under its dark text; now it takes the band's pale tint, as in dark mode.

@@ -2,7 +2,7 @@
 /**
  * ClosingBand
  *
- * The last section before the footer, on a deep violet panel: two glows of
+ * The last section before the footer, on a deep panel in the site's colour: two glows of
  * the brand colour and grain (no grid). Whatever goes
  * in the slot reads white on it: the band remaps the --color-* tokens the
  * way .invert-section does (styles/global.css), so the components inside
@@ -32,15 +32,15 @@
       radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
       var(--brand-900);
 
-    --band-muted: oklch(88% 0.04 295);
+    --band-muted: oklch(88% 0.04 var(--rk-hue));
     --color-background: var(--brand-900);
     --color-foreground: #fff;
-    --color-foreground-secondary: oklch(93% 0.025 295);
+    --color-foreground-secondary: oklch(93% 0.025 var(--rk-hue));
     --color-foreground-muted: var(--band-muted);
     --color-foreground-subtle: var(--band-muted);
     --color-border: rgb(255 255 255 / 0.16);
     --color-border-strong: rgb(255 255 255 / 0.3);
-    --color-card: oklch(18% 0.08 295 / 0.55);
+    --color-card: oklch(18% 0.08 var(--rk-hue) / 0.55);
     --color-card-border: rgb(255 255 255 / 0.16);
     --color-secondary: rgb(255 255 255 / 0.1);
     --color-secondary-foreground: #fff;
@@ -49,7 +49,7 @@
     --color-muted-foreground: var(--band-muted);
     --color-ring: #fff;
     --color-primary: #fff;
-    --color-primary-hover: oklch(94% 0.03 295);
+    --color-primary-hover: oklch(94% 0.03 var(--rk-hue));
     --color-primary-foreground: var(--brand-900);
   }
   .fx-band__grain {
