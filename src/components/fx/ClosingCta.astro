@@ -12,7 +12,6 @@
  * had their own closing); what it leaves out comes from the translations.
  */
 import ClosingBand from '@/components/fx/ClosingBand.astro';
-import EdgeLight from '@/components/fx/EdgeLight.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
@@ -24,9 +23,6 @@ interface Props {
   primary?: { label: string; href: string };
   /** false: only the first button. */
   secondary?: { label: string; href: string } | false;
-  /** The lit line (fx/EdgeLight) on the top edge: on by default; where
-   *  it's brightest, or false. */
-  edge?: { at?: string } | false;
 }
 
 const own = Astro.props;
@@ -44,7 +40,6 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
 ---
 
 <ClosingBand>
-  {own.edge !== false && <EdgeLight slot="edge" side="top" inside at={own.edge?.at ?? '26%'} />}
   <section
     aria-labelledby="closing-heading"
     class="mx-auto max-w-6xl px-6 py-[var(--space-section)] text-center"

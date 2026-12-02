@@ -22,7 +22,7 @@ Everything that has a colour on the site:
 
 - the logo badge and the favicon
 - the buttons and the links
-- the hero and the lit lines between the sections
+- the hero and the closing band
 - the covers the theme draws for posts and projects
 - the browser's theme colour and the share images
 

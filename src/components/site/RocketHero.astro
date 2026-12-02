@@ -19,7 +19,6 @@
  * the other pages. Buttons go in the `actions` slot; anything else, such as
  * links to the sections of the page, in the default slot.
  */
-import EdgeLight from '@/components/fx/EdgeLight.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 
 interface Props {
@@ -88,8 +87,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   {/* The sides darker: one smooth shade over the light, so the colour
       shows clearly only in the middle. */}
   <span class="rk-hero__side" aria-hidden="true"></span>
-  {/* The lit line on the bottom edge, with its running flash. */}
-  <EdgeLight side="bottom" />
   <div class:list={['rk-hero__inner', split && 'rk-hero__inner--split']}>
     {split ? (
       <>
@@ -162,13 +159,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-hero__inner {
     max-width: 76rem;
-  }
-  /* The line is drawn by what comes next when that sits on the same edge:
-     a section (Section, above its own background) or, on a page that ends
-     with its hero (the 404, the newsletter's confirmation), the footer. */
-  .rk-hero:last-child > :global(.fx-edge),
-  .rk-hero:has(+ :global(section)) > :global(.fx-edge) {
-    display: none;
   }
   /* The hero's own ground, in both modes: dark in the theme colour,
      reaching up behind the header, two glows that drift slowly upwards, and

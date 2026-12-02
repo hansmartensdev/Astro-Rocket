@@ -1,17 +1,16 @@
 ---
 /**
  * Section: Astro Rocket 2.7's section, the same on every page. Full width,
- * the same space above and below, a line at the top, and one of the two page
- * backgrounds, which sections take in turns (the zebra). Inside, one width:
+ * the same space above and below, and one of the two page backgrounds, which sections take in turns (the zebra). Inside, one width:
  * max-w-6xl. The same in dark and light mode: only the colour tokens differ.
  *
  * The zebra, in both modes: a 'default' section is the page's own
  * background, a 'secondary' one the second background (--rk-alt in
  * theme.css, a quiet shade with a hint of the site's colour). Nothing moves
- * or glows behind them.
+ * or glows behind them, and no line between them: the change of background
+ * is the border.
  */
 import type { HTMLAttributes } from 'astro/types';
-import EdgeLight from '@/components/fx/EdgeLight.astro';
 import { cn } from '@/lib/cn';
 
 interface Props extends HTMLAttributes<'section'> {
@@ -19,92 +18,22 @@ interface Props extends HTMLAttributes<'section'> {
   tone?: 'default' | 'secondary';
   /** Classes for the inner column. */
   inner?: string;
-  /** The lit line (fx/EdgeLight) on the top border. On by default:
-   *  sections take turns on where it's brightest. Or give `at`, or false
-   *  for none. */
-  edge?: boolean | { at?: string };
 }
 
-const { tone = 'default', inner = 'flex flex-col gap-8', edge = true, class: className, ...attrs } = Astro.props;
+const { tone = 'default', inner = 'flex flex-col gap-8', class: className, ...attrs } = Astro.props;
 ---
 
 <section
   class={cn(
-    'relative z-10 border-t border-border py-[var(--space-section-md)]',
+    'relative z-10 py-[var(--space-section-md)]',
     'rk-section',
     tone === 'secondary' ? 'rk-section--alt bg-[var(--rk-alt)]' : 'bg-transparent',
     className,
   )}
   {...attrs}
 >
-  {edge && <EdgeLight side="top" class="rk-edge" {...(edge === true ? {} : edge)} />}
   <div class={cn('mx-auto max-w-6xl px-6', inner)}>
     <slot />
   </div>
 </section>
 
-<style is:global>
-  /* Sections take turns, as on deployvelocity.com: the line brightest in
-     the middle, then on the right, then on the left. The first section under the hero draws the hero's edge: its
-     line sits above the section's see-through background, where the hero's
-     own would be covered (RocketHero hides its own line then), so it starts
-     the turns in the middle. The closing band and the footer carry on with
-     the left and the right. */
-  main > section:nth-of-type(3n + 2) > .rk-edge:not([style]) {
-    --edge-at: 50%;
-  }
-  main > section:nth-of-type(3n) > .rk-edge:not([style]) {
-    --edge-at: 74%;
-  }
-  main > section:nth-of-type(3n + 1) > .rk-edge:not([style]) {
-    --edge-at: 26%;
-  }
-  main > .rk-hero + section > .rk-edge:not([style]) {
-    --edge-at: 50%;
-  }
-
-  /* The lit line grows out from its bright spot as the section scrolls
-     into view (.is-in, set by the script below). Dark mode only. */
-  @media (prefers-reduced-motion: no-preference) {
-    html.dark .rk-section > .rk-edge .fx-edge__line {
-      transform-origin: var(--edge-at, 50%) 50%;
-      scale: 0.2 1;
-      opacity: 0;
-      transition: scale 1.3s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.6s;
-    }
-    html.dark .rk-section.is-in > .rk-edge .fx-edge__line {
-      scale: 1 1;
-      opacity: 1;
-    }
-  }
-</style>
-
-<script>
-  // Marks a section .is-in when it scrolls into view, once; its lit line
-  // then grows in. Without IntersectionObserver every section is in.
-  function initSectionLight() {
-    const sections = document.querySelectorAll<HTMLElement>('.rk-section:not([data-sec-init])');
-    if (!sections.length) return;
-    if (!('IntersectionObserver' in window)) {
-      sections.forEach((s) => s.classList.add('is-in'));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { rootMargin: '0px 0px -18% 0px' },
-    );
-    sections.forEach((s) => {
-      s.dataset.secInit = 'true';
-      io.observe(s);
-    });
-  }
-  initSectionLight();
-  document.addEventListener('astro:after-swap', initSectionLight);
-</script>
