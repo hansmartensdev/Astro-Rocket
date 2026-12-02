@@ -199,8 +199,14 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 }
 /* Their hover goes a step darker (the 700) instead of see-through, which
    would lighten them and lower the contrast. */
-:root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *):hover {
+:root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *, .fx-band *):hover {
   background-color: var(--primary-hover);
+}
+/* In the closing band the primary button is white with dark text in both
+   modes: on hover it takes the site's palest tint (the 100), not the page's dark
+   brand colour, which would put dark text on a dark button. */
+.fx-band [class~="hover:bg-primary/90"]:hover {
+  background-color: var(--brand-100);
 }
 
 /* --- The buttons under a project's or post's title (a `post-buttons` row) ---

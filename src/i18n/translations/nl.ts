@@ -706,9 +706,9 @@ const nl: SiteStrings & UIStrings = {
   },
   search: {
     title: 'Zoeken',
-    description: "Doorzoek artikelen en pagina's.",
+    description: 'Doorzoek deze site.',
     label: 'Doorzoek de site',
-    placeholder: "Zoek in artikelen en pagina's…",
+    placeholder: 'Zoek op deze site…',
     resultOne: '1 resultaat voor “{query}”',
     resultMany: '{count} resultaten voor “{query}”',
     noResults: 'Geen resultaten voor “{query}”',

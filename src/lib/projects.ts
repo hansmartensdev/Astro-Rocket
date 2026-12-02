@@ -97,3 +97,15 @@ export async function getProjectsPaths(
   }
   return paths;
 }
+
+/** The icon above the title on a project's drawn cover: its own `icon`, or
+ *  one for its category, so every card and project page has one, as the
+ *  posts do (post-tone.ts). */
+const categoryIcons: Record<Project['data']['category'], string> = {
+  website: 'globe',
+  product: 'package',
+  'open-source': 'code',
+};
+export function projectIcon(project: Project): string {
+  return project.data.icon ?? categoryIcons[project.data.category];
+}

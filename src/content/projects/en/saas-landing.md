@@ -2,6 +2,7 @@
 title: "SaaS Landing Page"
 description: "Marketing site for a B2B analytics platform — clear messaging, fast load times, and a conversion-focused layout."
 category: website
+icon: "chart-column"
 year: 2026
 tone: violet
 client: "Your Client Name"

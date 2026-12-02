@@ -10,7 +10,7 @@
  */
 import ProjectCover from '@/components/fx/ProjectCover.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { getProjectLocale, getProjectSlug, getProjectUrl, type Project } from '@/lib/projects';
+import { getProjectLocale, getProjectSlug, getProjectUrl, projectIcon, type Project } from '@/lib/projects';
 import { useTranslations, type Locale } from '@/i18n';
 
 interface Props {
@@ -32,6 +32,7 @@ const Title = level === 2 ? 'h2' : 'h3';
       cover={data.cover}
       coverAlt={data.coverAlt}
       label={data.cover ? undefined : data.title}
+      icon={data.cover ? undefined : projectIcon(project)}
     />
   </span>
   <span class="rpc__meta">

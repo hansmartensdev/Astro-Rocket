@@ -607,6 +607,11 @@ const es: SiteStrings = {
       linkedin: 'LinkedIn',
     },
   },
+  // The search page's line and its field: the whole site, not only articles.
+  search: {
+    description: 'Busca en este sitio.',
+    placeholder: 'Buscar en este sitio…',
+  },
 };
 
 export default es;

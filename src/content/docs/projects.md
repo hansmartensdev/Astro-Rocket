@@ -18,7 +18,7 @@ The fields are described in `src/config/collections.ts`:
 | `category` | `website`, `product` or `open-source` |
 | `year` | The year |
 | `tone` | The colour of the drawn cover when there's no picture: `violet` (the site's colour), `magenta` or `emerald` |
-| `icon` | The icon on the drawn cover: a [Lucide](https://lucide.dev/icons) name, or a brand mark such as `brand-astro` |
+| `icon` | The icon above the name on the drawn cover: a [Lucide](https://lucide.dev/icons) name, or a brand mark such as `brand-astro`. Without it the category's icon is used: a globe for a website, a package for a product, code for open source |
 | `tags` | Topics; each has its own page, `/projects/tag/<tag>/` |
 | `cover`, `coverAlt` | A picture for the card, in `src/assets/`, and what it shows |
 | `hero` | A picture for the project's own page when it has no `gallery` |

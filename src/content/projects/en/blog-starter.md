@@ -2,6 +2,7 @@
 title: "Blog Starter"
 description: "A minimal, opinionated blog starter built on Astro — fast by default, with MDX support, RSS, dark mode, and a clean reading experience."
 category: website
+icon: "notebook-pen"
 year: 2026
 tone: violet
 tags: ["Astro", "MDX", "Tailwind CSS", "Open Source"]
