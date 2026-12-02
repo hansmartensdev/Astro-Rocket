@@ -42,6 +42,9 @@ interface Props {
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
+  /** The grid of fine lines over the ground. On by default; the homepage
+   *  switches it off. */
+  grid?: boolean;
   /** Text on the left and the `media` slot (a project's gallery) on the
    *  right, as Astro Rocket 2.7's project pages. */
   split?: boolean;
@@ -58,7 +61,7 @@ interface Props {
   ground?: 'gradient' | 'band' | 'light';
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient' } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid = true } = Astro.props;
 const gradient = gradientProp || ground === 'gradient';
 // Every page but the homepage: the gradient ends in the site's deep colour,
 // not in black.
@@ -79,7 +82,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   <span class="rk-hero__rim" aria-hidden="true"></span>
   {/* The second pattern, below the dots: a fine grid of lines, seen only in
       an oval low in the hero, its lines tinted with the site's colour. */}
-  <span class="rk-hero__grid" aria-hidden="true"></span>
+  {grid && <span class="rk-hero__grid" aria-hidden="true"></span>}
   {/* A strip of glass across the bottom of the hero, under the tools: the
       light and the grid blur behind it. */}
   <span class="rk-hero__glass" aria-hidden="true"></span>
