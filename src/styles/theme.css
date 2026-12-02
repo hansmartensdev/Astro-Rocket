@@ -142,6 +142,11 @@ html.dark:root {
 .rk-divider {
   border-top: var(--rk-divider);
 }
+/* In a dark island (the footer is one, in both modes), work the divider out
+   again, so it takes the dark border colour, not the page's light one. */
+.rk-dark-scope {
+  --rk-divider: 2px solid var(--color-border-strong);
+}
 
 /* The glass card (ProofTile `glass`, and `.rk-glass` on the project and
    post cards and the About facts card), after the cards on
