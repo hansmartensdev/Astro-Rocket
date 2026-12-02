@@ -11,7 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Changed
 
 - **The footer's line in light mode:** the line above the copyright in the dark footer is now dark mode's dark line in light mode too, instead of light mode's light grey (`--rk-divider` is worked out again in `.rk-dark-scope`).
-- **Lighter covers in light mode:** the covers the theme draws, on the cards and on a post's or project's own page, are the same band two steps lighter in light mode, so they don't sit as dark blocks on the light page. White text keeps 7.9:1 on the violet ground. Dark mode is unchanged.
+- **Lighter covers in light mode:** the covers the theme draws, on the cards and on a post's or project's own page, are the same band one step lighter in light mode (the ground the brand's 800, the glows the 500 and the 600). White text keeps 12:1 on the violet ground. Dark mode is unchanged.
 - **A dark footer in both modes:** in light mode the footer is now the same as in dark mode, on the dark blue-grey of dark mode's page, with the same light text.
 - **The homepage hero on tablets and desktops:** it has the "Let's talk" band's look from 768px wide and 540px high; phones keep the gradient, upright and sideways. On an upright tablet the hero is only as tall as its content, so the first section shows below it.
 - **Tag rows stay still:** the tags in the blog's and the projects' heroes, the search page's topics and the tags under a post no longer slide in (`data-no-reveal`).
