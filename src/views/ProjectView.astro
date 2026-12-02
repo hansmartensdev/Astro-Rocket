@@ -39,11 +39,12 @@ const t = useTranslations(locale);
 const k = (key: string) => t(`projectsPage.${key}` as never);
 const { Content, headings } = await render(project);
 
-// More projects: the two that follow this one in the list, from the start
-// again at the end.
+// More projects: the three that follow this one in the list, from the start
+// again at the end. Three in a row; with fewer, the cards keep that size and
+// sit in the middle.
 const all = await getProjects(locale);
 const at = all.findIndex((p) => p.id === project.id);
-const more = [1, 2].map((n) => all[(at + n) % all.length]).filter((p, i, list) => p.id !== project.id && list.indexOf(p) === i);
+const more = [1, 2, 3].map((n) => all[(at + n) % all.length]).filter((p, i, list) => p.id !== project.id && list.indexOf(p) === i);
 
 const facts = [
   data.client && { label: k('client'), value: data.client },
@@ -149,9 +150,9 @@ const breadcrumbs = [
     more.length > 0 && (
       <Section aria-labelledby="pv-more">
         <SectionHead id="pv-more" title={k('more')} />
-        <ul class="grid gap-6 md:grid-cols-2" role="list">
+        <ul class="flex flex-wrap justify-center gap-6" role="list">
           {more.map((p) => (
-            <li>
+            <li class="w-full md:w-[calc((100%-3rem)/3)]">
               <RocketProjectCard project={p} />
             </li>
           ))}
