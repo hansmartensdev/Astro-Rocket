@@ -10,10 +10,13 @@ A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made webs
 
 Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
+<p align="center"><img src=".github/colour-blue.webp" alt="The Astro Rocket demo's homepage in blue, the default, in dark mode, on a MacBook and an iPhone." width="49%"> <img src=".github/colour-violet.webp" alt="The same homepage in violet." width="49%"></p>
+<p align="center"><sub>Blue and violet: the colour is one setting in <code>src/config/aurora.config.mjs</code>.</sub></p>
+
 ## What's in it
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
-- **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour; in dark mode they're solid and one shade lighter than the sections. There are no lines between the sections: each has its own background. The footer is dark in both modes.
+- **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour and always take the other background from the section they sit in, in both modes. There are no lines between the sections: each has its own background. The footer is dark in both modes.
 - **A hero in the site's colour** on every page, the same in light and dark mode: a gradient from the colour's 700 into a very dark shade of it, with a grid of fine lines on every page but the homepage.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
 - **Three colours:** Blue (the default), Violet or Emerald, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
