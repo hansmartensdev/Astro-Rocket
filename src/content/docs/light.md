@@ -1,6 +1,6 @@
 ---
 title: The page, the cards and the animations
-description: The calm page, the lit borders, the cards and Astro Rocket's animations.
+description: The calm page, the hero, the buttons, the cards and Astro Rocket's animations.
 group: The theme
 order: 1
 ---
@@ -11,7 +11,7 @@ Behind the page is its own plain background, set by `src/components/fx/LightFiel
 
 Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, with a grid of fine lines that shows only in the middle on a desktop (the homepage's hero has no grid: `grid={false}` on `RocketHero`); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
 
-## The lit borders
+## No lines between the parts
 
 There are no lines between the parts of a page. The hero, the sections, the closing band and the footer each have their own background, and the change of background marks the border. The divider above the footer's copyright stays.
 
@@ -27,7 +27,7 @@ Cards and tiles (elements with `data-spot`) have an edge in the site's colour, s
 
 A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
 
-The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are in Astro Orbit's style: the site's colour from top to foot, with four corner marks, the word and the icon, the same in light and dark mode. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines.
+The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are in Astro Orbit's style: the site's colour, or a post's category's, from top to foot, with four corner marks, the word and the icon, the same in light and dark mode. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines.
 
 ## The animations
 
