@@ -118,7 +118,9 @@ const actions = [
     .aurora-top .aurora-header.dark,
     html.dark .aurora-top .aurora-header {
       background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
-      border-color: rgb(255 255 255 / 0.12) !important;
+      /* Faint, about the glass's own colour: a brighter edge read as a
+         light line along the top against the bright hero. */
+      border-color: rgb(255 255 255 / 0.05) !important;
       box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
       -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
       backdrop-filter: blur(22px) saturate(1.6) !important;

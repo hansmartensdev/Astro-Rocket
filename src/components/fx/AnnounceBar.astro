@@ -92,11 +92,16 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     max-width: calc(100% - 2rem);
     margin: 0 auto;
     padding: 5px 14px 5px 5px;
-    border: 1px solid rgb(255 255 255 / 0.12);
+    /* A faint edge, about the glass's own colour: a brighter one read as a
+       light line along the top against the bright hero. */
+    border: 1px solid rgb(255 255 255 / 0.05);
     border-radius: 999px;
-    /* Exactly the floating header's glass (SiteHeader): the same tint,
-       opacity, edge and blur, so the two read as one colour. */
-    background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55));
+    /* The floating header's glass (SiteHeader), the same edge and blur,
+       with a little more of the site's hue and a little less see-through:
+       the bar sits on the hero's brightest part, and plain grey glass there
+       turned greyish-cyan. This comes out at the header's own colour
+       (measured on blue: bar #014080, header #0a4080). */
+    background: linear-gradient(oklch(24% 0.06 var(--rk-hue) / 0.6), oklch(14% 0.05 var(--rk-hue) / 0.6));
     box-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.6);
     -webkit-backdrop-filter: blur(22px) saturate(1.6);
     backdrop-filter: blur(22px) saturate(1.6);
