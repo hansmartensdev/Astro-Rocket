@@ -23,7 +23,7 @@ A page has two kinds of button. The primary one is solid: on a light page in the
 
 ## The cards
 
-Cards and tiles (elements with `data-spot`) have an edge in the site's colour, so they stand out from both backgrounds. In dark mode they're solid and one shade lighter than the sections; grey text on them keeps at least 6.9:1. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them.
+Cards and tiles (elements with `data-spot`) have an edge in the site's colour, so they stand out from both backgrounds. Their background is always the other of the two backgrounds from what's behind them, in both modes: the second background on the page's own background, the page's own background in a section on the second one, and the other way round again for a card inside a card. The "On this page" box follows it too. Grey text on them keeps at least 4.8:1. `src/components/fx/Spotlight.astro` adds a soft light that follows the pointer across them.
 
 A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
 

@@ -248,17 +248,28 @@ html:not(.dark) [data-spot] {
 }
 
 /*
- * Dark mode: cards are solid and one shade lighter than the sections (a
- * blue-grey with a hint of the site's colour), so they stand above both
- * zebra colours. The glass look, made for the moving light, is gone, and
- * so is the drifting glow behind a row of cards. Grey text on them keeps
- * at least 6.9:1.
+ * Cards follow the zebra: a card is always the other of the two
+ * backgrounds from what's behind it, in both modes. On the page's own
+ * background (a 'default' section, a post or a project) a card is
+ * --rk-alt; in a 'secondary' section (.rk-section--alt) it's the page's
+ * --background; a card inside a card (the tiles in About's facts card)
+ * turns again. Solid, with no glass or sheen, so the two colours read
+ * clearly. The "On this page" box (.toc) and the docs' "All docs pages" panel (.docs-menu) are cards too. The workspace's
+ * fact tiles keep their own look in its dark hero. The :not(#rk-zebra)
+ * outweighs the glass rules above.
  */
-html.dark :is([data-spot], .rk-glass):is([data-spot], .rk-glass) {
-  background-color: color-mix(in oklch, var(--brand-500) 8%, oklch(19% 0.013 var(--rk-hue))) !important;
+html :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra) {
+  background-color: var(--rk-alt) !important;
   background-image: none !important;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
+}
+html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra),
+html :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra) {
+  background-color: var(--background) !important;
+}
+html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-spot], .rk-glass, .toc, .docs-menu):not(.ws-fact):not(#rk-zebra) {
+  background-color: var(--rk-alt) !important;
 }
 
 /*
