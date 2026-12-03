@@ -271,9 +271,15 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     -webkit-mask-size: 44px 44px;
     mask-size: 44px 44px;
   }
-  /* Every page, as Astro Rocket 2.7's hero: the brand's bright 500 at the
-     top (behind the header too) into black at the foot. */
+  /* Every page but the homepage: the brand's bright 500 at the top
+     (behind the header too) into its 950 at the foot, so the hero stays in
+     the site's colour all the way down. */
   .rk-hero--deep::before {
+    background: linear-gradient(to bottom, var(--brand-500) 0%, var(--brand-950) 100%);
+  }
+  /* The homepage (the full-size hero): Astro Rocket 2.7's, the 500 into
+     black at the foot. */
+  .rk-hero--deep.rk-hero--full::before {
     background: linear-gradient(to bottom, var(--brand-500) 0%, #000 100%);
   }
   .rk-hero--gradient .rk-hero__glass,
@@ -499,7 +505,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     margin: 28px auto 0;
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
     line-height: 1.6;
-    color: var(--color-foreground-secondary);
+    /* A light silver with a trace of the site's colour: it keeps 4.5:1 over
+       the lightest part of the hero behind it, which runs into the 950. */
+    color: oklch(90% 0.015 var(--rk-hue));
     /* No single short word left alone on the last line. */
     text-wrap: pretty;
   }
