@@ -16,7 +16,7 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour; in dark mode they're solid and one shade lighter than the sections. There are no lines between the sections: each has its own background. The footer is dark in both modes.
 - **A hero in the site's colour** on every page, the same in light and dark mode: a gradient from the colour's 700 into a very dark shade of it, with a grid of fine lines on every page but the homepage.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
-- **Three colours:** Violet (the default), Blue or Emerald, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
+- **Three colours:** Blue (the default), Violet or Emerald, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Search** with Pagefind: the posts' and projects' topics before anything is typed, then results as cards with filters for posts, projects and pages.
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.

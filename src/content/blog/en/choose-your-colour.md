@@ -10,7 +10,7 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Rocket has three colours: violet from Astro Aurora, blue, and emerald, a deep green. Violet is the default. You choose one in `src/config/aurora.config.mjs`:
+Astro Rocket has three colours: violet from Astro Aurora, blue, and emerald, a deep green. Blue is the default. You choose one in `src/config/aurora.config.mjs`:
 
 ```js
 color: 'violet',
