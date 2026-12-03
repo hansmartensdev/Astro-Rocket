@@ -2,19 +2,24 @@
 /**
  * ClosingBand
  *
- * The last section before the footer, on a deep panel in the site's colour: two glows of
- * the brand colour and grain (no grid). Whatever goes
+ * The last section before the footer, as Astro Rocket 2.7's: the brand's
+ * bright 500 into its 900, top to bottom, with a grid of fine light lines
+ * that fades out towards the edges. Whatever goes
  * in the slot reads white on it: the band remaps the --color-* tokens the
  * way .invert-section does (styles/global.css), so the components inside
  * need no changes. A section in the slot drops its own background.
  *
- * Contrast: the lightest the panel gets is the brand's 600 step, where the
- * muted text (--band-muted) still has 4.5:1 or more.
+ * Contrast: the 500 starts a little above the band (-16%), as in 2.7, so
+ * the line under the heading, on the lighter upper half, keeps 4.5:1.
  */
+interface Props {
+  class?: string;
+}
+const { class: cls } = Astro.props;
 ---
 
-<div class="fx-band">
-  <div class="fx-band__grain" aria-hidden="true"></div>
+<div class:list={['fx-band', cls]}>
+  <div class="fx-band__grid" aria-hidden="true"></div>
   <div class="fx-band__content">
     <slot />
   </div>
@@ -26,10 +31,7 @@
     isolation: isolate;
     overflow: hidden;
     color: var(--color-foreground);
-    background:
-      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
-      radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
-      var(--brand-900);
+    background: linear-gradient(180deg, var(--brand-500) -16%, var(--brand-900) 100%);
 
     --band-muted: oklch(88% 0.04 var(--rk-hue));
     --color-background: var(--brand-900);
@@ -51,17 +53,17 @@
     --color-primary-hover: oklch(94% 0.03 var(--rk-hue));
     --color-primary-foreground: var(--brand-900);
   }
-  .fx-band__grain {
+  .fx-band__grid {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-  }
-  .fx-band__grain {
-    opacity: 0.4;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-    background-size: 200px 200px;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+    mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
   }
   /* The copy icon on the white npm button takes the brand colour. */
   .fx-band__content :global([data-copy-icon]) {

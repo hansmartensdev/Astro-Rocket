@@ -153,7 +153,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     position: relative;
     display: grid;
     place-items: center;
-    min-height: calc(100svh - 88px);
+    /* The hero starts under the header (78px) and the announcement bar
+       (--announce-h, 0 without one), so this ends it at the bottom of the
+       window. */
+    min-height: calc(100svh - 78px - var(--announce-h));
     padding: 72px 24px 120px;
     text-align: center;
   }
@@ -171,7 +174,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-hero__light {
     content: '';
     position: absolute;
-    inset: -100px 0 0;
+    inset: calc(-100px - var(--announce-h)) 0 0;
     z-index: -1;
     pointer-events: none;
   }
@@ -179,7 +182,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
      soft glow under it. The same in both modes. */
   .rk-hero__rim {
     position: absolute;
-    inset: -100px 0 0;
+    inset: calc(-100px - var(--announce-h)) 0 0;
     z-index: -1;
     pointer-events: none;
     box-shadow: 0 18px 40px -24px color-mix(in oklch, var(--brand-500) 70%, transparent);
@@ -258,7 +261,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     display: none;
   }
   .rk-hero--band .rk-hero__grid {
-    inset: -100px 0 0;
+    inset: calc(-100px - var(--announce-h)) 0 0;
     -webkit-mask-image: radial-gradient(75% 85% at 72% 40%, #000 15%, transparent 75%);
     mask-image: radial-gradient(75% 85% at 72% 40%, #000 15%, transparent 75%);
   }
@@ -268,11 +271,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     -webkit-mask-size: 44px 44px;
     mask-size: 44px 44px;
   }
-  /* Every page: from the brand's 700 at the top into a very
-     dark shade of it (the 900 mixed half with black, a "975"), so the hero
-     stays in the site's colour all the way down. */
+  /* Every page, as Astro Rocket 2.7's hero: the brand's bright 500 at the
+     top (behind the header too) into black at the foot. */
   .rk-hero--deep::before {
-    background: linear-gradient(to bottom, var(--brand-700) 0%, color-mix(in oklch, var(--brand-900) 50%, black) 100%);
+    background: linear-gradient(to bottom, var(--brand-500) 0%, #000 100%);
   }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
@@ -283,7 +285,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
      behind the header down, fading out towards the black at the bottom and
      washed out towards the left and right edges (the two fades multiply). */
   .rk-hero--gradient .rk-hero__grid {
-    inset: -100px 0 0;
+    inset: calc(-100px - var(--announce-h)) 0 0;
     -webkit-mask-image:
       linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.6) 45%, transparent 85%),
       linear-gradient(to right, rgb(0 0 0 / 0.25) 0%, #000 30%, #000 70%, rgb(0 0 0 / 0.25) 100%);
@@ -366,7 +368,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
      blur: a blurred pane draws a visible edge where it ends. */
   .rk-hero__side {
     position: absolute;
-    inset: -100px 0 0;
+    inset: calc(-100px - var(--announce-h)) 0 0;
     z-index: -1;
     pointer-events: none;
     background: linear-gradient(
@@ -553,10 +555,12 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
      high): the homepage's hero then fills the window and its pill sits
      higher, 72px under the header at 800px high and lower. The other
      pages' pill follows it to the same height, so it doesn't jump between
-     pages. From about 910px high both are at 120px, as before. */
+     pages. From about 910px high both are at 120px, as before. Half the
+     announcement bar's height comes off, as the homepage's hero is that
+     much shorter and its content centred. */
   @media (min-width: 1024px) {
     .rk-hero--page {
-      padding-top: clamp(72px, calc(50vh - 334px), 120px);
+      padding-top: clamp(72px, calc(50vh - 329px - var(--announce-h) / 2), 120px);
     }
   }
   /* On a phone held upright the heading wraps onto three to five lines;

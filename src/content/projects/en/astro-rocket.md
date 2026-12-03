@@ -16,14 +16,14 @@ icon: "rocket"
 #    poster: "../../../assets/projects/astro-rocket-blue.jpg"
 #    alt: "What the video shows"
 gallery:
-  - src: "../../../assets/projects/astro-rocket-violet.jpg"
-    alt: "The Astro Rocket homepage in Violet, the default, in dark mode, on a MacBook and an iPhone: the announcement bar, the header, and 'Astro Rocket — Web Designer & Developer' in the hero, with the two buttons and the row of tools"
-  - src: "../../../assets/projects/astro-rocket-violet-projects.jpg"
-    alt: "The 'Projects I've built' section in Violet in light mode, on a MacBook and an iPhone, with the drawn violet covers of the demo's projects"
   - src: "../../../assets/projects/astro-rocket-blue.jpg"
-    alt: "The same homepage in Blue in dark mode, on a MacBook and an iPhone"
+    alt: "The Astro Rocket homepage in Blue, the default, in dark mode, on a MacBook and an iPhone"
   - src: "../../../assets/projects/astro-rocket-blue-projects.jpg"
     alt: "The 'Projects I've built' section in Blue in light mode, on a MacBook and an iPhone"
+  - src: "../../../assets/projects/astro-rocket-violet.jpg"
+    alt: "The same homepage in Violet in dark mode, on a MacBook and an iPhone: the announcement bar, the header, and 'Astro Rocket — Web Designer & Developer' in the hero, with the two buttons and the row of tools"
+  - src: "../../../assets/projects/astro-rocket-violet-projects.jpg"
+    alt: "The 'Projects I've built' section in Violet in light mode, on a MacBook and an iPhone, with the drawn violet covers of the demo's projects"
 featured: true
 order: 0
 locale: en
@@ -41,7 +41,7 @@ Version 3.0 is a rebuild on the base of Astro Aurora, my other theme, and its co
 
 ## One colour, set in one file
 
-There are three colours: Violet from Astro Aurora, Blue, and Emerald, a deep green. You pick one with `color` in `src/config/aurora.config.mjs`; Violet is the default. The colour runs through the buttons, the links, the hero, the post covers and the browser's address bar on a phone, and through the letter badge that is the logo and the favicon. The badge shows the first letter of the site's name. To use your own logo instead, set `letter` to `false` in `src/config/site.config.ts` and add your own files. More in [Choose your colour](/blog/choose-your-colour/).
+There are three colours: Violet from Astro Aurora, Blue, and Emerald, a deep green. You pick one with `color` in `src/config/aurora.config.mjs`; Blue is the default. The colour runs through the buttons, the links, the hero, the post covers and the browser's address bar on a phone, and through the letter badge that is the logo and the favicon. The badge shows the first letter of the site's name. To use your own logo instead, set `letter` to `false` in `src/config/site.config.ts` and add your own files. More in [Choose your colour](/blog/choose-your-colour/).
 
 ## The hero
 

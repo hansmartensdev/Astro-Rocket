@@ -9,7 +9,7 @@ order: 1
 
 Behind the page is its own plain background, set by `src/components/fx/LightField.astro`. Nothing moves or glows behind it: the moving light, its still glow and the dot pattern are gone, so the page is calm. The rhythm comes from the sections, which take turns on two backgrounds (the zebra): a `default` section is the page's own background, a `secondary` one the second background, `--rk-alt` in `src/styles/theme.css`, a quiet solid shade with a hint of the site's colour, in both modes.
 
-Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, with a grid of fine lines that shows only in the middle on a desktop (the homepage's hero has no grid: `grid={false}` on `RocketHero`); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
+Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's bright 500 shade at the top, behind the header too, fading into black at the foot, as Astro Rocket 2.7's hero; every page but the homepage has a grid of fine lines over it that shows only in the middle on a desktop (`grid={false}` on `RocketHero` leaves it out). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
 
 ## No lines between the parts
 
@@ -27,7 +27,9 @@ Cards and tiles (elements with `data-spot`) have an edge in the site's colour, s
 
 A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
 
-The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) are in Astro Orbit's style: the site's colour, or a post's category's, from top to foot, with four corner marks, the word and the icon, the same in light and dark mode. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines.
+The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) run from the site's bright 500 at the top into its 900 at the foot, or a post's category's colour in the same steps, with a grid of fine light lines that fades out towards the edges, four corner marks, the word and the icon, the same in light and dark mode.
+
+The call to action before the footer (`src/components/fx/ClosingCta.astro`) is a rounded card on the page in the same colours: the site's 500 into its 900, with the same grid. In light mode a deep shadow lifts it off the page.
 
 ## The animations
 

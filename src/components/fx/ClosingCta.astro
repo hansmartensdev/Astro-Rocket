@@ -2,9 +2,11 @@
 /**
  * ClosingCta
  *
- * The call to action at the foot of every page: the closing band (the
- * site's colour, glows, grid and grain) with a heading, a line and two
- * buttons, all centred. Text comes from `closingContact` in the translations: the first
+ * The call to action at the foot of every page, as on Astro Rocket 2.7: a
+ * rounded card inset on the page, on the closing band (the brand's 500 into
+ * its 900 with a grid), with a heading, a line and two buttons, all
+ * centred. In light mode a deep shadow lifts it off the page; in dark mode
+ * its own edge is enough. Text comes from `closingContact` in the translations: the first
  * button goes to contact, the second to the projects (or the blog when
  * projects are off).
  *
@@ -39,12 +41,13 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
 };
 ---
 
-<ClosingBand>
+<div class="rk-cta px-4 py-[var(--space-section)] sm:px-6">
+<ClosingBand class="rk-cta__card mx-auto max-w-6xl">
   <section
     aria-labelledby="closing-heading"
-    class="mx-auto max-w-6xl px-6 py-[var(--space-section)] text-center"
+    class="mx-auto max-w-6xl px-6 py-16 text-center sm:px-10 md:py-20"
   >
-    <p class="text-foreground-muted text-xs font-semibold tracking-[0.1em] uppercase">
+    <p class="rk-cta__eyebrow text-xs font-semibold tracking-[0.1em] uppercase">
       {own.eyebrow ?? t(`${k}.eyebrow`)}
     </p>
     <h2
@@ -66,3 +69,24 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
     </div>
   </section>
 </ClosingBand>
+</div>
+
+<style>
+  .rk-cta :global(.rk-cta__card) {
+    border-radius: 1.25rem;
+  }
+  /* The eyebrow sits on the band's lightest part: white on a dark,
+     see-through pill keeps it at 4.5:1 in every colour. */
+  .rk-cta__eyebrow {
+    display: inline-block;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgb(0 0 0 / 0.3);
+    color: #fff;
+  }
+  :global(html:not(.dark)) .rk-cta :global(.rk-cta__card) {
+    box-shadow:
+      0 32px 64px -12px rgb(0 0 0 / 0.55),
+      0 0 32px -4px rgb(0 0 0 / 0.25);
+  }
+</style>

@@ -9,7 +9,7 @@
  * Which colour the site uses is `color` in aurora.config.mjs.
  */
 export const colorHex = {
-  blue: { 600: '#275de6', 800: '#18368e' },
+  blue: { 600: '#0068d6', 800: '#003e82' },
   violet: { 600: '#7235d0', 800: '#401f77' },
   emerald: { 600: '#277f53', 800: '#144b2f' },
 };

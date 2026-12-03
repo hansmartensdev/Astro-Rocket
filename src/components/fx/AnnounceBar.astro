@@ -2,9 +2,11 @@
 /**
  * AnnounceBar: the bar above the header for launches and news.
  *
- * A gradient in the site's colour with one or two announcements side by side,
- * divided by a thin line. Each is one link: an optional label ("New"), a bold
- * title, a short line and an arrow. On a phone only the label and title show,
+ * A capsule above the floating header, in the header's own dark glass, with
+ * the hero's colour running behind both: one or two announcements side by
+ * side, divided by a thin line. Each is one link: an optional label ("New"), a
+ * bold title, a short line and an arrow. On a page without a hero in light
+ * mode the capsule is the brand's 700, so it doesn't turn grey on white. On a phone only the label and title show,
  * and only the first announcement, centred like the rest. With `closable`, a
  * close button hides the bar, and it stays closed for this `id`
  * (localStorage); give each new announcement a new id. Without it there's no
@@ -72,10 +74,10 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
 <style>
   .fx-announce {
     position: relative;
+    /* Padding, not the capsule's margin, so the bar's measured height
+       (--announce-h) includes the space above the capsule. */
+    padding-top: 12px;
     color: #fff;
-    background:
-      radial-gradient(60% 140% at 50% 0%, rgb(255 255 255 / 0.14), transparent 70%),
-      linear-gradient(90deg, var(--brand-800), var(--brand-600) 50%, var(--brand-800));
     font-size: 14px;
   }
   .fx-announce[hidden] {
@@ -86,13 +88,22 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     align-items: center;
     justify-content: center;
     gap: 18px;
-    max-width: 72rem;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
     margin: 0 auto;
-    padding: 9px 52px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 999px;
+    /* The floating header's glass (SiteHeader). */
+    background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.6), oklch(14% 0.006 var(--rk-hue) / 0.6));
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 10px 28px -14px rgb(0 0 0 / 0.6);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
   }
-  /* No close button: the same space on both sides. */
-  .fx-announce--fixed .fx-announce__inner {
-    padding-inline: 16px;
+  :global(html:not(.dark):not(:has(.rk-hero))) .fx-announce__inner {
+    background: var(--brand-700);
   }
   .fx-announce__link {
     display: inline-flex;
@@ -140,7 +151,8 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
   }
   .fx-announce__close {
     position: absolute;
-    top: 50%;
+    /* Level with the capsule, below the bar's 12px of padding. */
+    top: calc(50% + 6px);
     right: 12px;
     display: grid;
     place-items: center;
@@ -162,14 +174,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     .fx-announce__second {
       display: none;
     }
-    /* Centred on a phone too; the close button's space is kept on both
-       sides, so the text stays in the middle. */
-    .fx-announce__inner {
-      padding: 9px 50px;
-    }
-    .fx-announce--fixed .fx-announce__inner {
-      padding: 9px 16px;
-    }
+
   }
 </style>
 

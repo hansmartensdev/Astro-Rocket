@@ -13,7 +13,7 @@ From 1024px wide the header shows the menu; narrower screens get a menu button. 
 
 ## The announcement bar
 
-The bar sits above the header, on a gradient in the site's colour, with one or two announcements. Each is a link with an optional label such as "Demo", a title and a line. Visitors can close it, unless `closable` is `false`.
+The bar is a capsule above the floating header, in the header's own dark glass, with the hero's colour running behind both. It holds one or two announcements. Each is a link with an optional label such as "Demo", a title and a line. Visitors can close it, unless `closable` is `false`.
 
 It's set in `announcement` in `src/config/aurora.config.mjs`:
 
