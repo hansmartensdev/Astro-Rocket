@@ -47,11 +47,11 @@ export default function favicon() {
         const { buildFaviconSvg, buildFaviconIconSvg } = await import('../src/lib/favicon/svg.ts');
         if (showsRocket(name)) {
           const { Rocket } = await import('lucide');
-          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(Rocket, hex[600], '#ffffff', 48, hex[800]));
+          await writeFile(join(out, 'favicon.svg'), buildFaviconIconSvg(Rocket, hex[500], '#ffffff', 48, hex[700]));
           logger.info(`favicon.svg: the rocket in ${color}`);
           return;
         }
-        await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, hex[600], '#ffffff', 48, hex[800]));
+        await writeFile(join(out, 'favicon.svg'), buildFaviconSvg(letter, hex[500], '#ffffff', 48, hex[700]));
         logger.info(`favicon.svg: "${letter}" in ${color}`);
       },
     },

@@ -96,12 +96,13 @@ const linkGroups = [
 </Footer>
 
 <style>
-  /* The footer is dark in both modes: the same dark blue-grey as the page in
-     dark mode (`html.dark:root` in theme.css), so it's one footer whatever
-     the visitor picks. `dark rk-dark-scope` gives everything in it the dark
-     colours. */
+  /* The footer is dark in both modes, one step darker than the page in
+     dark mode (L 13% against 17%, `html.dark:root` in theme.css), so it never
+     runs into the part above it, whatever its colour, and it's one footer
+     whatever the visitor picks. `dark rk-dark-scope` gives everything in it
+     the dark colours. */
   :global(.rk-footer.rk-dark-scope) {
-    --background: oklch(17% 0.03 var(--rk-hue));
+    --background: oklch(13% 0.025 var(--rk-hue));
     background-color: var(--background);
   }
   /* The credit's links: underlined, so they read as links in the grey line. */
