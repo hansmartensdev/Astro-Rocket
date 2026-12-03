@@ -268,11 +268,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     -webkit-mask-size: 44px 44px;
     mask-size: 44px 44px;
   }
-  /* Every page: from the brand's 600 at the top into a very
+  /* Every page: from the brand's 700 at the top into a very
      dark shade of it (the 900 mixed half with black, a "975"), so the hero
      stays in the site's colour all the way down. */
   .rk-hero--deep::before {
-    background: linear-gradient(to bottom, var(--brand-600) 0%, color-mix(in oklch, var(--brand-900) 50%, black) 100%);
+    background: linear-gradient(to bottom, var(--brand-700) 0%, color-mix(in oklch, var(--brand-900) 50%, black) 100%);
   }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
