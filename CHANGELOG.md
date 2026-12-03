@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The other pages' heroes stay in the site's colour:** every hero but the homepage's runs from the brand's 500 into its 950 at the foot, instead of into black. The homepage keeps 2.7's hero, into black. The line under the heading is a lighter silver, so it keeps 4.5:1 over the lighter lower part.
 - **The hero, the covers and the call to action as on Astro Rocket 2.7:** every page's hero runs from the site's bright 500 at the top into black at the foot. The covers the theme draws run from the 500 into the 900 with a grid of fine light lines that fades out towards the edges. The call to action before the footer is a rounded card on the page in the same colours, with a deep shadow in light mode; its eyebrow sits on a dark see-through pill. All text on them keeps 4.5:1 (3:1 for the large headings) in all three colours.
 - **The announcement bar is a capsule:** it sits above the floating header in the header's own dark glass, with the hero's colour running behind both, instead of on a strip of its own. The homepage's hero now reaches the bottom of the window with the bar on too, and the other pages' pill still lines up with the homepage's.
 - **The announcement bar the header's colour, without a line on top:** the bar's glass has a little of the site's hue, so it comes out at the header's own colour on the hero's bright top instead of greyish-cyan, and the edge of both capsules is faint (5% white), so it no longer reads as a light line along the top.
