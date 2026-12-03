@@ -3,7 +3,7 @@
  * ClosingBand
  *
  * The last section before the footer, on a deep panel in the site's colour: two glows of
- * the brand colour, a faint grid that fades out, and grain. Whatever goes
+ * the brand colour and grain (no grid). Whatever goes
  * in the slot reads white on it: the band remaps the --color-* tokens the
  * way .invert-section does (styles/global.css), so the components inside
  * need no changes. A section in the slot drops its own background.
@@ -14,7 +14,6 @@
 ---
 
 <div class="fx-band">
-  <div class="fx-band__grid" aria-hidden="true"></div>
   <div class="fx-band__grain" aria-hidden="true"></div>
   <div class="fx-band__content">
     <slot />
@@ -28,7 +27,7 @@
     overflow: hidden;
     color: var(--color-foreground);
     background:
-      radial-gradient(70% 90% at 88% 8%, var(--brand-600) 0%, transparent 62%),
+      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
       radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
       var(--brand-900);
 
@@ -52,20 +51,11 @@
     --color-primary-hover: oklch(94% 0.03 var(--rk-hue));
     --color-primary-foreground: var(--brand-900);
   }
-  .fx-band__grid,
   .fx-band__grain {
     position: absolute;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-  }
-  .fx-band__grid {
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
-    background-size: 44px 44px;
-    -webkit-mask-image: radial-gradient(75% 85% at 72% 40%, #000 15%, transparent 75%);
-    mask-image: radial-gradient(75% 85% at 72% 40%, #000 15%, transparent 75%);
   }
   .fx-band__grain {
     opacity: 0.4;
