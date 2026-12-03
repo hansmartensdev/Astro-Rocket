@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A lighter band look:** the homepage hero on tablets and desktops, the "Let's talk" band and the covers on cards, posts and projects are one step lighter: the brand's 800 with glows of the 500 and the 600, in light and dark mode. The band's small grey text is a little lighter, so all text keeps 4.5:1.
 - **The demo project's gallery:** four pictures of the theme on a MacBook and an iPhone, the homepage and the projects in Violet and in Blue, on a light ground in the same colour, so the devices stand out.
 - **No lines between the sections:** the lit lines under the hero, between the sections, above the closing band and above the footer are gone, in light and dark mode. Each part has its own background, and the change of background is the border. `EdgeLight` and the `edge` prop of `Section` and `ClosingCta` are removed. The divider above the footer's copyright stays.
 - **More projects:** a project's page shows the three projects that follow it, three in a row. With fewer, the cards keep that size and sit in the middle.

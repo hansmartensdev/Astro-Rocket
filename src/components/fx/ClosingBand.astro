@@ -2,14 +2,14 @@
 /**
  * ClosingBand
  *
- * The last section before the footer, on a deep panel in the site's colour: two glows of
+ * The last section before the footer, on a panel in the site's colour: two glows of
  * the brand colour and grain (no grid). Whatever goes
  * in the slot reads white on it: the band remaps the --color-* tokens the
  * way .invert-section does (styles/global.css), so the components inside
  * need no changes. A section in the slot drops its own background.
  *
- * Contrast: the lightest the panel gets is the brand's 600 step, where the
- * muted text (--band-muted) still has 4.5:1 or more.
+ * Contrast: the panel is the brand's 800 with glows of the 500 and the 600;
+ * where it's lightest, the muted text (--band-muted) still has 4.5:1 or more.
  */
 ---
 
@@ -27,12 +27,12 @@
     overflow: hidden;
     color: var(--color-foreground);
     background:
-      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
-      radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
-      var(--brand-900);
+      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-500) 65%, transparent) 0%, transparent 62%),
+      radial-gradient(80% 90% at 6% 100%, var(--brand-600) 0%, transparent 66%),
+      var(--brand-800);
 
-    --band-muted: oklch(88% 0.04 var(--rk-hue));
-    --color-background: var(--brand-900);
+    --band-muted: oklch(95% 0.018 var(--rk-hue));
+    --color-background: var(--brand-800);
     --color-foreground: #fff;
     --color-foreground-secondary: oklch(93% 0.025 var(--rk-hue));
     --color-foreground-muted: var(--band-muted);
