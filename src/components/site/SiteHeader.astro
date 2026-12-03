@@ -104,8 +104,8 @@ const actions = [
     width: calc(100% - 2rem);
   }
   /* A glass capsule, after deployvelocity.com's header, at rest and on
-     scroll, over the hero and on a dark page: dark tinted glass with a lit
-     top edge, the page (the light and the dots) blurred behind it, and a
+     scroll, over the hero and on a dark page: dark tinted glass with a thin
+     edge, the page (the light and the dots) blurred behind it, and a
      soft shadow. In light mode below the hero the light capsule stays.
      In the base layer: the header's own colours are !important Tailwind
      utilities, and for !important rules an earlier layer wins. */
@@ -119,9 +119,7 @@ const actions = [
     html.dark .aurora-top .aurora-header {
       background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
       border-color: rgb(255 255 255 / 0.12) !important;
-      box-shadow:
-        inset 0 1px 0 rgb(255 255 255 / 0.12),
-        0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
+      box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
       -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
       backdrop-filter: blur(22px) saturate(1.6) !important;
     }
