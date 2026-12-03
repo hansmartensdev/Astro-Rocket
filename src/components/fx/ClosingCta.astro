@@ -72,6 +72,17 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
 </div>
 
 <style>
+  /* The closing part takes its turn in the zebra: the opposite of the
+     section before it, so it never runs into it. After a section in the
+     page's own colour (or a post's or project's text) it's the second
+     background (--rk-alt); after one in the second background it's the
+     page's own colour. The footer, a step darker, then always differs. */
+  .rk-cta {
+    background: var(--rk-alt);
+  }
+  :global(.rk-section--alt) + .rk-cta {
+    background: transparent;
+  }
   .rk-cta :global(.rk-cta__card) {
     border-radius: 1.25rem;
   }

@@ -77,9 +77,10 @@ const home = localizeRoute('home', getLocale(Astro));
     width: 30px;
     height: 30px;
     border-radius: 7px;
-    /* From brand 600 to 800: white keeps 4.5:1 or more over the middle of
-       the badge, where the letter is, in every colour (7.3:1 blue, 8.7:1 violet, 7.2:1 emerald). */
-    background: linear-gradient(135deg, var(--brand-600), var(--brand-800));
+    /* From brand 500 to 700, as bright as Astro Rocket 2.7's badge: white
+       keeps 4.5:1 or more over the middle of the badge, where the letter
+       is, in every colour (5.1:1 blue, 5.9:1 violet, 4.6:1 emerald). */
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-700));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
     color: #fff;
     font-size: 1.1rem;
