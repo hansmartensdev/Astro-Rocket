@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The hero's pill at the same height on a laptop:** on a desktop window up to about 910px high, the other pages' hero starts its pill at the same height as the homepage's (192px from the top at 800px high and lower), so it doesn't jump between pages. Taller windows and phones are unchanged.
 - **The earlier heroes, closing band and covers are back:** every page's hero is the gradient from top to bottom again, the homepage's on every screen size, and every page but the homepage has its grid of fine lines again, only in the middle on a desktop (`grid` on `RocketHero`, on by default; the homepage sets `grid={false}`). About, Contact and Search drop the band's look. The "Let's talk" band stays as it was, without the grid. The covers the theme draws are in Astro Orbit's style again, the site's colour from top to foot with the corner marks, the same in light and dark mode.
 - **The demo project's gallery:** four pictures of the theme on a MacBook and an iPhone, the homepage and the projects in Violet and in Blue, on a light ground in the same colour, so the devices stand out.
 - **No lines between the sections:** the lit lines under the hero, between the sections, above the closing band and above the footer are gone, in light and dark mode. Each part has its own background, and the change of background is the border. `EdgeLight` and the `edge` prop of `Section` and `ClosingCta` are removed. The divider above the footer's copyright stays.
