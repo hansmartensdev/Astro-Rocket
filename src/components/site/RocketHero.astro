@@ -395,12 +395,12 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     padding: 7px 16px 7px 12px;
     border: 1px solid color-mix(in oklch, var(--brand-400) 35%, transparent);
     border-radius: 999px;
-    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    /* A solid ground in the brand's 700, so the hero's grid doesn't show
+       through and its grey keeps 4.5:1 at the bright top of the hero. */
+    background: var(--brand-700);
     font-size: 13px;
     font-weight: 500;
-    color: var(--color-foreground);
+    color: oklch(86% 0.018 var(--rk-hue));
   }
   /* The pulsing light: a dot in the site's colour with a ring that keeps
      spreading out and fading. Under reduced motion the dot stays lit and
@@ -505,9 +505,12 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     margin: 28px auto 0;
     font-size: clamp(1.05rem, 1.6vw, 1.25rem);
     line-height: 1.6;
-    /* A light silver with a trace of the site's colour: it keeps 4.5:1 over
-       the lightest part of the hero behind it, which runs into the 950. */
-    color: oklch(90% 0.015 var(--rk-hue));
+    /* The hero's text steps down in grey: the heading in the silver, this
+       line a softer grey, the tools under the buttons a darker one. The
+       other pages' heroes are lighter at this height, so there the line is
+       a step lighter. Each keeps at least 4.5:1 against the hero behind it,
+       on a desktop and a phone. */
+    color: oklch(80% 0.02 var(--rk-hue));
     /* No single short word left alone on the last line. */
     text-wrap: pretty;
   }
@@ -593,6 +596,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     width: 100%;
     max-width: 72rem;
     text-align: left;
+  }
+  .rk-hero--page .rk-hero__lead {
+    color: oklch(86% 0.018 var(--rk-hue));
   }
   .rk-hero__inner--split .rk-hero__lead {
     margin-inline: 0;

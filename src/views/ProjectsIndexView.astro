@@ -130,10 +130,12 @@ const lead = tag
     padding: 8px 14px;
     border: 1px solid color-mix(in oklch, var(--brand-400) 35%, transparent);
     border-radius: 999px;
-    background: color-mix(in oklch, var(--brand-500) 12%, transparent);
+    /* Solid, the brand's 700 like the hero's pill, so the hero's grid
+       doesn't show through. */
+    background: var(--brand-700);
     font-size: 14px;
     font-weight: 500;
-    color: var(--color-foreground);
+    color: oklch(86% 0.018 var(--rk-hue));
     text-decoration: none;
     transition: border-color 0.2s;
   }
@@ -142,7 +144,8 @@ const lead = tag
     border-color: var(--brand-400);
   }
   .pj-tag[aria-current='page'] {
-    background: color-mix(in oklch, var(--brand-500) 30%, transparent);
+    /* The chosen tag: the hero's silver for its words, with its lit edge. */
+    color: oklch(94% 0.012 var(--rk-hue));
   }
   .pj-tag:focus-visible,
   .pj-page:focus-visible {
