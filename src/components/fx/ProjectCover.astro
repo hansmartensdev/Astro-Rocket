@@ -58,9 +58,9 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     overflow: hidden;
     /* The Let's talk band's look (fx/ClosingBand): a deep ground with a
        glow at the top right and a softer one at the bottom left. */
-    --glow-1: var(--brand-500);
-    --glow-2: var(--brand-600);
-    --ground: var(--brand-800);
+    --glow-1: var(--brand-600);
+    --glow-2: var(--brand-700);
+    --ground: var(--brand-900);
     --band:
       radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--glow-1) 65%, transparent) 0%, transparent 62%),
       radial-gradient(80% 90% at 6% 100%, var(--glow-2) 0%, transparent 66%),
@@ -100,11 +100,30 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     display: none;
   }
   .fx-cover--magenta {
+    --glow-1: oklch(50% 0.22 330);
+    --glow-2: oklch(42% 0.18 330);
+    --ground: oklch(24% 0.1 330);
+  }
+  .fx-cover--emerald {
+    --glow-1: oklch(52% 0.13 165);
+    --glow-2: oklch(44% 0.11 165);
+    --ground: oklch(27% 0.065 165);
+  }
+  /* Light mode: the same band one step lighter, so the covers don't sit
+     as dark blocks on the light page. The ground is the brand's 800, the
+     glows the 500 and the 600. The word, the icon, the corner marks and
+     the grid stay white. */
+  :global(html:not(.dark)) .fx-cover {
+    --glow-1: var(--brand-500);
+    --glow-2: var(--brand-600);
+    --ground: var(--brand-800);
+  }
+  :global(html:not(.dark)) .fx-cover--magenta {
     --glow-1: oklch(63% 0.25 330);
     --glow-2: oklch(50% 0.22 330);
     --ground: oklch(34% 0.14 330);
   }
-  .fx-cover--emerald {
+  :global(html:not(.dark)) .fx-cover--emerald {
     --glow-1: oklch(63% 0.14 165);
     --glow-2: oklch(50% 0.12 165);
     --ground: oklch(34% 0.077 165);

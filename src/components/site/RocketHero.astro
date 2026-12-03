@@ -243,14 +243,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     );
   }
   /* The band ground (ground="band"): the closing band's look,
-     as on the "Let's talk" band at the foot of each page: the site's 800
-     shade, a glow of the 500 at the top right and of the 600 at the bottom
+     as on the "Let's talk" band at the foot of each page: the site's 900
+     shade, a softer glow of the 600 at the top right and of the 700 at the bottom
      left, and a grid of fine light lines, strongest towards the right. */
   .rk-hero--band::before {
     background:
-      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-500) 65%, transparent) 0%, transparent 62%),
-      radial-gradient(80% 90% at 6% 100%, var(--brand-600) 0%, transparent 66%),
-      var(--brand-800);
+      radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
+      radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
+      var(--brand-900);
   }
   .rk-hero--band .rk-hero__glass,
   .rk-hero--band .rk-hero__side,
@@ -610,16 +610,16 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     animation: none;
   }
   /* The homepage hero (size 'full') on a tablet or a desktop: the closing
-     band's look, as the "Let's talk" band (the brand's 800 with a glow of
-     the 500 at the top right and of the 600 at the bottom left). Phones keep
+     band's look, as the "Let's talk" band (the brand's 900 with a glow of
+     the 600 at the top right and of the 700 at the bottom left). Phones keep
      the gradient, upright and sideways: narrower than 768px, or lower than
      540px when held sideways. */
   @media (min-width: 768px) and (min-height: 540px) {
     .rk-hero--full.rk-hero--deep::before {
       background:
-        radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-500) 65%, transparent) 0%, transparent 62%),
-        radial-gradient(80% 90% at 6% 100%, var(--brand-600) 0%, transparent 66%),
-        var(--brand-800);
+        radial-gradient(70% 90% at 88% 8%, color-mix(in oklch, var(--brand-600) 65%, transparent) 0%, transparent 62%),
+        radial-gradient(80% 90% at 6% 100%, var(--brand-700) 0%, transparent 66%),
+        var(--brand-900);
     }
     .rk-hero--full.rk-hero--deep::after,
     .rk-hero--full.rk-hero--deep .rk-hero__glass,

@@ -9,7 +9,7 @@ order: 1
 
 Behind the page is its own plain background, set by `src/components/fx/LightField.astro`. Nothing moves or glows behind it: the moving light, its still glow and the dot pattern are gone, so the page is calm. The rhythm comes from the sections, which take turns on two backgrounds (the zebra): a `default` section is the page's own background, a `secondary` one the second background, `--rk-alt` in `src/styles/theme.css`, a quiet solid shade with a hint of the site's colour, in both modes.
 
-Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, without a pattern (`grid` on `RocketHero` adds a grid of fine lines); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look (the site's 800 with glows of the 500 and the 600; the homepage hero has it on tablets and desktops), and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
+Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's 700 shade at the top, without a pattern (`grid` on `RocketHero` adds a grid of fine lines); it fades into a very dark shade of the site's colour (its 900 mixed half with black). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
 
 ## The lit borders
 
@@ -27,7 +27,7 @@ Cards and tiles (elements with `data-spot`) have an edge in the site's colour, s
 
 A post's card ends in "Read the post" and a project's card in "View the project", with an arrow that moves a little on hover. The whole card is one link.
 
-The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) have the "Let's talk" band's look, the site's 800 with glows of the 500 and the 600, and four corner marks, the word and the icon. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines. It's the same in light and dark mode; the word, the icon and the marks are white.
+The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) have the "Let's talk" band's look, a deep ground in the site's colour with two soft glows, and four corner marks, the word and the icon. On the cards they have no grid; a post's own page, and a project's page without a gallery or picture, show the cover with a grid of fine lines. In light mode the cover is the same band one step lighter (the ground the brand's 800), so it doesn't sit as a dark block on the light page; the word, the icon and the marks stay white.
 
 ## The animations
 
