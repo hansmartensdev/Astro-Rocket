@@ -549,6 +549,16 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-hero--page .rk-hero__title {
     font-size: clamp(2.4rem, 5.5vw, 4.5rem);
   }
+  /* A laptop's browser window, wide but not tall (up to about 900px
+     high): the homepage's hero then fills the window and its pill sits
+     higher, 72px under the header at 800px high and lower. The other
+     pages' pill follows it to the same height, so it doesn't jump between
+     pages. From about 910px high both are at 120px, as before. */
+  @media (min-width: 1024px) {
+    .rk-hero--page {
+      padding-top: clamp(72px, calc(50vh - 334px), 120px);
+    }
+  }
   /* On a phone held upright the heading wraps onto three to five lines;
      the desktop's tight leading would press them together, so they get
      more room there. */
