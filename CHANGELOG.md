@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **One primary button wherever the ground is dark:** the hero's button, the header's, the announcement bar's tag, the closing band's button and every primary button in dark mode (the contact form's, a post's) are now the same flat soft silver, with a thin edge and dark text (16.3:1), a step lighter on hover. The soft gradient is gone, and the closing band's button is no longer white.
 - **The gallery pictures on a laptop alone:** the demo's Astro Rocket project shows the theme on a larger laptop, without the phone, on a light neutral grey with a faint glow of the site's colour under it, instead of on the brand colour.
 - **The demo shows the colour switch:** two dots in the footer, blue and violet, so a visitor can see the theme in each colour. The browser keeps the choice for the next page, and the privacy page says so. `colorSwitch: false` in `src/config/aurora.config.mjs` takes the dots away and keeps the one colour in `color`.
 - **No jump arriving on a post or a project in Safari:** moving from another page, the old page used to fade out over the new post's or project's picture and title while they rose, and the project cards' covers stayed on top of the picture for a moment; Safari showed it as a jump. Arriving on a post or a project, the old page now goes at once and the page's own rise plays on its own, as on a first visit.

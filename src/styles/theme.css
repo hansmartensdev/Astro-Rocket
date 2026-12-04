@@ -110,6 +110,25 @@ html.dark:root {
 }
 
 /*
+ * One primary button wherever the ground is dark: in dark mode, in the hero,
+ * the header over it and the closing band. The hero's soft silver, flat, with
+ * a thin edge and dark text (16.3:1); a step lighter on hover.
+ */
+html.dark:root {
+  --primary: oklch(94% 0.012 var(--rk-hue));
+  --primary-hover: oklch(96.5% 0.01 var(--rk-hue));
+  --primary-foreground: oklch(16% 0.03 var(--rk-hue));
+}
+html.dark .bg-primary[class~="hover:bg-primary/90"],
+.fx-band .bg-primary[class~="hover:bg-primary/90"] {
+  border-color: oklch(82% 0.018 var(--rk-hue));
+}
+html.dark .bg-primary[class~="hover:bg-primary/90"]:hover,
+.fx-band .bg-primary[class~="hover:bg-primary/90"]:hover {
+  background-color: oklch(96.5% 0.01 var(--rk-hue));
+}
+
+/*
  * The dividers that stand on their own in the content: above the footer's
  * copyright, under a post's or a project's text, and above the related
  * posts. 2px in the stronger border colour, so they read as a line, not a
@@ -196,12 +215,6 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 :root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *, .fx-band *):hover {
   background-color: var(--primary-hover);
 }
-/* In the closing band the primary button is white with dark text in both
-   modes: on hover it takes the site's palest tint (the 100), not the page's dark
-   brand colour, which would put dark text on a dark button. */
-.fx-band [class~="hover:bg-primary/90"]:hover {
-  background-color: var(--brand-100);
-}
 
 /* --- The buttons under a project's or post's title (a `post-buttons` row) ---
    The main button is solid: in dark mode the hero's soft silver button
@@ -210,12 +223,11 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
    `secondary`). */
 .dark .post-buttons .bg-primary {
   background-color: oklch(94% 0.012 var(--rk-hue));
-  background-image: linear-gradient(oklch(94% 0.012 var(--rk-hue)), oklch(88% 0.016 var(--rk-hue)));
   border-color: oklch(82% 0.018 var(--rk-hue));
   color: oklch(16% 0.03 var(--rk-hue));
 }
 .dark .post-buttons .bg-primary:hover {
-  background-image: linear-gradient(oklch(96.5% 0.01 var(--rk-hue)), oklch(91% 0.014 var(--rk-hue)));
+  background-color: oklch(96.5% 0.01 var(--rk-hue));
 }
 
 /*

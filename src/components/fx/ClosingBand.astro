@@ -49,9 +49,10 @@ const { class: cls } = Astro.props;
     --color-muted: rgb(255 255 255 / 0.08);
     --color-muted-foreground: var(--band-muted);
     --color-ring: #fff;
-    --color-primary: #fff;
-    --color-primary-hover: oklch(94% 0.03 var(--rk-hue));
-    --color-primary-foreground: var(--brand-900);
+    /* The primary button is the hero's soft silver (theme.css). */
+    --color-primary: oklch(94% 0.012 var(--rk-hue));
+    --color-primary-hover: oklch(96.5% 0.01 var(--rk-hue));
+    --color-primary-foreground: oklch(16% 0.03 var(--rk-hue));
   }
   .fx-band__grid {
     position: absolute;
