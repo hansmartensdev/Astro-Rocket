@@ -278,6 +278,14 @@ html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(
 html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *):hover {
   border-color: var(--brand-400);
 }
+/* Wherever the ground is dark (dark mode, the hero, the closing band), an
+   outline button's text and icon are the hero's soft silver, the same as
+   the primary button beside it. Not in Velocity's bright brand and invert
+   bands, which keep their own dark text. */
+html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.brand-section, .invert-section) *),
+:is(.rk-hero, .fx-band) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"] {
+  color: oklch(94% 0.012 var(--rk-hue));
+}
 /* Light mode: the same outline buttons have an edge in the site's colour,
    as the cards (the 300), the 500 on hover, and their text and icon in the
    brand's 700. */
