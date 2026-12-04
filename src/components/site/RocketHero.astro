@@ -226,12 +226,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
      a step lighter on hover. */
   .rk-hero :global(.bg-primary) {
     background-color: oklch(94% 0.012 var(--rk-hue)) !important;
-    background-image: linear-gradient(oklch(94% 0.012 var(--rk-hue)), oklch(88% 0.016 var(--rk-hue))) !important;
     border-color: oklch(82% 0.018 var(--rk-hue)) !important;
     color: oklch(16% 0.03 var(--rk-hue)) !important;
   }
   .rk-hero :global(.bg-primary:hover) {
-    background-image: linear-gradient(oklch(96.5% 0.01 var(--rk-hue)), oklch(91% 0.014 var(--rk-hue))) !important;
+    background-color: oklch(96.5% 0.01 var(--rk-hue)) !important;
   }
   /* The gradient ground (gradient): the brand's 600 at the top, behind the
      header too, through the 800 into black at the bottom, as Astro Rocket

@@ -55,16 +55,15 @@ const actions = [
     border-radius: 9999px;
   }
   /* Where the header is dark (dark mode, or over the hero), its light button
-     is the hero's: its soft silver with a gradient, a thin edge and dark
+     is the hero's: its flat soft silver, a thin edge and dark
      text, the same as the hero's heading and button; lighter on hover. */
   :is(.dark .aurora-header, .aurora-header.dark) .bg-primary {
     background-color: oklch(94% 0.012 var(--rk-hue));
-    background-image: linear-gradient(oklch(94% 0.012 var(--rk-hue)), oklch(88% 0.016 var(--rk-hue)));
     border-color: oklch(82% 0.018 var(--rk-hue));
     color: oklch(16% 0.03 var(--rk-hue));
   }
   :is(.dark .aurora-header, .aurora-header.dark) .bg-primary:hover {
-    background-image: linear-gradient(oklch(96.5% 0.01 var(--rk-hue)), oklch(91% 0.014 var(--rk-hue)));
+    background-color: oklch(96.5% 0.01 var(--rk-hue));
   }
   :root {
     --announce-h: 0px;

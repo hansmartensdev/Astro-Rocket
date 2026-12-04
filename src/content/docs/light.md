@@ -21,7 +21,7 @@ In dark mode the page's own background, the darker half of the zebra, is a dark 
 
 ## The buttons
 
-A page has two kinds of button. The primary one is solid: on a light page in the site's 600, in the hero, the header and dark mode's project buttons the hero's soft silver (a light grey with a trace of the site's colour) with a soft gradient, a thin edge and dark text. The hero's heading and the announcement bar's tag are the same silver, so the light parts of the hero match. The secondary one is an outline on a transparent ground. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. Outline buttons on the page have an edge in the site's colour in both modes, and in light mode their text too; in the hero and the closing band they're light.
+A page has two kinds of button. The primary one is solid: on a light page in the site's 600, wherever the ground is dark (the hero, the header, the closing band and every primary button in dark mode) the hero's soft silver (a light grey with a trace of the site's colour), flat, with a thin edge and dark text. The hero's heading and the announcement bar's tag are the same silver, so the light parts of the hero match. The secondary one is an outline on a transparent ground. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. Outline buttons on the page have an edge in the site's colour in both modes, and in light mode their text too; wherever the ground is dark (the hero, the closing band, dark mode) their text is the hero's silver, and in the hero and the closing band their edge is light.
 
 ## The cards
 
