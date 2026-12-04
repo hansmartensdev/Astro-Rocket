@@ -53,10 +53,11 @@
       const block = textOnly ? parent! : h;
       if (!block.closest('[data-reveal], [data-reveal-children]')) block.setAttribute('data-reveal', block.dataset.reveal ?? '');
     }
-    // Rows of cards or steps: their items in a cascade.
+    // Rows of cards or steps: their items in a cascade. A list inside a card
+    // (a plan's features) moves with its card, never line by line.
     for (const list of main.querySelectorAll<HTMLElement>('ul, ol')) {
       const items = [...list.children].filter((c) => c.tagName === 'LI');
-      if (items.length < 2 || list.closest('nav, details, form, .prose, .fx-ticker, [data-reveal-children]')) continue;
+      if (items.length < 2 || list.closest('nav, details, form, .prose, .fx-ticker, [data-reveal-children], [data-spot]')) continue;
       if (list.hasAttribute('data-reveal-children')) continue;
       list.setAttribute('data-reveal-children', '');
     }
@@ -141,7 +142,7 @@
 
     for (const el of main.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-children]')) {
       if (el.hasAttribute('data-reveal-children')) {
-        if (el.closest(SKIP) || el.parentElement?.closest('.rv')) continue;
+        if (el.closest(SKIP) || el.parentElement?.closest('.rv, .rv-rise')) continue;
         // A row of cards: each card waits for itself. Cards already on the
         // first screen rise into place one after another just after the
         // hero, without fading, so the page's largest paint never waits.

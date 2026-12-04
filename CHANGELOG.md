@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A card moves as one, also on the first screen:** a list inside a card, such as a plan's features, no longer rises in line by line when the card is already on the screen as the page opens (the Starter plan on the Pricing page, on a phone). Each card rises in as one block, one after another.
 - **One primary button wherever the ground is dark:** the hero's button, the header's, the announcement bar's tag, the closing band's button and every primary button in dark mode (the contact form's, a post's) are now the same flat soft silver, with a thin edge and dark text (16.3:1), a step lighter on hover. The soft gradient is gone, and the closing band's button is no longer white. The outline buttons beside them have their text and icon in the same silver instead of white.
 - **The gallery pictures on a laptop alone:** the demo's Astro Rocket project shows the theme on a larger laptop, without the phone, on a light neutral grey with a faint glow of the site's colour under it, instead of on the brand colour.
 - **The demo shows the colour switch:** two dots in the footer, blue and violet, so a visitor can see the theme in each colour. The browser keeps the choice for the next page, and the privacy page says so. `colorSwitch: false` in `src/config/aurora.config.mjs` takes the dots away and keeps the one colour in `color`.
