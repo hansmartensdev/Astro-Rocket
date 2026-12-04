@@ -1,10 +1,10 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, 3 colours, 4 languages, MIT licence." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, 2 colours, 4 languages, MIT licence." width="100%"></p>
 
 <p align="center">Check out <a href="https://github.com/hansmartensdev/Astro-Orbit">Astro Orbit</a>, my other theme, with a 3D hero.</p>
 
 # Astro Rocket
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of three colours and one of four languages. Put your own name in place of "Astro Rocket" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in one of two colours and one of four languages. Put your own name in place of "Astro Rocket" and change the text.
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
@@ -19,7 +19,7 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour and always take the other background from the section they sit in, in both modes. There are no lines between the sections: each has its own background. The footer is dark in both modes.
 - **A hero in the site's colour** on every page, the same in light and dark mode: a gradient from the colour's 700 into a very dark shade of it, with a grid of fine lines on every page but the homepage.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
-- **Three colours:** Blue (the default), Violet or Emerald, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
+- **Two colours:** Blue (the default) or Violet, set in one file. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Search** with Pagefind: the posts' and projects' topics before anything is typed, then results as cards with filters for posts, projects and pages.
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
@@ -62,8 +62,8 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
-| `color` | The site's colour: `'violet'`, `'blue'` or `'emerald'` |
-| `colorSwitch` | `true` shows three dots in the footer for visitors to choose the colour; `false` keeps one; the demo shows it |
+| `color` | The site's colour: `'blue'` or `'violet'` |
+| `colorSwitch` | `true` shows two dots in the footer for visitors to choose the colour; `false` keeps one; the demo shows it |
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |
