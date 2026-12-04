@@ -76,11 +76,14 @@ const siteConfig: SiteConfig = {
   url: SITE_URL || 'https://astrorocket.dev',
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
-  author: 'Hans Martens',
-  // The demo's fictive contact address; replace it with your own
-  email: 'hello@hansmartens.dev',
-  // Your profiles (GitHub, LinkedIn, …): used for schema.org sameAs and the contact page
-  socialLinks: ['https://github.com/hansmartensdev', 'https://www.linkedin.com/in/hansmartensdev/'],
+  // The demo's author is made up; put your own name here
+  author: 'Alex Morgan',
+  // Shown on the contact and privacy pages, and where contact messages go.
+  // The demo's is a placeholder; use your own
+  email: 'hello@example.com',
+  // Your profiles (GitHub, LinkedIn, …): used for schema.org sameAs and the
+  // contact page. The demo links to the sites themselves, with no profile
+  socialLinks: ['https://github.com/', 'https://www.linkedin.com/'],
   // Twitter metadata - update with your actual handles or remove
   // twitter: {
   //   site: '@yourhandle',

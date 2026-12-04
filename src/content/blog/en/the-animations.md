@@ -2,7 +2,7 @@
 title: "The Animations"
 description: "What moves in Astro Rocket, and how it stays calm for readers who ask for less motion."
 publishedAt: 2026-11-23
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "motion"
 icon: "sparkles"

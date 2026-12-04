@@ -100,7 +100,8 @@ export const headerConfig: {
   actions: [
     {
       icon: 'github',
-      href: 'https://github.com/hansmartensdev/Astro-Rocket',
+      // The demo links to GitHub itself; put your own profile or repository here
+      href: 'https://github.com/',
       label: 'nav.github',
       iconOnly: true,
       target: '_blank',
