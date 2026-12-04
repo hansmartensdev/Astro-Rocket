@@ -2,7 +2,7 @@
 title: "Writing Posts and Adding Projects"
 description: "Where posts and projects live in Astro Rocket, and the fields that control their pages, cards and covers."
 publishedAt: 2026-11-24
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "posts & projects"
 icon: "pen-line"

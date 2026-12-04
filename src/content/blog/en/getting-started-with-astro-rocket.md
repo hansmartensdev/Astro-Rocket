@@ -2,7 +2,7 @@
 title: "Getting Started with Astro Rocket"
 description: "Install Astro Rocket, run it on your computer and put it online."
 publishedAt: 2026-11-27
-author: "Hans Martens"
+author: "Alex Morgan"
 category: product
 cover: "get started"
 icon: "rocket"
@@ -41,7 +41,7 @@ The site opens at `http://localhost:4321`. Change a file and the page reloads.
 
 Astro Rocket works on Vercel, Netlify and Cloudflare, and on any server that runs Node. When it builds on one of those three hosts, the theme picks the right adapter by itself. To choose one yourself, set `DEPLOY_TARGET` to `vercel`, `netlify`, `cloudflare` or `node`.
 
-On the host, set `SITE_URL` to your own address, such as `https://yourname.com`. The theme uses it for the sitemap, the links in search results and the share images.
+On the host, set `SITE_URL` to your own address, such as `https://example.com`. The theme uses it for the sitemap, the links in search results and the share images.
 
 ## Next
 
