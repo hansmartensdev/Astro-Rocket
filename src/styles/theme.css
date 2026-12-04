@@ -36,7 +36,6 @@
 :root {
   --rk-swatch-blue: oklch(62.1% 0.207 255);
   --rk-swatch-violet: oklch(63% 0.25 295);
-  --rk-swatch-emerald: oklch(64% 0.15 163);
 }
 
 [data-color="violet"] {
@@ -53,23 +52,6 @@
   --brand-800: oklch(34% 0.14 295);
   --brand-900: oklch(24% 0.1 295);
   --brand-950: oklch(17% 0.075 295);
-}
-[data-color="emerald"] {
-  /* Emerald, a deep green held at hue 163 all the way up. Its scale sits a
-     little darker than a bright green's would, so white text keeps 4.9:1 on
-     the 600 (the light-mode buttons) and 7.1:1 on the hero's 700. */
-  --rk-hue: 163;
-  --brand-50: oklch(97.5% 0.02 163);
-  --brand-100: oklch(94.5% 0.05 163);
-  --brand-200: oklch(89% 0.09 163);
-  --brand-300: oklch(82% 0.13 163);
-  --brand-400: oklch(73% 0.16 163);
-  --brand-500: oklch(64% 0.15 163);
-  --brand-600: oklch(52% 0.13 163);
-  --brand-700: oklch(44% 0.11 163);
-  --brand-800: oklch(36% 0.09 163);
-  --brand-900: oklch(27% 0.065 163);
-  --brand-950: oklch(19% 0.045 163);
 }
 
 /*

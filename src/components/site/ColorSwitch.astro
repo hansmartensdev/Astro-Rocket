@@ -1,6 +1,6 @@
 ---
 /**
- * ColorSwitch: the theme's three colours as round dots in the footer, for
+ * ColorSwitch: the theme's two colours as round dots in the footer, for
  * a visitor to choose from (aurora.config.mjs → colorSwitch; the demo shows
  * it, a site of your own normally doesn't).
  *
@@ -64,10 +64,6 @@ const colors = Object.keys(colorHex) as (keyof typeof colorHex)[];
   .rk-colors__dot[data-color-option='violet'] {
     background: var(--rk-swatch-violet);
     --swatch: var(--rk-swatch-violet);
-  }
-  .rk-colors__dot[data-color-option='emerald'] {
-    background: var(--rk-swatch-emerald);
-    --swatch: var(--rk-swatch-emerald);
   }
   /* The colour in use: a ring around the dot, in its own colour. */
   .rk-colors__dot[aria-pressed='true'],

@@ -1,6 +1,6 @@
 ---
 title: "Choose Your Colour"
-description: "Astro Rocket comes in violet, blue and emerald. One setting colours the whole site."
+description: "Astro Rocket comes in blue and violet. One setting colours the whole site."
 publishedAt: 2026-11-25
 author: "Hans Martens"
 category: product
@@ -10,7 +10,7 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Rocket has three colours: violet from Astro Aurora, blue, and emerald, a deep green. Blue is the default. You choose one in `src/config/aurora.config.mjs`:
+Astro Rocket has two colours: blue, and violet from Astro Aurora. Blue is the default. You choose one in `src/config/aurora.config.mjs`:
 
 ```js
 color: 'violet',
