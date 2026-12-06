@@ -21,7 +21,8 @@ interface Props {
   /** An icon above the label (Lucide name or brand mark). */
   icon?: string;
   sizes?: string;
-  /** Kept for older pages: every drawn cover has its grid now. */
+  /** The large cover at the top of a post or a project: its grid keeps
+      Astro Rocket's 60px cells. Without it (the cards) the grid is finer. */
   grid?: boolean;
   class?: string;
 }
@@ -63,8 +64,9 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     --foot: var(--brand-900);
     background: linear-gradient(to bottom, var(--top), var(--foot));
   }
-  /* The grid, as 2.7's: white lines 60px apart that fade out towards the
-     edges, on every drawn cover. */
+  /* The grid: fine white lines that fade out towards the edges, on every
+     drawn cover. On a card, as Astro Orbit's covers: sixteen columns at
+     every size, square cells, part of the picture rather than the screen. */
   .fx-cover::after {
     content: '';
     position: absolute;
@@ -73,9 +75,14 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     background-image:
       linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
       linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
-    background-size: 60px 60px;
+    background-size: 6.25cqi 6.25cqi;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
     mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+  }
+  /* The large cover at the top of a post or a project: Astro Rocket 2.7's
+     lines, 60px apart. */
+  .fx-cover--grid::after {
+    background-size: 60px 60px;
   }
   /* The corner marks: a thin light frame with rounded corners, drawn only at
      its four corners. */
