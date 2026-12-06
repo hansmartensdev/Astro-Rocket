@@ -5,7 +5,7 @@
  */
 import Input from '@/components/ui/form/Input/Input.astro';
 import Textarea from '@/components/ui/form/Textarea/Textarea.astro';
-import Button from '@/components/ui/form/Button/Button.astro';
+import ArrowFillButton from '@/components/site/ArrowFillButton.astro';
 import { cn } from '@/lib/cn';
 import { actions, getActionPath } from 'astro:actions';
 import { getLocale, useTranslations } from '@/i18n';
@@ -98,10 +98,7 @@ const messages = JSON.stringify({
 
   <div id="form-message" class="hidden text-sm" role="status" aria-live="polite"></div>
 
-  <Button type="submit" fullWidth id="submit-button">
-    <slot name="icon" />
-    <span data-label>{submitLabel}</span>
-  </Button>
+  <ArrowFillButton type="submit" id="submit-button" icon="send">{submitLabel}</ArrowFillButton>
 </form>
 
 <script>
@@ -126,14 +123,16 @@ const messages = JSON.stringify({
 
     const msg = JSON.parse(form.dataset.messages ?? '{}') as Messages;
     const translate = (text: string) => msg.errors[text] ?? text;
-    const label = button.querySelector<HTMLElement>('[data-label]') ?? button;
-    const submitLabel = label.textContent;
+    // The button's words (ArrowFillButton shows them twice).
+    const labels = [...button.querySelectorAll<HTMLElement>('[data-label]')];
+    const submitLabel = labels[0]?.textContent ?? '';
+    const setLabel = (text: string) => labels.forEach((l) => (l.textContent = text));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       button.disabled = true;
-      label.textContent = msg.sending;
+      setLabel(msg.sending);
       message.classList.add('hidden');
 
       try {
@@ -171,7 +170,7 @@ const messages = JSON.stringify({
         message.className = 'text-sm text-destructive';
       } finally {
         button.disabled = false;
-        label.textContent = submitLabel;
+        setLabel(submitLabel);
         message.classList.remove('hidden');
       }
     });

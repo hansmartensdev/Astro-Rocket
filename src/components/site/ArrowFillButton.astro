@@ -1,0 +1,236 @@
+---
+/**
+ * ArrowFillButton
+ *
+ * Astro Orbit's button, on Astro Rocket's colours and Lucide's icons: a large
+ * pill with a small disc at its right end. On hover (or keyboard focus) the
+ * disc grows to fill the whole pill, the colours swap, and the icon in the
+ * disc slides out to the right while a copy slides in from the left, in a
+ * disc of the other colour that keeps the circle at the right end.
+ *
+ * How it works: the disc is a copy of the whole button (same padding, same
+ * label) clipped down to a circle with `clip-path: inset(... round)`. Hover
+ * opens the clip to the full pill; because the copy lies exactly over the
+ * button, the label seems to change colour in place.
+ *
+ * Colours come from custom properties, so a place can set its own: the
+ * closing band (ClosingCta) uses the band's silver for `solid` and a light
+ * edge for `outline`. The defaults suit the page: a pill in the brand's
+ * 600 with white words and a light disc. Under reduced motion it swaps at once.
+ *
+ * Both labels carry `data-label`: a form's script that changes the words
+ * (Sending…) changes every `[data-label]` in the button.
+ */
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { cn } from '@/lib/cn';
+
+interface Props {
+  href?: string;
+  variant?: 'solid' | 'outline';
+  /** 'md' is 48px high, to sit beside a large input (the newsletter). */
+  size?: 'lg' | 'md';
+  /** A Lucide name for the icon in the disc; an arrow by default. */
+  icon?: string;
+  target?: string;
+  /** For a form button (no href): submit, button or reset. */
+  type?: 'submit' | 'button' | 'reset';
+  id?: string;
+  class?: string;
+}
+
+const { href, variant = 'solid', size = 'lg', icon = 'arrow-right', target, type = 'button', id, class: className } = Astro.props;
+
+// The label shows twice (in the pill and in the disc's copy), so it is
+// rendered from the slot once.
+const label = await Astro.slots.render('default');
+const classes = cn('afb', variant === 'outline' && 'afb--outline', size === 'md' && 'afb--md', className);
+const Tag = href ? 'a' : 'button';
+const attrs = href
+  ? { href, target, rel: target === '_blank' ? 'noopener noreferrer' : undefined }
+  : { type };
+---
+
+<Tag class={classes} id={id} {...attrs}>
+  <span class="afb__label" data-label><Fragment set:html={label} /></span>
+  <span class="afb__fill" aria-hidden="true">
+    <span class="afb__label" data-label><Fragment set:html={label} /></span>
+    <span class="afb__glyph">
+      <Icon name={icon} class="afb__swap" />
+      <Icon name={icon} class="afb__swap" />
+    </span>
+  </span>
+</Tag>
+
+<style>
+  .afb {
+    /* The disc is (height - 2 * inset) across; the right padding leaves
+       room for it plus a gap, so the label never sits under it. */
+    --afb-inset: 0.5rem;
+    --afb-disc: 2.75rem;
+    --afb-pad-left: 2.25rem;
+    --afb-pad-right: calc(var(--afb-pad-left) + var(--afb-disc) + var(--afb-inset));
+    --afb-ease: cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    --afb-duration: 0.45s;
+
+    /* Solid on the page: a pill in the brand's 600 with white words, a
+       light disc that fills it. */
+    --afb-bg: var(--afb-solid-bg, var(--color-brand-600));
+    --afb-text: var(--afb-solid-text, #fff);
+    --afb-fill-bg: var(--afb-solid-fill-bg, var(--color-foreground));
+    --afb-fill-text: var(--afb-solid-fill-text, var(--color-background));
+    --afb-border: transparent;
+    /* The outline's edge is an inset shadow, not a border, so both kinds
+       share one size and the edge disappears under the fill. */
+    --afb-ring: inset 0 0 0 1.5px var(--afb-border);
+
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 18px var(--afb-pad-right) 18px var(--afb-pad-left);
+    border: 0;
+    border-radius: 9999px;
+    box-shadow: var(--afb-ring);
+    background: var(--afb-bg);
+    color: var(--afb-text);
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  /* Outline: an edge on a see-through pill; its disc is the edge's colour
+     and fills the pill with it. */
+  .afb--outline {
+    --afb-bg: transparent;
+    --afb-text: var(--afb-outline-text, var(--color-foreground));
+    --afb-fill-bg: var(--afb-outline-fill-bg, var(--color-foreground));
+    --afb-fill-text: var(--afb-outline-fill-text, var(--color-background));
+    --afb-border: var(--afb-outline-border, var(--color-foreground));
+  }
+
+  .afb:disabled,
+  .afb[aria-busy='true'] {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .afb:focus-visible {
+    outline: 2px solid var(--afb-focus, var(--color-ring));
+    outline-offset: 4px;
+  }
+
+  .afb__label {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* The copy of the button that becomes the disc. The -1px inset hides the
+     pill's soft edge once the clip is fully open; the padding gives that
+     pixel back, so the copied label lies exactly over the real one. */
+  .afb__fill {
+    position: absolute;
+    inset: -1px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    padding: 0 calc(var(--afb-pad-right) - 1px) 0 calc(var(--afb-pad-left) + 1px);
+    border-radius: 9999px;
+    background-color: var(--afb-fill-bg);
+    color: var(--afb-fill-text);
+    clip-path: inset(var(--afb-inset) var(--afb-inset) var(--afb-inset) calc(100% - var(--afb-disc) - var(--afb-inset)) round 9999px);
+    transition: clip-path var(--afb-duration) var(--afb-ease);
+  }
+  .afb:is(:hover, :focus-visible):not(:disabled) .afb__fill {
+    clip-path: inset(0 round 9999px);
+  }
+
+  /* Once the pill has filled, the icon keeps a disc of its own, in the
+     other colour, so every button has its circle at the right end, at rest
+     and on hover, which Hans asked for. */
+  .afb__fill::after {
+    content: '';
+    position: absolute;
+    top: calc(50% - var(--afb-disc) / 2);
+    right: var(--afb-inset);
+    width: var(--afb-disc);
+    height: var(--afb-disc);
+    border-radius: 50%;
+    background: var(--afb-fill-text);
+    scale: 0;
+    transition: scale var(--afb-duration) var(--afb-ease);
+  }
+  .afb:is(:hover, :focus-visible):not(:disabled) .afb__fill::after {
+    scale: 1;
+    transition-delay: 0.1s;
+  }
+
+  /* The icon, centred in the disc: two copies that trade places on hover. */
+  .afb__glyph {
+    --afb-glyph: 1rem;
+    position: absolute;
+    right: calc(var(--afb-inset) + var(--afb-disc) / 2 - var(--afb-glyph) / 2);
+    z-index: 1;
+    width: var(--afb-glyph);
+    height: var(--afb-glyph);
+    overflow: hidden;
+    transition: color var(--afb-duration) var(--afb-ease);
+  }
+  .afb:is(:hover, :focus-visible):not(:disabled) .afb__glyph {
+    color: var(--afb-fill-bg);
+  }
+  .afb__glyph :global(svg.afb__swap) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform var(--afb-duration) var(--afb-ease);
+  }
+  .afb__glyph :global(svg.afb__swap:first-child) {
+    transform: translateX(-120%) scale(0);
+  }
+  .afb:is(:hover, :focus-visible) .afb__glyph :global(svg.afb__swap:first-child) {
+    transform: none;
+  }
+  .afb:is(:hover, :focus-visible) .afb__glyph :global(svg.afb__swap:last-child) {
+    transform: translateX(120%) scale(0);
+  }
+
+  /* On a phone the pill is a little smaller. */
+  @media (max-width: 639px) {
+    .afb {
+      --afb-pad-left: 1.75rem;
+      --afb-disc: 2.5rem;
+      padding-block: 15px;
+      font-size: 16px;
+    }
+  }
+
+  /* Medium: 48px high, as a large input beside it. */
+  .afb.afb--md {
+    --afb-inset: 0.375rem;
+    --afb-disc: 2.25rem;
+    --afb-pad-left: 1.5rem;
+    height: 3rem;
+    padding-block: 0;
+    font-size: 15px;
+  }
+  .afb--md .afb__glyph {
+    --afb-glyph: 0.875rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .afb__fill,
+    .afb__fill::after,
+    .afb__glyph,
+    .afb__glyph :global(svg.afb__swap) {
+      transition: none;
+    }
+  }
+</style>

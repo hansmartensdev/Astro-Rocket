@@ -14,7 +14,7 @@
  * had their own closing); what it leaves out comes from the translations.
  */
 import ClosingBand from '@/components/fx/ClosingBand.astro';
-import Button from '@/components/ui/form/Button/Button.astro';
+import ArrowFillButton from '@/components/site/ArrowFillButton.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
@@ -57,14 +57,14 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
       {own.title ?? t(`${k}.title`)}
     </h2>
     <p class="text-foreground-secondary mx-auto mt-5 max-w-xl text-lg">{own.lead ?? t(`${k}.lead`)}</p>
-    <div class="mt-9 flex flex-wrap justify-center gap-3">
-      <Button size="lg" href={primary.href}>
+    <div class="rk-cta__actions mt-9 flex flex-wrap justify-center gap-[18px]">
+      <ArrowFillButton href={primary.href} icon={own.primary ? undefined : 'mail'}>
         {primary.label}
-      </Button>
+      </ArrowFillButton>
       {secondary && (
-        <Button size="lg" variant="secondary" href={secondary.href}>
+        <ArrowFillButton href={secondary.href} variant="outline">
           {secondary.label}
-        </Button>
+        </ArrowFillButton>
       )}
     </div>
   </section>
@@ -72,6 +72,23 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
 </div>
 
 <style>
+  /* The band's buttons, Astro Orbit's (ArrowFillButton), as ink and paper:
+     the first the hero's soft silver with dark words and a near-black disc
+     that fills it (silver words then); the second a light edge with silver
+     words and a silver disc that fills it. The same in both modes. */
+  .rk-cta__actions {
+    --afb-silver: oklch(94% 0.012 var(--rk-hue));
+    --afb-ink: oklch(17% 0.02 var(--rk-hue));
+    --afb-solid-bg: var(--afb-silver);
+    --afb-solid-text: var(--afb-ink);
+    --afb-solid-fill-bg: var(--afb-ink);
+    --afb-solid-fill-text: var(--afb-silver);
+    --afb-outline-text: var(--afb-silver);
+    --afb-outline-border: oklch(94% 0.012 var(--rk-hue) / 0.7);
+    --afb-outline-fill-bg: var(--afb-silver);
+    --afb-outline-fill-text: var(--afb-ink);
+    --afb-focus: #fff;
+  }
   /* The closing part takes its turn in the zebra: the opposite of the
      section before it, so it never runs into it. After a section in the
      page's own colour (or a post's or project's text) it's the second
