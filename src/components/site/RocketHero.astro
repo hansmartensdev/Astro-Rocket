@@ -539,7 +539,11 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       .rk-hero__inner {
-        animation: rk-hero-out linear both;
+        /* Longhands: the CSS minifier folds the `animation` shorthand and
+           animation-timeline into one `animation`, which browsers reject. */
+        animation-name: rk-hero-out;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: exit 0% exit 90%;
       }
