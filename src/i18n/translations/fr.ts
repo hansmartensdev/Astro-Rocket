@@ -488,14 +488,6 @@ const fr: SiteStrings = {
       'open-source': 'Open source',
     },
   },
-  /** The floating bar under a post (components/blog/ShareBar.astro). */
-  shareBar: {
-    label: 'Partager cet article',
-    share: 'Partager',
-    copy: 'Copier le lien',
-    copied: 'Le lien a été copié.',
-    shareOn: 'Partager sur {network}',
-  },
   blogPage: {
     readMore: 'Lire l\'article',
     description:

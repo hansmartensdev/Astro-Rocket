@@ -527,14 +527,6 @@ const nl: SiteStrings & UIStrings = {
       'open-source': 'Open source',
     },
   },
-  /** The floating bar under a post (components/blog/ShareBar.astro). */
-  shareBar: {
-    label: 'Deel dit bericht',
-    share: 'Delen',
-    copy: 'Kopieer de link',
-    copied: 'De link is gekopieerd.',
-    shareOn: 'Delen op {network}',
-  },
   blogPage: {
     readMore: 'Lees het artikel',
     description:

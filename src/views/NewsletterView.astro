@@ -12,7 +12,6 @@
  */
 import LandingLayout from '@/layouts/LandingLayout.astro';
 import RocketHero from '@/components/site/RocketHero.astro';
-import ArrowFillButton from '@/components/site/ArrowFillButton.astro';
 import Button from '@/components/ui/form/Button/Button.astro';
 import { localizeRoute, useTranslations, type Locale } from '@/i18n';
 
@@ -38,7 +37,7 @@ const t = useTranslations(locale);
       <p class="rk-nl__text" data-confirm-text role="status" aria-live="polite">{t('newsletterPage.text')}</p>
       <form class="rk-nl__form" action="/api/newsletter" method="POST" data-confirm-form>
         <input type="hidden" name="token" value="" />
-        <ArrowFillButton type="submit" icon="check">{t('newsletterPage.button')}</ArrowFillButton>
+        <Button type="submit" size="lg" leadingIcon="check">{t('newsletterPage.button')}</Button>
       </form>
       <p class="rk-nl__form" data-confirm-back hidden>
         <Button href={localizeRoute('blog', locale)} variant="secondary" trailingIcon="arrow-right">{t('newsletterPage.back')}</Button>

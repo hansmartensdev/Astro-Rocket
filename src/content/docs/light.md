@@ -23,9 +23,7 @@ In dark mode the page's own background, the darker half of the zebra, is a dark 
 
 A page has two kinds of button. The primary one is solid: on a light page in the site's 600, wherever the ground is dark (the hero, the header, the closing band and every primary button in dark mode) the hero's soft silver (a light grey with a trace of the site's colour), flat, with a thin edge and dark text. The hero's heading and the announcement bar's tag are the same silver, so the light parts of the hero match. The secondary one is an outline on a transparent ground. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. Outline buttons on the page have an edge in the site's colour in both modes, and in light mode their text too; wherever the ground is dark (the hero, the closing band, dark mode) their text is the hero's silver, and in the hero and the closing band their edge is light.
 
-The buttons that ask a visitor to act are a third kind, from Astro Orbit (`src/components/site/ArrowFillButton.astro`): a large pill with a disc at its right end. On hover or keyboard focus the disc grows to fill the pill and its icon slides through; once the pill has filled, the icon keeps a disc of its own in the other colour, so the circle stays at the right end. They're the closing band's two buttons (the hero's silver with a near-black disc, and a light outline), the contact form's Send, the newsletter's Subscribe and the newsletter confirmation's Confirm; on the page the pill is in the site's 600 with a light disc. Under reduced motion they swap at once.
-
-On every other button or link, a right arrow slides a little to the right on hover or focus, as the announcement bar's.
+On every button or link, a right arrow slides a little to the right on hover or focus, as the announcement bar's.
 
 ## The cards
 
