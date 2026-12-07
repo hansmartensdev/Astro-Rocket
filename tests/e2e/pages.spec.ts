@@ -184,7 +184,9 @@ test('navigations prefetch internal links on hover', async ({ page }) => {
     Promise.all(
       document
         .getAnimations()
-        .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+        // Only animations that run in time: one tied to the scroll (the
+        // hero sinking back) finishes only when the page scrolls past it.
+        .filter((a) => a.timeline instanceof DocumentTimeline && a.effect?.getTiming().iterations !== Infinity)
         .map((a) => a.finished.catch(() => undefined))
     )
   );
