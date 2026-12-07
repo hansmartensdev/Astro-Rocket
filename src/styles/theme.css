@@ -8,10 +8,9 @@
 
 @import './themes/midnight.css';
 
-/* Astro Rocket: two colours, violet (Astro Aurora's, the default) and blue
-   (Astro Rocket 2.7's). The site's colour is `color` in
+/* Astro Rocket's colour: blue, Astro Rocket 2.7's. It's `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
-   and the matching scale below colours the whole site. */
+   and the scale below colours the whole site. */
 :root,
 [data-color="blue"] {
   /* Blue: Astro Rocket 2.7's scale, a bright sky blue (hue 255, the
@@ -31,29 +30,6 @@
   --brand-900: oklch(26.5% 0.09 255);
   --brand-950: oklch(19% 0.065 255);
 }
-/* The dots of the colour switch in the footer (site/ColorSwitch.astro): each
-   colour's 500 shade, whichever colour the page is in. */
-:root {
-  --rk-swatch-blue: oklch(62.1% 0.207 255);
-  --rk-swatch-violet: oklch(63% 0.25 295);
-}
-
-[data-color="violet"] {
-  /* Astro Aurora's violet (themes/midnight.css), a true purple. */
-  --rk-hue: 295;
-  --brand-50: oklch(97% 0.015 295);
-  --brand-100: oklch(94% 0.035 295);
-  --brand-200: oklch(87% 0.07 295);
-  --brand-300: oklch(77% 0.13 295);
-  --brand-400: oklch(68% 0.2 295);
-  --brand-500: oklch(63% 0.25 295);
-  --brand-600: oklch(50% 0.22 295);
-  --brand-700: oklch(42% 0.18 295);
-  --brand-800: oklch(34% 0.14 295);
-  --brand-900: oklch(24% 0.1 295);
-  --brand-950: oklch(17% 0.075 295);
-}
-
 /*
  * A dark island on any page: give an element the classes `dark rk-dark-scope`
  * and everything in it takes the dark-mode colours, also when the page is

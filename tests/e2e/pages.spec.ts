@@ -367,18 +367,3 @@ test('speculation rules ship only when site.config opts in', async ({ page }) =>
   await page.goto('/');
   await expect(page.locator('script[type="speculationrules"]')).toHaveCount(optedIn ? 1 : 0);
 });
-
-test('the colour switch in the footer recolours the page and keeps the choice', async ({ page }) => {
-  await page.goto('/');
-  const html = page.locator('html');
-  test.skip((await html.getAttribute('data-color-switch')) === null, 'this site has no colour switch');
-  const group = page.getByRole('group', { name: 'Colour' });
-  const start = await html.getAttribute('data-color');
-  const other = start === 'violet' ? 'Blue' : 'Violet';
-  await group.getByRole('button', { name: other }).click();
-  await expect(html).toHaveAttribute('data-color', other.toLowerCase());
-  await expect(group.getByRole('button', { name: other })).toHaveAttribute('aria-pressed', 'true');
-  await page.goto('/about/');
-  await expect(html).toHaveAttribute('data-color', other.toLowerCase());
-  await expect(page.getByRole('group', { name: 'Colour' }).getByRole('button', { name: other })).toHaveAttribute('aria-pressed', 'true');
-});

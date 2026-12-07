@@ -5,7 +5,7 @@
  *
  * Top to bottom: a search field that opens the search page with the words,
  * "Navigate" with Home and the menu items (an icon in a rounded square, the
- * label and an arrow; the current page in violet), and the header's button.
+ * label and an arrow; the current page in the site's colour), and the header's button.
  * The icons are `icon` on the items in nav.config.ts. The header's own
  * script opens and closes it, and closes it when a link is clicked.
  */
@@ -167,7 +167,7 @@ const search = localizeRoute('search', locale);
     color: var(--color-foreground-muted);
   }
 
-  /* The current page: a violet glass row. */
+  /* The current page: a glass row in the site's colour. */
   .mm-link.is-active {
     border-color: color-mix(in oklch, var(--brand-500) 35%, transparent);
     background: color-mix(in oklch, var(--brand-500) 12%, transparent);

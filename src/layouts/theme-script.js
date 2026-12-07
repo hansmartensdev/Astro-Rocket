@@ -18,18 +18,6 @@
       (fallback === 'dark' || (fallback === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)));
   root.classList.toggle('dark', dark);
 
-  // With the colour switch on (data-color-switch, aurora.config.mjs →
-  // colorSwitch), a colour the visitor chose in the footer wins over the
-  // site's own. Only the theme's colours are accepted.
-  if ('colorSwitch' in root.dataset) {
-    try {
-      const color = localStorage.getItem('color');
-      if (color === 'blue' || color === 'violet') root.dataset.color = color;
-    } catch {
-      /* site data blocked: the site's colour */
-    }
-  }
-
   // Arriving from another page of this site: the header is already there, so
   // it doesn't drop in again (fx/Motion.astro). Read from the referrer, so
   // nothing is stored.
