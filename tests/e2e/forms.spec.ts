@@ -99,7 +99,7 @@ test.describe('without JavaScript', () => {
 });
 
 test('newsletter form subscribes via Astro Action', async ({ page }) => {
-  await page.goto('/blog/choose-your-colour/');
+  await page.goto('/blog/the-colour/');
   const form = page.locator('form.newsletter-form').first();
   await expect(form).toHaveAttribute('data-init', 'true');
   await form.locator('input[name="email"]').fill('ada@example.com');

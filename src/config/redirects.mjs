@@ -7,7 +7,8 @@
  * new posts: each goes to the blog. A site that never ran 2.7 can empty
  * this list. Add your own old addresses here as '/old/': '/new/'.
  *
- * The post about the moving light became The Animations when the light went.
+ * The post about the moving light became The Animations when the light went,
+ * and Choose Your Colour became The Site's Colour when the theme kept one colour.
  */
 export const redirects = {
   '/blog/animations-in-astro-rocket/': '/blog/',
@@ -36,4 +37,5 @@ export const redirects = {
   '/blog/updating-astro-rocket/': '/blog/',
   '/blog/youtube-embeds/': '/blog/',
   '/blog/the-moving-light-and-the-animations/': '/blog/the-animations/',
+  '/blog/choose-your-colour/': '/blog/the-colour/',
 };

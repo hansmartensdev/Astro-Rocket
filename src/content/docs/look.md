@@ -1,15 +1,15 @@
 ---
 title: Colour, fonts and logo
-description: The two colours, the typefaces, and the letter logo or your own.
+description: The colour, the typefaces, and the letter logo or your own.
 group: Make it yours
 order: 2
 ---
 
 ## The colour
 
-`color` in `src/config/aurora.config.mjs` picks one of two colours: `'blue'` (the default) or `'violet'`. It colours the whole site: the buttons, the links, the hero, the cards' edges, the closing band, the post covers, the logo and the favicon. With `colorSwitch: true`, two dots in the footer let a visitor choose blue or violet. The browser keeps the choice and the privacy page says so; the favicon and the share images stay in the colour of `color`. The demo has it on; `colorSwitch: false` keeps one colour.
+Astro Rocket's colour is blue, Astro Rocket 2.7's: `color: 'blue'` in `src/config/aurora.config.mjs`. It colours the whole site: the buttons, the links, the hero, the cards' edges, the closing band, the post covers, the logo and the favicon.
 
-Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]` and `[data-color="violet"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds the 500, 600, 700 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour and the share images use the 600, and the favicon goes from the 500 to the 700, like the logo's badge. Change them together with the scale.
+The colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="blue"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds its 500, 600, 700 and 800 shades as hex, for what can't read CSS: the browser's toolbar colour and the share images use the 600, and the favicon goes from the 500 to the 700, like the logo's badge. Change them together with the scale.
 
 Grey text keeps at least 4.5:1 on the sections and the cards in both modes. Measure the contrast after changing a scale.
 

@@ -14,7 +14,6 @@ import type { ComponentProps } from 'astro/types';
 import Footer from '@/components/layout/Footer.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
-import ColorSwitch from '@/components/site/ColorSwitch.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
@@ -87,7 +86,6 @@ const linkGroups = [
       {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
       <a href={localizeRoute('privacy', locale)} class="aurora-credit">{t('privacy.link')}</a>
     </p>
-    {aurora.colorSwitch && <ColorSwitch />}
     <p class="text-sm text-foreground-muted">
       {t('footer.creditWith')} <a href={repo} class="aurora-credit">Astro Rocket</a> {t('footer.creditBy')}{' '}
       Hans Martens
