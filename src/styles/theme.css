@@ -274,12 +274,11 @@ html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"
 }
 
 /* A right arrow on a button or a link slides 3px to the right on hover or
-   keyboard focus, as the announcement bar's does. Orbit's buttons
-   (ArrowFillButton, .afb) have their own animation. Icon puts the icon's
+   keyboard focus, as the announcement bar's does. Icon puts the icon's
    name on its svg as data-icon. */
-:is(a, button):not(.afb) > svg[data-icon='arrow-right'] {
+:is(a, button) > svg[data-icon='arrow-right'] {
   transition: translate 0.2s ease;
 }
-:is(a, button):not(.afb):is(:hover, :focus-visible) > svg[data-icon='arrow-right'] {
+:is(a, button):is(:hover, :focus-visible) > svg[data-icon='arrow-right'] {
   translate: 3px 0;
 }

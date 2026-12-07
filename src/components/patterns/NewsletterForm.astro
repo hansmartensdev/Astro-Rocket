@@ -1,6 +1,6 @@
 ---
 import Input from '@/components/ui/form/Input/Input.astro';
-import ArrowFillButton from '@/components/site/ArrowFillButton.astro';
+import Button from '@/components/ui/form/Button/Button.astro';
 import { cn } from '@/lib/cn';
 import { actions, getActionPath } from 'astro:actions';
 import { getLocale, useTranslations } from '@/i18n';
@@ -43,10 +43,9 @@ const messages = JSON.stringify({
   data-endpoint={action}
   data-messages={messages}
 >
-  <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+  <div class="flex flex-col sm:flex-row gap-3">
     <div class="flex-1">
       <Input
-        size="lg"
         name="email"
         type="email"
         placeholder={placeholder}
@@ -55,7 +54,9 @@ const messages = JSON.stringify({
         autocomplete="email"
       />
     </div>
-    <ArrowFillButton type="submit" size="md" class="newsletter-submit" icon="send">{buttonText}</ArrowFillButton>
+    <Button type="submit" class="newsletter-submit">
+      {buttonText}
+    </Button>
   </div>
 
   <!-- Honeypot field for spam protection -->
@@ -90,16 +91,13 @@ const messages = JSON.stringify({
       form.dataset.init = 'true';
 
       const msg = JSON.parse(form.dataset.messages ?? '{}') as Messages;
-      // The button's words (ArrowFillButton shows them twice).
-      const labels = [...button.querySelectorAll<HTMLElement>('[data-label]')];
-      const originalText = labels[0]?.textContent ?? '';
-      const setLabel = (text: string) => labels.forEach((l) => (l.textContent = text));
+      const originalText = button.textContent;
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         button.disabled = true;
-        setLabel(msg.sending);
+        button.textContent = msg.sending;
         message.classList.add('hidden');
 
         try {
@@ -138,7 +136,7 @@ const messages = JSON.stringify({
           message.className = 'newsletter-message mt-3 text-sm text-destructive';
         } finally {
           button.disabled = false;
-          setLabel(originalText);
+          button.textContent = originalText;
           message.classList.remove('hidden');
         }
       });
