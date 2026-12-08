@@ -1,8 +1,9 @@
 ---
 /**
  * ReadingProgress: a thin bar in the brand colour along the top of the
- * window that fills as the reader moves through a post's text: empty where
- * the text starts, full where it ends. Rendered by BlogLayout;
+ * window that fills as the
+ * reader moves down a post: empty at the top of the page, full at its foot.
+ * Rendered by BlogLayout;
  * aurora.config.mjs → effects.readingProgress turns it off.
  *
  * Decorative (aria-hidden): the scroll bar says the same. It follows the
@@ -10,15 +11,9 @@
  * comes from scroll events and a ResizeObserver, never from a layout read
  * before first paint.
  */
-interface Props {
-  /** CSS selector of the text the bar measures. */
-  target: string;
-}
-
-const { target } = Astro.props;
 ---
 
-<div class="rk-progress" aria-hidden="true" data-reading-progress={target}>
+<div class="rk-progress" aria-hidden="true" data-reading-progress>
   <div class="rk-progress__bar"></div>
 </div>
 
@@ -47,30 +42,29 @@ const { target } = Astro.props;
     const root = document.querySelector<HTMLElement>('[data-reading-progress]');
     if (!root || root.dataset.ready) return;
     root.dataset.ready = 'true';
-    const text = document.querySelector<HTMLElement>(root.dataset.readingProgress ?? '');
     const bar = root.firstElementChild as HTMLElement | null;
-    if (!text || !bar) return;
+    if (!bar) return;
 
-    let start = 0;
     let end = 1;
     let ticking = false;
 
-    // Empty when the text's top reaches the top of the window, full when its
-    // end reaches the bottom.
+    // Empty at the top of the page, full at its foot, past the newsletter,
+    // the related posts and the footer. (Full where the post's text ended,
+    // it filled up while the page still went on.) Measured again whenever
+    // the page's height changes: pictures, fonts and revealed parts.
     const measure = () => {
-      const r = text.getBoundingClientRect();
-      start = r.top + window.scrollY;
-      end = Math.max(start + 1, r.bottom + window.scrollY - window.innerHeight);
+      end = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       update();
     };
     const update = () => {
       ticking = false;
-      const p = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+      const p = Math.min(1, Math.max(0, window.scrollY / end));
       bar.style.transform = `scaleX(${p})`;
     };
 
     window.addEventListener('resize', measure, { passive: true });
-    new ResizeObserver(measure).observe(text);
+    window.addEventListener('load', measure);
+    new ResizeObserver(measure).observe(document.body);
     window.addEventListener(
       'scroll',
       () => {
