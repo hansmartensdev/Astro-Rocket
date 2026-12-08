@@ -9,9 +9,9 @@ order: 1
 
 Behind the page is its own plain background, set by `src/components/fx/LightField.astro`. Nothing moves or glows behind it: the moving light, its still glow and the dot pattern are gone, so the page is calm. The rhythm comes from the sections, which take turns on two backgrounds (the zebra): a `default` section is the page's own background, a `secondary` one the second background, `--rk-alt` in `src/styles/theme.css`, a quiet solid shade with a hint of the site's colour, in both modes.
 
-Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's bright 500 shade at the top, behind the header too, fading into its 950 at the foot, so it stays in the site's colour all the way down. The homepage's hero (`size="full"`) fades into black at the foot instead, as Astro Rocket 2.7's; every page but the homepage has a grid of fine lines over it that shows only in the middle on a desktop (`grid={false}` on `RocketHero` leaves it out). `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
+Every page opens with the same hero (`ground="gradient"`, the default on `RocketHero`): the site's bright 500 shade at the top, behind the header too, fading into its 950 at the foot, so it stays in the site's colour all the way down. The homepage's hero (`size="full"`) fades into black at the foot instead, as Astro Rocket 2.7's. No hero has a grid of lines over it; `grid` on `RocketHero` adds one, which shows only in the middle on a desktop. `gradient` on its own fades into black instead. `ground="band"` gives it the closing band's look, and `ground="light"` a near-black ground with two still glows. Its heading can end in a highlighted line (`highlight` on `RocketHero`).
 
-The hero's words step down in grey from its heading, never in the site's colour: the heading in the hero's silver, the pill's words and the line under the heading a step darker (the homepage's line a step darker again), and the ticker's names darker still. The pill above the heading, and the blog's and projects' tags in their heroes, are solid in the site's 700, so the grid doesn't show through them; the chosen tag's words are the silver. All of it keeps 4.5:1.
+The hero's words step down in grey from its heading, never in the site's colour: the heading in the hero's silver, the pill's words and the line under the heading a step darker (the homepage's line a step darker again), and the ticker's names darker still. The pill above the heading, and the blog's and projects' tags in their heroes, are solid in the site's 700; the chosen tag's words are the silver. All of it keeps 4.5:1.
 
 ## No lines between the parts
 
@@ -40,7 +40,7 @@ The call to action before the footer (`src/components/fx/ClosingCta.astro`) is a
 The animations are Astro Rocket 2.7's, in `src/components/fx/Motion.astro`:
 
 - when a page loads, the hero's badge, heading, line and buttons slide up one after another, and the header drops in when a visitor arrives from elsewhere (not when moving between the site's own pages);
-- below the hero, every piece of a page rises into view as it's scrolled to, once: each heading, paragraph, list and picture of a post or project, each card and tile, each link and line. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the first screen rises in just after the hero.
+- below the hero, every piece of a page rises into view as it's scrolled to, once: each heading, paragraph, list and picture of a post or project, each card and tile, each link and line. Pieces that come into view together, such as cards side by side, follow one another 100ms apart. What's already on the top three-quarters of the first screen fades in and rises just after the hero, one piece after another. Moving to another page, the new page shows at once and its parts come in the same way, as on a first visit.
 
 In your own markup:
 

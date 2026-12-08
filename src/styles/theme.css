@@ -282,3 +282,19 @@ html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"
 :is(a, button):is(:hover, :focus-visible) > svg[data-icon='arrow-right'] {
   translate: 3px 0;
 }
+
+/* Moving between pages: the old page goes at once and the new one shows
+   straight away, with its own rise, as on a first visit. The browser used
+   to cross-fade them (@view-transition in global.css): a dark page (the
+   closing band, the footer, the open phone menu) faded into the bright
+   hero while the new hero's heading already stood on top of the old page,
+   which read as a flash. The view transition stays on, so the browser keeps
+   the old page on screen until the new one is ready. */
+::view-transition-group(*),
+::view-transition-new(*) {
+  animation: none;
+}
+::view-transition-old(*) {
+  animation: none;
+  opacity: 0;
+}
