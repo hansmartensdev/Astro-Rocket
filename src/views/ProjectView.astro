@@ -72,7 +72,7 @@ const breadcrumbs = [
 ];
 ---
 
-<LandingLayout title={data.title} description={data.description} image={(data.cover ?? firstPicture?.src)?.src} imageAlt={data.coverAlt}>
+<LandingLayout hero={false} title={data.title} description={data.description} image={(data.cover ?? firstPicture?.src)?.src} imageAlt={data.coverAlt}>
   {/* As a blog post (BlogLayout): no hero, on the page's own background.
       The breadcrumbs and the gallery in the cover's place, then the category
       and year, the title, the description, the facts and the buttons, then
