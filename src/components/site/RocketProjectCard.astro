@@ -4,13 +4,10 @@
  * theme draws in the site's colour), category · year, the title and the
  * description and "View the project" with an arrow, all one link to the project's page. Used on the projects
  * overview and under a project, in a list (`<li>` around it).
- *
- * The cover carries a view-transition name, so in browsers with view
- * transitions it moves into the project page's hero when the card is opened.
  */
 import ProjectCover from '@/components/fx/ProjectCover.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
-import { getProjectLocale, getProjectSlug, getProjectUrl, projectIcon, type Project } from '@/lib/projects';
+import { getProjectLocale, getProjectUrl, projectIcon, type Project } from '@/lib/projects';
 import { useTranslations, type Locale } from '@/i18n';
 
 interface Props {
@@ -26,7 +23,7 @@ const Title = level === 2 ? 'h2' : 'h3';
 ---
 
 <a href={getProjectUrl(project)} class="rpc rk-glass" data-spot>
-  <span class="rpc__cover" style={`view-transition-name: pj-${getProjectSlug(project)}`}>
+  <span class="rpc__cover">
     <ProjectCover
       tone={data.tone}
       cover={data.cover}

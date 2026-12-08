@@ -41,8 +41,8 @@ interface Props {
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
-  /** The grid of fine lines over the ground. On by default; the homepage
-   *  switches it off. */
+  /** The grid of fine lines over the ground. Off by default, so no page's
+   *  hero has it (Hans had it taken off); on for the band's look. */
   grid?: boolean;
   /** Text on the left and the `media` slot (a project's gallery) on the
    *  right, as Astro Rocket 2.7's project pages. */
@@ -61,7 +61,7 @@ interface Props {
 }
 
 const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid: gridProp } = Astro.props;
-const grid = gridProp ?? ground !== 'light';
+const grid = gridProp ?? ground === 'band';
 const gradient = gradientProp || ground === 'gradient';
 // Every page but the homepage: the gradient ends in the site's deep colour,
 // not in black.
@@ -618,26 +618,5 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       align-items: center;
       gap: 56px;
     }
-  }
-</style>
-
-<style is:global>
-  /* Moving between pages, the browser cross-fades the old page into the new
-     one (global.css → @view-transition). The hero's text takes part on its
-     own: the old heading goes at once and the new one comes in with its
-     usual rise, so two headings never show on top of each other, and the
-     text isn't stretched from the old size to the new. */
-  .rk-hero__inner {
-    view-transition-name: rk-hero-text;
-  }
-  ::view-transition-group(rk-hero-text) {
-    animation: none;
-  }
-  ::view-transition-old(rk-hero-text) {
-    animation: none;
-    opacity: 0;
-  }
-  ::view-transition-new(rk-hero-text) {
-    animation: none;
   }
 </style>

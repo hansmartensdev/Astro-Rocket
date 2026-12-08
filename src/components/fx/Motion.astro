@@ -26,10 +26,11 @@
  *   other part of a section as one piece. Choose a direction with the
  *   attributes; [data-no-reveal] keeps a part still.
  *
- * Every piece below the hero animates: what's below the first screen waits
- * until it's scrolled into view, and what's on screen at load rises into
- * place one piece after another just after the hero, without fading, so the
- * largest paint never waits. A link to a #section shows that section straight away
+ * Every piece below the hero animates, as in Astro Rocket 2.7: it's hidden
+ * from the first paint (rv-wait), what's below the top three-quarters of the
+ * screen waits until it's scrolled into view, and what's above it fades in
+ * and rises 250ms after load, one piece 80ms after another, so no piece is
+ * drawn in place and then pulled down to rise. A link to a #section shows that section straight away
  * instead of animating it mid-jump. Without JavaScript, without
  * IntersectionObserver, or under reduced motion, everything just shows.
  */
@@ -94,7 +95,10 @@
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     mark(main);
-    const fold = innerHeight;
+    // As in Astro Rocket 2.7: only the top three-quarters of the screen count
+    // as the first screen. A piece lower down, peeking in at the bottom edge,
+    // waits for the scroll like the rest instead of rising from below it.
+    const fold = innerHeight * 0.75;
     // As in Astro Rocket 2.7: a piece starts once it's 15% of the screen above
     // the bottom edge, with 15% of it showing, so its rise plays in front of
     // the reader instead of being hidden by the scroll as it peeks in at the
@@ -117,19 +121,21 @@
       observe: (el: Element) => (el.getBoundingClientRect().height > innerHeight * 0.85 ? tallObs : shortObs).observe(el),
       unobserve: (el: Element) => { shortObs.unobserve(el); tallObs.unobserve(el); },
     };
-    // Cards on the first screen, counted across the page, so they rise one
-    // after another just after the hero.
+    // Pieces on the first screen, counted across the page: as in Astro Rocket
+    // 2.7, each fades in and rises as a scrolled-to piece does, 250ms after
+    // load and 80ms after the one before it.
     let onScreen = 0;
+    const showSoon = (el: HTMLElement) => {
+      el.classList.add('rv');
+      const i = Math.min(onScreen++, 11);
+      setTimeout(() => el.classList.add('rv-in'), 250 + i * 80);
+    };
     const isCard = (el: HTMLElement) => el.matches('[data-spot], [data-reveal-delay]');
     const wait = (el: HTMLElement) => {
       if (el.closest(SKIP)) return;
       if (el.parentElement?.closest('.rv, .rv-rise')) return;
       if (el.getBoundingClientRect().top < fold) {
-        // On the first screen, below the hero: it rises into place just
-        // after the hero, one piece after another, without fading, so the
-        // page's largest paint never waits.
-        el.style.setProperty('--rv-i', String(Math.min(onScreen++, 11)));
-        el.classList.add('rv-rise');
+        showSoon(el);
         return;
       }
       el.classList.add('rv');
@@ -153,8 +159,7 @@
         // one another 100ms apart (the observer below).
         for (const child of [...el.children] as HTMLElement[]) {
           if (child.getBoundingClientRect().top < fold) {
-            child.style.setProperty('--rv-i', String(Math.min(onScreen++, 11)));
-            child.classList.add('rv-rise');
+            showSoon(child);
             continue;
           }
           child.classList.add('rv');
@@ -192,6 +197,9 @@
     };
     const byHash = (hash: string) => (hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null);
     showUpTo(byHash(location.hash));
+    // Every piece has its own state now, so the hiding from the first paint
+    // (rv-wait, set by the layout's theme script) can go.
+    document.documentElement.classList.remove('rv-wait');
     document.addEventListener('click', (e) => {
       const a = (e.target as Element).closest<HTMLAnchorElement>('a[href*="#"]');
       if (!a || a.pathname !== location.pathname) return;
@@ -204,6 +212,22 @@
 </script>
 
 <style is:global>
+  /* As in Astro Rocket 2.7: what moves in below the hero is hidden from the
+     first paint (rv-wait on <html>, from the layout's theme script) until the
+     script above has given each piece its own state, so nothing is drawn in
+     place and then pulled down to rise. The section's background stays. If
+     the script never runs, the parts show after two seconds. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rv-wait main > section:not(.rk-hero, [data-no-reveal]):not(:has([data-post-intro], .rk-gal)) > * {
+      opacity: 0;
+      animation: rv-wait-show 0s 2s forwards;
+    }
+  }
+  @keyframes rv-wait-show {
+    to {
+      opacity: 1;
+    }
+  }
   :root {
     --rv-ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -315,27 +339,15 @@
     }
   }
 
-  /* Moving between pages, the browser cross-fades the old page into the new
-     one (global.css → @view-transition). A post's and a project's top have
-     no hero to cover the old page, so during the fade the old page showed
-     over the new picture and title while they rose, which Safari draws as a
-     jump. Arriving on a post or a project, the old page goes at once, with
-     every part that has a transition of its own (the project cards' covers,
-     the hero's text), and the new one shows straight away, as on a first
-     visit, with its own rise. */
-  :root:has([data-post-intro])::view-transition-group(*),
-  :root:has([data-post-intro])::view-transition-new(*) {
-    animation: none;
-  }
-  :root:has([data-post-intro])::view-transition-old(*) {
-    animation: none;
-    opacity: 0;
-  }
-
   /* Scroll reveal: waiting below the screen, then into place. */
   .rv {
     opacity: 0;
     translate: 0 96px;
+  }
+  /* Hiding is instant: a card's own transition (for its hover) would
+     otherwise fade it out where the visitor can see it. */
+  .rv:not(.rv-in) {
+    transition: none;
   }
   .rv[data-reveal='down'] {
     translate: 0 -96px;
