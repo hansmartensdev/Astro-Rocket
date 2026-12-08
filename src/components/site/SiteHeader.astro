@@ -22,7 +22,15 @@ import { aurora } from '@/config/aurora.config.mjs';
 import siteConfig from '@/config/site.config';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
-type Props = ComponentProps<typeof Header>;
+type Props = ComponentProps<typeof Header> & {
+  /** The page opens with a hero (RocketHero). The header is then drawn dark
+   *  and at rest from the start, as its script would set it at the top of
+   *  the page, so it never shows its light-mode glass for a moment before
+   *  the script runs. LandingLayout passes it. */
+  hero?: boolean;
+};
+
+const { hero = false, ...props } = Astro.props;
 
 const bar = aurora.announcement;
 const t = useTranslations(getLocale(Astro));
@@ -39,7 +47,7 @@ const actions = [
 
 <div class="aurora-top">
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', !bar.mobile && 'aurora-bar--no-phone']} />}
-  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...Astro.props} class="aurora-header">
+  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...props} class:list={['aurora-header', hero && 'dark rk-dark-scope rk-header-rest']}>
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>
@@ -165,8 +173,31 @@ const actions = [
     if (!header || header.dataset.flipInit) return;
     header.dataset.flipInit = 'true';
     let queued = false;
+    // Once a link to another page is clicked the header keeps its colours:
+    // the phone menu closes on the click, and fading the header to the
+    // hero's dark while the page is on its way out showed it grey for a
+    // moment. Coming back to the page from the browser's cache resets it.
+    let leaving = false;
+    header.addEventListener(
+      'click',
+      (event) => {
+        const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (link.target && link.target !== '_self') return;
+        const url = new URL(link.href, location.href);
+        if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+        leaving = true;
+      },
+      true,
+    );
+    addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      leaving = false;
+      queue();
+    });
     const update = () => {
       queued = false;
+      if (leaving) return;
       // Looked up each time: this script runs before the page's content.
       const hero = document.querySelector<HTMLElement>('.rk-hero');
       // With the phone menu open the header follows the page's mode: in light

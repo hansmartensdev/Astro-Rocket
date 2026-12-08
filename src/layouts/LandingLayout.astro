@@ -23,6 +23,9 @@ interface Props {
   noindex?: boolean;
   nofollow?: boolean;
   includeOrgSchema?: boolean;
+  /** The page opens with RocketHero (most pages); false for one that
+   *  doesn't, such as a project's page, so the header starts as the page's. */
+  hero?: boolean;
 }
 
 const {
@@ -33,6 +36,7 @@ const {
   noindex = false,
   nofollow = false,
   includeOrgSchema = false,
+  hero = true,
 } = Astro.props;
 ---
 
@@ -45,7 +49,7 @@ const {
   nofollow={nofollow}
   includeOrgSchema={includeOrgSchema}
 >
-  <SiteHeader slot="header" />
+  <SiteHeader slot="header" hero={hero} />
 
   {/* The moving light behind the page, the pointer light on cards, and
       sections that rise into view (aurora.config.mjs → motion). */}
