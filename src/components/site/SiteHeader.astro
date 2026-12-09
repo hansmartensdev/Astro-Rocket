@@ -125,9 +125,13 @@ const actions = [
     .aurora-top .aurora-header.dark,
     html.dark .aurora-top .aurora-header {
       background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
-      /* Faint, about the glass's own colour: a brighter edge read as a
-         light line along the top against the bright hero. */
-      border-color: rgb(255 255 255 / 0.05) !important;
+      /* No visible edge: even a faint one read as a coloured line along
+         the top against the bright hero. Transparent, so the capsule keeps
+         its size, and the gradient starts at the outer edge: sized to the
+         inside, it repeated into the border, its dark foot along the top
+         and its light top along the foot, a rim all round. */
+      border-color: transparent !important;
+      background-origin: border-box !important;
       box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
       -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
       backdrop-filter: blur(22px) saturate(1.6) !important;

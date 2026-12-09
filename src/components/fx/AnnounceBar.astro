@@ -92,9 +92,12 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     max-width: calc(100% - 2rem);
     margin: 0 auto;
     padding: 5px 14px 5px 5px;
-    /* A faint edge, about the glass's own colour: a brighter one read as a
-       light line along the top against the bright hero. */
-    border: 1px solid rgb(255 255 255 / 0.05);
+    /* No visible edge: even a faint one read as a coloured line along the
+       top against the bright hero. Transparent, so the capsule keeps its
+       size, and the gradient starts at the outer edge (background-origin
+       below): sized to the inside, it repeated into the border, its dark
+       foot along the top and its light top along the foot, a rim all round. */
+    border: 1px solid transparent;
     border-radius: 999px;
     /* The floating header's glass (SiteHeader), the same edge and blur,
        with a little more of the site's hue and a little less see-through:
@@ -102,6 +105,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
        turned greyish-cyan. This comes out at the header's own colour
        (measured on blue: bar #014080, header #0a4080). */
     background: linear-gradient(oklch(24% 0.06 var(--rk-hue) / 0.6), oklch(14% 0.05 var(--rk-hue) / 0.6));
+    background-origin: border-box;
     box-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.6);
     -webkit-backdrop-filter: blur(22px) saturate(1.6);
     backdrop-filter: blur(22px) saturate(1.6);
