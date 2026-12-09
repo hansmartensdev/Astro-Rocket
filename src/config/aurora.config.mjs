@@ -140,9 +140,9 @@ export const aurora = {
    * desktops keep it.
    */
   announcement: {
-    // Astro Rocket's demo: says this is a theme and links to it on GitHub.
-    // Set show to false on your own site.
-    show: true,
+    // Off on the demo, which Hans asked for. The items below say this is a
+    // theme and link to it on GitHub and to the docs; true shows them.
+    show: false,
     mobile: true,
     // No close button: the demo always opens with the bar, and nothing is
     // kept in the browser.
