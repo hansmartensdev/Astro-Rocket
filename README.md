@@ -21,12 +21,12 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 - **One colour:** blue, Astro Rocket 2.7's. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Search** with Pagefind: the posts' and projects' topics before anything is typed, then results as cards with filters for posts, projects and pages.
-- **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer links to them, and so does the announcement bar when it's on.
+- **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
 - **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, in the site's colour or the category's, a table of contents beside each post, a reading bar, share buttons, related posts, comments from Giscus or Artalk, and an RSS feed.
 - **Projects:** tags, pages of twelve projects, and a page per project, built like a blog post: a gallery of pictures and videos at the top, then its title, facts and links, its text with a table of contents, and the three projects that follow it.
 - **Forms:** a contact form and a newsletter with double opt-in under each blog post, both through Resend, with a limit of five submissions a minute per address.
 - **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and what's already on the first screen fades in and rises just after the hero. Moving between pages, the new page shows at once, without a fade. Under reduced motion everything shows at once.
-- **An announcement bar** above the header, off on the demo (`announcement.show`). With `closable: false` it always shows; with `closable: true` visitors can close it.
+- **An announcement bar** above the header. The demo's always shows (`closable: false`); with `closable: true` visitors can close it.
 - **70 components** from Velocity (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, light and dark mode, share images made at build time, structured data and a sitemap.
 
