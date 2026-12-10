@@ -13,13 +13,13 @@ From 1024px wide the header shows the menu; narrower screens get a menu button. 
 
 ## The announcement bar
 
-The bar is a capsule above the floating header, in the header's own dark glass, with the hero's colour running behind both. It holds one or two announcements. Each is a link with an optional label such as "Demo", a title and a line. Visitors can close it, unless `closable` is `false`. The demo has it off.
+The bar is a capsule above the floating header, in the header's own dark glass, with the hero's colour running behind both. It holds one or two announcements. Each is a link with an optional label such as "Demo", a title and a line. Visitors can close it, unless `closable` is `false`.
 
 It's set in `announcement` in `src/config/aurora.config.mjs`:
 
 ```js
 announcement: {
-  show: false,
+  show: true,
   mobile: true,
   closable: false,
   id: 'rocket-demo',
@@ -32,7 +32,7 @@ announcement: {
 
 | Field | What it does |
 |-------|--------------|
-| `show` | `false` removes the bar; `true` shows it. The demo's items are about the theme: change them before you turn it on for your own site. |
+| `show` | `false` removes the bar. The demo's bar is about the theme: turn it off on your own site. |
 | `mobile` | `false` hides it on a phone, below 640px. |
 | `closable` | `false` leaves out the close button: the bar always shows, and nothing is kept in the browser. Leave it out, or `true`, for the button. |
 | `id` | A closed bar stays closed for this id. Give a new announcement a new id, so visitors who closed the last one see it. |
