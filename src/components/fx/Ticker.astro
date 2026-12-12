@@ -93,9 +93,11 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
   .fx-ticker__list li {
     display: flex;
     align-items: center;
-    padding-right: 2.5rem;
+    padding-right: 2rem;
     font-family: var(--font-display);
-    font-size: clamp(1.25rem, 0.9rem + 1.2vw, 1.75rem);
+    /* 20px on every screen (Hans's choice "Smaller"): at 28px on a desktop
+       the tools were larger than the line under the hero's heading. */
+    font-size: 1.25rem;
     font-weight: 600;
     letter-spacing: -0.02em;
     white-space: nowrap;
@@ -110,9 +112,9 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
   .fx-ticker__logo {
     display: grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    margin-right: 14px;
+    width: 34px;
+    height: 34px;
+    margin-right: 10px;
     border-radius: 50%;
     background: color-mix(in oklch, var(--brand-500) 16%, transparent);
     color: var(--brand-300);
@@ -123,15 +125,15 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
     color: var(--brand-700);
   }
   .fx-ticker__logo :global(svg) {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
   /* A small dot in the theme colour between the phrases. */
   .fx-ticker__list li::after {
     content: '';
-    width: 7px;
-    height: 7px;
-    margin-left: 2.5rem;
+    width: 6px;
+    height: 6px;
+    margin-left: 2rem;
     border-radius: 50%;
     background: var(--brand-500);
     box-shadow: 0 0 14px var(--brand-500);
