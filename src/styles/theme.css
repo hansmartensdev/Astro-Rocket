@@ -220,8 +220,8 @@ html:not(.dark) [data-spot] {
 /*
  * Form fields (Velocity's Input, Textarea and Select: the contact form, the
  * newsletter, search) have the cards' edge in the site's colour, so they
- * show as fields in both modes (Hans asked for it: in dark mode they had
- * the page's own ground and an edge barely lighter than it). In dark mode a
+ * show as fields in both modes (with the page's own ground and an edge
+ * barely lighter than it, they hardly show in dark mode). In dark mode a
  * field takes the other of the two backgrounds from what's behind it (its
  * section, or the card it's in), as a card does; in light mode it's white. The focus ring is unchanged.
  */

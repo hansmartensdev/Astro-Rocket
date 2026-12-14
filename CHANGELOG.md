@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The demo's experience:** the demo freelancer has ten years of experience, in all four languages (`portfolio` and `about` in `src/i18n/translations/`).
+- **Notes for your site, not for the theme's making:** `AGENTS.md`, the README and the comments in the code describe the theme as it is, without the notes on how its design was chosen. Nothing in the site changes.
 - **Form fields you can see in dark mode:** the contact form's fields, the newsletter's and the components page's had the page's own background and an edge barely lighter than it, so in dark mode they hardly showed. Every field now has the cards' edge in the site's colour, in both modes; in dark mode it takes the other of the two backgrounds from what's behind it, as a card does, and in light mode it's white (`src/styles/theme.css`).
 - **Astro 7.5.0**, up from 7.4.13, with its add-ons: `@astrojs/mdx` 8.2.0, `@astrojs/node` 11.2.0, `@astrojs/react` 7.1.10, `@astrojs/netlify` 8.2.15, `@astrojs/sitemap` 3.7.7 and `@astrojs/vercel` 12.0.1. Nothing in the theme needed changing, and Node.js 22.23.4 is still the floor. The Vercel adapter's new major version deploys a site's functions on Node.js 26 when the build itself runs on Node.js 26; builds on Node.js 22 and 24 deploy as before.
 - **No flash moving between pages:** the old page used to fade into the new one, and the new hero's heading (on Projects, its tags too) already stood on top of the old page while it faded; from the closing band, the footer or the open phone menu, the dark page fading into the bright hero read as a flash. Now the old page goes at once and the new one shows straight away with its own rise, as on a first visit. The project cards' covers no longer try to move into the project page.
@@ -84,7 +86,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.0.0] — 2026-11-30
 
-3.0 is a rebuild. Astro Rocket now runs on the base of Astro Aurora, Hans Martens's other theme, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
+3.0 is a rebuild. Astro Rocket now runs on the base of Astro Aurora, a theme by the same author, which is built on Velocity by Southwell Media. It keeps 2.7's name, its purpose (a website for a freelance web designer or developer), the order of its homepage sections, its Services page, its projects and its blog. Nearly every file changed, so it isn't an update to merge into a 2.7 site: start from 3.0 and move your settings and content across, as [Migrating from 2.7](#migrating-from-27) describes.
 
 ### Added
 
@@ -491,9 +493,9 @@ These changes were on 2.7's main branch after 2.7.0 and were never released. 3.0
 ### Changed
 
 - **Header rework** (`src/components/layout/Header.astro`) — desktop breakpoint raised from `md` to `lg` to prevent tablet squeeze; theme-mode (light/dark) toggle promoted from the mobile menu to the header itself at every breakpoint; brand-coloured chrome neutralised in light mode so the header reads as neutral while keeping brand accents on hover/active states.
-- **Project hero redesign** (`ProjectHero.astro`, `ProjectLayout.astro`) — synced from the live `hansmartens.dev` site: cleaner meta line, brand placeholder fallback, back-nav button, optional FAQ schema, and dropped brand glow.
+- **Project hero redesign** (`ProjectHero.astro`, `ProjectLayout.astro`) — cleaner meta line, brand placeholder fallback, back-nav button, optional FAQ schema, and dropped brand glow.
 - **Project cards aligned with homepage selected-work layout** — image-less grid restored as the default, `arrow-up-right` icon now shows on every card (not just hover-active), and related-project cards on `projects/[slug]` are equalised in height with three cards instead of two.
-- **Blog index + post pages synced from `hansmartens.dev`** — refreshed `ArticleHero`, `BlogCard`, `BlogImageSVG`, `TableOfContents`, and the new "Follow along" section now matches between the blog index and individual posts.
+- **Blog index + post pages** — refreshed `ArticleHero`, `BlogCard`, `BlogImageSVG`, `TableOfContents`, and the new "Follow along" section now matches between the blog index and individual posts.
 - **Layout max-width** — single project pages, blog post pages, and the projects index now share the same `max-w-7xl` section width as the rest of the site.
 - **Contact copy** — homepage CTA + contact hero clarified to scope work to new builds only; contact form heading "Send a message" → "Project details".
 - **Homepage projects section** — replaced placeholder projects with Astro Rocket + Hans Martens Dev; redesigned section to mirror the projects-index layout 1:1.
