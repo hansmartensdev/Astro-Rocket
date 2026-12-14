@@ -393,7 +393,7 @@ const en = {
       eyebrow: 'About me',
       title: 'Designer, developer,',
       titleHighlight: 'and blogger.',
-      body: 'Sixteen years of hands-on experience, based in Amsterdam and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.',
+      body: 'Ten years of hands-on experience, based in Amsterdam and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.',
       body2: 'On the blog, I share the ideas and decisions that shape my work.',
       more: 'More about me',
       statsIntro: 'A few things about me.',
@@ -520,10 +520,10 @@ const en = {
     },
     who: {
       eyebrow: 'Who I am',
-      title: 'Sixteen years of building for the web',
+      title: 'Ten years of building for the web',
       /** One paragraph each; add or remove lines as you like. */
       body: [
-        "I've designed and built websites for sixteen years. Today I build them with Astro, Tailwind CSS and TypeScript, the tools this site is made with.",
+        "I've designed and built websites for ten years. Today I build them with Astro, Tailwind CSS and TypeScript, the tools this site is made with.",
         'I work on my own, so you talk to the person who does the work, from the first conversation to the day your site goes live.',
         "I'm based in Amsterdam and work with clients worldwide, by email, phone and video.",
       ],

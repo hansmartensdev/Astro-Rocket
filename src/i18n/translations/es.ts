@@ -410,7 +410,7 @@ const es: SiteStrings = {
       eyebrow: 'Sobre mí',
       title: 'Diseñador, desarrollador',
       titleHighlight: 'y bloguero.',
-      body: 'Dieciséis años de experiencia práctica, con base en Ámsterdam y disponible para clientes de todo el mundo. Construyo con Astro porque encaja con mi forma de entender la web: ligera, con propósito y hecha para durar.',
+      body: 'Diez años de experiencia práctica, con base en Ámsterdam y disponible para clientes de todo el mundo. Construyo con Astro porque encaja con mi forma de entender la web: ligera, con propósito y hecha para durar.',
       body2: 'En el blog comparto las ideas y decisiones que dan forma a mi trabajo.',
       more: 'Más sobre mí',
       statsIntro: 'Algunas cosas sobre mí.',
@@ -531,9 +531,9 @@ const es: SiteStrings = {
     },
     who: {
       eyebrow: 'Quién soy',
-      title: 'Dieciséis años construyendo para la web',
+      title: 'Diez años construyendo para la web',
       body: [
-        'Llevo dieciséis años diseñando y construyendo sitios web. Hoy los construyo con Astro, Tailwind CSS y TypeScript, las herramientas con las que está hecho este sitio.',
+        'Llevo diez años diseñando y construyendo sitios web. Hoy los construyo con Astro, Tailwind CSS y TypeScript, las herramientas con las que está hecho este sitio.',
         'Trabajo por mi cuenta, así que hablas con la persona que hace el trabajo, desde la primera conversación hasta el día en que tu sitio sale en línea.',
         'Tengo mi base en Ámsterdam y trabajo con clientes de todo el mundo, por email, teléfono y videollamada.',
       ],
