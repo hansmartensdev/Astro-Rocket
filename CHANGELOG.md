@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Fixed
+
+- **No line above the header:** once the page scrolls, no thin strip of the announcement bar shows above the header any more, in dark or light mode. The bar is often a fraction of a pixel taller than a whole number (40.4px), and its height was rounded down, so the header stuck just below the top of the screen with that fraction of the bar above it. It's rounded up now (`src/components/site/SiteHeader.astro`).
+
 ### Changed
 
 - **Form fields you can see in dark mode:** the contact form's fields, the newsletter's and the components page's had the page's own background and an edge barely lighter than it, so in dark mode they hardly showed. Every field now has the cards' edge in the site's colour, in both modes; in dark mode it takes the other of the two backgrounds from what's behind it, as a card does, and in light mode it's white (`src/styles/theme.css`).
