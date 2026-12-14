@@ -218,6 +218,30 @@ html:not(.dark) [data-spot] {
 }
 
 /*
+ * Form fields (Velocity's Input, Textarea and Select: the contact form, the
+ * newsletter, search) have the cards' edge in the site's colour, so they
+ * show as fields in both modes (Hans asked for it: in dark mode they had
+ * the page's own ground and an edge barely lighter than it). In dark mode a
+ * field takes the other of the two backgrounds from what's behind it (its
+ * section, or the card it's in), as a card does; in light mode it's white. The focus ring is unchanged.
+ */
+html :is(input, textarea, select).bg-background.border-border {
+  border-color: var(--brand-300);
+  background-color: oklch(100% 0 0);
+}
+html.dark :is(input, textarea, select).bg-background.border-border {
+  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
+  background-color: var(--rk-alt);
+}
+html.dark .rk-section--alt :is(input, textarea, select).bg-background.border-border,
+html.dark [data-spot] :is(input, textarea, select).bg-background.border-border {
+  background-color: var(--background);
+}
+html.dark .rk-section--alt [data-spot] :is(input, textarea, select).bg-background.border-border {
+  background-color: var(--rk-alt);
+}
+
+/*
  * Cards follow the zebra: a card is always the other of the two
  * backgrounds from what's behind it, in both modes. On the page's own
  * background (a 'default' section, a post or a project) a card is
