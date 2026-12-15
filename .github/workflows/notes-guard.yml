@@ -1,0 +1,36 @@
+name: Notes guard
+
+# Optional. Set an Actions variable called NOTES_GUARD_PATTERN (Settings →
+# Secrets and variables → Actions → Variables) to an extended regular
+# expression, as `grep -E` reads it, of words that must never appear in this
+# repository's files. Every push to main and every pull request then fails
+# when a file contains them, and the log names the file and line. Without
+# the variable this job doesn't run.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  guard:
+    if: ${{ vars.NOTES_GUARD_PATTERN != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Look for the listed words
+        env:
+          PATTERN: ${{ vars.NOTES_GUARD_PATTERN }}
+        run: |
+          hits=$(git ls-files -z \
+            | grep -zvE '(^|/)(pnpm-lock\.yaml|package-lock\.json|yarn\.lock)$|\.(png|jpe?g|gif|webp|avif|ico|mp4|webm|mov|woff2?|ttf|otf|eot|pdf|zip)$' \
+            | xargs -0 grep -nIE -- "$PATTERN" || true)
+          if [ -n "$hits" ]; then
+            echo "$hits"
+            echo "::error::These lines contain words listed in NOTES_GUARD_PATTERN."
+            exit 1
+          fi
+          echo "No listed words found."
