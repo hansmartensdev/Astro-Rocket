@@ -51,4 +51,4 @@ Status: draft
 
 ## Decisions log
 
-<!-- Dated, one line each: what changed and why, including design rules deliberately broken (velocity-allow). -->
+<!-- Dated, one line each: what changed and why, including rules deliberately set aside (such as a velocity-allow-hardcoded comment). -->

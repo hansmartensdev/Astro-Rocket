@@ -55,11 +55,11 @@ describe('check:agent', () => {
     expect((await check.run(root)).ok).toBe(false);
   });
 
-  it('every finding names the file, the rule in velocity.md and the fix', async () => {
+  it('every finding names the file, the rule in rules.md and the fix', async () => {
     const root = project({ 'dist/index.html': page('<button onclick="go()">Go</button>') });
     const [f] = await findings(root, 'csp/inline-handler');
     expect(f.file).toBe('dist/index.html');
-    expect(f.ref).toMatch(/^\.agents\/velocity\.md → /);
+    expect(f.ref).toMatch(/^\.agents\/rules\.md → /);
     expect(f.fix).toMatch(/addEventListener/);
   });
 

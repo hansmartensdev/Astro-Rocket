@@ -9,7 +9,7 @@ import * as site from './config/collections';
 // aurora.config.mjs → language changes. Each language shows its own folder.
 const locale = z.enum(['en', 'es', 'fr', 'nl']).default(defaultLocale);
 
-// src/config/collections.ts is the project's own file, which upgrades leave alone.
+// src/config/collections.ts holds the site's own collections and blog fields.
 // It can export siteCollections (extra collections) and blogFields (extra fields
 // for the blog's frontmatter, merged into the schema below). Both are optional.
 type BlogFields = typeof site extends { blogFields: (context: SchemaContext) => infer Shape extends z.ZodRawShape }

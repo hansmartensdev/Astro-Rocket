@@ -16,7 +16,7 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour and always take the other background from the section they sit in, in both modes. There are no lines between the sections: each has its own background. The footer is dark in both modes.
-- **A hero in the site's colour** on every page, the same in light and dark mode: a gradient from the colour's 700 into a very dark shade of it.
+- **A hero in the site's colour** on every page, the same in light and dark mode: a gradient from the colour's bright 500 into its 950.
 - **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
 - **One colour:** blue, Astro Rocket 2.7's. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
@@ -112,7 +112,7 @@ Without Resend, `CONTACT_FORM_ENDPOINT` and `NEWSLETTER_ENDPOINT` forward each s
 
 A site has one language, `language` in `aurora.config.mjs`: English, Spanish, French or Dutch. The menus, the pages, the forms and their emails, and the privacy page come from `src/i18n/translations/<language>.ts` and `src/i18n/privacy/<language>.astro`. Posts and projects come from the folder for the language. The demo's posts and projects are in English only, so a site in another language starts with an empty blog and projects page.
 
-For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `velocity-add-locale` skill in `.agents/skills/` walks through it.
+For several languages on one site, list them in `src/i18n/locales.mjs` (Velocity's multilingual routing); the `add-locale` skill in `.agents/skills/` walks through it.
 
 ## Deploying
 
@@ -133,7 +133,7 @@ The forms run on a server, so the site needs a host that runs one. The build pic
 
 ## Working with AI assistants
 
-`AGENTS.md` and `.agents/velocity.md` tell an AI coding assistant (Claude Code, Codex, Cursor and others) where things are and which rules keep a change in line with the theme. The skills in `.agents/skills/` walk it through common tasks: a new page, a component, content, a language, the forms, a new brand.
+`AGENTS.md` and `.agents/rules.md` tell an AI coding assistant (Claude Code, Codex, Cursor and others) where things are, which rules keep a change in line with the theme, and that the demo's name, people, projects and posts are made up. The skills in `.agents/skills/` (and the same ones in `.claude/skills/`) walk it through common tasks: `start-site` makes the whole site yours from your own facts, and the others add a page, a component, content or a language, connect the forms and change the brand. `pnpm validate` ends with `check:agent`, which tells the assistant what to fix.
 
 ## Credits and licence
 

@@ -8,7 +8,6 @@
  * search and content `locale` values all follow from this list. Translate it by
  * adding src/i18n/translations/<locale>.ts: built-in UI strings ship for en, es
  * and fr, and anything untranslated falls back to the default locale.
- * `npm create velocity-astro@latest -- --i18n` sets up es and fr for you.
  */
 
 import { aurora } from '../config/aurora.config.mjs';

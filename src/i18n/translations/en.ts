@@ -1,7 +1,7 @@
 /**
  * Site copy — English (default locale).
  *
- * This file is yours: upgrades never overwrite it. Put page copy here and use
+ * Put page copy here and use
  * it with `const t = useTranslations(locale); t('portfolio.hero.role')`.
  * Any key from src/i18n/ui.ts can also be overridden here.
  *
