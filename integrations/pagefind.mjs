@@ -5,8 +5,7 @@ import { completeBuildReceipt } from './build-receipt.mjs';
 
 /**
  * Also completes each page's social share image and the demo's build receipt. That runs here because this step
- * reads every finished page, and because astro.config.mjs belongs to the project,
- * so a new integration would never reach projects that upgrade.
+ * reads every finished page.
  *
  * Builds a Pagefind search index from the prerendered HTML after every
  * production build. The index is written to `<client output>/pagefind/` and

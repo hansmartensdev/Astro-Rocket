@@ -4,11 +4,10 @@
 
 This file lists every component Velocity ships. Read it before reading component source or building a new component: reuse what exists here.
 
-- **Check the import path exists in this project.** Projects can be scaffolded with only some components, so a component listed here may not be installed.
-- **Missing components can be restored.** Follow "Restore a Velocity component" in the `velocity-add-component` skill: it downloads the files listed under **Files** for the version in `.velocity.json`, along with their dependencies. The CLI has no separate restore command; a fresh scaffold with the component selected also includes it.
-- **Import by file path**, as in the examples. Category barrels such as `ui/index.ts` are removed from partial installs.
+- **Every component listed here is installed in this project.** The components page (`/components`, in `pnpm dev`) shows each one live.
+- **Import by file path**, as in the examples.
 - Every `.astro` component accepts `class`, merged with `cn()`. Restyle with a wrapper in `src/components/patterns/` instead of editing a shipped file.
-- Examples use literal text to stay short. In real pages, pass copy from `t()` (see `.agents/velocity.md`).
+- Examples use literal text to stay short. In real pages, pass copy from `t()` (see `.agents/rules.md`).
 
 ## Index
 

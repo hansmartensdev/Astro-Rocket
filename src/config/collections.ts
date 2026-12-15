@@ -1,6 +1,5 @@
 /**
  * The project's own content collections, merged into src/content.config.ts.
- * This file is yours: upgrades leave it alone.
  */
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';

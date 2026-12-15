@@ -2,12 +2,10 @@
  * Built-in UI strings for Velocity's core components (navigation, blog, forms,
  * search, accessibility labels).
  *
- * This file is owned by Velocity and updated by `create-velocity-astro upgrade`.
  * To change any string, override the same key in src/i18n/translations/<locale>.ts.
- * Those files are yours and are never overwritten.
  *
  * Adding a language? Its UI strings fall back to English until you add them
- * to src/i18n/translations/<locale>.ts (upgrades replace this file).
+ * to src/i18n/translations/<locale>.ts.
  */
 
 const en = {

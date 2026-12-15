@@ -17,4 +17,4 @@ These docs and the components page are in English in every language.
 
 ## Several languages on one site
 
-List them in `src/i18n/locales.mjs` (Velocity's multilingual routing). The `velocity-add-locale` skill in `.agents/skills/` walks through it.
+List them in `src/i18n/locales.mjs` (Velocity's multilingual routing). The `add-locale` skill in `.agents/skills/` walks through it.

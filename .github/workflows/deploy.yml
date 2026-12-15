@@ -47,7 +47,7 @@ jobs:
           DEPLOY_TARGET: node
           SITE_URL: ${{ secrets.SITE_URL }}
 
-      # Raw translation keys, CSP problems, broken links (see .agents/velocity.md)
+      # Raw translation keys, CSP problems, broken links (see .agents/rules.md)
       - name: Agent-ready check
         run: pnpm check:agent
 

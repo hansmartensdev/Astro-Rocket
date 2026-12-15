@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The AI kit, written for your site:** `AGENTS.md`, the rules (now `.agents/rules.md`), the seven skills (now `start-site`, `add-page`, `add-component`, `add-content`, `add-locale`, `connect-forms` and `rebrand`, without the `velocity-` prefix) and the docs page "Working with Claude Code" describe the theme as it is, for building your own site with an AI assistant. Steps and settings that weren't true of the theme are corrected, and neither the rules nor the comments in the code describe an upgrade tool.
+- **`/llms.txt`:** a plain-text summary of the site for AI tools, built from `site.config.ts`, the menu, the projects and the posts (`src/pages/llms.txt.ts`).
 - **The demo's experience:** the demo freelancer has ten years of experience, in all four languages (`portfolio` and `about` in `src/i18n/translations/`).
 - **Notes for your site, not for the theme's making:** `AGENTS.md`, the README and the comments in the code describe the theme as it is, without the notes on how its design was chosen. Nothing in the site changes.
 - **Form fields you can see in dark mode:** the contact form's fields, the newsletter's and the components page's had the page's own background and an edge barely lighter than it, so in dark mode they hardly showed. Every field now has the cards' edge in the site's colour, in both modes; in dark mode it takes the other of the two backgrounds from what's behind it, as a card does, and in light mode it's white (`src/styles/theme.css`).

@@ -33,7 +33,7 @@ Every page starts with the same hero, `src/components/site/RocketHero.astro`. Be
 - `ProofTile`: the tile with an icon or a number, a title and a short text.
 - Velocity's `Card`, with `data-spot` for the edge in the site's colour and the light that follows the pointer.
 
-They're in `src/components/site/`. For a new page, build from these rather than adding styles of its own; the `velocity-add-page` skill in `.agents/skills/` walks through the rest: the view, the file in `src/pages/`, the route in `nav.config.ts` and the words in the translations.
+They're in `src/components/site/`. For a new page, build from these rather than adding styles of its own; the `add-page` skill in `.agents/skills/` walks through the rest: the view, the file in `src/pages/`, the route in `nav.config.ts` and the words in the translations.
 
 ## What the demo makes up
 
