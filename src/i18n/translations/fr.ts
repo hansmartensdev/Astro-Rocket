@@ -413,7 +413,7 @@ const fr: SiteStrings = {
       eyebrow: 'À propos de moi',
       title: 'Designer, développeur',
       titleHighlight: 'et blogueur.',
-      body: "Dix ans d'expérience concrète, basé à Amsterdam et disponible pour des clients du monde entier. Je travaille avec Astro parce qu'il correspond à ma vision du web : léger, réfléchi et fait pour durer.",
+      body: "Dix ans d'expérience concrète, basé à Bristol et disponible pour des clients du monde entier. Je travaille avec Astro parce qu'il correspond à ma vision du web : léger, réfléchi et fait pour durer.",
       body2: 'Sur le blog, je partage les idées et les choix qui façonnent mon travail.',
       more: 'En savoir plus sur moi',
       statsIntro: 'Quelques mots sur moi.',
@@ -421,7 +421,7 @@ const fr: SiteStrings = {
       yearsLabel: "ans d'expérience",
       astro: 'Je construis avec Astro',
       worldwide: 'Je travaille dans le monde entier',
-      basedIn: 'Basé à Amsterdam',
+      basedIn: 'Basé à Bristol',
     },
     posts: {
       eyebrow: 'Du blog',
@@ -530,7 +530,7 @@ const fr: SiteStrings = {
     description: "Qui je suis, comment je travaille et les outils que j'utilise.",
     hero: {
       badge: 'À propos de moi',
-      lead: 'Je conçois et réalise des sites web pour des petites entreprises et des indépendants, depuis Amsterdam, pour des clients partout.',
+      lead: 'Je conçois et réalise des sites web pour des petites entreprises et des indépendants, depuis Bristol, pour des clients partout.',
     },
     who: {
       eyebrow: 'Qui je suis',
@@ -538,7 +538,7 @@ const fr: SiteStrings = {
       body: [
         "Je conçois et réalise des sites web depuis dix ans. Aujourd'hui, je les construis avec Astro, Tailwind CSS et TypeScript, les outils avec lesquels ce site est fait.",
         "Je travaille seul : vous parlez donc à la personne qui fait le travail, de la première conversation jusqu'à la mise en ligne de votre site.",
-        'Je suis basé à Amsterdam et je travaille avec des clients du monde entier, par email, téléphone et visio.',
+        'Je suis basé à Bristol et je travaille avec des clients du monde entier, par email, téléphone et visio.',
       ],
     },
     how: {
