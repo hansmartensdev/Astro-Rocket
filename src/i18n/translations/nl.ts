@@ -452,7 +452,7 @@ const nl: SiteStrings & UIStrings = {
       eyebrow: 'Over mij',
       title: 'Designer, ontwikkelaar,',
       titleHighlight: 'en blogger.',
-      body: 'Tien jaar praktijkervaring, gevestigd in Amsterdam en beschikbaar voor klanten wereldwijd. Ik bouw met Astro omdat het past bij hoe ik over het web denk: licht, doelgericht en gemaakt om lang mee te gaan.',
+      body: 'Tien jaar praktijkervaring, gevestigd in Bristol en beschikbaar voor klanten wereldwijd. Ik bouw met Astro omdat het past bij hoe ik over het web denk: licht, doelgericht en gemaakt om lang mee te gaan.',
       body2: 'Op de blog deel ik de ideeën en keuzes die mijn werk vormgeven.',
       more: 'Meer over mij',
       statsIntro: 'Een paar dingen over mij.',
@@ -460,7 +460,7 @@ const nl: SiteStrings & UIStrings = {
       yearsLabel: 'jaar ervaring',
       astro: 'Bouwen met Astro',
       worldwide: 'Wereldwijd werkzaam',
-      basedIn: 'Gevestigd in Amsterdam',
+      basedIn: 'Gevestigd in Bristol',
     },
     posts: {
       eyebrow: 'Van de blog',
@@ -569,7 +569,7 @@ const nl: SiteStrings & UIStrings = {
     description: 'Wie ik ben, hoe ik werk en welke tools ik gebruik.',
     hero: {
       badge: 'Over mij',
-      lead: 'Ik ontwerp en bouw websites voor kleine bedrijven en zelfstandigen, vanuit Amsterdam, voor klanten overal.',
+      lead: 'Ik ontwerp en bouw websites voor kleine bedrijven en zelfstandigen, vanuit Bristol, voor klanten overal.',
     },
     who: {
       eyebrow: 'Wie ik ben',
@@ -577,7 +577,7 @@ const nl: SiteStrings & UIStrings = {
       body: [
         'Ik ontwerp en bouw al tien jaar websites. Tegenwoordig bouw ik ze met Astro, Tailwind CSS en TypeScript, de tools waarmee deze site is gemaakt.',
         'Ik werk alleen, dus je praat met degene die het werk doet, van het eerste gesprek tot de dag dat je site live gaat.',
-        'Ik zit in Amsterdam en werk met klanten wereldwijd, via e-mail, telefoon en video.',
+        'Ik zit in Bristol en werk met klanten wereldwijd, via e-mail, telefoon en video.',
       ],
     },
     how: {

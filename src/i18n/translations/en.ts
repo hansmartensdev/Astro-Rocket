@@ -393,7 +393,7 @@ const en = {
       eyebrow: 'About me',
       title: 'Designer, developer,',
       titleHighlight: 'and blogger.',
-      body: 'Ten years of hands-on experience, based in Amsterdam and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.',
+      body: 'Ten years of hands-on experience, based in Bristol and available for clients worldwide. I build with Astro because it aligns with how I think about the web: lean, purposeful, and built to last.',
       body2: 'On the blog, I share the ideas and decisions that shape my work.',
       more: 'More about me',
       statsIntro: 'A few things about me.',
@@ -401,7 +401,7 @@ const en = {
       yearsLabel: 'Years Experience',
       astro: 'Building with Astro',
       worldwide: 'Working worldwide',
-      basedIn: 'Based in Amsterdam',
+      basedIn: 'Based in Bristol',
     },
     posts: {
       eyebrow: 'From the blog',
@@ -516,7 +516,7 @@ const en = {
     description: 'Who I am, how I work and the tools I use.',
     hero: {
       badge: 'About me',
-      lead: 'I design and build websites for small businesses and independent professionals, from Amsterdam, for clients anywhere.',
+      lead: 'I design and build websites for small businesses and independent professionals, from Bristol, for clients anywhere.',
     },
     who: {
       eyebrow: 'Who I am',
@@ -525,7 +525,7 @@ const en = {
       body: [
         "I've designed and built websites for ten years. Today I build them with Astro, Tailwind CSS and TypeScript, the tools this site is made with.",
         'I work on my own, so you talk to the person who does the work, from the first conversation to the day your site goes live.',
-        "I'm based in Amsterdam and work with clients worldwide, by email, phone and video.",
+        "I'm based in Bristol and work with clients worldwide, by email, phone and video.",
       ],
     },
     how: {
