@@ -1,15 +1,18 @@
 ---
 /**
- * ReadingProgress: a thin bar in the brand colour along the top of the
- * window that fills as the
- * reader moves down a post: empty at the top of the page, full at its foot.
+ * ReadingProgress: a thin bar in the brand colour along the top edge of the
+ * floating header, in both modes, that fills as the reader moves down a
+ * post: empty at the top of the page, full at its foot. It runs into the
+ * header's rounded corners at both ends.
  * Rendered by BlogLayout;
  * aurora.config.mjs → effects.readingProgress turns it off.
  *
  * Decorative (aria-hidden): the scroll bar says the same. It follows the
  * scroll without animating, so reduced motion changes nothing. The length
  * comes from scroll events and a ResizeObserver, never from a layout read
- * before first paint.
+ * before first paint. Its script moves it into the floating header
+ * (SiteHeader's `.aurora-header`), so it moves with the header and is as
+ * wide as it; without the header it stays along the top of the window.
  */
 ---
 
@@ -26,14 +29,26 @@
     height: 3px;
     pointer-events: none;
   }
+  /* In the floating header: along its top edge. The box covers the whole
+     header and has its rounded corners (15px inside its 1px edge), so the
+     line runs into the curve at each end; on a box only 3px high the
+     browser would shrink the corners to 3px and the line's ends would
+     stick out square. */
+  :global(.aurora-header) > .rk-progress {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    z-index: 1;
+    overflow: hidden;
+    border-radius: 15px;
+  }
+  /* The brand's 500 in both modes: it shows on the header's dark glass and
+     on its light capsule alike. */
   .rk-progress__bar {
-    height: 100%;
-    background: var(--brand-fill);
+    height: 3px;
+    background: var(--brand-500);
     transform: scaleX(0);
     transform-origin: left;
-  }
-  :global(.dark) .rk-progress__bar {
-    background: var(--brand-text);
   }
 </style>
 
@@ -44,6 +59,8 @@
     root.dataset.ready = 'true';
     const bar = root.firstElementChild as HTMLElement | null;
     if (!bar) return;
+    // Along the top edge of the floating header, so it moves with it.
+    document.querySelector('.aurora-header')?.appendChild(root);
 
     let end = 1;
     let ticking = false;
