@@ -13,12 +13,12 @@ icon: "rocket"
 # The pictures in the project page's split hero, to swipe through. A slide
 # can also be a video in public/ with a poster picture:
 #  - video: "/videos/demo.mp4"
-#    poster: "../../../assets/projects/astro-rocket-blue.jpg"
+#    poster: "../../../assets/projects/astro-rocket-home.webp"
 #    alt: "What the video shows"
 gallery:
-  - src: "../../../assets/projects/astro-rocket-blue.jpg"
+  - src: "../../../assets/projects/astro-rocket-home.webp"
     alt: "The Astro Rocket homepage in dark mode, on a laptop"
-  - src: "../../../assets/projects/astro-rocket-blue-projects.jpg"
+  - src: "../../../assets/projects/astro-rocket-projects.webp"
     alt: "The 'Projects I've built' section in light mode, on a laptop"
 featured: true
 order: 0

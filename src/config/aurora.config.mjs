@@ -62,8 +62,8 @@ export const aurora = {
   motion: true,
 
   /**
-   * A thin bar in the site's colour along the top of the window that fills
-   * as a reader goes through a blog post (site/ReadingProgress.astro). It
+   * A thin bar in the site's colour along the top edge of the floating header that fills
+   * as a reader goes through a blog post or a docs page (site/ReadingProgress.astro). It
    * stands still under reduced motion. false removes it.
    */
   readingProgress: true,

@@ -14,6 +14,8 @@ import LandingLayout from '@/layouts/LandingLayout.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import RocketHero from '@/components/site/RocketHero.astro';
 import Section from '@/components/site/Section.astro';
+import ReadingProgress from '@/components/site/ReadingProgress.astro';
+import { aurora } from '@/config/aurora.config.mjs';
 import { docGroups, getDocs, getDocUrl } from '@/lib/docs';
 
 interface Props {
@@ -34,6 +36,8 @@ const groups = docGroups
 ---
 
 <LandingLayout title={`${doc.data.title} · Docs`} description={doc.data.description}>
+  {/* The reading bar along the top edge of the header, as on a post. */}
+  {aurora.readingProgress && <ReadingProgress />}
   <RocketHero icon="book-text" size="page" id="docs-title" badge={`Docs · ${doc.data.group}`} lines={[doc.data.title]} lead={doc.data.description} />
   <Section tone="secondary" aria-labelledby="docs-title" inner="">
   <div class="docs">
