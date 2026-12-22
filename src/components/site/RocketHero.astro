@@ -535,28 +535,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     }
   }
 
-  /* Scrolling away: the hero sinks back and blurs while the page comes up. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .rk-hero__inner {
-        /* Longhands: the CSS minifier folds the `animation` shorthand and
-           animation-timeline into one `animation`, which browsers reject. */
-        animation-name: rk-hero-out;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: view();
-        animation-range: exit 0% exit 90%;
-      }
-    }
-  }
-  @keyframes rk-hero-out {
-    to {
-      transform: translateY(-8vh) scale(0.9);
-      opacity: 0;
-      filter: blur(8px);
-    }
-  }
-
   /* The other pages: lower, with a smaller heading. */
   .rk-hero--page {
     min-height: 0;
