@@ -441,6 +441,12 @@ const fr: SiteStrings = {
       choose: 'Choisir une image',
       goTo: "Aller à l'image {n}",
       label: '{title} : images',
+      picture: 'Image {n} sur {total}',
+      show: "Afficher l'image {n}",
+      video: 'Vidéo {n} sur {total}',
+      showVideo: 'Afficher la vidéo',
+      pause: 'Mettre les images en pause',
+      play: 'Relancer les images',
     },
     title: 'Projets',
     description:

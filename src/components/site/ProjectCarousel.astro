@@ -1,16 +1,37 @@
 ---
 /**
- * ProjectCarousel: the gallery in a project page's split hero, as in Astro
- * Rocket 2.7. Pictures and videos to swipe through (src/lib/gallery.ts).
+ * ProjectCarousel: a project's pictures under its hero (`gallery` in its
+ * frontmatter, src/lib/gallery.ts): one large picture at a time on a dark
+ * panel lit in the site's colour from the top, the same in both modes, with
+ * buttons for the previous and next picture, a count, and a row of small
+ * pictures under it to jump to one.
  *
- * - Swiping is the browser's own scroll snapping; a small script adds the
- *   previous and next buttons, the dots and the counter, and the arrow keys
- *   when the gallery has focus.
- * - The first picture loads at once, the rest lazily.
- * - A video shows its poster and loads nothing until it's played
- *   (`preload="none"`); swiping away from a playing video pauses it.
- * - One picture is shown whole, at its own shape; a gallery and a video keep
- *   a 16:9 frame.
+ * It slides on to the next picture by itself every five seconds and starts
+ * again after the last, with a pause button beside the count. It waits
+ * while a keyboard user is in it, while a video plays, while it's off screen
+ * and while the tab is hidden, but not while the pointer rests on it (on a
+ * desktop the panel fills most of the screen, so the pointer nearly always
+ * does), and a click on a button, a small picture or a swipe starts the
+ * five seconds again. Under reduced motion it doesn't slide by itself, and
+ * a picture changes without sliding.
+ *
+ * The pictures sit in a row that scrolls sideways and snaps, so they also
+ * move with a swipe or a trackpad, and without JavaScript. The script
+ * drives the buttons, the count, the small pictures and the sliding; the
+ * arrow keys work once the panel has focus. The first picture loads at once,
+ * the others lazily. With one picture there are no buttons and no row.
+ *
+ * A video slide (`video`, a file in `public/`, with a `poster` picture) is
+ * served by the site itself, so nothing is stored in the visitor's browser:
+ * its poster shows until the visitor presses play, nothing loads before
+ * that, the slides stop sliding while it plays, and it stops when the
+ * gallery moves on. Its small picture has a play mark. A gallery with a
+ * video is `#video`, so a link to the page with #video lands on the gallery,
+ * which then shows the video.
+ *
+ * Words under `projectsPage.gallery` in the translations.
+ *
+ *   <ProjectCarousel slides={data.gallery} label="Pictures of Linkwatch" />
  */
 import { Image, getImage } from 'astro:assets';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -26,271 +47,514 @@ interface Props {
 const { slides, label } = Astro.props;
 const t = useTranslations(getLocale(Astro));
 const k = (key: string, vars?: Record<string, string | number>) => t(`projectsPage.gallery.${key}` as never, vars as never);
-const id = `gallery-${Math.random().toString(36).slice(2, 9)}`;
-const several = slides.length > 1;
-const posters = await Promise.all(slides.map((s) => (isVideoSlide(s) ? getImage({ src: s.poster, width: 1280 }) : null)));
+const total = slides.length;
+// A slide's picture: the picture itself, or a video's poster.
+const pictureOf = (slide: GallerySlide) => (isVideoSlide(slide) ? slide.poster : slide.src);
+// A video's poster, shown before it plays.
+const posters = await Promise.all(
+  slides.map((s) => (isVideoSlide(s) ? getImage({ src: s.poster, width: 1600, format: 'webp' }).then((i) => i.src) : Promise.resolve(undefined))),
+);
 ---
 
-<div class="pc" data-carousel id={id} role="region" aria-roledescription={k('roledescription')} aria-label={label}>
-  <div class="pc__frame">
-    <div class="pc__track" data-carousel-track tabindex="0">
+<section
+  class="pg dark"
+  id={slides.some(isVideoSlide) ? 'video' : undefined}
+  aria-roledescription={k('roledescription')}
+  aria-label={label}
+  data-gallery
+>
+  <div class="pg__stage">
+    <div class="pg__track" tabindex="0" data-gallery-track>
       {
         slides.map((slide, i) => (
           <div
-            class="pc__slide"
+            class="pg__slide"
             role="group"
             aria-roledescription={k('slide')}
-            aria-label={k('position', { n: i + 1, total: slides.length })}
-            data-carousel-slide
+            aria-label={isVideoSlide(slide) ? k('video', { n: i + 1, total }) : k('picture', { n: i + 1, total })}
           >
             {isVideoSlide(slide) ? (
               <video
-                class="pc__media pc__media--frame"
-                src={slide.video}
-                poster={posters[i]?.src}
+                class="pg__video"
                 controls
                 playsinline
                 preload="none"
+                poster={posters[i]}
+                width="1920"
+                height="1080"
                 aria-label={slide.alt}
-              />
+                data-gallery-video
+              >
+                <source src={slide.video} type="video/mp4" />
+              </video>
             ) : (
               <Image
                 src={slide.src}
                 alt={slide.alt}
-                widths={[640, 960, 1280, 1600]}
-                sizes="(max-width: 1024px) 100vw, 640px"
-                class:list={['pc__media', several && 'pc__media--frame']}
+                widths={[640, 960, 1280, 1600, 2000]}
+                sizes="(min-width: 1100px) 1000px, 92vw"
                 loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+                draggable={false}
               />
             )}
           </div>
         ))
       }
     </div>
+    {
+      total > 1 && (
+        <div class="pg__controls">
+          <button type="button" class="pg__btn" aria-label={k('previous')} data-gallery-prev>
+            <Icon name="arrow-left" size="sm" />
+          </button>
+          <p class="pg__count" aria-live="polite">
+            <span data-gallery-index>1</span> / {total}
+          </p>
+          <button type="button" class="pg__btn" aria-label={k('next')} data-gallery-next>
+            <Icon name="arrow-right" size="sm" />
+          </button>
+          <button
+            type="button"
+            class="pg__btn pg__play"
+            aria-label={k('pause')}
+            data-label-pause={k('pause')}
+            data-label-play={k('play')}
+            data-gallery-play
+            hidden
+          >
+            <Icon name="pause" size="sm" class="pg__icon-pause" />
+            <Icon name="play" size="sm" class="pg__icon-play" />
+          </button>
+        </div>
+      )
+    }
   </div>
-
   {
-    several && (
-      <div class="pc__nav">
-        <button type="button" class="pc__arrow" data-carousel-prev aria-label={k('previous')} aria-controls={id}>
-          <Icon name="chevron-left" size="md" />
-        </button>
-        <div class="pc__dots" role="tablist" aria-label={k('choose')}>
-          {slides.map((_, i) => (
+    total > 1 && (
+      <ul class="pg__thumbs" role="list">
+        {slides.map((slide, i) => (
+          <li>
             <button
               type="button"
-              class="pc__dot"
-              role="tab"
-              data-carousel-dot
-              data-index={i}
-              aria-label={k('goTo', { n: i + 1 })}
-              aria-selected={i === 0 ? 'true' : 'false'}
+              class="pg__thumb"
+              aria-label={isVideoSlide(slide) ? k('showVideo') : k('show', { n: i + 1 })}
+              aria-current={i === 0 ? 'true' : undefined}
+              data-gallery-thumb={i}
             >
-              <span />
+              <Image src={pictureOf(slide)} alt="" widths={[200, 320]} sizes="140px" loading="lazy" />
+              {isVideoSlide(slide) && (
+                <span class="pg__thumb-play" aria-hidden="true">
+                  <Icon name="play" size="sm" />
+                </span>
+              )}
             </button>
-          ))}
-          <span class="pc__count" aria-hidden="true">
-            <span data-carousel-current>1</span> / {slides.length}
-          </span>
-        </div>
-        <button type="button" class="pc__arrow" data-carousel-next aria-label={k('next')} aria-controls={id}>
-          <Icon name="chevron-right" size="md" />
-        </button>
-      </div>
+          </li>
+        ))}
+      </ul>
     )
   }
-</div>
+</section>
+
+<script>
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-gallery]:not([data-ready])').forEach((root) => {
+      root.dataset.ready = '';
+      const track = root.querySelector<HTMLElement>('[data-gallery-track]');
+      if (!track) return;
+      const slides = [...track.children] as HTMLElement[];
+      const thumbs = [...root.querySelectorAll<HTMLButtonElement>('[data-gallery-thumb]')];
+      const index = root.querySelector<HTMLElement>('[data-gallery-index]');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let current = 0;
+      // The picture a button or a key asked for: the count shows it at once,
+      // and the pictures the row slides past on its way don't.
+      let target: number | null = null;
+      let release = 0;
+
+      // A video stops when the gallery moves on, and the slides wait while
+      // one plays.
+      const videos = [...track.querySelectorAll<HTMLVideoElement>('[data-gallery-video]')];
+      let watching = false;
+      const show = (i: number) => {
+        videos.forEach((v) => {
+          if (!slides[i]?.contains(v) && !v.paused) v.pause();
+        });
+        current = i;
+        restart();
+        if (index) index.textContent = String(i + 1);
+        thumbs.forEach((b, j) => {
+          if (j === i) {
+            b.setAttribute('aria-current', 'true');
+            const row = b.closest('ul');
+            if (row) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: reduce.matches ? 'auto' : 'smooth' });
+          } else b.removeAttribute('aria-current');
+        });
+      };
+      const go = (i: number) => {
+        const n = (i + slides.length) % slides.length;
+        target = n;
+        clearTimeout(release);
+        // In case the slide is cut short (a swipe), the count follows the
+        // row again after a moment.
+        release = window.setTimeout(() => (target = null), 1000);
+        show(n);
+        track.scrollTo({ left: slides[n].offsetLeft, behavior: reduce.matches ? 'auto' : 'smooth' });
+      };
+
+      // The picture in view is the one whose middle is nearest the row's.
+      let frame = 0;
+      track.addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            const i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+            if (target !== null) {
+              if (i === target) target = null;
+              return;
+            }
+            if (i !== current && slides[i]) show(i);
+          });
+        },
+        { passive: true },
+      );
+
+      // Sliding by itself: every DELAY, unless paused by the button, held
+      // by a keyboard user in the gallery, off screen or in a hidden tab.
+      // Never under reduced motion. The pointer resting on it doesn't hold
+      // it, and neither does a click (it focuses a button, but not as a
+      // keyboard does).
+      const DELAY = 5000;
+      const play = root.querySelector<HTMLButtonElement>('[data-gallery-play]');
+      let timer = 0;
+      let paused = false;
+      let held = false;
+      let inView = false;
+      const running = () => !paused && !held && !watching && inView && !document.hidden && !reduce.matches && slides.length > 1;
+      const restart = () => {
+        clearTimeout(timer);
+        if (running()) timer = window.setTimeout(() => go(current + 1), DELAY);
+      };
+      const setPaused = (value: boolean) => {
+        paused = value;
+        if (play) {
+          play.classList.toggle('is-paused', paused);
+          play.setAttribute('aria-label', (paused ? play.dataset.labelPlay : play.dataset.labelPause) ?? '');
+        }
+        restart();
+      };
+      if (play && !reduce.matches) {
+        play.hidden = false;
+        play.addEventListener('click', () => setPaused(!paused));
+      }
+      root.addEventListener('focusin', (event) => {
+        held = (event.target as HTMLElement).matches(':focus-visible');
+        restart();
+      });
+      root.addEventListener('focusout', (event) => {
+        if (!root.contains(event.relatedTarget as Node)) {
+          held = false;
+          restart();
+        }
+      });
+      new IntersectionObserver(
+        (entries) => {
+          inView = entries.some((e) => e.isIntersecting);
+          restart();
+        },
+        { threshold: 0.4 },
+      ).observe(root);
+      document.addEventListener('visibilitychange', restart);
+      videos.forEach((v) => {
+        v.addEventListener('play', () => {
+          watching = true;
+          restart();
+        });
+        v.addEventListener('pause', () => {
+          watching = videos.some((o) => !o.paused);
+          restart();
+        });
+        v.addEventListener('ended', () => {
+          watching = videos.some((o) => !o.paused);
+          restart();
+        });
+      });
+      reduce.addEventListener('change', () => {
+        if (play) play.hidden = reduce.matches;
+        restart();
+      });
+
+      // A link to #video opens the gallery at the video.
+      const fromHash = () => {
+        if (!root.id || '#' + root.id !== location.hash) return;
+        const i = slides.findIndex((el) => el.querySelector('[data-gallery-video]'));
+        if (i < 0) return;
+        target = i;
+        show(i);
+        track.scrollTo({ left: slides[i].offsetLeft });
+        // Placed clear of the header, by its resting place: the reveal
+        // still has it lower while it rises into view.
+        const place = () => {
+          let top = 0;
+          for (let el: HTMLElement | null = root; el; el = el.offsetParent as HTMLElement | null) top += el.offsetTop;
+          window.scrollTo({ top: top - 110 });
+        };
+        place();
+        if (document.readyState !== 'complete') window.addEventListener('load', () => requestAnimationFrame(place), { once: true });
+      };
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+
+      root.querySelector('[data-gallery-prev]')?.addEventListener('click', () => go(current - 1));
+      root.querySelector('[data-gallery-next]')?.addEventListener('click', () => go(current + 1));
+      thumbs.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.galleryThumb))));
+      track.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          go(current + 1);
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          go(current - 1);
+        }
+      });
+    });
+  }
+
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>
 
 <style>
-  .pc__frame {
+  /* The panel: the hero's near-black with the site's colour falling from
+     the top and glowing low in both corners, a fine light edge, the same in
+     both modes (a dark island, `dark`). */
+  .pg {
+    position: relative;
     overflow: hidden;
-    border-radius: 16px;
-    box-shadow:
-      0 0 0 1px rgb(255 255 255 / 0.1),
-      0 30px 60px -20px rgb(0 0 0 / 0.6);
-    background: var(--color-card);
+    border: 1px solid rgb(255 255 255 / 0.24);
+    border-radius: 22px;
+    background:
+      radial-gradient(60% 55% at 50% 0%, color-mix(in oklch, var(--brand-500) 60%, transparent), transparent 75%),
+      radial-gradient(35% 40% at 6% 100%, color-mix(in oklch, var(--brand-500) 34%, transparent), transparent 75%),
+      radial-gradient(35% 45% at 100% 90%, color-mix(in oklch, var(--brand-500) 38%, transparent), transparent 75%),
+      oklch(24% 0.05 var(--rk-hue));
+    background-clip: padding-box;
+    color: #fff;
   }
-  .pc__track {
+  /* In light mode the panel is a pale violet, lit from the top in a
+     lighter violet, with an edge in the site's colour; the small pictures
+     sit on white. The buttons keep their dark capsule. */
+  :global(html:not(.dark)) .pg {
+    border-color: color-mix(in oklch, var(--brand-500) 30%, transparent);
+    background:
+      radial-gradient(60% 55% at 50% 0%, color-mix(in oklch, var(--brand-300) 55%, transparent), transparent 75%),
+      radial-gradient(35% 40% at 6% 100%, color-mix(in oklch, var(--brand-200) 60%, transparent), transparent 75%),
+      radial-gradient(35% 45% at 100% 90%, color-mix(in oklch, var(--brand-200) 65%, transparent), transparent 75%),
+      var(--brand-50);
+  }
+  :global(html:not(.dark)) .pg__thumb {
+    border-color: color-mix(in oklch, var(--brand-500) 30%, transparent);
+    background: rgb(255 255 255 / 0.7);
+    opacity: 0.75;
+  }
+  :global(html:not(.dark)) .pg__thumb[aria-current='true'] {
+    opacity: 1;
+    border-color: var(--brand-500);
+  }
+  /* A link to #video lands here, clear of the sticky header. */
+  .pg[id] {
+    scroll-margin-top: 110px;
+  }
+  .pg__stage {
+    position: relative;
+  }
+  /* A row of groups, not a list: a list may only hold list items. */
+  .pg__track {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
     scrollbar-width: none;
+    overscroll-behavior-x: contain;
   }
-  .pc__track::-webkit-scrollbar {
+  .pg__track::-webkit-scrollbar {
     display: none;
   }
-  .pc__track:focus-visible {
+  .pg__track:focus-visible {
     outline: 2px solid var(--color-ring);
-    outline-offset: -2px;
+    outline-offset: -4px;
+    border-radius: 22px;
   }
-  .pc__slide {
-    flex: none;
-    width: 100%;
+  .pg__slide {
+    flex: 0 0 100%;
     scroll-snap-align: center;
+    display: flex;
+    justify-content: center;
+    padding: clamp(12px, 2.4vw, 32px) clamp(8px, 3vw, 48px) clamp(64px, 6vw, 80px);
   }
-  .pc__media {
+  /* On a phone the picture runs nearly from edge to edge. */
+  @media (max-width: 639px) {
+    .pg .pg__slide {
+      padding: 12px 6px 60px;
+    }
+  }
+  /* One picture: no buttons under it, so less room at its foot. */
+  .pg__slide:only-child {
+    padding-bottom: clamp(12px, 2.4vw, 32px);
+  }
+  /* The whole gallery fits on the screen under the floating header, the
+     picture, its buttons and the small pictures under it: the picture is
+     never taller than the screen less the header and the room the panel
+     needs round it (--pg-room), and it shrinks in width to keep its shape. */
+  .pg {
+    --pg-room: 250px;
+    --pg-max-h: max(200px, calc(100svh - var(--header-h, 78px) - var(--pg-room)));
+  }
+  .pg:not(:has(.pg__thumbs)) {
+    --pg-room: 120px;
+  }
+  /* A phone on its side (or any screen this low): the small pictures step
+     aside (the buttons, a swipe and the arrow keys still move the gallery),
+     the buttons sit closer, and the picture takes the rest of the height
+     under the header, so it's as large as it can be and still shows whole. */
+  @media (max-height: 500px) {
+    .pg {
+      --pg-room: 72px;
+      --pg-max-h: max(160px, calc(100svh - var(--header-h, 78px) - var(--pg-room)));
+    }
+    .pg .pg__thumbs {
+      display: none;
+    }
+    .pg .pg__slide {
+      padding: 8px 6px 52px;
+    }
+    .pg .pg__controls {
+      bottom: 8px;
+    }
+  }
+  .pg__slide :global(img) {
+    display: block;
+    width: auto;
+    max-width: min(100%, 1000px);
+    height: auto;
+    max-height: var(--pg-max-h);
+    user-select: none;
+  }
+  .pg__video {
+    display: block;
+    width: min(100%, 1000px, calc(var(--pg-max-h) * 16 / 9));
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    border: 1px solid rgb(255 255 255 / 0.24);
+    background: oklch(12.5% 0.005 260);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+  }
+  .pg__controls {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(12px, 1.6vw, 20px);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px;
+    transform: translateX(-50%);
+    border: 1px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: rgb(8 8 14 / 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .pg__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    color: #fff;
+    transition: background-color 150ms;
+  }
+  .pg__btn:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+  .pg__btn:focus-visible,
+  .pg__thumb:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .pg__play :global(.pg__icon-play),
+  .pg__play.is-paused :global(.pg__icon-pause) {
+    display: none;
+  }
+  .pg__play.is-paused :global(.pg__icon-play) {
+    display: block;
+  }
+  .pg__count {
+    min-width: 3.5em;
+    margin: 0;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: rgb(255 255 255 / 0.85);
+  }
+  .pg__thumbs {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0 clamp(12px, 2vw, 20px) clamp(14px, 2vw, 20px);
+    list-style: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: safe center;
+  }
+  .pg__thumbs::-webkit-scrollbar {
+    display: none;
+  }
+  .pg__thumb {
+    position: relative;
+    display: block;
+    flex: none;
+    width: clamp(84px, 10vw, 120px);
+    padding: 4px;
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 0.04);
+    opacity: 0.6;
+    transition:
+      opacity 150ms,
+      border-color 150ms,
+      box-shadow 150ms;
+  }
+  .pg__thumb:hover {
+    opacity: 1;
+  }
+  /* The picture on show: its edge in the site's colour, with its glow. */
+  .pg__thumb[aria-current='true'] {
+    opacity: 1;
+    border-color: var(--brand-400);
+    box-shadow: 0 0 18px -4px color-mix(in oklch, var(--brand-400) 70%, transparent);
+  }
+  /* A video's small picture carries a play mark. */
+  .pg__thumb-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+  }
+  .pg__thumb-play :global(svg) {
+    width: 26px;
+    height: 26px;
+    padding: 6px;
+    border-radius: 999px;
+    background: rgb(8 8 14 / 0.75);
+    border: 1px solid rgb(255 255 255 / 0.3);
+  }
+  .pg__thumb :global(img) {
     display: block;
     width: 100%;
     height: auto;
   }
-  .pc__media--frame {
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .pc__nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 16px;
-  }
-  .pc__arrow {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.06);
-    color: var(--color-foreground);
-    cursor: pointer;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease;
-  }
-  .pc__arrow:hover {
-    border-color: var(--brand-400);
-    background: color-mix(in oklch, var(--brand-500) 18%, transparent);
-  }
-  .pc__arrow:focus-visible,
-  .pc__dot:focus-visible {
-    outline: 2px solid var(--color-ring);
-    outline-offset: 2px;
-  }
-  .pc__dots {
-    display: flex;
-    align-items: center;
-  }
-  /* The dot is 8px; its button is the 24px a finger needs. */
-  .pc__dot {
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    padding: 0;
-    border: 0;
-    border-radius: 999px;
-    background: none;
-    cursor: pointer;
-  }
-  .pc__dot span {
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.3);
-    transition:
-      width 0.25s ease,
-      background-color 0.25s ease;
-  }
-  .pc__dot:hover span {
-    background: var(--brand-300);
-  }
-  .pc__dot[aria-selected='true'] span {
-    width: 18px;
-    background: var(--brand-400);
-  }
-  /* On a light page (a project's page in light mode) the buttons and dots
-     are drawn for a light ground: white buttons with a brand edge and brand
-     arrows, grey dots and the current one in the brand's 600. The frame
-     gets a softer shadow and a fine edge. */
-  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__frame {
-    box-shadow:
-      0 0 0 1px var(--color-card-border),
-      0 24px 48px -24px rgb(0 0 0 / 0.25);
-  }
-  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__arrow {
-    border-color: var(--brand-300);
-    background: #fff;
-    color: var(--brand-700);
-  }
-  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__arrow:hover {
-    border-color: var(--brand-500);
-    background: var(--brand-50);
-  }
-  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__dot span {
-    background: var(--color-foreground-subtle);
-  }
-  :global(:root:not(.dark)) .pc:not(:global(.dark *)) .pc__dot[aria-selected='true'] span {
-    background: var(--brand-600);
-  }
-  .pc__count {
-    margin-left: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--color-foreground-muted);
-  }
 </style>
-
-<script>
-  function initCarousels() {
-    document.querySelectorAll<HTMLElement>('[data-carousel]:not([data-carousel-ready])').forEach((root) => {
-      root.dataset.carouselReady = 'true';
-      const track = root.querySelector<HTMLElement>('[data-carousel-track]');
-      const slides = [...root.querySelectorAll<HTMLElement>('[data-carousel-slide]')];
-      const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')];
-      const counter = root.querySelector<HTMLElement>('[data-carousel-current]');
-      if (!track || slides.length === 0) return;
-
-      const current = () => {
-        let best = 0;
-        let gap = Infinity;
-        slides.forEach((s, i) => {
-          const d = Math.abs(s.offsetLeft - track.scrollLeft);
-          if (d < gap) [gap, best] = [d, i];
-        });
-        return best;
-      };
-      const go = (i: number) => {
-        const s = slides[Math.max(0, Math.min(slides.length - 1, i))];
-        if (s) track.scrollTo({ left: s.offsetLeft, behavior: 'smooth' });
-      };
-
-      root.querySelector('[data-carousel-prev]')?.addEventListener('click', () => go(current() - 1));
-      root.querySelector('[data-carousel-next]')?.addEventListener('click', () => go(current() + 1));
-      dots.forEach((dot) => dot.addEventListener('click', () => go(Number(dot.dataset.index ?? 0))));
-      track.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          go(current() - 1);
-        } else if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          go(current() + 1);
-        }
-      });
-
-      let wait = 0;
-      track.addEventListener(
-        'scroll',
-        () => {
-          window.clearTimeout(wait);
-          wait = window.setTimeout(() => {
-            const i = current();
-            dots.forEach((d, j) => d.setAttribute('aria-selected', String(i === j)));
-            if (counter) counter.textContent = String(i + 1);
-            // A video that's swiped away stops playing.
-            slides.forEach((s, j) => {
-              const v = s.querySelector('video');
-              if (v && j !== i && !v.paused) v.pause();
-            });
-          }, 80);
-        },
-        { passive: true }
-      );
-    });
-  }
-
-  initCarousels();
-  document.addEventListener('astro:after-swap', initCarousels);
-</script>

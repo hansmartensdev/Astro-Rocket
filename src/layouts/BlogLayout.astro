@@ -2,6 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '@/components/site/SiteHeader.astro';
+import RocketHero from '@/components/site/RocketHero.astro';
 import SiteFooter from '@/components/site/SiteFooter.astro';
 import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
 import JsonLd from '@/components/seo/JsonLd.astro';
@@ -110,7 +111,7 @@ const postSchema = createBlogPostSchema({
     tags,
   }}
 >
-  <SiteHeader slot="header" alternates={alternates} />
+  <SiteHeader slot="header" alternates={alternates} hero />
 
   <JsonLd schema={postSchema} />
 
@@ -120,29 +121,43 @@ const postSchema = createBlogPostSchema({
 
   {aurora.readingProgress && <ReadingProgress />}
 
-  {/* As Astro Aurora's post: the breadcrumbs and the cover, then the
-      category, date and reading time, the title, the description and the
-      author, left-aligned, on the page's own background. */}
+  {/* The post's hero: the breadcrumbs, the category in the pill, the title,
+      the description, and the author with the date and the reading time.
+      Then the cover, pulled up over the hero's foot. */}
+  <RocketHero
+    size="page"
+    entry
+    overlap
+    id="post-title"
+    badge={t(`blogPage.categories.${category}`)}
+    badgeIcon={iconFor(category, icon)}
+    lines={[title]}
+    lead={description}
+  >
+    <Breadcrumbs slot="top" items={breadcrumbs} />
+    <p class="post-author">
+      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
+      <span class="post-author__name">{author}</span>
+      <span class="post-author__sep post-author__sep--first" aria-hidden="true">·</span>
+      <span class="post-author__when">
+        <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>
+        {readingTime && (
+          <>
+            <span class="post-author__sep" aria-hidden="true">·</span>
+            <span>{t('blog.minRead', { minutes: readingTime })}</span>
+          </>
+        )}
+      </span>
+    </p>
+  </RocketHero>
+
   {/* Dark mode: the post sits on a reading veil, the darkest layer over the
       light (after deployvelocity.com's "dim" sections), so the light glows
       through it softly and never shines straight behind the text. */}
-  <div class="rk-read">
-  <div class="post-top mx-auto max-w-6xl px-6" data-post-intro>
-    <Breadcrumbs items={breadcrumbs} class="mb-6" />
+  <div class="rk-read rk-read--hero">
+  <div class="entry-media mx-auto max-w-6xl px-6" data-post-intro>
     <ProjectCover tone={toneFor(category)} cover={image} coverAlt={imageAlt} label={cover ?? t(`blogPage.categories.${category}`)} icon={iconFor(category, icon)} sizes="(max-width: 1200px) 100vw, 1152px" grid class="post-cover" />
   </div>
-
-  <header class="mx-auto max-w-6xl px-6 pt-10" data-post-intro>
-    <p class="text-foreground-muted font-mono text-xs font-semibold tracking-[0.12em] uppercase">
-      {t(`blogPage.categories.${category}`)} · <time datetime={publishedAt.toISOString()}>{publishedAt.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' })}</time>{readingTime && <> · {t('blog.minRead', { minutes: readingTime })}</>}
-    </p>
-    <h1 id="post-title" class="font-display text-foreground mt-3 max-w-4xl text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-balance md:text-6xl">{title}</h1>
-    <p class="text-foreground-secondary mt-5 max-w-2xl text-lg">{description}</p>
-    <p class="post-author">
-      <span class="post-author__avatar" aria-hidden="true">{author.split(/\s+/).map((w) => w[0]).slice(0, 2).join('')}</span>
-      {author}
-    </p>
-  </header>
 
   <div class="mx-auto max-w-6xl px-6 py-12">
   <article>
@@ -241,9 +256,6 @@ const postSchema = createBlogPostSchema({
     position: relative;
     background-color: var(--background);
   }
-  .post-top {
-    padding-top: 40px;
-  }
   .post-tags {
     display: flex;
     flex-wrap: wrap;
@@ -270,14 +282,37 @@ const postSchema = createBlogPostSchema({
     border: 1px solid var(--color-card-border);
     border-radius: 22px;
   }
+  /* The author, the date and the reading time, in a row under the line. */
   .post-author {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-top: 24px;
+    justify-content: center;
+    gap: 6px 10px;
+    margin-top: 28px;
     font-size: 15px;
+    color: var(--color-foreground-muted);
+  }
+  .post-author__name {
     font-weight: 600;
     color: var(--color-foreground);
+  }
+  .post-author__sep {
+    color: var(--color-foreground-subtle);
+  }
+  .post-author__when {
+    display: inline-flex;
+    gap: 10px;
+  }
+  /* On a phone the date and the reading time take a line of their own. */
+  @media (max-width: 639px) {
+    .post-author__sep--first {
+      display: none;
+    }
+    .post-author__when {
+      flex-basis: 100%;
+      justify-content: center;
+    }
   }
   .post-author__avatar {
     display: grid;
