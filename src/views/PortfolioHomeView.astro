@@ -60,7 +60,7 @@ const ticker = (Object.keys(tickerIcons) as (keyof typeof tickerIcons)[]).map((k
 }));
 // The Services page, where the service cards and the button lead.
 const servicesHref = localizePath('/services/', locale);
-const serviceAnchors = ['design', 'development', 'performance'];
+const serviceAnchors = ['design', 'development', 'performance', 'maintenance'];
 
 // Lists: the number of items in the English copy; other languages have the same.
 const item = (group: 'services' | 'workWithMe', i: number) => ({
@@ -74,6 +74,8 @@ const quotes = en.portfolio.quotes.items.map((_, i) => ({
   quote: t(`portfolio.quotes.items.${i}.quote` as never),
   name: t(`portfolio.quotes.items.${i}.name` as never),
   role: t(`portfolio.quotes.items.${i}.role` as never),
+  // The stars aren't words, so they come from the English copy, as the icons do.
+  stars: Math.max(0, Math.min(5, en.portfolio.quotes.items[i].stars ?? 5)),
 }));
 const initials = (name: string) =>
   name
@@ -126,9 +128,9 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   {/* ---------- Services: three tiles to the Services page ---------- */}
   <Section tone="secondary" aria-labelledby="rk-services">
     <SectionHead id="rk-services" icon="sparkles" badge={t('portfolio.services.eyebrow')} title={t('portfolio.services.title')} lead={t('portfolio.services.lead')} />
-    <div class="grid gap-6 sm:grid-cols-3">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {services.map((s, i) => (
-        <ProofTile href={`${servicesHref}#${serviceAnchors[i] ?? ''}`} icon={s.icon} title={s.title} data-reveal data-reveal-delay={i || undefined}>
+        <ProofTile href={serviceAnchors[i] ? `${servicesHref}#${serviceAnchors[i]}` : servicesHref} icon={s.icon} title={s.title} data-reveal data-reveal-delay={i || undefined}>
           {s.body}
         </ProofTile>
       ))}
@@ -172,6 +174,9 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       {quotes.map((q, i) => (
         <Card variant="elevated" padding="lg" class="rk-glass h-full" data-spot data-reveal data-reveal-delay={i || undefined}>
           <figure class="flex h-full flex-col gap-4">
+            <span class="flex gap-1 text-brand-600 dark:text-brand-400" role="img" aria-label={t('portfolio.quotes.stars').replace('{n}', String(q.stars))}>
+              {Array.from({ length: q.stars }, () => <Icon name="star" size="sm" class="fill-current" />)}
+            </span>
             <blockquote class="flex-1 leading-relaxed text-foreground-muted">{q.quote}</blockquote>
             <figcaption class="flex items-center gap-3 border-t border-border pt-4">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-bold text-brand-600 dark:text-brand-300" aria-hidden="true">{initials(q.name)}</span>

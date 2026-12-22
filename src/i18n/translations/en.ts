@@ -119,20 +119,21 @@ const en = {
   /** The Services page (views/ServicesView.astro): Rocket 2.7's text. */
   servicesPage: {
     "meta": {
-      "title": "Services — Web Design, Development & Optimisation",
-      "description": "Freelance web design, development, and optimisation: sleek, lightning-fast custom Astro websites. A free first talk, one clear proposal, one fixed price."
+      "title": "Services — Web Design, Development, Optimisation & Maintenance",
+      "description": "Freelance web design, development, optimisation, and maintenance: sleek, lightning-fast custom Astro websites. A free first talk, one clear proposal, one fixed price."
     },
     "includedLabel": "What you get",
     "hero": {
       "badge": "Services",
       "titleLead": "Web design, development,",
-      "titleHighlight": "and optimisation",
-      "description": "Three services, one product: a sleek, lightning-fast custom Astro website you're proud to put your name on.",
-      "jumpNav": "The three services",
+      "titleHighlight": "optimisation and maintenance",
+      "description": "Four services, one product: a sleek, lightning-fast custom Astro website you're proud to put your name on.",
+      "jumpNav": "The four services",
       "jumpLabels": [
         "Web design",
         "Web development",
-        "Web optimisation"
+        "Web optimisation",
+        "Web maintenance"
       ]
     },
     "design": {
@@ -227,6 +228,37 @@ const en = {
         }
       ],
       "ctaLabel": "Start a project"
+    },
+    "maintenance": {
+      "badge": "Maintenance",
+      "heading": "Web maintenance",
+      "paragraphs": [
+        "Web maintenance is the care your website needs after launch: keeping it secure, up to date, and working as it should.",
+        "I maintain what I've built, and keep everything secure and up to date with each new version of Astro. With the monthly care plan, your website keeps working while you run your business."
+      ],
+      "included": [
+        {
+          "lead": "Up to date with Astro",
+          "text": "each new version of Astro brought into your website."
+        },
+        {
+          "lead": "A secure website",
+          "text": "everything kept secure, year after year."
+        },
+        {
+          "lead": "Looked after by its maker",
+          "text": "the person who built your website is the one who maintains it."
+        },
+        {
+          "lead": "The monthly care plan",
+          "text": "your updates and changes taken care of, so you don't have to think about them."
+        },
+        {
+          "lead": "Someone to ask",
+          "text": "I stay reachable after launch, for any question about your website."
+        }
+      ],
+      "ctaLabel": "Ask about the care plan"
     },
     "process": {
       "badge": "How it works",
@@ -354,14 +386,15 @@ const en = {
       p7: 'Claude',
     },
     services: {
-      eyebrow: 'What I do',
-      title: 'Design, build, optimise',
-      lead: 'Every project gets all three services.',
+      eyebrow: 'From design to maintenance',
+      title: 'What I do',
+      lead: 'Every project gets all four services.',
       learnMore: 'Learn more',
       items: [
         { icon: 'layout', title: 'Web Design', body: 'Interfaces that feel obvious. Layouts shaped around your content, your brand, and how people actually read on a screen.' },
         { icon: 'code', title: 'Web Development', body: 'Sites built to last. Astro, Tailwind, and a clean architecture: fast on day one, easy to maintain on day 500.' },
         { icon: 'trending-up', title: 'Web Optimisation', body: 'SEO, Core Web Vitals, and accessibility, built in from day one so your site ranks, loads well, and works for every visitor.' },
+        { icon: 'wrench', title: 'Web Maintenance', body: "I maintain what I've built, and keep everything secure and up to date with each new version of Astro." },
       ],
     },
     workWithMe: {
@@ -384,9 +417,11 @@ const en = {
     quotes: {
       eyebrow: 'Testimonials',
       title: 'What clients say',
+      /** Read out for the row of stars on each card; {n} is the card's stars. */
+      stars: '{n} out of 5 stars',
       items: [
-        { quote: 'The new site launched on time and hit every goal we set. Performance improved dramatically: load times dropped and the feedback from our customers has been overwhelmingly positive.', name: 'Alex Morgan', role: 'Founder, Bright Studio', label: 'Bright Studio' },
-        { quote: 'Straightforward from first conversation to final handover. The right questions were asked, we were kept in the loop throughout, and the end result exceeded what we imagined. Would recommend without hesitation.', name: 'Sarah Chen', role: 'CEO, Luma Agency', label: 'Luma Agency' },
+        { quote: 'The new site launched on time and hit every goal we set. Performance improved dramatically: load times dropped and the feedback from our customers has been overwhelmingly positive.', name: 'Alex Morgan', role: 'Founder, Bright Studio', label: 'Bright Studio', stars: 5 },
+        { quote: 'Straightforward from first conversation to final handover. The right questions were asked, we were kept in the loop throughout, and the end result exceeded what we imagined. Would recommend without hesitation.', name: 'Sarah Chen', role: 'CEO, Luma Agency', label: 'Luma Agency', stars: 5 },
       ],
     },
     about: {
