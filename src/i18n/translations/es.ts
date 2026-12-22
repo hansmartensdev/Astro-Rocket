@@ -93,19 +93,19 @@ const es: SiteStrings = {
   },
   servicesPage: {
     meta: {
-      title: 'Servicios — Diseño, desarrollo y optimización web',
+      title: 'Servicios — Diseño, desarrollo, optimización y mantenimiento web',
       description:
-        'Diseño, desarrollo y optimización web freelance: webs de Astro a medida, elegantes y ultrarrápidas. Una primera charla gratuita, una propuesta clara y un precio cerrado.',
+        'Diseño, desarrollo, optimización y mantenimiento web freelance: webs de Astro a medida, elegantes y ultrarrápidas. Una primera charla gratuita, una propuesta clara y un precio cerrado.',
     },
     includedLabel: 'Lo que obtienes',
     hero: {
       badge: 'Servicios',
-      titleLead: 'Diseño, desarrollo',
-      titleHighlight: 'y optimización web',
+      titleLead: 'Diseño, desarrollo,',
+      titleHighlight: 'optimización y mantenimiento web',
       description:
-        'Tres servicios, un solo producto: una web de Astro a medida, elegante y ultrarrápida, que puedes firmar con orgullo.',
-      jumpNav: 'Los tres servicios',
-      jumpLabels: ['Diseño web', 'Desarrollo web', 'Optimización web'],
+        'Cuatro servicios, un solo producto: una web de Astro a medida, elegante y ultrarrápida, que puedes firmar con orgullo.',
+      jumpNav: 'Los cuatro servicios',
+      jumpLabels: ['Diseño web', 'Desarrollo web', 'Optimización web', 'Mantenimiento web'],
     },
     design: {
       badge: 'Diseño',
@@ -199,6 +199,37 @@ const es: SiteStrings = {
         },
       ],
       ctaLabel: 'Empezar un proyecto',
+    },
+    maintenance: {
+      badge: "Mantenimiento",
+      heading: "Mantenimiento web",
+      paragraphs: [
+        "El mantenimiento web es el cuidado que tu web necesita después del lanzamiento: mantenerla segura, al día y funcionando como debe.",
+        "Mantengo lo que he construido y lo mantengo todo seguro y al día con cada nueva versión de Astro. Con el plan de mantenimiento mensual, tu web sigue funcionando mientras tú diriges tu negocio.",
+      ],
+      included: [
+        {
+          lead: "Al día con Astro",
+          text: "cada nueva versión de Astro incorporada a tu web.",
+        },
+        {
+          lead: "Una web segura",
+          text: "todo seguro, año tras año.",
+        },
+        {
+          lead: "Cuidada por quien la hizo",
+          text: "quien construyó tu web es quien la mantiene.",
+        },
+        {
+          lead: "El plan de mantenimiento mensual",
+          text: "tus actualizaciones y cambios resueltos, para que no tengas que pensar en ellos.",
+        },
+        {
+          lead: "Alguien a quien preguntar",
+          text: "sigo disponible después del lanzamiento, para cualquier pregunta sobre tu web.",
+        },
+      ],
+      ctaLabel: "Preguntar por el plan de mantenimiento",
     },
     process: {
       badge: 'Cómo funciona',
@@ -331,9 +362,9 @@ const es: SiteStrings = {
       p7: 'Claude',
     },
     services: {
-      eyebrow: 'Lo que hago',
-      title: 'Diseñar, construir, optimizar',
-      lead: 'Cada proyecto incluye los tres servicios.',
+      eyebrow: 'Del diseño al mantenimiento',
+      title: 'Lo que hago',
+      lead: 'Cada proyecto incluye los cuatro servicios.',
       learnMore: 'Más información',
       items: [
         {
@@ -350,6 +381,11 @@ const es: SiteStrings = {
           icon: 'trending-up',
           title: 'Optimización web',
           body: 'SEO, Core Web Vitals y accesibilidad, integrados desde el primer día para que tu sitio posicione, cargue bien y funcione para cada visitante.',
+        },
+        {
+          icon: 'wrench',
+          title: 'Mantenimiento web',
+          body: 'Mantengo lo que he construido y lo mantengo todo seguro y al día con cada nueva versión de Astro.',
         },
       ],
     },
@@ -389,6 +425,7 @@ const es: SiteStrings = {
     quotes: {
       eyebrow: 'Testimonios',
       title: 'Lo que dicen los clientes',
+      stars: '{n} de 5 estrellas',
       items: [
         {
           quote:
@@ -396,6 +433,7 @@ const es: SiteStrings = {
           name: 'Alex Morgan',
           role: 'Fundador, Bright Studio',
           label: 'Bright Studio',
+          stars: 5,
         },
         {
           quote:
@@ -403,6 +441,7 @@ const es: SiteStrings = {
           name: 'Sarah Chen',
           role: 'CEO, Luma Agency',
           label: 'Luma Agency',
+          stars: 5,
         },
       ],
     },

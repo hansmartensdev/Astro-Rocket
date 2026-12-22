@@ -135,19 +135,19 @@ const nl: SiteStrings & UIStrings = {
   },
   servicesPage: {
     meta: {
-      title: 'Diensten — webdesign, -development en -optimalisatie',
+      title: 'Diensten — webdesign, -development, -optimalisatie en -onderhoud',
       description:
-        'Freelance webdesign, -development en -optimalisatie: strakke, razendsnelle Astro-websites op maat. Een gratis eerste gesprek, één helder voorstel, één vaste prijs.',
+        'Freelance webdesign, -development, -optimalisatie en -onderhoud: strakke, razendsnelle Astro-websites op maat. Een gratis eerste gesprek, één helder voorstel, één vaste prijs.',
     },
     includedLabel: 'Wat je krijgt',
     hero: {
       badge: 'Diensten',
-      titleLead: 'Webdesign, webdevelopment',
-      titleHighlight: 'en optimalisatie',
+      titleLead: 'Webdesign, webdevelopment,',
+      titleHighlight: 'optimalisatie en onderhoud',
       description:
-        'Drie diensten, één product: een strakke, razendsnelle Astro-website op maat waar je met trots je naam onder zet.',
-      jumpNav: 'De drie diensten',
-      jumpLabels: ['Webdesign', 'Webdevelopment', 'Weboptimalisatie'],
+        'Vier diensten, één product: een strakke, razendsnelle Astro-website op maat waar je met trots je naam onder zet.',
+      jumpNav: 'De vier diensten',
+      jumpLabels: ['Webdesign', 'Webdevelopment', 'Weboptimalisatie', 'Webonderhoud'],
     },
     design: {
       badge: 'Design',
@@ -241,6 +241,37 @@ const nl: SiteStrings & UIStrings = {
         },
       ],
       ctaLabel: 'Start een project',
+    },
+    maintenance: {
+      badge: "Onderhoud",
+      heading: "Webonderhoud",
+      paragraphs: [
+        "Webonderhoud is de zorg die je website na de lancering nodig heeft: veilig houden, up-to-date houden en laten werken zoals het hoort.",
+        "Ik onderhoud wat ik heb gebouwd, en houd alles veilig en up-to-date bij elke nieuwe versie van Astro. Met het maandelijkse onderhoudsplan blijft je website werken terwijl jij je bedrijf runt.",
+      ],
+      included: [
+        {
+          lead: "Up-to-date met Astro",
+          text: "elke nieuwe versie van Astro in je website doorgevoerd.",
+        },
+        {
+          lead: "Een veilige website",
+          text: "alles veilig, jaar na jaar.",
+        },
+        {
+          lead: "Onderhouden door de maker",
+          text: "wie je website heeft gebouwd, onderhoudt hem ook.",
+        },
+        {
+          lead: "Het maandelijkse onderhoudsplan",
+          text: "je updates en wijzigingen geregeld, zodat jij er niet aan hoeft te denken.",
+        },
+        {
+          lead: "Iemand om te vragen",
+          text: "ik blijf bereikbaar na de lancering, voor elke vraag over je website.",
+        },
+      ],
+      ctaLabel: "Vraag naar het onderhoudsplan",
     },
     process: {
       badge: 'Zo werkt het',
@@ -373,9 +404,9 @@ const nl: SiteStrings & UIStrings = {
       p7: 'Claude',
     },
     services: {
-      eyebrow: 'Wat ik doe',
-      title: 'Ontwerpen, bouwen, optimaliseren',
-      lead: 'Elk project krijgt alle drie de diensten.',
+      eyebrow: 'Van ontwerp tot onderhoud',
+      title: 'Wat ik doe',
+      lead: 'Elk project krijgt alle vier de diensten.',
       learnMore: 'Meer weten',
       items: [
         {
@@ -392,6 +423,11 @@ const nl: SiteStrings & UIStrings = {
           icon: 'trending-up',
           title: 'Weboptimalisatie',
           body: 'SEO, Core Web Vitals en toegankelijkheid, vanaf dag één ingebouwd, zodat je site scoort, snel laadt en werkt voor elke bezoeker.',
+        },
+        {
+          icon: 'wrench',
+          title: 'Webonderhoud',
+          body: 'Ik onderhoud wat ik heb gebouwd, en houd alles veilig en up-to-date bij elke nieuwe versie van Astro.',
         },
       ],
     },
@@ -431,6 +467,7 @@ const nl: SiteStrings & UIStrings = {
     quotes: {
       eyebrow: 'Aanbevelingen',
       title: 'Wat klanten zeggen',
+      stars: '{n} van de 5 sterren',
       items: [
         {
           quote:
@@ -438,6 +475,7 @@ const nl: SiteStrings & UIStrings = {
           name: 'Alex Morgan',
           role: 'Oprichter, Bright Studio',
           label: 'Bright Studio',
+          stars: 5,
         },
         {
           quote:
@@ -445,6 +483,7 @@ const nl: SiteStrings & UIStrings = {
           name: 'Sarah Chen',
           role: 'CEO, Luma Agency',
           label: 'Luma Agency',
+          stars: 5,
         },
       ],
     },

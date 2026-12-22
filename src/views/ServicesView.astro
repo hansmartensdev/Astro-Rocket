@@ -5,7 +5,7 @@
  * src/pages/services.astro and src/pages/[lang]/[...services].astro.
  *
  * Top to bottom: the hero (lower than the homepage's, with links to the three
- * services), the three services (text beside a "What you get" card, the
+ * services), the four services (text beside a "What you get" card, the
  * sides alternating), how a project runs (four steps), the questions in two
  * groups, and the closing band.
  *
@@ -39,14 +39,16 @@ const t = useTranslations(locale);
 const sp = en.servicesPage;
 const k = (path: string) => t(`servicesPage.${path}` as never);
 
-// The three services, in the order of the page. Each button leads where
-// 2.7's did: design and optimisation to contact, development to the projects.
+// The four services, in the order of the page. Each button leads where
+// 2.7's did: design and optimisation to contact, development to the projects;
+// maintenance to contact too.
 const contact = localizeRoute('contact', locale);
 const services = (
   [
     { key: 'design', icon: 'layout', href: contact },
     { key: 'development', icon: 'code', href: aurora.projects ? localizeRoute('projects', locale) : contact },
     { key: 'performance', icon: 'trending-up', href: contact },
+    { key: 'maintenance', icon: 'wrench', href: contact },
   ] as const
 ).map((s, i) => ({
   ...s,
@@ -158,7 +160,7 @@ const faqGroups = sp.faq.cards.map((card, c) => ({
 </LandingLayout>
 
 <style>
-  /* The links to the three services under the hero's heading. */
+  /* The links to the four services under the hero's heading. */
   .sv-jump {
     display: flex;
     flex-wrap: wrap;

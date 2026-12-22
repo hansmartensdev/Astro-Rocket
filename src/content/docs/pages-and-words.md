@@ -42,7 +42,7 @@ The demo is a freelancer called "Astro Rocket". Replace these with your own befo
 - your name in `site.config.ts`, and the email address and profiles there;
 - the hero's line and badge on the homepage (`portfolio.hero`);
 - the facts beside "About me": the years, the city (`portfolio.about`), and the About page's text (`about`);
-- the quotes on the homepage, and the names under them (`portfolio.quotes`);
+- the quotes on the homepage, the names under them and the stars above them (`portfolio.quotes`; each quote's `stars`, 0 to 5, is set in `en.ts`);
 - the Services page's texts, including the questions and answers (`servicesPage`);
 - the projects in `src/content/projects/` and the posts in `src/content/blog/`;
 - the privacy page's text, which describes the demo's forms and host.
