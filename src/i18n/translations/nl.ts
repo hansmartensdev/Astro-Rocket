@@ -480,6 +480,12 @@ const nl: SiteStrings & UIStrings = {
       choose: 'Kies een afbeelding',
       goTo: 'Ga naar afbeelding {n}',
       label: '{title}: afbeeldingen',
+      picture: 'Afbeelding {n} van {total}',
+      show: 'Toon afbeelding {n}',
+      video: 'Video {n} van {total}',
+      showVideo: 'Toon de video',
+      pause: 'Pauzeer de afbeeldingen',
+      play: 'Speel de afbeeldingen af',
     },
     title: 'Projecten',
     description:

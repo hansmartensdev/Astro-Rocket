@@ -58,9 +58,16 @@ interface Props {
    *  deep colour with two glows and a grid of fine lines); or 'light', the
    *  near-black ground with the moving light. */
   ground?: 'gradient' | 'band' | 'light';
+  /** A blog post's or a project's hero: the `top` slot (the breadcrumbs)
+   *  above the pill, and a heading sized for a title of a few lines. */
+  entry?: boolean;
+  /** Room at the foot for the picture that follows the hero (a post's
+   *  cover, a project's gallery), pulled up over it (`.entry-media` in
+   *  theme.css). */
+  overlap?: boolean;
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid: gridProp } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, gradient: gradientProp = false, ground = 'gradient', grid: gridProp, entry = false, overlap = false } = Astro.props;
 const grid = gridProp ?? ground === 'band';
 const gradient = gradientProp || ground === 'gradient';
 // Every page but the homepage: the gradient ends in the site's deep colour,
@@ -74,7 +81,7 @@ let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
-<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient', deep && 'rk-hero--deep', band && 'rk-hero--band']} data-light-rise aria-labelledby={id}>
+<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, gradient && 'rk-hero--gradient', deep && 'rk-hero--deep', band && 'rk-hero--band', entry && 'rk-hero--entry', overlap && 'rk-hero--overlap']} data-light-rise aria-labelledby={id}>
   {/* The rim along the hero's bottom edge, so the edge shows on a dark page
       as it does on a light one. */}
   <span class="rk-hero__rim" aria-hidden="true"></span>
@@ -94,7 +101,8 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
             gallery (slot "media") on the right; one above the other on a
             phone. */}
         <div class="rk-hero__text">
-        {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
+        {Astro.slots.has('top') && <div class="rk-hero__top"><slot name="top" /></div>}
+    {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
           {words.map((line, li) => (
             <span class:list={['rk-hero__line', highlight && (li === words.length - 1 ? 'rk-hero__line--mark' : 'rk-hero__line--soft')]}>
@@ -122,6 +130,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       </>
     ) : (
       <>
+    {Astro.slots.has('top') && <div class="rk-hero__top"><slot name="top" /></div>}
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__pulse" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}{badge}{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line, li) => (
@@ -533,6 +542,52 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     .rk-hero__inner--split .rk-hero__actions {
       margin-inline: 0;
     }
+  }
+
+  /* --- A blog post's or a project's hero (`entry`) --------------------- */
+  /* The breadcrumbs above the pill, centred, their links near white, as
+     the line under the heading. */
+  .rk-hero__top {
+    margin-bottom: 28px;
+    color: var(--color-foreground-muted);
+  }
+  .rk-hero__top :global(ol) {
+    justify-content: center;
+  }
+  .rk-hero__top :global(a) {
+    color: oklch(94% 0.012 var(--rk-hue));
+  }
+  .rk-hero__top :global(a:hover) {
+    color: var(--color-foreground);
+  }
+  /* On a phone the breadcrumbs stay on one line: the last one, the page's
+     own title (which the heading shows in full), ends in an ellipsis
+     rather than wrapping with its arrow at the start of a second line. */
+  @media (max-width: 639px) {
+    .rk-hero__top :global(ol) {
+      flex-wrap: nowrap;
+    }
+    .rk-hero__top :global(li) {
+      white-space: nowrap;
+    }
+    .rk-hero__top :global(li:last-child) {
+      min-width: 0;
+    }
+    .rk-hero__top :global(li:last-child span) {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+  /* A title of a few lines: a step smaller than a page's one-word heading. */
+  .rk-hero--entry .rk-hero__title {
+    font-size: clamp(2.2rem, 4.6vw, 3.75rem);
+    max-width: 22ch;
+    margin-inline: auto;
+    line-height: 1.05;
+  }
+  /* Room at the foot for the picture pulled up over it (.entry-media). */
+  .rk-hero--page.rk-hero--overlap {
+    padding-bottom: calc(64px + var(--entry-overlap));
   }
 
   /* The other pages: lower, with a smaller heading. */

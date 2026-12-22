@@ -322,3 +322,25 @@ html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"
   animation: none;
   opacity: 0;
 }
+
+/* The picture after a blog post's or a project's hero (the cover, the
+   gallery), pulled up over the hero's foot, which leaves room for it
+   (RocketHero `overlap`). */
+:root {
+  --entry-overlap: 160px;
+}
+@media (max-width: 639px) {
+  :root {
+    --entry-overlap: 72px;
+  }
+}
+.entry-media {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--entry-overlap));
+}
+/* The page under the hero stays where it is: the picture rises out of it
+   (without this, its margin would pull the page's background up too). */
+.rk-read--hero {
+  display: flow-root;
+}
