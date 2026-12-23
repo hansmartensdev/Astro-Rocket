@@ -346,3 +346,14 @@ html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"
 .rk-read--hero {
   display: flow-root;
 }
+
+/* Headings: weight 600 with a little room between the letters, so they don't
+   close up. Outside any layer, so it also sets the headings that carry
+   font-bold or a tight tracking class; the hero's heading has its own rule
+   (.rk-hero__title in RocketHero). */
+h1,
+h2,
+h3.font-display {
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
