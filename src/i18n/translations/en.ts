@@ -384,6 +384,7 @@ const en = {
       p5: 'GitHub',
       p6: 'Vercel',
       p7: 'Claude',
+      p8: 'Cloudflare',
     },
     services: {
       eyebrow: 'From design to maintenance',
@@ -515,6 +516,14 @@ const en = {
 
   /** The blog overview, its pages and tag pages, and a post's page
    *  (views/BlogIndexView.astro, layouts/BlogLayout.astro): Rocket 2.7's text. */
+  /** The floating bar under a post (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Share this post',
+    share: 'Share',
+    copy: 'Copy the link',
+    copied: 'The link was copied.',
+    shareOn: 'Share on {network}',
+  },
   blogPage: {
     readMore: 'Read the post',
     description: 'The Astro Rocket blog: practical guides to setting up, configuring, and building with the theme.',
