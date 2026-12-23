@@ -1456,7 +1456,7 @@ import Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';
   variant="card"
   exclusive
   items={[
-    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },
+    { title: 'Can I change the colour?', content: 'Yes, in the theme\'s settings.', defaultOpen: true },
     { title: 'Can I use React?', content: 'Yes, as islands.' },
   ]}
 />
@@ -1718,7 +1718,7 @@ Button that shows a shell command and copies it to the clipboard, with "copied" 
 import NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';
 ---
 
-<NpmCopyButton command="npm create velocity-astro@latest" size="md" />
+<NpmCopyButton command="pnpm install" size="md" />
 ```
 
 ### Use instead
@@ -1846,8 +1846,8 @@ A strip above the header for a launch or notice: message, optional link and clos
 import AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';
 ---
 
-<AnnouncementBar id="launch-2-6" href="/blog/velocity-2-6" linkLabel="Read the post" tone="brand">
-  Velocity 2.6 is out.
+<AnnouncementBar id="launch-2-6" href="/blog/" linkLabel="Read the post" tone="brand">
+  Version 2.6 is out.
 </AnnouncementBar>
 ```
 
@@ -2932,7 +2932,7 @@ import FeatureGrid from '@/components/blocks/FeatureGrid.astro';
 ---
 
 <FeatureGrid
-  eyebrow="Why Velocity"
+  eyebrow="Why this theme"
   title="Everything a site needs"
   items={[
     { icon: 'zap', title: 'Fast by default', body: 'Static HTML, no client router.' },
@@ -3265,8 +3265,8 @@ import Timeline from '@/components/blocks/Timeline.astro';
   title="Our story"
   items={[
     { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },
-    { date: '2024', title: 'Velocity 1.0' },
-    { date: '2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },
+    { date: '2024', title: 'Version 1.0' },
+    { date: '2026', title: 'Version 2.6', body: 'Page sections and every Lucide icon.' },
   ]}
 />
 ```

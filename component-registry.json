@@ -745,7 +745,7 @@
       "useInstead": [
         "Item content is plain text; for rich content per item use native <details> with the same classes, or Tabs."
       ],
-      "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Is it free?', content: 'Yes, Velocity is MIT licensed.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>"
+      "example": "---\nimport Accordion from '@/components/ui/overlay/Accordion/Accordion.astro';\n---\n\n<Accordion\n  variant=\"card\"\n  exclusive\n  items={[\n    { title: 'Can I change the colour?', content: 'Yes, in the theme\\'s settings.', defaultOpen: true },\n    { title: 'Can I use React?', content: 'Yes, as islands.' },\n  ]}\n/>"
     },
     "separator": {
       "name": "Separator",
@@ -903,7 +903,7 @@
       "useInstead": [
         "Use CodeBlock for multi-line code."
       ],
-      "example": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"npm create velocity-astro@latest\" size=\"md\" />"
+      "example": "---\nimport NpmCopyButton from '@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro';\n---\n\n<NpmCopyButton command=\"pnpm install\" size=\"md\" />"
     },
     "social-proof": {
       "name": "SocialProof",
@@ -991,7 +991,7 @@
       "useInstead": [
         "Use AnnouncementBar for site-wide notices instead of an Alert at the top of a page; change its id for each new announcement."
       ],
-      "example": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/velocity-2-6\" linkLabel=\"Read the post\" tone=\"brand\">\n  Velocity 2.6 is out.\n</AnnouncementBar>"
+      "example": "---\nimport AnnouncementBar from '@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro';\n---\n\n<AnnouncementBar id=\"launch-2-6\" href=\"/blog/\" linkLabel=\"Read the post\" tone=\"brand\">\n  Version 2.6 is out.\n</AnnouncementBar>"
     },
     "contact-form": {
       "name": "ContactForm",
@@ -1480,7 +1480,7 @@
       "useInstead": [
         "Use FeatureGrid for a set of features or services instead of hand-built icon cards."
       ],
-      "example": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why Velocity\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML, no client router.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs and hreflang.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'Hash-based script policy.' },\n  ]}\n/>"
+      "example": "---\nimport FeatureGrid from '@/components/blocks/FeatureGrid.astro';\n---\n\n<FeatureGrid\n  eyebrow=\"Why this theme\"\n  title=\"Everything a site needs\"\n  items={[\n    { icon: 'zap', title: 'Fast by default', body: 'Static HTML, no client router.' },\n    { icon: 'globe', title: 'Every language', body: 'Translated URLs and hreflang.' },\n    { icon: 'shield-check', title: 'Strict CSP', body: 'Hash-based script policy.' },\n  ]}\n/>"
     },
     "feature-split": {
       "name": "FeatureSplit",
@@ -1616,7 +1616,7 @@
       "useInstead": [
         "Use Timeline for dated events in order; use Steps for a numbered process."
       ],
-      "example": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Velocity 1.0' },\n    { date: '2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>"
+      "example": "---\nimport Timeline from '@/components/blocks/Timeline.astro';\n---\n\n<Timeline\n  title=\"Our story\"\n  items={[\n    { date: '2021', title: 'Founded in Dallas', body: 'Two people and a client list.' },\n    { date: '2024', title: 'Version 1.0' },\n    { date: '2026', title: 'Version 2.6', body: 'Page sections and every Lucide icon.' },\n  ]}\n/>"
     },
     "team": {
       "name": "Team",
