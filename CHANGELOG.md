@@ -20,6 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The gallery's panel is a neutral grey:** the panel behind the gallery's pictures was lit in the site's colour, which clashed with pictures of the same colour. It's a neutral grey with a faint white light from the top now, a light grey in light mode, with a fine edge, so it sits with pictures of any colour (`src/components/site/ProjectCarousel.astro`).
+- **The README's picture:** the homepage on the tilted laptop, without the phone, and the gallery's four pictures one after another, as on a project's page.
 - **Lighter headings with room between the letters:** every heading is weight 600 instead of 700, with a little more space between the letters (the hero's -0.025em instead of -0.045em, the others -0.015em instead of -0.03em), so the letters no longer close up (`.rk-hero__title` in `RocketHero`, `--theme-heading-tracking` in `midnight.css`, a rule for `h1`, `h2` and `h3.font-display` at the end of `theme.css`).
 - **The site's name at the foot of the footer:** large and centred, in the site's colour from light at the top to deeper at the foot, at weight 500 (`data-mark` on `SiteFooter`). On a phone or an upright tablet, the back-to-top button fades out where it would sit over the name, and comes back as the page scrolls up.
 - **No Velocity in the components page's text:** the hero, the page's description, the sample timeline and logos, and the code examples in `component-registry.json` (and `.agents/components.md`) use neutral words in place of Velocity's name.
