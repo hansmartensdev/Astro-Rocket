@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The maker's name in the footer is a link:** "Hans Martens" in the credit leads to hansmartens.dev (`src/components/site/SiteFooter.astro`).
 - **What I do on the homepage:** the pill reads "From design to maintenance", the heading "What I do" and the line "Every project gets all four services", with a fourth card, Web Maintenance. The four cards sit two by two on a tablet and in one row on a laptop. The fourth card leads to the new maintenance section on the Services page. In all four languages.
 - **Maintenance on the Services page:** a fourth section, Web maintenance, after optimisation, with its own What you get card and a button to contact; the hero names the fourth service in its heading, its line and its row of links. In all four languages.
 - **Stars on the testimonials:** each card under What clients say starts with a row of stars in the site's colour, read out as "5 out of 5 stars". Each quote's `stars` (0 to 5) is set in `en.ts`, like the icons.

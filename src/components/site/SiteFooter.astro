@@ -6,7 +6,8 @@
  * own profiles (site.config.ts → socialLinks), then the groups of links
  * (Work, More, and The theme with the components page on), and underneath
  * the copyright, the privacy page and the theme's credit: "Built with Astro
- * Rocket by Hans Martens". Projects follow aurora.config.mjs → projects; a
+ * Rocket by Hans Martens", the theme linked to its code and the name to
+ * hansmartens.dev. Projects follow aurora.config.mjs → projects; a
  * group with no links left is dropped. Labels come from `footer` in the
  * translations.
  */
@@ -24,6 +25,8 @@ const locale = getLocale(Astro);
 const t = useTranslations(locale);
 // The theme on GitHub: the credit and the demo's "The theme" column.
 const repo = 'https://github.com/hansmartensdev/Astro-Rocket';
+// The theme's maker, linked in the credit.
+const maker = 'https://hansmartens.dev';
 // The person's own profiles, from site.config.ts → socialLinks.
 const social = siteConfig.socialLinks.map((url) => {
   const host = new URL(url).hostname.replace(/^www\./, '');
@@ -88,7 +91,7 @@ const linkGroups = [
     </p>
     <p class="text-sm text-foreground-muted">
       {t('footer.creditWith')} <a href={repo} class="aurora-credit">Astro Rocket</a> {t('footer.creditBy')}{' '}
-      Hans Martens
+      <a href={maker} class="aurora-credit">Hans Martens</a>
     </p>
   </Fragment>
 </Footer>
