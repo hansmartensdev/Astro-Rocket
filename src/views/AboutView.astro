@@ -52,6 +52,7 @@ const toolIcons = {
   p5: 'brand-github',
   p6: 'brand-vercel',
   p7: 'brand-claude',
+  p8: 'brand-cloudflare',
 } as const;
 const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) => ({
   label: t(`portfolio.ticker.${key}`),

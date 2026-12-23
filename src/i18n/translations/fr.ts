@@ -363,6 +363,7 @@ const fr: SiteStrings = {
       p5: 'GitHub',
       p6: 'Vercel',
       p7: 'Claude',
+      p8: 'Cloudflare',
     },
     services: {
       eyebrow: 'Du design à la maintenance',
@@ -532,6 +533,14 @@ const fr: SiteStrings = {
       product: 'Produit',
       'open-source': 'Open source',
     },
+  },
+  /** La barre flottante sous un article (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Partager cet article',
+    share: 'Partager',
+    copy: 'Copier le lien',
+    copied: 'Le lien a été copié.',
+    shareOn: 'Partager sur {network}',
   },
   blogPage: {
     readMore: 'Lire l\'article',

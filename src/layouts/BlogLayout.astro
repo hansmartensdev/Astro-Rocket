@@ -17,7 +17,7 @@ import Comments from '@/components/site/Comments.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import { getPostTagUrl } from '@/lib/blog';
 import { iconFor, toneFor, type PostCategory } from '@/lib/post-tone';
-import ShareButtons from '@/components/blog/ShareButtons.astro';
+import ShareBar from '@/components/blog/ShareBar.astro';
 import RelatedPosts from '@/components/blog/RelatedPosts.astro';
 import NewsletterSignup from '@/components/blog/NewsletterSignup.astro';
 import { getLocale, localizePath, localizeRoute, useTranslations, type Locale } from '@/i18n';
@@ -187,13 +187,15 @@ const postSchema = createBlogPostSchema({
           <Button href={blogHref} variant="outline" leadingIcon="arrow-left">
             {t('blog.backToBlog')}
           </Button>
-          <ShareButtons title={title} url={fullUrl} />
         </div>
       </footer>
       </div>
       <aside class="post-toc-aside"><PostToc headings={headings} variant="aside" /></aside>
     </div>
   </article>
+  {/* The floating share bar, while the post is read; outside the sections,
+      so none of them covers it. */}
+  <ShareBar title={title} url={fullUrl} />
   {/* New posts by email: the newsletter, under each post only
       (aurora.config.mjs → newsletter). */}
   {aurora.newsletter && (

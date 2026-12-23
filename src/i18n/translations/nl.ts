@@ -402,6 +402,7 @@ const nl: SiteStrings & UIStrings = {
       p5: 'GitHub',
       p6: 'Vercel',
       p7: 'Claude',
+      p8: 'Cloudflare',
     },
     services: {
       eyebrow: 'Van ontwerp tot onderhoud',
@@ -571,6 +572,14 @@ const nl: SiteStrings & UIStrings = {
       product: 'Product',
       'open-source': 'Open source',
     },
+  },
+  /** De zwevende balk onder een bericht (components/blog/ShareBar.astro). */
+  shareBar: {
+    label: 'Dit bericht delen',
+    share: 'Delen',
+    copy: 'De link kopiëren',
+    copied: 'De link is gekopieerd.',
+    shareOn: 'Delen op {network}',
   },
   blogPage: {
     readMore: 'Lees het artikel',
