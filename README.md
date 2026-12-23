@@ -10,7 +10,7 @@ A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made webs
 
 Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
-<p align="center"><img src=".github/colour-blue.webp" alt="The Astro Rocket demo's homepage in blue, in dark mode, on a MacBook and an iPhone." width="70%"></p>
+<p align="center"><img src=".github/gallery.webp" alt="The Astro Rocket demo on a laptop, one page after another: the homepage, the projects, the components page and a blog post." width="80%"></p>
 
 ## What's in it
 

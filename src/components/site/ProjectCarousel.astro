@@ -326,35 +326,31 @@ const posters = await Promise.all(
 </script>
 
 <style>
-  /* The panel: the hero's near-black with the site's colour falling from
-     the top and glowing low in both corners, a fine light edge, the same in
-     both modes (a dark island, `dark`). */
+  /* The panel ("Studio"): a neutral grey with a faint white light from the
+     top, a fine light edge. It has no colour of its own, so it sits with
+     pictures of any colour. Its buttons and text are a dark island (`dark`). */
   .pg {
     position: relative;
     overflow: hidden;
-    border: 1px solid rgb(255 255 255 / 0.24);
+    border: 1px solid rgb(255 255 255 / 0.14);
     border-radius: 22px;
     background:
-      radial-gradient(60% 55% at 50% 0%, color-mix(in oklch, var(--brand-500) 60%, transparent), transparent 75%),
-      radial-gradient(35% 40% at 6% 100%, color-mix(in oklch, var(--brand-500) 34%, transparent), transparent 75%),
-      radial-gradient(35% 45% at 100% 90%, color-mix(in oklch, var(--brand-500) 38%, transparent), transparent 75%),
-      oklch(24% 0.05 var(--rk-hue));
+      radial-gradient(70% 60% at 50% 0%, rgb(255 255 255 / 0.09), transparent 75%),
+      oklch(20% 0 0);
     background-clip: padding-box;
     color: #fff;
   }
-  /* In light mode the panel is a pale violet, lit from the top in a
-     lighter violet, with an edge in the site's colour; the small pictures
-     sit on white. The buttons keep their dark capsule. */
+  /* In light mode the panel is a light grey, lit white from the top, with
+     a fine dark edge; the small pictures sit on white. The buttons keep
+     their dark capsule. */
   :global(html:not(.dark)) .pg {
-    border-color: color-mix(in oklch, var(--brand-500) 30%, transparent);
+    border-color: rgb(0 0 0 / 0.1);
     background:
-      radial-gradient(60% 55% at 50% 0%, color-mix(in oklch, var(--brand-300) 55%, transparent), transparent 75%),
-      radial-gradient(35% 40% at 6% 100%, color-mix(in oklch, var(--brand-200) 60%, transparent), transparent 75%),
-      radial-gradient(35% 45% at 100% 90%, color-mix(in oklch, var(--brand-200) 65%, transparent), transparent 75%),
-      var(--brand-50);
+      radial-gradient(70% 60% at 50% 0%, #fff, transparent 75%),
+      oklch(93.5% 0 0);
   }
   :global(html:not(.dark)) .pg__thumb {
-    border-color: color-mix(in oklch, var(--brand-500) 30%, transparent);
+    border-color: rgb(0 0 0 / 0.12);
     background: rgb(255 255 255 / 0.7);
     opacity: 0.75;
   }
