@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **A long post or project title no longer widens the page on a phone:** the hero's text took the width of the breadcrumbs, whose last one is the page's own title, so a long title made the page wider than the screen before its ellipsis could show. The text takes the hero's width now (`.rk-hero--entry .rk-hero__inner` in `RocketHero.astro`).
+- **About no longer moves sideways on a phone:** the row of tools under The tools behind my work took its full laptop width (1152px) inside its section, so the page could be dragged left and right. The ticker is never wider than the space it's given now (`width: 100%` in `Ticker.astro`); on a laptop it's as before.
 - **The header over the components page's hero:** the page told the layout it had no hero, so in light mode the header showed its light glass over the blue hero until the page's script ran; it's dark from the first paint now, as on every other page with a hero.
 - **The section pills in light mode:** the pill above a section's heading (Velocity's brand `Badge`) had its words in the brand's 600, 4.2:1 on its tint; they're in the 700 now, 5.7:1 or more on both backgrounds. Dark mode is unchanged (`src/components/ui/data-display/Badge/badge.variants.ts`).
 - **Outline buttons in brand and invert bands in light mode:** they took the page's own outline colours (the brand's 700), which fell to 2.0:1 on the brand band and 2.7:1 on the invert band; the bands recolour their own buttons again (`src/styles/theme.css`).

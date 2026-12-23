@@ -62,6 +62,11 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
     display: flex;
     align-items: center;
     gap: 12px;
+    /* Never wider than the space it's given: in a section (About) its row of
+       phrases would otherwise set its width and push the page sideways on a
+       phone. */
+    width: 100%;
+    min-width: 0;
     max-width: 72rem;
     margin-inline: auto;
     padding-inline: 1.5rem;

@@ -578,6 +578,13 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       text-overflow: ellipsis;
     }
   }
+  /* The text takes the hero's width, not the breadcrumbs': otherwise a long
+     title in the last breadcrumb makes the page wider than a phone's screen
+     before its ellipsis can show. */
+  .rk-hero--entry .rk-hero__inner {
+    min-width: 0;
+    max-width: 100%;
+  }
   /* A title of a few lines: a step smaller than a page's one-word heading. */
   .rk-hero--entry .rk-hero__title {
     font-size: clamp(2.2rem, 4.6vw, 3.75rem);
