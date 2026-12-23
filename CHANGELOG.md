@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The header over the components page's hero:** the page told the layout it had no hero, so in light mode the header showed its light glass over the blue hero until the page's script ran; it's dark from the first paint now, as on every other page with a hero.
 - **The section pills in light mode:** the pill above a section's heading (Velocity's brand `Badge`) had its words in the brand's 600, 4.2:1 on its tint; they're in the 700 now, 5.7:1 or more on both backgrounds. Dark mode is unchanged (`src/components/ui/data-display/Badge/badge.variants.ts`).
 - **Outline buttons in brand and invert bands in light mode:** they took the page's own outline colours (the brand's 700), which fell to 2.0:1 on the brand band and 2.7:1 on the invert band; the bands recolour their own buttons again (`src/styles/theme.css`).
 - **Code blocks without empty lines:** `CodeBlock` showed an empty gap above and below every line of code, because the line breaks and indents of its own template were kept inside its `<pre>`. Each line is written on one line now (`src/components/ui/content/CodeBlock/CodeBlock.astro`).
@@ -17,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The site's name at the foot of the footer:** large and centred, in the site's colour from light at the top to deeper at the foot (`data-mark` on `SiteFooter`). On a phone or an upright tablet, the back-to-top button fades out where it would sit over the name, and comes back as the page scrolls up.
+- **No Velocity in the components page's text:** the hero, the page's description, the sample timeline and logos, and the code examples in `component-registry.json` (and `.agents/components.md`) use neutral words in place of Velocity's name.
 - **Two more pictures in the demo project's gallery:** the components page in dark mode and a blog post in light mode, on the same leaning laptop as the first two (`astro-rocket-components.webp`, `astro-rocket-post.webp`).
 - **Cloudflare in the tickers:** the row of tools under the homepage's hero and on About ends with Cloudflare, with its logo (`brand-cloudflare` in `brand-icons.ts`, `p8` under `portfolio.ticker` in the four languages).
 - **A floating share bar on a post:** while a post is read, a capsule at the foot of the screen offers the device's own share menu (where there is one), copy the link, X and LinkedIn (`src/components/blog/ShareBar.astro`, words under `shareBar` in the four languages). It shows once the hero has scrolled away and hides once the end of the text has risen above it. It replaces the share buttons beside the way back to the blog (`ShareButtons.astro` is gone). It stores nothing.

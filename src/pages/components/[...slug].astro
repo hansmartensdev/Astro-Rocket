@@ -108,7 +108,7 @@ export function getStaticPaths() {
 // LogoCloud's example: wordmarks drawn as SVG, so the demo ships no logo files.
 const wordmark = (name: string) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${name.length * 15 + 8}' height='40'><text x='4' y='28' font-family='Arial, sans-serif' font-size='24' font-weight='700' fill='#71717a'>${name}</text></svg>`)}`;
-const demoLogos = ['Northline', 'Oakhaven', 'Plinth', 'Velocity Health'].map((name) => ({ name, src: wordmark(name) }));
+const demoLogos = ['Northline', 'Oakhaven', 'Plinth', 'Meridian Health'].map((name) => ({ name, src: wordmark(name) }));
 
 const groups = showcaseGroups;
 const count = showcaseCount;
@@ -122,9 +122,8 @@ const head = (id: string) => {
 ---
 
 <LandingLayout
-  hero={false}
   title="Components"
-  description={`All ${count} components in Astro Rocket, from Velocity 2: the design-system components, the page parts and the page sections, each one live.`}
+  description={`All ${count} components in Astro Rocket: the design-system components, the page parts and the page sections, each one live.`}
 >
   <RocketHero
     icon="blocks"
@@ -132,7 +131,7 @@ const head = (id: string) => {
     id="cmp-title"
     badge="Components"
     lines={[`${count} components,`, 'ready to use']}
-    lead="Everything that comes with Astro Rocket, from Velocity 2: each component live, in the site's colour, with the code to copy."
+    lead="Everything that comes with Astro Rocket: each component live, in the site's colour, with the code to copy."
   >
     <div class="cmp-find">
       <Icon name="search" size="sm" class="cmp-find__icon" />
@@ -708,7 +707,7 @@ const head = (id: string) => {
       <ContactSection
         eyebrow="ContactSection"
         title="Talk to a person"
-        lead="Ways to reach you beside Velocity's ContactForm."
+        lead="Ways to reach you beside the contact form."
         details={[
           { icon: 'mail', label: 'Email', value: 'hello@example.com', href: 'mailto:hello@example.com' },
           { icon: 'phone', label: 'Phone', value: '+1 555 0100', href: 'tel:+15550100' },
@@ -722,9 +721,9 @@ const head = (id: string) => {
         eyebrow="Timeline"
         title="Dated events down a line"
         items={[
-          { date: 'February 2026', title: 'Velocity 1.0', body: 'Astro 6, design tokens and the first components.' },
-          { date: 'October 2026', title: 'Velocity 2.0', body: 'Rebuilt for Astro 7 with a strict CSP by default.' },
-          { date: 'November 2026', title: 'Velocity 2.6', body: 'Page sections and every Lucide icon.' },
+          { date: 'February 2026', title: 'Version 1.0', body: 'Astro 6, design tokens and the first components.' },
+          { date: 'October 2026', title: 'Version 2.0', body: 'Rebuilt for Astro 7 with a strict CSP by default.' },
+          { date: 'November 2026', title: 'Version 2.6', body: 'Page sections and every Lucide icon.' },
         ]}
       />
     </div>

@@ -7,6 +7,11 @@
  * motion). Rendered by SiteFooter, so it is on every page;
  * aurora.config.mjs → backToTop turns it off.
  *
+ * At the foot of the page the footer's large name (SiteFooter, data-mark)
+ * comes into view. Where the button would sit over it (a phone or a tablet
+ * held upright, not a laptop), it fades out once the copyright line reaches
+ * it (is-tucked), and comes back as the page scrolls up again.
+ *
  * The scroll position and page height come from scroll events and a
  * ResizeObserver, never from a layout read before first paint. The ring is
  * the brand's 600 shade in light mode and 400 in dark mode, which keep the
@@ -56,6 +61,11 @@ const t = useTranslations(getLocale(Astro));
     transition:
       opacity 250ms cubic-bezier(0, 0, 0.2, 1),
       translate 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+  .btt.is-visible.is-tucked {
+    opacity: 0;
+    translate: 0 2rem;
+    pointer-events: none;
   }
   .btt:focus-visible {
     outline: 2px solid var(--color-ring);
@@ -129,10 +139,36 @@ const t = useTranslations(getLocale(Astro));
     maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   };
 
+  // Whether the button would sit over the footer's large name: its place
+  // (offsetLeft leaves the fade's move out) against the name's width,
+  // measured in the name's own font. Then it hides once the copyright line
+  // (data-copyright) reaches it.
+  let canvas: CanvasRenderingContext2D | null = null;
+  const tucked = (btn: HTMLElement) => {
+    const footer = document.querySelector<HTMLElement>('.rk-footer[data-mark]');
+    const line = footer?.querySelector<HTMLElement>('[data-copyright]');
+    if (!footer || !line) return false;
+    const top = line.getBoundingClientRect().top;
+    const bottom = btn.offsetTop + btn.offsetHeight;
+    if (top >= bottom) return false;
+    const mark = getComputedStyle(footer, '::after');
+    const text = footer.dataset.mark ?? '';
+    const f = footer.getBoundingClientRect();
+    canvas ??= document.createElement('canvas').getContext('2d');
+    let width = f.width;
+    if (canvas) {
+      canvas.font = `${mark.fontWeight} ${mark.fontSize} ${mark.fontFamily}`;
+      width = canvas.measureText(text).width + (parseFloat(mark.letterSpacing) || 0) * text.length;
+    }
+    const left = f.left + (f.width - width) / 2;
+    return btn.offsetLeft < left + width && btn.offsetLeft + btn.offsetWidth > left;
+  };
+
   const update = () => {
     ticking = false;
     const btn = document.getElementById('back-to-top');
     if (!btn) return;
+    btn.classList.toggle('is-tucked', tucked(btn));
     const y = window.scrollY;
     const pct = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
     const ring = document.getElementById('back-to-top-ring');

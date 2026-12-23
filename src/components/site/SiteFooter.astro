@@ -76,6 +76,7 @@ const linkGroups = [
 <Footer
   {...Astro.props}
   class="relative rk-footer dark rk-dark-scope border-t-0"
+  data-mark={siteConfig.name}
   layout="columns"
   columns={4}
   linkGroups={linkGroups}
@@ -85,7 +86,7 @@ const linkGroups = [
 >
   <Monogram slot="logo" />
   <Fragment slot="bottom">
-    <p class="text-sm text-foreground-muted">
+    <p class="text-sm text-foreground-muted" data-copyright>
       {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
       <a href={localizeRoute('privacy', locale)} class="aurora-credit">{t('privacy.link')}</a>
     </p>
@@ -97,6 +98,43 @@ const linkGroups = [
 </Footer>
 
 <style>
+  /* The site's name, large, at the foot of the footer, in the site's colour:
+     light at the top and deeper towards the foot, like the light at the top
+     of the heroes. Drawn with CSS (data-mark), so it reads as decoration, not
+     text. It's as wide as most of the screen (15.5vw for a name of about
+     eleven letters; set --rk-mark-size for a longer or shorter one), at the
+     foot of the footer: a little room above it and only 12px under it, so it
+     sits at the bottom of the page rather than floating. */
+  :global(.rk-footer) {
+    overflow: clip;
+    --rk-mark-gap: 12px;
+    --rk-mark-size: 15.5vw;
+  }
+  :global(.rk-footer)::after {
+    content: attr(data-mark);
+    display: block;
+    margin-top: 20px;
+    padding-bottom: var(--rk-mark-gap);
+    text-align: center;
+    font-family: var(--font-display, inherit);
+    font-size: var(--rk-mark-size);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+    background-image: linear-gradient(
+      180deg,
+      var(--brand-300) 0%,
+      var(--brand-600) 55%,
+      color-mix(in oklch, var(--brand-800) 40%, transparent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
   /* The footer is dark in both modes, one step darker than the page in
      dark mode (L 13% against 17%, `html.dark:root` in theme.css), so it never
      runs into the part above it, whatever its colour, and it's one footer
