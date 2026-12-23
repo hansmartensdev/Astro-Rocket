@@ -16,6 +16,8 @@ interface Props {
   width?: BandWidth;
   /** lg for pages that open with a statement (About, a landing page) */
   size?: 'md' | 'lg';
+  /** 2 only to show the band on a page that has its own <h1>, as /components does. */
+  headingLevel?: 1 | 2;
   class?: string;
 }
 
@@ -26,8 +28,10 @@ const {
   tone = 'secondary',
   width = 'default',
   size = 'md',
+  headingLevel = 1,
   class: className,
 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h1';
 const hasAside = Astro.slots.has('aside');
 const hasBreadcrumbs = Astro.slots.has('breadcrumbs');
 const hasContent = Astro.slots.has('default');
@@ -56,14 +60,14 @@ const hasContent = Astro.slots.has('default');
       {eyebrow && (
         <p class="text-primary mb-3 text-xs font-bold tracking-[0.12em] uppercase">{eyebrow}</p>
       )}
-      <h1
+      <Heading
         class={cn(
           'font-display text-foreground max-w-3xl leading-[1.02] tracking-tight text-balance',
           size === 'lg' ? 'text-5xl md:text-6xl' : 'text-5xl'
         )}
       >
         {title}
-      </h1>
+      </Heading>
       {lead && <p class="text-foreground-secondary mt-5 max-w-2xl text-lg">{lead}</p>}
       {hasContent && (
         <div class="mt-8">

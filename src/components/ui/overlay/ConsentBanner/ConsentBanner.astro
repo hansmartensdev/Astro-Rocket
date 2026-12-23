@@ -22,6 +22,9 @@ interface Props {
   position?: 'top' | 'bottom';
   ui?: Partial<ConsentUIText>;
   alwaysOnLabel?: string;
+  /** Draw the bar in place, still, with buttons that do nothing: a sample for
+   *  /components. It shows whether consent is on or not, and has no script. */
+  preview?: boolean;
   class?: string;
 }
 
@@ -29,6 +32,7 @@ const {
   position = 'bottom',
   ui: uiOverrides,
   alwaysOnLabel: alwaysOnLabelProp,
+  preview = false,
   class: className,
 } = Astro.props;
 
@@ -53,7 +57,23 @@ const categoryGcmMapJson = JSON.stringify(categoryGcmMap);
 const configJson = JSON.stringify(consentConfig);
 ---
 
-{consentEnabled && (
+{preview && (
+  <div class:list={['consent-banner consent-banner--preview', className]} role="region" aria-label="Cookie consent (sample)">
+    <div class="consent-banner-inner">
+      <div class="consent-banner-content">
+        <p class="consent-banner-heading">{ui.heading}</p>
+        <p class="consent-banner-description">{ui.description}</p>
+      </div>
+      <div class="consent-banner-actions">
+        <Button variant="primary" size="sm" type="button">{ui.acceptAll}</Button>
+        <Button variant="secondary" size="sm" type="button">{ui.declineAll}</Button>
+        <Button variant="link" size="sm" type="button">{ui.customize}</Button>
+      </div>
+    </div>
+  </div>
+)}
+
+{!preview && consentEnabled && (
   <>
     <!-- Bottom/Top Bar Banner -->
     <div
@@ -483,6 +503,11 @@ const configJson = JSON.stringify(consentConfig);
     right: 0;
     z-index: 50;
     transition: transform var(--transition-slow) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .consent-banner--preview {
+    position: static;
+    transform: none;
   }
 
   .consent-banner--bottom {

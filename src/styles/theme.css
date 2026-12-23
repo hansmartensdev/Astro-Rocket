@@ -288,12 +288,14 @@ html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(
 }
 /* Light mode: the same outline buttons have an edge in the site's colour,
    as the cards (the 300), the 500 on hover, and their text and icon in the
-   brand's 700. */
-html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark) *) {
+   brand's 700. Not in Velocity's brand and invert bands, which recolour
+   their own buttons: the 700 on the brand band, or on the near-black of the
+   invert band, fell below 3:1. */
+html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark, .brand-section, .invert-section) *) {
   border-color: var(--brand-300);
   color: var(--brand-700);
 }
-html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark) *):hover {
+html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark, .brand-section, .invert-section) *):hover {
   border-color: var(--brand-500);
 }
 

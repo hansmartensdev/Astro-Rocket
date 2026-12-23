@@ -49,7 +49,7 @@ This file lists every component Velocity ships. Read it before reading component
 | [CTA](#cta) | `@/components/ui/marketing/CTA/CTA.astro` | Closing call-to-action band centered, with logo, heading, description and actions slots (each rendered only when filled). |
 | [NpmCopyButton](#npmcopybutton) | `@/components/ui/marketing/NpmCopyButton/NpmCopyButton.astro` | Button that shows a shell command and copies it to the clipboard, with "copied" feedback. |
 | [SocialProof](#socialproof) | `@/components/ui/marketing/SocialProof/SocialProof.astro` | Row of overlapping avatar circles (images or placeholders) next to a short trust line. |
-| [TerminalDemo](#terminaldemo) | `@/components/ui/marketing/TerminalDemo/TerminalDemo` | React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props. |
+| [TerminalDemo](#terminaldemo) | `@/components/ui/marketing/TerminalDemo/TerminalDemo` | React island that animates a terminal replaying Astro Rocket's setup from its README: clone, install, copy the environment file and start the dev server. Takes no props. |
 | [VideoEmbed](#videoembed) | `@/components/ui/marketing/VideoEmbed/VideoEmbed.astro` | A YouTube or Vimeo video that loads only on play: until then a poster and no third-party request or cookies (youtube-nocookie, Vimeo dnt). |
 | [AnnouncementBar](#announcementbar) | `@/components/ui/marketing/AnnouncementBar/AnnouncementBar.astro` | A strip above the header for a launch or notice: message, optional link and close button; a dismissed bar stays closed per id. |
 | [ContactForm](#contactform) | `@/components/patterns/ContactForm.astro` | Complete contact form (name, email, subject, message) submitting to the `contact` Astro Action or an external endpoint, with localized labels, validation and status. |
@@ -1759,7 +1759,7 @@ import SocialProof from '@/components/ui/marketing/SocialProof/SocialProof.astro
 
 ## TerminalDemo
 
-React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props.
+React island that animates a terminal replaying Astro Rocket's setup from its README: clone, install, copy the environment file and start the dev server. Takes no props.
 
 - **Import:** `import TerminalDemo from '@/components/ui/marketing/TerminalDemo/TerminalDemo';`
 - **Registry id:** `terminal-demo` · **Category:** UI Components / Marketing
