@@ -54,15 +54,10 @@ const codeId = `code-${Math.random().toString(36).slice(2, 9)}`;
 
   <!-- Code Area -->
   <div class="overflow-x-auto p-4 bg-card" tabindex="0">
+    {/* Each row on one line: inside <pre> the template's own line breaks and
+        indents would show as empty lines around every line of code. */}
     <pre id={codeId} class="flex flex-col leading-6">{lines.map((line, i) => (
-      <div class="table-row">
-        {showLineNumbers && (
-          <span class="table-cell select-none pr-4 text-right text-xs text-foreground-subtle w-8">
-            {i + 1}
-          </span>
-        )}
-        <span class="table-cell whitespace-pre text-foreground-secondary">{line || ' '}</span>
-      </div>
+      <div class="table-row">{showLineNumbers && <span class="table-cell select-none pr-4 text-right text-xs text-foreground-subtle w-8">{i + 1}</span>}<span class="table-cell whitespace-pre text-foreground-secondary">{line || ' '}</span></div>
     ))}</pre>
   </div>
 </div>

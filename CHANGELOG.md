@@ -10,10 +10,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Outline buttons in brand and invert bands in light mode:** they took the page's own outline colours (the brand's 700), which fell to 2.0:1 on the brand band and 2.7:1 on the invert band; the bands recolour their own buttons again (`src/styles/theme.css`).
+- **Code blocks without empty lines:** `CodeBlock` showed an empty gap above and below every line of code, because the line breaks and indents of its own template were kept inside its `<pre>`. Each line is written on one line now (`src/components/ui/content/CodeBlock/CodeBlock.astro`).
 - **No line above the header:** once the page scrolls, no thin strip of the announcement bar shows above the header any more, in dark or light mode. The bar is often a fraction of a pixel taller than a whole number (40.4px), and its height was rounded down, so the header stuck just below the top of the screen with that fraction of the bar above it. It's rounded up now (`src/components/site/SiteHeader.astro`).
 
 ### Changed
 
+- **A new components page:** it shows all 70 components, not 45: the contact form and the newsletter signup, a new group of page parts (the header, the footer, the logo, the hero, the page header, the breadcrumbs and the cookie banner) and 16 page sections, with the page hero, the section and the call-to-action band added. It opens with the theme's hero, with a search by name and links to the groups; on a laptop an index beside the page lists every component and lights up the one in view; each component has a row of its own with Preview and Code tabs (`src/pages/components/[...slug].astro`, `src/components/site/Specimen.astro`, `src/lib/showcase.ts`).
+- **New options for the samples:** `headingLevel` on `PageHeader` and `PageHero`, `schema` on `Breadcrumbs` and `preview` on `ConsentBanner`, so these show on a page that has its own heading and structured data. Their defaults are unchanged.
+- **The terminal sample types Astro Rocket's setup:** `TerminalDemo` replays the commands in the README (clone, install, copy the environment file, start the dev server) in place of Velocity's `create-velocity-astro`.
 - **The maker's name in the footer is a link:** "Hans Martens" in the credit leads to hansmartens.dev (`src/components/site/SiteFooter.astro`).
 - **What I do on the homepage:** the pill reads "From design to maintenance", the heading "What I do" and the line "Every project gets all four services", with a fourth card, Web Maintenance. The four cards sit two by two on a tablet and in one row on a laptop. The fourth card leads to the new maintenance section on the Services page. In all four languages.
 - **Maintenance on the Services page:** a fourth section, Web maintenance, after optimisation, with its own What you get card and a button to contact; the hero names the fourth service in its heading, its line and its row of links. In all four languages.

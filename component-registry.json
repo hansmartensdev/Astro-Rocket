@@ -928,7 +928,7 @@
     },
     "terminal-demo": {
       "name": "TerminalDemo",
-      "description": "React island that animates a terminal replaying the create-velocity-astro CLI prompts. Takes no props.",
+      "description": "React island that animates a terminal replaying Astro Rocket's setup from its README: clone, install, copy the environment file and start the dev server. Takes no props.",
       "category": "ui",
       "subcategory": "marketing",
       "files": [

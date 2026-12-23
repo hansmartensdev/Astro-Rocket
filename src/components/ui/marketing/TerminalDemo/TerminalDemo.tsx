@@ -22,63 +22,35 @@ interface ScriptLine {
   type: LineType;
 }
 
-// Replicate the actual CLI experience from create-velocity-astro
+// Astro Rocket's own setup, as in its README: clone, install, copy the
+// environment file, start the dev server.
 const script: ScriptLine[] = [
-  // Initial command
-  { text: '$ pnpm create velocity-astro@latest', delay: 1200, type: 'command' },
+  { text: '$ git clone https://github.com/hansmartensdev/Astro-Rocket.git my-site', delay: 1200, type: 'command' },
   { text: '', delay: 300, type: 'command' },
 
-  // Intro banner (clack style)
-  { text: '┌  Create Velocity', delay: 400, type: 'intro' },
+  { text: '┌  Astro Rocket', delay: 400, type: 'intro' },
   { text: '│', delay: 100, type: 'prompt-label' },
-
-  // Project name prompt
-  { text: '◇  What is your project name?', delay: 400, type: 'prompt-label' },
-  { text: '│  my-awesome-site', delay: 800, type: 'prompt-input' },
+  { text: '◐  Cloning Astro Rocket...', delay: 400, type: 'spinner' },
+  { text: '✔  Cloned into my-site', delay: 300, type: 'success' },
   { text: '│', delay: 200, type: 'prompt-label' },
 
-  // Demo content selection
-  { text: '◇  Include demo landing page and sample content?', delay: 400, type: 'select-label' },
-  { text: '│  ○ No  · Minimal starter with basic pages', delay: 300, type: 'select-option' },
-  { text: '│  ● Yes · Full demo with landing page, blog posts', delay: 600, type: 'select-option-active' },
+  { text: '$ cd my-site', delay: 300, type: 'command' },
+  { text: '$ pnpm install', delay: 300, type: 'command' },
+  { text: '◐  Installing dependencies...', delay: 400, type: 'spinner' },
+  { text: '✔  Dependencies installed', delay: 300, type: 'success' },
   { text: '│', delay: 200, type: 'prompt-label' },
 
-  // Components library selection
-  { text: '◇  Include UI component library?', delay: 400, type: 'select-label' },
-  { text: '│  ● Yes · Buttons, forms, cards, dialogs, etc.', delay: 500, type: 'select-option-active' },
+  { text: '$ cp .env.example .env', delay: 300, type: 'command' },
+  { text: '$ pnpm dev', delay: 300, type: 'command' },
   { text: '│', delay: 200, type: 'prompt-label' },
 
-  // i18n selection
-  { text: '◇  Add internationalization (i18n)?', delay: 400, type: 'select-label' },
-  { text: '│  ● Yes · Locale routing, translations', delay: 500, type: 'select-option-active' },
-  { text: '│', delay: 200, type: 'prompt-label' },
-
-  // Package manager selection
-  { text: '◇  Which package manager?', delay: 400, type: 'select-label' },
-  { text: '│  ● pnpm · recommended', delay: 400, type: 'select-option-active' },
-  { text: '│', delay: 300, type: 'prompt-label' },
-
-  // Scaffolding progress
-  { text: '◐  Scaffolding project...', delay: 400, type: 'spinner' },
-  { text: '✔  Scaffolding project', delay: 300, type: 'success' },
-  { text: '◐  Copying demo content...', delay: 300, type: 'spinner' },
-  { text: '✔  Copying demo content', delay: 250, type: 'success' },
-  { text: '◐  Setting up components...', delay: 300, type: 'spinner' },
-  { text: '✔  Setting up components', delay: 250, type: 'success' },
-  { text: '◐  Configuring i18n...', delay: 300, type: 'spinner' },
-  { text: '✔  Configuring i18n', delay: 250, type: 'success' },
-  { text: '│', delay: 200, type: 'prompt-label' },
-
-  // Next steps note (clack style)
-  { text: '◇  Next steps ─────────────────────╮', delay: 300, type: 'note-header' },
+  { text: '◇  Your site ──────────────────────╮', delay: 300, type: 'note-header' },
   { text: '│                                  │', delay: 50, type: 'note-content' },
-  { text: '│  cd my-awesome-site              │', delay: 100, type: 'note-content' },
-  { text: '│  pnpm dev                        │', delay: 100, type: 'note-content' },
+  { text: '│  http://localhost:4321           │', delay: 100, type: 'note-content' },
   { text: '│                                  │', delay: 50, type: 'note-content' },
   { text: '├──────────────────────────────────╯', delay: 200, type: 'note-content' },
   { text: '│', delay: 100, type: 'prompt-label' },
 
-  // Outro
   { text: '└  Happy building! 🚀', delay: 0, type: 'outro' },
 ];
 
