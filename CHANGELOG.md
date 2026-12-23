@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Two more pictures in the demo project's gallery:** the components page in dark mode and a blog post in light mode, on the same leaning laptop as the first two (`astro-rocket-components.webp`, `astro-rocket-post.webp`).
 - **Cloudflare in the tickers:** the row of tools under the homepage's hero and on About ends with Cloudflare, with its logo (`brand-cloudflare` in `brand-icons.ts`, `p8` under `portfolio.ticker` in the four languages).
 - **A floating share bar on a post:** while a post is read, a capsule at the foot of the screen offers the device's own share menu (where there is one), copy the link, X and LinkedIn (`src/components/blog/ShareBar.astro`, words under `shareBar` in the four languages). It shows once the hero has scrolled away and hides once the end of the text has risen above it. It replaces the share buttons beside the way back to the blog (`ShareButtons.astro` is gone). It stores nothing.
 - **A post about the 70 components:** `the-70-components` says where they live, how to use one, how they take the site's colour, which browser parts they're built on and what a few of them do for visitors, with a drawn cover (`70 components` word, `blocks` icon).
