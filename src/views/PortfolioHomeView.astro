@@ -253,8 +253,8 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   /* The picture under the hero's buttons: the site's homepage on a laptop
      (src/assets/hero/rocket.webp: the page taken at 1440 x 900 in dark mode,
      on the laptop frame Astro Galaxy uses, on a see-through ground). 900px
-     wide on a desktop, 90% of the column below that, with a glow of its own
-     behind it in the site's colour. */
+     wide on a desktop, 90% of the column below that, with a light of its own
+     in the site's colour on the floor under it. */
   .rk-hero-shot {
     display: block;
     margin-top: var(--space-16);
@@ -263,12 +263,17 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     position: relative;
     isolation: isolate;
   }
+  /* "Floor light": a low, flat band of light in the site's colour just under
+     the laptop's base, like light on a desk. A glow behind the whole laptop
+     showed as a hazy patch round the base's corners where the hero runs into
+     black. */
   .rk-hero-shot::before {
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 4% -18% -6%;
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--brand-500) 45%, transparent), transparent);
+    inset: auto -6% -4% -6%;
+    height: 22%;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--brand-500) 40%, transparent), transparent);
     pointer-events: none;
   }
   /* The laptop leans back, turning on its top edge, and comes upright as it
@@ -348,6 +353,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
        fade out towards the edges. */
     .rk-hero-shot::before {
       inset: 0;
+      height: auto;
       background-image:
         linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
         linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
