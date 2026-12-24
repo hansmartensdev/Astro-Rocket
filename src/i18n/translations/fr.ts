@@ -355,7 +355,6 @@ const fr: SiteStrings = {
       lead: "Je conçois et réalise de beaux sites web rapides avec Astro, du premier croquis jusqu'à la mise en ligne.",
       primary: 'Voir mes réalisations',
       secondary: 'Me contacter',
-      shotAlt: "La page d'accueil de ce site sur un ordinateur portable",
     },
     ticker: {
       p1: 'Astro',

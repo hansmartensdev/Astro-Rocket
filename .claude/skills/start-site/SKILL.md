@@ -62,7 +62,6 @@ Show the user the sitemap, one line per page. Wait for a go-ahead. In a headless
 **Remove the demo's content.** Delete exactly these, once the user's replacements are planned:
 - the demo's posts: every file in `src/content/blog/en/` (they're about the theme);
 - the demo's projects: every file in `src/content/projects/en/`, and `src/assets/projects/`, whose pictures only the demo's projects use;
-- the picture of the demo's homepage on a laptop in the homepage hero, `src/assets/hero/rocket.webp`: once the user's site is built, replace it with their own homepage taken at 1440 × 900 in dark mode on the same laptop frame, or ask;
 - Velocity's sample author and FAQ: `src/content/authors/team.json`, `src/content/faqs/general-en.json`;
 - the demo's old addresses: empty the `redirects` object in `src/config/redirects.mjs`.
 
