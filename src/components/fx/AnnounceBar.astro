@@ -25,6 +25,8 @@ interface Item {
   key: string;
   /** Optional Lucide icon in place of the label. */
   icon?: string;
+  /** A Lucide icon after the item's text (the demo's star after "give the theme a star"). */
+  textIcon?: string;
 }
 
 interface Props {
@@ -56,7 +58,12 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
             )}
             <span>
               <b>{t(`${item.key}.title`)}</b>
-              {has(`${item.key}.text`) && <span class="fx-announce__more"> {t(`${item.key}.text`)}</span>}
+              {has(`${item.key}.text`) && (
+                <span class="fx-announce__more">
+                  {' '}{t(`${item.key}.text`)}
+                  {item.textIcon && <Icon name={item.textIcon} size="sm" class="fx-announce__text-icon" />}
+                </span>
+              )}
             </span>
             <Icon name="arrow-right" size="sm" class="fx-announce__arrow" />
           </a>
@@ -144,6 +151,12 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
   }
   .fx-announce__more {
     color: rgb(255 255 255 / 0.9);
+  }
+  /* An icon after the text, on its line, in the text's colour. */
+  .fx-announce__more :global(.fx-announce__text-icon) {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: -0.15em;
   }
   .fx-announce__link :global(.fx-announce__arrow) {
     flex: none;

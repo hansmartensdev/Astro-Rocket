@@ -27,9 +27,9 @@ const nl: SiteStrings & UIStrings = {
   announcement: {
     label: 'Aankondiging',
     first: {
-      tag: 'Demo',
-      title: 'Astro Rocket',
-      text: 'Dit is de demo van een gratis Astro-thema. Haal het op GitHub.',
+      tag: 'Nieuw',
+      title: 'Astro Rocket v3.0',
+      text: 'Haal het op GitHub en geef het thema een ster',
     },
     docs: { title: 'Docs', text: 'Hoe je Astro Rocket installeert en eigen maakt.' },
   },
@@ -391,7 +391,7 @@ const nl: SiteStrings & UIStrings = {
     hero: {
       badge: 'Beschikbaar voor nieuwe projecten',
       role: 'Webdesigner & -developer',
-      lead: 'Ik ontwerp en bouw snelle, toegankelijke websites met Astro, van de eerste schets tot de dag dat de site live gaat.',
+      lead: 'Ik ontwerp en bouw snelle, mooie websites met Astro, van de eerste schets tot de dag dat de site live gaat.',
       primary: 'Bekijk mijn werk',
       secondary: 'Neem contact op',
       shotAlt: 'De homepage van deze website op een laptop',

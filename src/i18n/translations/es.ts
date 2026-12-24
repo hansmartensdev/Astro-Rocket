@@ -26,9 +26,9 @@ const es: SiteStrings = {
   announcement: {
     label: 'Anuncio',
     first: {
-      tag: 'Demo',
-      title: 'Astro Rocket',
-      text: 'Esta es la demo de un tema gratuito para Astro. Consíguelo en GitHub.',
+      tag: 'Nuevo',
+      title: 'Astro Rocket v3.0',
+      text: 'Consíguelo en GitHub y dale una estrella al tema',
     },
     docs: { title: 'Docs', text: 'Cómo configurar Astro Rocket y hacerlo tuyo.' },
   },
@@ -349,7 +349,7 @@ const es: SiteStrings = {
     hero: {
       badge: 'Disponible para nuevos proyectos',
       role: 'Diseñador y desarrollador web',
-      lead: 'Diseño y construyo sitios web rápidos y accesibles con Astro, desde el primer boceto hasta el día en que el sitio sale en línea.',
+      lead: 'Diseño y construyo sitios web rápidos y bonitos con Astro, desde el primer boceto hasta el día en que el sitio sale en línea.',
       primary: 'Ver mi trabajo',
       secondary: 'Contáctame',
       shotAlt: 'La página de inicio de este sitio web en un portátil',

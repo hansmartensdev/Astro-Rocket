@@ -26,9 +26,9 @@ const fr: SiteStrings = {
   announcement: {
     label: 'Annonce',
     first: {
-      tag: 'Démo',
-      title: 'Astro Rocket',
-      text: "Ceci est la démo d'un thème Astro gratuit. Disponible sur GitHub.",
+      tag: 'Nouveau',
+      title: 'Astro Rocket v3.0',
+      text: 'Récupérez-le sur GitHub et donnez une étoile au thème',
     },
     docs: { title: 'Docs', text: "Comment installer Astro Rocket et l'adapter à votre site." },
   },
@@ -352,7 +352,7 @@ const fr: SiteStrings = {
     hero: {
       badge: 'Disponible pour de nouveaux projets',
       role: 'Designer & développeur web',
-      lead: "Je conçois et réalise des sites web rapides et accessibles avec Astro, du premier croquis jusqu'à la mise en ligne.",
+      lead: "Je conçois et réalise de beaux sites web rapides avec Astro, du premier croquis jusqu'à la mise en ligne.",
       primary: 'Voir mes réalisations',
       secondary: 'Me contacter',
       shotAlt: "La page d'accueil de ce site sur un ordinateur portable",
