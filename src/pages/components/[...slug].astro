@@ -3,7 +3,7 @@
 /**
  * Components: /components
  *
- * All 70 components that come with Astro Rocket, live: the design-system
+ * All 84 components that come with Astro Rocket, live: the design-system
  * components, the patterns and the parts each page is built from, each with
  * its description and example from component-registry.json (Specimen), then
  * the page sections. Page parts that hold a page's <h1> are shown with an
@@ -19,7 +19,7 @@ import RocketHero from '@/components/site/RocketHero.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import registry from '../../../component-registry.json';
 import { aurora } from '@/config/aurora.config.mjs';
-import { showcaseGroups, showcaseCount } from '@/lib/showcase';
+import { showcaseGroups, showcaseCount, cmpAnchor } from '@/lib/showcase';
 
 // Form
 import Button from '@/components/ui/form/Button/Button.astro';
@@ -30,6 +30,20 @@ import Checkbox from '@/components/ui/form/Checkbox/Checkbox.astro';
 import Radio from '@/components/ui/form/Radio/Radio.astro';
 import Switch from '@/components/ui/form/Switch/Switch.astro';
 import ToggleGroup from '@/components/ui/form/ToggleGroup/ToggleGroup.astro';
+import ButtonGroup from '@/components/ui/form/ButtonGroup/ButtonGroup.astro';
+import InputGroup from '@/components/ui/form/InputGroup/InputGroup.astro';
+import Combobox from '@/components/ui/form/Combobox/Combobox.astro';
+import CheckboxGroup from '@/components/ui/form/CheckboxGroup/CheckboxGroup.astro';
+import Toggle from '@/components/ui/form/Toggle/Toggle.astro';
+import Slider from '@/components/ui/form/Slider/Slider.astro';
+import Label from '@/components/ui/form/Label/Label.astro';
+import AlertDialog from '@/components/ui/overlay/AlertDialog/AlertDialog.astro';
+import HoverCard from '@/components/ui/overlay/HoverCard/HoverCard.astro';
+import NavigationMenu from '@/components/ui/navigation/NavigationMenu/NavigationMenu.astro';
+import ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';
+import ScrollArea from '@/components/ui/layout/ScrollArea/ScrollArea.astro';
+import AspectRatio from '@/components/ui/layout/AspectRatio/AspectRatio.astro';
+import Prose from '@/components/ui/content/Prose/Prose.astro';
 // Data display
 import Card from '@/components/ui/data-display/Card/Card.astro';
 import Badge from '@/components/ui/data-display/Badge/Badge.astro';
@@ -154,7 +168,7 @@ const head = (id: string) => {
             <ul>
               {g.items.map((item) => (
                 <li>
-                  <a href={`#${item.key}`} data-cmp-link={item.key}>
+                  <a href={`#${cmpAnchor(item.key)}`} data-cmp-link={cmpAnchor(item.key)}>
                     {item.name}
                   </a>
                 </li>
@@ -178,8 +192,17 @@ const head = (id: string) => {
             <Button variant="ghost">Ghost</Button>
             <Button variant="outline" loading>Saving</Button>
           </Specimen>
+          <Specimen id="button-group">
+            <ButtonGroup label="Pages">
+              <Button variant="outline" leadingIcon="chevron-left">Previous</Button>
+              <Button variant="outline" trailingIcon="chevron-right">Next</Button>
+            </ButtonGroup>
+          </Specimen>
           <Specimen id="input" wide>
             <Input name="demo-email" type="email" label="Email" hint="We never share it." leadingIcon="mail" />
+          </Specimen>
+          <Specimen id="input-group" wide>
+            <InputGroup name="demo-site" label="Website" prefix="https://" placeholder="example.com" />
           </Specimen>
           <Specimen id="textarea" wide>
             <Textarea name="demo-message" label="Message" rows={3} error="Please enter a message." />
@@ -195,8 +218,35 @@ const head = (id: string) => {
               ]}
             />
           </Specimen>
+          <Specimen id="combobox" wide>
+            <Combobox
+              name="demo-country"
+              label="Country"
+              placeholder="Search countries"
+              options={[
+                { value: 'au', label: 'Australia' },
+                { value: 'br', label: 'Brazil' },
+                { value: 'ca', label: 'Canada' },
+                { value: 'de', label: 'Germany' },
+                { value: 'jp', label: 'Japan' },
+              ]}
+            />
+          </Specimen>
           <Specimen id="checkbox" wide>
             <Checkbox name="demo-updates" label="Send me updates" description="You can unsubscribe at any time." />
+          </Specimen>
+          <Specimen id="checkbox-group" wide>
+            <CheckboxGroup
+              name="demo-services"
+              label="What do you need?"
+              value={['design']}
+              columns={2}
+              options={[
+                { value: 'design', label: 'Design' },
+                { value: 'build', label: 'Build' },
+                { value: 'seo', label: 'SEO' },
+              ]}
+            />
           </Specimen>
           <Specimen id="radio" wide>
             <fieldset class="space-y-3">
@@ -210,6 +260,13 @@ const head = (id: string) => {
           <Specimen id="switch" wide>
             <Switch name="demo-switch" label="Product updates" description="One email a month." checked />
           </Specimen>
+          <Specimen id="toggle">
+            <div class="border-border flex items-center gap-1 rounded-lg border p-1">
+              <Toggle label="Bold" icon="bold" iconOnly pressed />
+              <Toggle label="Italic" icon="italic" iconOnly />
+            </div>
+            <Toggle name="demo-open" value="1" variant="outline" icon="clock">Open now</Toggle>
+          </Specimen>
           <Specimen id="toggle-group">
             <ToggleGroup
               name="demo-period"
@@ -220,6 +277,15 @@ const head = (id: string) => {
                 { value: 'yearly', label: 'Yearly' },
               ]}
             />
+          </Specimen>
+          <Specimen id="slider" wide>
+            <Slider name="demo-budget" label="Budget" min={500} max={10000} step={500} value={2500} prefix="€" />
+          </Specimen>
+          <Specimen id="label" wide>
+            <div class="grid w-full gap-1.5">
+              <Label for="demo-company" required>Company</Label>
+              <Input id="demo-company" name="demo-company" placeholder="Acme Inc." />
+            </div>
           </Specimen>
         </div>
       </section>
@@ -327,6 +393,10 @@ const head = (id: string) => {
               </div>
             </Dialog>
           </Specimen>
+          <Specimen id="alert-dialog">
+            <Button variant="destructive" data-dialog-open="demo-alert-dialog">Delete site</Button>
+            <AlertDialog id="demo-alert-dialog" title="Delete this site?" description="Its pages and images are removed for good." confirmLabel="Delete site" cancelLabel="Keep it" />
+          </Specimen>
           <Specimen id="sheet">
             <Button variant="outline" data-sheet-open="demo-sheet-right">Filters</Button>
             <Sheet id="demo-sheet-right" title="Filters" side="right">
@@ -352,6 +422,16 @@ const head = (id: string) => {
               <Fragment slot="trigger">Details</Fragment>
               <p>Billed yearly. Cancel any time.</p>
             </Popover>
+          </Specimen>
+          <Specimen id="hover-card">
+            <p class="text-sm">
+              Made by{' '}
+              <HoverCard>
+                <a slot="trigger" href="#hover-card" class="decoration-border font-medium underline underline-offset-4 hover:decoration-current">Ana Ruiz</a>
+                <span class="block font-medium">Ana Ruiz</span>
+                <span class="text-foreground-muted block text-sm">Lead designer, nine years at the studio.</span>
+              </HoverCard>
+            </p>
           </Specimen>
           <Specimen id="tabs" wide>
             <Tabs tabs={[{ id: 'overview', label: 'Overview' }, { id: 'pricing', label: 'Pricing' }]}>
@@ -383,6 +463,39 @@ const head = (id: string) => {
           </Specimen>
         </div>
       </section>
+      {/* ---------------------------------------------------------------- */}
+      <section id="navigation" class="cmp__group" data-cmp-group aria-labelledby="navigation-title">
+        <p class="cmp__count">{head('navigation').number} · {head('navigation').size} components</p>
+        <h2 class="cmp__title" id="navigation-title">{head('navigation').title}</h2>
+        <div class="cmp__grid">
+          <Specimen id="navigation-menu" wide>
+            <NavigationMenu
+              label="Demo"
+              items={[
+                {
+                  label: 'Services',
+                  columns: 2,
+                  items: [
+                    { label: 'Design', href: '#navigation-menu', description: 'Sites that look the part', icon: 'pen-tool' },
+                    { label: 'Build', href: '#navigation-menu', description: 'Fast, accessible code', icon: 'code' },
+                  ],
+                },
+                {
+                  label: 'Resources',
+                  items: [
+                    { label: 'Blog', href: '/blog/', icon: 'book-open' },
+                    { label: 'Search', href: '/search/', icon: 'search' },
+                  ],
+                },
+              ]}
+            />
+          </Specimen>
+          <Specimen id="theme-toggle">
+            <ThemeToggle id="demo-theme-toggle" />
+          </Specimen>
+        </div>
+      </section>
+
 
       {/* ---------------------------------------------------------------- */}
       <section id="content" class="cmp__group" data-cmp-group aria-labelledby="content-title">
@@ -398,6 +511,33 @@ const head = (id: string) => {
           <Specimen id="separator" wide>
             <Separator label="or" />
             <div class="flex h-6 items-center gap-3 text-sm">Docs <Separator orientation="vertical" /> Blog</div>
+          </Specimen>
+          <Specimen id="scroll-area" wide>
+            <ScrollArea label="Release notes" class="h-40">
+              <ul class="text-foreground-secondary space-y-2 p-4 text-sm">
+                <li>A components page with every component live.</li>
+                <li>Search finds posts and projects.</li>
+                <li>English, Spanish, French and Dutch.</li>
+                <li>Light and dark mode.</li>
+                <li>Docs for every setting.</li>
+                <li>Share images for every page.</li>
+              </ul>
+            </ScrollArea>
+          </Specimen>
+          <Specimen id="aspect-ratio" wide>
+            <AspectRatio ratio="16/9">
+              <div class="cmp-ratio">16:9</div>
+            </AspectRatio>
+          </Specimen>
+          <Specimen id="prose" wide>
+            <Prose>
+              <h3>Long-form text</h3>
+              <p>Prose styles headings, paragraphs, <a href="#prose">links</a>, lists and <code>code</code> written in Markdown.</p>
+              <ul>
+                <li>Readable line length</li>
+                <li>Even spacing</li>
+              </ul>
+            </Prose>
           </Specimen>
           <Specimen id="icon">
             <Icon name="calendar-check" size="sm" />
@@ -836,6 +976,17 @@ const head = (id: string) => {
 </script>
 
 <style>
+  /* AspectRatio's sample: a tile that fills the ratio. */
+  .cmp-ratio {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border: 1px dashed var(--color-border);
+    border-radius: 0.75rem;
+    color: var(--color-foreground-muted);
+    font-size: 0.875rem;
+  }
+
   .cmp {
     display: grid;
     grid-template-columns: 200px minmax(0, 1fr);

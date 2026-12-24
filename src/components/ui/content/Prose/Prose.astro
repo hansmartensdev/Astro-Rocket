@@ -1,0 +1,25 @@
+---
+/**
+ * Long-form text from Markdown, MDX or a CMS rich-text field, set in the
+ * theme's type: headings in the display font, links in the brand colour,
+ * inline code as a tinted chip, and a dark version in dark mode. Built on
+ * @tailwindcss/typography (already in global.css).
+ *
+ *   <Prose><Content /></Prose>
+ *   <Prose size="sm" as="article" set:html={html} />
+ *
+ * Any other attribute (data-pagefind-body, id) goes on the element.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import { proseVariants, type ProseVariants } from './prose.variants';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'article' | 'section';
+  size?: NonNullable<ProseVariants['size']>;
+}
+
+const { as: Tag = 'div', size = 'md', class: className, ...attrs } = Astro.props;
+---
+
+<Tag class={cn(proseVariants({ size }), className)} {...attrs}><slot /></Tag>

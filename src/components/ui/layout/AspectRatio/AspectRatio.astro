@@ -1,0 +1,29 @@
+---
+/**
+ * Keeps a box at a fixed shape whatever its width: a video, a map, a photo
+ * frame. What goes inside fills it; images and videos are cropped to cover.
+ * Reserving the shape up front also stops the page jumping as media loads.
+ *
+ *   <AspectRatio ratio="16/9"><img src={photo.src} alt="The dining room" /></AspectRatio>
+ */
+import { cn } from '@/lib/cn';
+
+interface Props {
+  /** Width over height, as "16/9" or a number such as 1.5 */
+  ratio?: string | number;
+  class?: string;
+}
+
+const { ratio = '16/9', class: className } = Astro.props;
+---
+
+<div
+  class={cn(
+    'bg-background-secondary relative w-full overflow-hidden',
+    '[&>*]:absolute [&>*]:inset-0 [&>*]:h-full [&>*]:w-full [&>img]:object-cover [&>picture>img]:h-full [&>picture>img]:w-full [&>picture>img]:object-cover [&>video]:object-cover',
+    className
+  )}
+  style={`aspect-ratio: ${ratio}`}
+>
+  <slot />
+</div>

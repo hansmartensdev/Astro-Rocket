@@ -1,0 +1,166 @@
+---
+/**
+ * A preview card that opens while the pointer rests on a link or the link has
+ * keyboard focus: a person's profile behind their name, a listing behind its
+ * address. It is extra, never essential: the link itself must lead to the same
+ * detail. On a touch screen the first tap on the link opens the card and a
+ * second tap follows the link; a tap anywhere else closes it.
+ *
+ * The card is a manual popover in the top layer, anchored to the link. It opens
+ * after a short pause, stays while the pointer travels onto it (so its own links
+ * can be clicked), and closes on Escape.
+ *
+ * The card is a <span>, so a HoverCard can sit inside a sentence: give it
+ * phrasing content (span, strong, img), with class="block" for lines.
+ *
+ *   <HoverCard>
+ *     <a slot="trigger" href="/team/ana">Ana Ruiz</a>
+ *     <span class="block font-medium">Ana Ruiz</span>
+ *     <span class="text-foreground-muted block text-sm">Lead designer, 9 years at the studio.</span>
+ *   </HoverCard>
+ */
+import { cn } from '@/lib/cn';
+
+interface Props {
+  placement?: 'bottom' | 'top';
+  align?: 'start' | 'end';
+  /** Milliseconds the pointer rests before the card opens */
+  openDelay?: number;
+  /** Milliseconds after the pointer leaves before the card closes */
+  closeDelay?: number;
+  class?: string;
+}
+
+const { placement = 'bottom', align = 'start', openDelay = 400, closeDelay = 250, class: className } = Astro.props;
+const id = `hover-card-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<span class="inline-flex" data-hover-card={id} data-open-delay={openDelay} data-close-delay={closeDelay}>
+  <slot name="trigger" />
+  <span
+    id={id}
+    popover="manual"
+    data-placement={placement}
+    data-align={align}
+    data-hover-card-panel
+    class={cn(
+      'bg-popover text-popover-foreground border-border m-0 w-72 max-w-[calc(100vw-2rem)] rounded-[var(--theme-radius-lg)] border p-4 text-sm shadow-lg',
+      'animate-tooltip-in',
+      className
+    )}
+  >
+    <slot />
+  </span>
+</span>
+
+<script>
+  import { anchorPopover } from '@/lib/anchor';
+
+  function initHoverCard(root: HTMLElement) {
+    const panel = root.querySelector<HTMLElement>('[data-hover-card-panel]');
+    const trigger = root.firstElementChild as HTMLElement | null;
+    if (!panel || !trigger || trigger === panel) return;
+    const openDelay = Number(root.dataset.openDelay) || 0;
+    const closeDelay = Number(root.dataset.closeDelay) || 0;
+    let timer = 0;
+    let stop = () => {};
+    // Set while Escape hands focus back to the trigger, so that focus doesn't reopen it.
+    let dismissed = false;
+
+    const open = () => {
+      if (panel.matches(':popover-open')) return;
+      panel.showPopover();
+      stop = anchorPopover(panel, trigger, {
+        placement: panel.dataset.placement === 'top' ? 'top' : 'bottom',
+        align: panel.dataset.align === 'end' ? 'end' : 'start',
+      });
+    };
+    const close = () => {
+      if (!panel.matches(':popover-open')) return;
+      stop();
+      panel.hidePopover();
+    };
+    const later = (fn: () => void, ms: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(fn, ms);
+    };
+
+    for (const el of [trigger, panel]) {
+      el.addEventListener('pointerenter', (event) => {
+        if ((event as PointerEvent).pointerType === 'touch') return;
+        later(open, el === panel ? 0 : openDelay);
+      });
+      // A panel holding keyboard focus stays open when the pointer wanders off.
+      el.addEventListener('pointerleave', () => {
+        if (panel.contains(document.activeElement)) return;
+        // Focus may have moved into the panel while the timer ran.
+        later(() => {
+          if (!panel.contains(document.activeElement)) close();
+        }, closeDelay);
+      });
+    }
+    // Touch has no hover: the first tap opens the card instead of following the
+    // link, the next tap follows it, and a tap outside closes it.
+    // (Safari's click is no PointerEvent, so the tap's pointer type is kept here.)
+    let touched = false;
+    let touchedOpen = false;
+    trigger.addEventListener('pointerdown', (event) => {
+      touched = event.pointerType === 'touch';
+      if (touched) touchedOpen = panel.matches(':popover-open');
+    });
+    trigger.addEventListener('pointercancel', () => {
+      touched = false;
+    });
+    trigger.addEventListener('click', (event) => {
+      const touch = touched;
+      touched = false;
+      // A click from the keyboard (detail 0) always follows the link.
+      if (!touch || touchedOpen || event.detail === 0) return;
+      event.preventDefault();
+      window.clearTimeout(timer);
+      open();
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || !panel.matches(':popover-open')) return;
+      if (root.contains(event.target as Node)) return;
+      window.clearTimeout(timer);
+      close();
+    });
+    trigger.addEventListener('focus', () => {
+      if (dismissed) dismissed = false;
+      else later(open, openDelay);
+    });
+    root.addEventListener('focusout', (event) => {
+      const next = (event as FocusEvent).relatedTarget as Node | null;
+      if (!next || !root.contains(next)) later(close, 0);
+    });
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && panel.matches(':popover-open')) {
+        window.clearTimeout(timer);
+        close();
+        if (document.activeElement !== trigger) {
+          dismissed = true;
+          trigger.focus();
+        }
+      }
+    });
+    // A card opened by the pointer closes on Escape wherever focus is, and
+    // leaves focus where it was.
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !panel.matches(':popover-open') || root.contains(document.activeElement)) return;
+      window.clearTimeout(timer);
+      close();
+    });
+  }
+
+  function initHoverCards() {
+    document.querySelectorAll<HTMLElement>('[data-hover-card]').forEach((root) => {
+      if (root.dataset.hoverCardInit) return;
+      root.dataset.hoverCardInit = 'true';
+      initHoverCard(root);
+    });
+  }
+
+  initHoverCards();
+  document.addEventListener('astro:after-swap', initHoverCards);
+</script>

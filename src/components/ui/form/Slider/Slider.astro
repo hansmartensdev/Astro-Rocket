@@ -1,0 +1,134 @@
+---
+/**
+ * Pick a number in a range by dragging: a native <input type="range">, so it
+ * submits with a form, works with arrow keys, Page Up/Down and Home/End, and
+ * screen readers announce it. Shows its value beside the label (format it with
+ * `prefix` and `suffix`) and can mark steps along the track.
+ *
+ *   <Slider name="budget" label="Budget" min={500} max={10000} step={500} value={2500} prefix="$" />
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import { generateId } from '@/lib/utils';
+import { sliderVariants, type SliderVariants } from './slider.variants';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'type' | 'value' | 'min' | 'max' | 'step' | 'size'> {
+  label?: string;
+  hint?: string;
+  min?: number;
+  max?: number;
+  step?: number;
+  value?: number;
+  /** Show the current value next to the label */
+  showValue?: boolean;
+  /** Written before the shown value, such as "$" */
+  prefix?: string;
+  /** Written after the shown value, such as "%" or " km" */
+  suffix?: string;
+  /** Labels under the track, spread evenly from min to max */
+  marks?: string[];
+  size?: NonNullable<SliderVariants['size']>;
+  /** Classes added to the range input itself (a taller hit area: `h-11`) */
+  inputClass?: string;
+}
+
+const {
+  label,
+  hint,
+  min = 0,
+  max = 100,
+  step = 1,
+  value = min,
+  showValue = true,
+  prefix = '',
+  suffix = '',
+  marks,
+  size = 'md',
+  inputClass,
+  class: className,
+  id,
+  'aria-describedby': describedBy,
+  'aria-valuetext': valueText,
+  ...attrs
+} = Astro.props;
+
+const sliderId = id || generateId('slider');
+const fill = max > min ? ((value - min) / (max - min)) * 100 : 0;
+const shown = `${prefix}${value}${suffix}`;
+// Velocity writes the value text only with a prefix or suffix and no text of
+// the caller's, and keeps it current; a caller's own text is left alone.
+const writesValueText = !valueText && Boolean(prefix || suffix);
+const describedByIds = [hint && `${sliderId}-hint`, describedBy].filter(Boolean).join(' ') || undefined;
+---
+
+<div class={cn('space-y-2', className)} data-slider data-prefix={prefix} data-suffix={suffix}>
+  {
+    (label || showValue) && (
+      <div class="flex items-baseline justify-between gap-3">
+        {label && (
+          <label for={sliderId} class="text-foreground text-sm leading-none font-medium">
+            {label}
+          </label>
+        )}
+        {showValue && (
+          <output for={sliderId} class="text-foreground-secondary text-sm tabular-nums" data-slider-output>
+            {shown}
+          </output>
+        )}
+      </div>
+    )
+  }
+  <input
+    type="range"
+    id={sliderId}
+    min={min}
+    max={max}
+    step={step}
+    value={value}
+    aria-valuetext={valueText ?? (writesValueText ? shown : undefined)}
+    aria-describedby={describedByIds}
+    data-slider-valuetext={writesValueText ? '' : undefined}
+    class={cn(sliderVariants({ size }), inputClass)}
+    style={`--slider-fill: ${fill}%`}
+    {...attrs}
+  />
+  {
+    marks && marks.length > 1 && (
+      <div class="text-foreground-muted flex justify-between text-xs" aria-hidden="true">
+        {marks.map((mark) => (
+          <span>{mark}</span>
+        ))}
+      </div>
+    )
+  }
+  {hint && <p id={`${sliderId}-hint`} class="text-muted-foreground text-sm">{hint}</p>}
+</div>
+
+<script>
+  function update(input: HTMLInputElement) {
+    const root = input.closest<HTMLElement>('[data-slider]');
+    // Empty attributes mean the range defaults; 0 is a real bound.
+    const min = input.min === '' ? 0 : Number(input.min);
+    const max = input.max === '' ? 100 : Number(input.max);
+    const value = Number(input.value);
+    input.style.setProperty('--slider-fill', `${max > min ? ((value - min) / (max - min)) * 100 : 0}%`);
+    const shown = `${root?.dataset.prefix ?? ''}${input.value}${root?.dataset.suffix ?? ''}`;
+    const output = root?.querySelector<HTMLOutputElement>('[data-slider-output]');
+    if (output) output.value = shown;
+    if (input.hasAttribute('data-slider-valuetext')) input.setAttribute('aria-valuetext', shown);
+  }
+
+  function initSliders() {
+    document.querySelectorAll<HTMLInputElement>('[data-slider] input[type="range"]').forEach((input) => {
+      if (input.dataset.sliderInit) return;
+      input.dataset.sliderInit = 'true';
+      input.addEventListener('input', () => update(input));
+      // A form reset puts the value back after the event, so read it next frame.
+      input.form?.addEventListener('reset', () => requestAnimationFrame(() => update(input)));
+      update(input);
+    });
+  }
+
+  initSliders();
+  document.addEventListener('astro:after-swap', initSliders);
+</script>

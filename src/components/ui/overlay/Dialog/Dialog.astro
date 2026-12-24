@@ -11,24 +11,62 @@
  *
  *   <Button data-dialog-open="delete-dialog">Delete</Button>
  *   <Dialog id="delete-dialog" title="Delete project?">…</Dialog>
+ *
+ * `eyebrow` sets a line above the title, the `*Class` props restyle each part,
+ * and other attributes land on the <dialog>, so a script can find it by them.
  */
 import { cn } from '@/lib/cn';
 import { getLocale, useTranslations } from '@/i18n';
 import Icon from '../../primitives/Icon/Icon.astro';
+import type { HTMLAttributes } from 'astro/types';
 
-interface Props {
+interface Props extends Omit<HTMLAttributes<'dialog'>, 'title'> {
   id: string;
   title?: string;
+  /** A short line above the title */
+  eyebrow?: string;
   description?: string;
   /** Accessible name when there is no visible title */
   label?: string;
   size?: 'sm' | 'md' | 'lg' | 'xl';
   /** 'any': Escape and backdrop click close it (default). 'closerequest': Escape only. 'none': only your code closes it. */
   closedby?: 'any' | 'closerequest' | 'none';
+  /** An urgent question that needs an answer (role="alertdialog"); see AlertDialog */
+  alert?: boolean;
+  /** Hide the close button in the corner */
+  hideClose?: boolean;
+  /** What scrolls when the content is taller than the window: the whole dialog, or only the body under a header that stays */
+  scroll?: 'dialog' | 'body';
+  /** The close button's accessible name; "Close" by default */
+  closeLabel?: string;
+  headerClass?: string;
+  eyebrowClass?: string;
+  titleClass?: string;
+  bodyClass?: string;
+  closeClass?: string;
   class?: string;
 }
 
-const { id, title, description, label, size = 'md', closedby = 'any', class: className } = Astro.props;
+const {
+  id,
+  title,
+  eyebrow,
+  description,
+  label,
+  size = 'md',
+  closedby = 'any',
+  alert = false,
+  hideClose = false,
+  scroll = 'dialog',
+  closeLabel,
+  headerClass,
+  eyebrowClass,
+  titleClass,
+  bodyClass,
+  closeClass,
+  class: className,
+  ...rest
+} = Astro.props;
 const t = useTranslations(getLocale(Astro));
 
 const sizes = {
@@ -44,34 +82,39 @@ const sizes = {
   class={cn(
     'velocity-dialog bg-background text-foreground border-border m-auto w-[calc(100%-2rem)] rounded-xl border p-0 shadow-xl',
     sizes[size],
+    scroll === 'body' && 'max-h-[min(90dvh,48rem)] flex-col overflow-hidden open:flex',
     className
   )}
   closedby={closedby}
+  role={alert ? 'alertdialog' : undefined}
   aria-labelledby={title ? `${id}-title` : undefined}
   aria-label={!title ? label : undefined}
   aria-describedby={description ? `${id}-description` : undefined}
   data-dialog
+  {...rest}
 >
   <!-- Close Button -->
-  <button
+  {!hideClose && <button
     type="button"
     class={cn(
       'absolute top-4 right-4',
       'text-foreground-muted hover:text-foreground',
       'transition-colors',
-      'focus-visible:ring-ring rounded-md focus-visible:ring-2 focus-visible:outline-none'
+      'focus-visible:ring-ring rounded-md focus-visible:ring-2 focus-visible:outline-none',
+      closeClass
     )}
     data-dialog-close
-    aria-label={t('a11y.close')}
+    aria-label={closeLabel ?? t('a11y.close')}
   >
     <Icon name="x" class="h-5 w-5" />
-  </button>
+  </button>}
 
   <!-- Header -->
   {(title || description) && (
-    <div class="p-6 pb-0">
+    <div class={cn('p-6 pb-0', scroll === 'body' && 'shrink-0', headerClass)}>
+      {eyebrow && <p class={cn('text-foreground-muted m-0 mb-1 text-sm', eyebrowClass)}>{eyebrow}</p>}
       {title && (
-        <h2 id={`${id}-title`} class="text-foreground m-0 pr-8 text-lg font-semibold">
+        <h2 id={`${id}-title`} class={cn('text-foreground m-0 pr-8 text-lg font-semibold', titleClass)}>
           {title}
         </h2>
       )}
@@ -84,7 +127,7 @@ const sizes = {
   )}
 
   <!-- Content -->
-  <div class="p-6">
+  <div class={cn('p-6', scroll === 'body' && 'min-h-0 overflow-y-auto', bodyClass)}>
     <slot />
   </div>
 
@@ -135,32 +178,47 @@ const sizes = {
           pressedOutside = outside(e, dialog);
         });
         dialog.addEventListener('pointerup', (e) => {
-          if (pressedOutside && outside(e, dialog)) dialog.close();
+          if (pressedOutside && outside(e, dialog)) dialog.close('');
         });
       });
     }
 
     if (document.documentElement.dataset.dialogsInit) return;
+
+    // A dialog keeps its last returnValue when closed without one (Cancel,
+    // Escape), so clear it on every opening: an earlier "confirm" must not be
+    // read as this opening's answer.
+    const show = (dialog: HTMLDialogElement | null | undefined) => {
+      if (!dialog || dialog.open) return;
+      dialog.returnValue = '';
+      dialog.showModal();
+    };
     document.documentElement.dataset.dialogsInit = 'true';
+    // Escape, a light dismiss and the close buttons close with no answer, so a
+    // dialog opened with its own showModal() never keeps an earlier "confirm".
+    document.addEventListener(
+      'cancel',
+      (event) => {
+        if (event.target instanceof HTMLDialogElement && event.target.matches('[data-dialog]')) event.target.returnValue = '';
+      },
+      true
+    );
 
     document.addEventListener('click', (event) => {
       const target = event.target as Element;
       const opener = target.closest<HTMLElement>('[data-dialog-open]');
       if (opener) {
-        findDialog(opener.dataset.dialogOpen ?? '')?.showModal();
+        show(findDialog(opener.dataset.dialogOpen ?? ''));
         return;
       }
       const closer = target.closest<HTMLElement>('[data-dialog-close]');
       if (closer) {
         const dialog = closer.dataset.dialogClose ? findDialog(closer.dataset.dialogClose) : closer.closest('dialog');
-        dialog?.close();
+        dialog?.close('');
       }
     });
 
-    w.openDialog = (id: string) => {
-      const dialog = findDialog(id);
-      if (dialog && !dialog.open) dialog.showModal();
-    };
+    w.openDialog = (id: string) => show(findDialog(id));
     w.closeDialog = (id: string) => findDialog(id)?.close();
   }
 

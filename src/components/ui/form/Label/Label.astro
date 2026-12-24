@@ -1,0 +1,30 @@
+---
+/**
+ * The label of a form control, in the same type every Velocity field uses.
+ * Mark `required` to show the asterisk; it is hidden from screen readers, since
+ * the control's own `required` attribute already says so.
+ *
+ *   <Label for="company" required>Company</Label>
+ *   <input id="company" name="company" required />
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+
+interface Props extends HTMLAttributes<'label'> {
+  required?: boolean;
+}
+
+const { required = false, class: className, ...attrs } = Astro.props;
+---
+
+<label
+  class={cn(
+    'text-foreground text-sm leading-none font-medium',
+    'peer-disabled:cursor-not-allowed peer-disabled:opacity-60',
+    className
+  )}
+  {...attrs}
+>
+  <slot />
+  {required && <span class="text-destructive ml-0.5" aria-hidden="true">*</span>}
+</label>

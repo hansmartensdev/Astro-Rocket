@@ -1,0 +1,27 @@
+---
+/**
+ * Buttons that belong together, joined into one bar: Previous / Next, a split
+ * button, Day / Week / Month actions. Neighbouring borders merge and only the
+ * outer corners stay round. It is a role="group", so give it a `label`.
+ *
+ *   <ButtonGroup label="Pages">
+ *     <Button variant="outline" leadingIcon="chevron-left">Previous</Button>
+ *     <Button variant="outline" trailingIcon="chevron-right">Next</Button>
+ *   </ButtonGroup>
+ */
+import { cn } from '@/lib/cn';
+import { buttonGroupVariants, type ButtonGroupVariants } from './button-group.variants';
+
+interface Props {
+  /** Names the group for screen readers */
+  label: string;
+  orientation?: NonNullable<ButtonGroupVariants['orientation']>;
+  class?: string;
+}
+
+const { label, orientation = 'horizontal', class: className } = Astro.props;
+---
+
+<div role="group" aria-label={label} class={cn(buttonGroupVariants({ orientation }), className)}>
+  <slot />
+</div>

@@ -1,0 +1,71 @@
+---
+/**
+ * An input with fixed text or a button attached: "https://" before a domain,
+ * "USD" after a price, a Copy or Apply button at the end. The whole group
+ * shows one border and one focus ring. Text add-ons are tied to the input
+ * with aria-describedby, so screen readers read them too.
+ *
+ *   <InputGroup name="site" label="Website" prefix="https://" placeholder="example.com" />
+ *   <InputGroup name="code" label="Discount code">
+ *     <Button slot="end" variant="secondary" size="sm">Apply</Button>
+ *   </InputGroup>
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import { generateId } from '@/lib/utils';
+import Icon from '../../primitives/Icon/Icon.astro';
+import { inputGroupVariants, type InputGroupVariants } from './input-group.variants';
+
+interface Props extends Omit<HTMLAttributes<'input'>, 'size' | 'prefix'> {
+  label?: string;
+  hint?: string;
+  error?: string;
+  /** Text shown before the input, such as "https://" or "$" */
+  prefix?: string;
+  /** Text shown after the input, such as "USD" or ".com" */
+  suffix?: string;
+  /** A Lucide icon name shown before the input */
+  leadingIcon?: string;
+  size?: NonNullable<InputGroupVariants['size']>;
+}
+
+const { label, hint, error, prefix, suffix, leadingIcon, size = 'md', class: className, id, ...attrs } = Astro.props;
+const inputId = id || generateId('input-group');
+const { 'aria-describedby': callerDescribedBy, ...inputAttrs } = attrs;
+const describedBy =
+  [
+    prefix ? `${inputId}-prefix` : undefined,
+    suffix ? `${inputId}-suffix` : undefined,
+    error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined,
+    callerDescribedBy,
+  ]
+    .filter(Boolean)
+    .join(' ') || undefined;
+const addon = 'text-foreground-muted flex shrink-0 items-center select-none';
+---
+
+<div class={cn('space-y-1.5', className)}>
+  {
+    label && (
+      <label for={inputId} class="text-foreground text-sm leading-none font-medium">
+        {label}
+      </label>
+    )
+  }
+  <div class={cn(inputGroupVariants({ size }), error && 'border-destructive focus-within:ring-destructive')}>
+    {leadingIcon && <span class={addon}><Icon name={leadingIcon} size="sm" /></span>}
+    {prefix && <span id={`${inputId}-prefix`} class={addon}>{prefix}</span>}
+    <slot name="start" />
+    <input
+      id={inputId}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={describedBy}
+      class="placeholder:text-muted-foreground h-full min-w-0 flex-1 bg-transparent outline-none disabled:cursor-not-allowed"
+      {...inputAttrs}
+    />
+    {suffix && <span id={`${inputId}-suffix`} class={addon}>{suffix}</span>}
+    <slot name="end" />
+  </div>
+  {error && <p id={`${inputId}-error`} class="text-destructive text-sm">{error}</p>}
+  {hint && !error && <p id={`${inputId}-hint`} class="text-muted-foreground text-sm">{hint}</p>}
+</div>

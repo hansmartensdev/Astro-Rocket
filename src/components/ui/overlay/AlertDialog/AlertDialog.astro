@@ -1,0 +1,58 @@
+---
+/**
+ * Asks before something that can't be undone, such as deleting an account.
+ * A Dialog with role="alertdialog" that only its buttons close: Escape cancels,
+ * a click outside does nothing, and Cancel has focus first so Enter is safe.
+ *
+ * The confirm button submits the dialog's own form (method="dialog"), so the
+ * dialog closes with returnValue "confirm"; listen for its `close` event. To
+ * post to the server instead, pass `action` and the confirm button submits
+ * there, with any fields you put in the default slot.
+ *
+ *   <Button variant="destructive" data-dialog-open="delete-site">Delete site</Button>
+ *   <AlertDialog id="delete-site" title="Delete this site?"
+ *     description="Its pages, posts and images are removed for good."
+ *     confirmLabel="Delete site" cancelLabel="Keep it" />
+ */
+import Dialog from '../Dialog/Dialog.astro';
+import Button from '../../form/Button/Button.astro';
+import type { ButtonVariants } from '../../form/Button/button.variants';
+
+interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  confirmLabel: string;
+  cancelLabel: string;
+  /** destructive (default) for a loss, primary or brand for anything else */
+  confirmVariant?: NonNullable<ButtonVariants['variant']>;
+  /** Post the confirmation to this address instead of just closing */
+  action?: string;
+  method?: 'post' | 'get';
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const {
+  id,
+  title,
+  description,
+  confirmLabel,
+  cancelLabel,
+  confirmVariant = 'destructive',
+  action,
+  method = 'post',
+  size = 'sm',
+  class: className,
+} = Astro.props;
+---
+
+<Dialog id={id} title={title} description={description} size={size} closedby="closerequest" alert hideClose class={className}>
+  <form method={action ? method : 'dialog'} action={action} data-alert-dialog-form>
+    <slot />
+    <div class="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
+      <Button type="button" variant="outline" data-dialog-close={id} autofocus>{cancelLabel}</Button>
+      <Button type="submit" variant={confirmVariant} value="confirm">{confirmLabel}</Button>
+    </div>
+  </form>
+</Dialog>

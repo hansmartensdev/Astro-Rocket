@@ -37,6 +37,10 @@
         "marketing": {
           "name": "Marketing",
           "description": "Marketing and landing page components"
+        },
+        "navigation": {
+          "name": "Navigation",
+          "description": "Ways around a site - breadcrumbs, menus, theme switch"
         }
       }
     },
@@ -1659,6 +1663,311 @@
         "Use Breadcrumbs for any page trail, e.g. in PageHero's breadcrumbs slot, instead of a hand-built list and hand-written BreadcrumbList data."
       ],
       "example": "---\nimport Breadcrumbs from '@/components/seo/Breadcrumbs.astro';\n---\n\n<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: 'Hello world' }]} />"
+    },
+    "button-group": {
+      "name": "ButtonGroup",
+      "description": "Joins related buttons into one bar (horizontal or vertical): shared borders merge, inner corners square, role=\"group\" with a label.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/ButtonGroup/ButtonGroup.astro",
+        "src/components/ui/form/ButtonGroup/button-group.variants.ts",
+        "src/components/ui/form/ButtonGroup/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport ButtonGroup from '@/components/ui/form/ButtonGroup/ButtonGroup.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<ButtonGroup label=\"Pages\">\n  <Button variant=\"outline\" leadingIcon=\"chevron-left\">Previous</Button>\n  <Button variant=\"outline\" trailingIcon=\"chevron-right\">Next</Button>\n</ButtonGroup>"
+    },
+    "input-group": {
+      "name": "InputGroup",
+      "description": "An input with fixed text (prefix/suffix, read by screen readers), a leading icon, or a button in its start/end slots, inside one border and focus ring.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/InputGroup/InputGroup.astro",
+        "src/components/ui/form/InputGroup/input-group.variants.ts",
+        "src/components/ui/form/InputGroup/index.ts"
+      ],
+      "dependencies": {
+        "components": [
+          "icon"
+        ],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport InputGroup from '@/components/ui/form/InputGroup/InputGroup.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<InputGroup name=\"site\" label=\"Website\" prefix=\"https://\" placeholder=\"example.com\" />\n<InputGroup name=\"code\" label=\"Discount code\">\n  <Button slot=\"end\" variant=\"secondary\" size=\"sm\">Apply</Button>\n</InputGroup>",
+      "useInstead": [
+        "Use Input with leadingIcon or trailingIcon when all you need is an icon inside the field."
+      ]
+    },
+    "combobox": {
+      "name": "Combobox",
+      "description": "Searchable select: type to narrow a long list, arrow keys and Enter to pick, Escape to close then clear. ARIA combobox pattern; submits the chosen value, works with required and form reset.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/Combobox/Combobox.astro",
+        "src/components/ui/form/Combobox/index.ts"
+      ],
+      "dependencies": {
+        "components": [
+          "icon",
+          "input"
+        ],
+        "utilities": [
+          "cn",
+          "anchor"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport Combobox from '@/components/ui/form/Combobox/Combobox.astro';\n---\n\n<Combobox name=\"country\" label=\"Country\" placeholder=\"Search countries\" required\n  options={[{ value: 'ca', label: 'Canada' }, { value: 'mx', label: 'Mexico' }, { value: 'us', label: 'United States' }]} />",
+      "useInstead": [
+        "Use Select for fewer than about ten options: it is native and simpler."
+      ]
+    },
+    "checkbox-group": {
+      "name": "CheckboxGroup",
+      "description": "Several checkboxes under one question in a fieldset with a legend, in a list, a row or columns; required means at least one, enforced by the browser.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/CheckboxGroup/CheckboxGroup.astro",
+        "src/components/ui/form/CheckboxGroup/index.ts"
+      ],
+      "dependencies": {
+        "components": [
+          "checkbox"
+        ],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport CheckboxGroup from '@/components/ui/form/CheckboxGroup/CheckboxGroup.astro';\n---\n\n<CheckboxGroup name=\"services\" label=\"What do you need?\" required columns={2}\n  options={[{ value: 'design', label: 'Design' }, { value: 'build', label: 'Build' }, { value: 'seo', label: 'SEO' }]} />",
+      "useInstead": [
+        "Use Radio buttons or ToggleGroup when only one answer is allowed."
+      ]
+    },
+    "toggle": {
+      "name": "Toggle",
+      "description": "A button that stays pressed (aria-pressed), with icon, icon-only and outline variants; fires a toggle event and can send a value with a form while pressed.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/Toggle/Toggle.astro",
+        "src/components/ui/form/Toggle/toggle.variants.ts",
+        "src/components/ui/form/Toggle/index.ts"
+      ],
+      "dependencies": {
+        "components": [
+          "icon"
+        ],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport Toggle from '@/components/ui/form/Toggle/Toggle.astro';\n---\n\n<div class=\"border-border flex items-center gap-1 rounded-lg border p-1\">\n  <Toggle label=\"Bold\" icon=\"bold\" iconOnly pressed />\n  <Toggle label=\"Italic\" icon=\"italic\" iconOnly />\n  <Toggle label=\"Underline\" icon=\"underline\" iconOnly />\n</div>\n<Toggle name=\"open\" value=\"1\" variant=\"outline\" icon=\"clock\">Open now</Toggle>",
+      "useInstead": [
+        "Use ToggleGroup for one choice out of several, and Switch for a setting that turns on or off."
+      ]
+    },
+    "slider": {
+      "name": "Slider",
+      "description": "Native range input with label, live value (prefix/suffix, also read to screen readers), marks under the track and a brand-coloured fill. Submits with a form, full keyboard support.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/Slider/Slider.astro",
+        "src/components/ui/form/Slider/slider.variants.ts",
+        "src/components/ui/form/Slider/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport Slider from '@/components/ui/form/Slider/Slider.astro';\n---\n\n<Slider name=\"budget\" label=\"Budget\" min={500} max={10000} step={500} value={2500} prefix=\"$\" />"
+    },
+    "label": {
+      "name": "Label",
+      "description": "The label of a form control in the type every field uses, with a required asterisk hidden from screen readers.",
+      "category": "ui",
+      "subcategory": "form",
+      "files": [
+        "src/components/ui/form/Label/Label.astro",
+        "src/components/ui/form/Label/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport Label from '@/components/ui/form/Label/Label.astro';\nimport Input from '@/components/ui/form/Input/Input.astro';\n---\n\n<div class=\"grid w-full max-w-xs gap-1.5\">\n  <Label for=\"company\" required>Company</Label>\n  <Input id=\"company\" name=\"company\" placeholder=\"Acme Inc.\" required />\n</div>",
+      "useInstead": [
+        "Input, Select, Textarea, Combobox and Slider take a label prop; use Label only beside a control of your own, or FormField for label, hint and error together."
+      ]
+    },
+    "alert-dialog": {
+      "name": "AlertDialog",
+      "description": "Asks before something that cannot be undone: role=\"alertdialog\", closed only by its buttons or Escape, Cancel focused first; confirms by closing with returnValue \"confirm\" or by posting to an action.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/AlertDialog/AlertDialog.astro",
+        "src/components/ui/overlay/AlertDialog/index.ts"
+      ],
+      "dependencies": {
+        "components": [
+          "dialog",
+          "button"
+        ],
+        "utilities": []
+      },
+      "premium": false,
+      "example": "---\nimport AlertDialog from '@/components/ui/overlay/AlertDialog/AlertDialog.astro';\nimport Button from '@/components/ui/form/Button/Button.astro';\n---\n\n<Button variant=\"destructive\" data-dialog-open=\"delete-site\">Delete site</Button>\n<AlertDialog id=\"delete-site\" title=\"Delete this site?\" description=\"Its pages and images are removed for good.\"\n  confirmLabel=\"Delete site\" cancelLabel=\"Keep it\" />",
+      "useInstead": [
+        "Use Dialog for anything that is not a yes-or-no question about a risky step."
+      ]
+    },
+    "hover-card": {
+      "name": "HoverCard",
+      "description": "Preview card that opens while a link is hovered or focused (after a pause), stays while the pointer moves onto it, closes on Escape. A manual popover anchored to the link.",
+      "category": "ui",
+      "subcategory": "overlay",
+      "files": [
+        "src/components/ui/overlay/HoverCard/HoverCard.astro",
+        "src/components/ui/overlay/HoverCard/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn",
+          "anchor"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport HoverCard from '@/components/ui/overlay/HoverCard/HoverCard.astro';\n---\n\n<p class=\"text-sm\">Designed by{' '}\n  <HoverCard>\n    <a slot=\"trigger\" href=\"/team/ana\" class=\"font-medium underline decoration-border underline-offset-4 hover:decoration-current\">Ana Ruiz</a>\n    <span class=\"block font-medium\">Ana Ruiz</span>\n    <span class=\"text-foreground-muted block text-sm\">Lead designer, 9 years at the studio.</span>\n  </HoverCard>\n</p>",
+      "useInstead": [
+        "Use Tooltip for a short label on an icon button, and Popover for content a visitor opens on purpose (it works on touch).",
+        "Its card is a <span>: give it phrasing content (span, strong, img), never a <div> or <p>, so it can sit inside a sentence."
+      ]
+    },
+    "navigation-menu": {
+      "name": "NavigationMenu",
+      "description": "Main links where some open a panel of links with icons and descriptions (one or two columns, optional footer link). Native popovers anchored to their buttons; opens on hover with a mouse, arrow keys along the bar and through a panel.",
+      "category": "ui",
+      "subcategory": "navigation",
+      "files": [
+        "src/components/ui/navigation/NavigationMenu/NavigationMenu.astro",
+        "src/components/ui/navigation/NavigationMenu/navigation-menu.variants.ts",
+        "src/components/ui/navigation/NavigationMenu/index.ts"
+      ],
+      "dependencies": {
+        "components": [
+          "icon"
+        ],
+        "utilities": [
+          "anchor"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport NavigationMenu from '@/components/ui/navigation/NavigationMenu/NavigationMenu.astro';\n---\n\n<NavigationMenu label=\"Main\" items={[\n  { label: 'Services', columns: 2, items: [\n    { label: 'Roofing', href: '/services/roofing', description: 'Repairs and new roofs', icon: 'house' },\n    { label: 'Gutters', href: '/services/gutters', description: 'Cleaning and guards', icon: 'droplets' },\n  ] },\n  { label: 'About', href: '/about' },\n]} />",
+      "useInstead": [
+        "For the site header, use Header (its nav and mobile menu are built in); NavigationMenu is for a custom header or a second bar.",
+        "On phones, put the same links in a Sheet; NavigationMenu is for wide screens."
+      ]
+    },
+    "theme-toggle": {
+      "name": "ThemeToggle",
+      "description": "Light/dark switch that follows the site default until pressed, remembers the choice in localStorage and keeps every open tab in step.",
+      "category": "ui",
+      "subcategory": "navigation",
+      "files": [
+        "src/components/ui/navigation/ThemeToggle/ThemeToggle.astro",
+        "src/components/ui/navigation/ThemeToggle/index.ts",
+        "src/components/layout/ThemeToggle.astro"
+      ],
+      "dependencies": {
+        "components": [
+          "icon"
+        ],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport ThemeToggle from '@/components/ui/navigation/ThemeToggle/ThemeToggle.astro';\n---\n\n<ThemeToggle />"
+    },
+    "scroll-area": {
+      "name": "ScrollArea",
+      "description": "A box that scrolls on its own with thin themed scrollbars, CSS-only edge fades where more content waits, and keyboard scrolling (a focusable, labelled region).",
+      "category": "ui",
+      "subcategory": "layout",
+      "files": [
+        "src/components/ui/layout/ScrollArea/ScrollArea.astro",
+        "src/components/ui/layout/ScrollArea/scroll-area.variants.ts",
+        "src/components/ui/layout/ScrollArea/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport ScrollArea from '@/components/ui/layout/ScrollArea/ScrollArea.astro';\n---\n\n<ScrollArea label=\"Release notes\" class=\"h-72\">…</ScrollArea>"
+    },
+    "aspect-ratio": {
+      "name": "AspectRatio",
+      "description": "Keeps a box at a fixed shape (16/9, 1, 4/3…) at any width; images and videos inside are cropped to cover, and the page does not jump as they load.",
+      "category": "ui",
+      "subcategory": "layout",
+      "files": [
+        "src/components/ui/layout/AspectRatio/AspectRatio.astro",
+        "src/components/ui/layout/AspectRatio/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport AspectRatio from '@/components/ui/layout/AspectRatio/AspectRatio.astro';\n---\n\n<AspectRatio ratio=\"4/3\"><img src=\"/photo.jpg\" alt=\"The dining room\" /></AspectRatio>",
+      "useInstead": [
+        "Use MediaSlot when the image may be missing and needs a placeholder."
+      ]
+    },
+    "prose": {
+      "name": "Prose",
+      "description": "Long-form text from Markdown, MDX or a CMS rich-text field in the theme type (display headings, brand links, tinted inline code, dark mode), in three sizes.",
+      "category": "ui",
+      "subcategory": "content",
+      "files": [
+        "src/components/ui/content/Prose/Prose.astro",
+        "src/components/ui/content/Prose/prose.variants.ts",
+        "src/components/ui/content/Prose/index.ts"
+      ],
+      "dependencies": {
+        "components": [],
+        "utilities": [
+          "cn"
+        ]
+      },
+      "premium": false,
+      "example": "---\nimport Prose from '@/components/ui/content/Prose/Prose.astro';\n---\n\n<Prose><Content /></Prose>"
     }
   }
 }

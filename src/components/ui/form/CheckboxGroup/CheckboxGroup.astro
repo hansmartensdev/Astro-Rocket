@@ -1,0 +1,114 @@
+---
+/**
+ * Several choices under one question, any number of which can be ticked:
+ * services wanted, days available, topics to follow. A fieldset with a legend,
+ * so screen readers name the group, and every box sends its value under `name`.
+ *
+ * Mark `required` to ask for at least one tick: the first box carries the
+ * browser's message until one is ticked, and the form won't send without it.
+ *
+ *   <CheckboxGroup name="services" label="What do you need?" required
+ *     options={[{ value: 'design', label: 'Design' }, { value: 'build', label: 'Build', description: 'Astro and Tailwind' }]} />
+ */
+import { cn } from '@/lib/cn';
+import { generateId } from '@/lib/utils';
+import { getLocale, useTranslations } from '@/i18n';
+import Checkbox from '../Checkbox/Checkbox.astro';
+
+interface Option {
+  value: string;
+  label: string;
+  description?: string;
+  disabled?: boolean;
+}
+
+interface Props {
+  name: string;
+  label: string;
+  options: Option[];
+  /** Values ticked to start */
+  value?: string[];
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  orientation?: 'vertical' | 'horizontal';
+  /** Lay the options out in columns from this width up */
+  columns?: 1 | 2 | 3;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  options,
+  value = [],
+  hint,
+  error,
+  required = false,
+  orientation = 'vertical',
+  columns = 1,
+  class: className,
+} = Astro.props;
+
+const t = useTranslations(getLocale(Astro));
+const groupId = generateId('checkbox-group');
+const describedBy = error ? `${groupId}-error` : hint ? `${groupId}-hint` : undefined;
+const layout =
+  orientation === 'horizontal'
+    ? 'flex flex-wrap gap-x-6 gap-y-3'
+    : cn('grid gap-3', columns === 2 && 'sm:grid-cols-2', columns === 3 && 'sm:grid-cols-3');
+---
+
+<fieldset
+  class={cn('space-y-3', className)}
+  aria-describedby={describedBy}
+  aria-invalid={error ? 'true' : undefined}
+  data-checkbox-group={required ? 'required' : undefined}
+  data-required-message={required ? t('form.validation.required') : undefined}
+>
+  <legend class="text-foreground mb-3 text-sm font-medium">
+    {label}
+    {required && <span class="text-destructive ml-0.5" aria-hidden="true">*</span>}
+  </legend>
+  <div class={layout}>
+    {
+      options.map((option) => (
+        <Checkbox
+          name={name}
+          value={option.value}
+          label={option.label}
+          description={option.description}
+          disabled={option.disabled}
+          checked={value.includes(option.value)}
+        />
+      ))
+    }
+  </div>
+  {error && <p id={`${groupId}-error`} class="text-destructive text-sm">{error}</p>}
+  {hint && !error && <p id={`${groupId}-hint`} class="text-muted-foreground text-sm">{hint}</p>}
+</fieldset>
+
+<script>
+  // "At least one": the first box holds a custom validity message until any
+  // box in the group is ticked, so the browser blocks the form and says why.
+  function check(group: HTMLFieldSetElement) {
+    // Disabled boxes are never submitted or validated, so only enabled ones count.
+    const boxes = Array.from(group.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
+    const enabled = boxes.filter((box) => !box.disabled);
+    const ticked = enabled.some((box) => box.checked);
+    boxes.forEach((box) => box.setCustomValidity(!ticked && box === enabled[0] ? (group.dataset.requiredMessage ?? '') : ''));
+  }
+
+  function initCheckboxGroups() {
+    document.querySelectorAll<HTMLFieldSetElement>('fieldset[data-checkbox-group="required"]').forEach((group) => {
+      if (group.dataset.checkboxGroupInit) return;
+      group.dataset.checkboxGroupInit = 'true';
+      group.addEventListener('change', () => check(group));
+      group.closest('form')?.addEventListener('reset', () => requestAnimationFrame(() => check(group)));
+      check(group);
+    });
+  }
+
+  initCheckboxGroups();
+  document.addEventListener('astro:after-swap', initCheckboxGroups);
+</script>

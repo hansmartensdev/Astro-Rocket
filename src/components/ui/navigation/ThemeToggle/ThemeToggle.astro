@@ -1,0 +1,107 @@
+---
+/**
+ * Switches the site between light and dark. Until a visitor presses it, the
+ * site follows the default in site.config (often the system setting); pressing
+ * it back to that default stops pinning a choice. The choice is kept in
+ * localStorage and followed in every open tab.
+ *
+ *   <ThemeToggle />
+ */
+import { cn } from '@/lib/cn';
+import { getLocale, useTranslations } from '@/i18n';
+import Icon from '../../primitives/Icon/Icon.astro';
+
+interface Props {
+  class?: string;
+  /** An id for the button, such as one a test looks it up by. */
+  id?: string;
+}
+
+const { class: className, id } = Astro.props;
+const t = useTranslations(getLocale(Astro));
+---
+
+<button
+  type="button"
+  class={cn(
+    'inline-flex items-center justify-center rounded-md p-2',
+    'text-muted-foreground hover:text-foreground hover:bg-secondary',
+    'transition-colors duration-(--transition-fast)',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+    className
+  )}
+  aria-label={t('a11y.toggleTheme')}
+  id={id}
+  data-theme-toggle
+>
+  <!-- Sun in dark mode, moon in light mode -->
+  <Icon name="sun" class="hidden dark:block" />
+  <Icon name="moon" class="block dark:hidden" />
+</button>
+
+<script>
+  // Two states, per the site default: follow the default (nothing stored), or
+  // the opposite of it (stored literally). Toggling back to what the default
+  // would show removes the stored value instead of pinning it, so a visitor who
+  // undoes their change keeps following the system from then on.
+  const KEY = 'theme';
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  // Used when storage is blocked, so the choice still holds for this page.
+  let memory: string | null = null;
+  let storageWorks = true;
+
+  function read(): string | null {
+    if (!storageWorks) return memory;
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      storageWorks = false;
+      return memory;
+    }
+  }
+
+  function write(value: string | null) {
+    memory = value;
+    try {
+      if (value) localStorage.setItem(KEY, value);
+      else localStorage.removeItem(KEY);
+    } catch {
+      storageWorks = false;
+    }
+  }
+
+  function defaultIsDark() {
+    const fallback = root.dataset.defaultTheme || 'system';
+    return fallback === 'dark' || (fallback === 'system' && media.matches);
+  }
+
+  function render() {
+    const stored = read();
+    const dark = stored === 'dark' || (stored !== 'light' && defaultIsDark());
+    root.classList.toggle('dark', dark);
+  }
+
+  function initThemeToggle() {
+    render();
+    if (root.dataset.themeToggleInit) return;
+    root.dataset.themeToggleInit = 'true';
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target as Element).closest('[data-theme-toggle]')) return;
+      const targetDark = !root.classList.contains('dark');
+      write(targetDark === defaultIsDark() ? null : targetDark ? 'dark' : 'light');
+      render();
+    });
+
+    // Follow the OS live while nothing is stored, and keep other tabs in step.
+    media.addEventListener('change', render);
+    window.addEventListener('storage', (event) => {
+      if (event.key === KEY || event.key === null) render();
+    });
+  }
+
+  initThemeToggle();
+  document.addEventListener('astro:after-swap', initThemeToggle);
+</script>
