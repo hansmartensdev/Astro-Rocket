@@ -327,7 +327,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     }
   }
   /* On a phone held upright the laptop sits on a panel of the covers' ground
-     (ProjectCover: the brand's 500 into its 900, with the fine grid), lit
+     (ProjectCover: the brand's 500 into its 900), lit
      from the top and from both bottom corners, 16:11
      with rounded corners, 12px from the screen's edges, the laptop whole in
      the middle, leaning back 8° and still, with a soft shadow under it. It
@@ -349,17 +349,10 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
         radial-gradient(ellipse 55% 60% at 100% 100%, color-mix(in oklch, var(--brand-400) 60%, transparent), transparent 100%),
         linear-gradient(to bottom, color-mix(in srgb, var(--brand-900) 14%, var(--brand-500)), var(--brand-900));
     }
-    /* The glow gives way to the covers' grid: sixteen square columns that
-       fade out towards the edges. */
+    /* No glow or band of light behind the laptop here: the panel is its own
+       ground. */
     .rk-hero-shot::before {
-      inset: 0;
-      height: auto;
-      background-image:
-        linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
-        linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
-      background-size: 6.25% 9.0909%;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
-      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+      display: none;
     }
     .rk-hero-tilt {
       position: absolute;
