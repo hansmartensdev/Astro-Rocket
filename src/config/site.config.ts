@@ -76,8 +76,8 @@ const siteConfig: SiteConfig = {
   url: SITE_URL || 'https://astrorocket.dev',
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',
-  // The demo's author is made up; put your own name here
-  author: 'Alex Morgan',
+  // The demo's author is the theme's maker, who wrote its posts; put your own name here
+  author: 'Hans Martens',
   // Shown on the contact and privacy pages, and where contact messages go.
   // The demo's is a placeholder; use your own
   email: 'hello@example.com',

@@ -357,3 +357,14 @@ h3.font-display {
   font-weight: 600;
   letter-spacing: -0.015em;
 }
+
+/* The page never scrolls sideways. A few parts are wider than a phone's
+   screen on purpose (the hero's glow, the running row of tools, the
+   gallery's slides) and are cut off at their own frame's edge; Safari on a
+   phone doesn't always cut off a moving part, and then the whole page slid
+   left and right under a finger. clip, not hidden, so the sticky header
+   keeps working. */
+html,
+body {
+  overflow-x: clip;
+}

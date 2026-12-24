@@ -45,6 +45,7 @@ const es: SiteStrings = {
     backToTop: 'Volver arriba',
     creditWith: 'Hecho con',
     creditBy: 'de',
+    builtOn: '{theme} está construido sobre',
     work: 'Trabajo',
     more: 'Más',
     theme: 'El tema',

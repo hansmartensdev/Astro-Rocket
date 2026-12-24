@@ -52,6 +52,7 @@ const nl: SiteStrings & UIStrings = {
     backToTop: 'Terug naar boven',
     creditWith: 'Gemaakt met',
     creditBy: 'door',
+    builtOn: '{theme} is gebouwd op',
     work: 'Werk',
     more: 'Meer',
     theme: 'Het thema',

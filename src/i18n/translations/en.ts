@@ -52,6 +52,8 @@ const en = {
      *  It links to the theme and to its maker; MIT lets you remove it. */
     creditWith: 'Built with',
     creditBy: 'by',
+    /** The line under the credit: "Astro Rocket is built on Velocity", Velocity linked to its code. */
+    builtOn: '{theme} is built on',
     work: 'Work',
     /** The column with About, Blog and Contact. */
     more: 'More',

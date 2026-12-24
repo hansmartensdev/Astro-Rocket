@@ -1,6 +1,6 @@
 <p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, 4 languages, MIT licence." width="100%"></p>
 
-<p align="center">Check out <a href="https://github.com/hansmartensdev/Astro-Orbit">Astro Orbit</a>, my other theme, with a 3D hero.</p>
+<p align="center"><a href="https://hansmartens.dev/themes/">Check out my premium themes</a></p>
 
 # Astro Rocket
 
