@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The post about the components is The 84 Components now** (`the-84-components`; the old address, `/blog/the-70-components/`, forwards to it): the fourteen new components in their folders, a new `navigation/` folder, and what AlertDialog, NavigationMenu, HoverCard, CheckboxGroup, Slider and Combobox do with the browser's own parts.
 - **The pictures of the demo are redrawn** with the new announcement bar and homepage line: the hero's own picture (`src/assets/hero/rocket.webp`), the demo project's gallery (`src/assets/projects/astro-rocket-*.webp`) and the README's gallery.
 - **The homepage hero's line** reads "I design and build fast, beautiful websites with Astro, from the first sketch to the day the site goes live.", in all four languages (`portfolio.hero.lead`).
 - **The demo's announcement bar** reads "New · Astro Rocket v3.0 · Get it on GitHub and give the theme a star", with a star after the last word, linked to the theme on GitHub, in all four languages (`announcement.first`). An item can take an icon after its text (`textIcon` in `announcement.items`).
