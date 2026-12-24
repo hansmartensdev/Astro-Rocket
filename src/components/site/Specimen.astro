@@ -9,6 +9,7 @@
  * registry says. The tabs are switched by the page's script.
  */
 import CodeBlock from '@/components/ui/content/CodeBlock/CodeBlock.astro';
+import { cmpAnchor } from '@/lib/showcase';
 import registry from '../../../component-registry.json';
 
 interface Props {
@@ -21,6 +22,7 @@ interface Props {
 }
 
 const { id, wide = false, note } = Astro.props;
+const anchor = cmpAnchor(id);
 type Entry = { name: string; description?: string; files: string[]; example?: string };
 const entry = (registry.components as unknown as Record<string, Entry>)[id];
 if (!entry) throw new Error(`Specimen: no component "${id}" in component-registry.json`);
@@ -30,7 +32,7 @@ const folder = entry.files[0].replace(/\/[^/]+$/, '/');
 const example = (entry.example ?? '').split('---').pop()?.trim() ?? '';
 ---
 
-<article class="spec rk-glass" id={id} data-spot data-cmp-item data-name={entry.name}>
+<article class="spec rk-glass" id={anchor} data-spot data-cmp-item data-name={entry.name}>
   <div class="spec__meta">
     <div class="spec__title">
       <h3 class="spec__name">{entry.name}</h3>
@@ -42,10 +44,10 @@ const example = (entry.example ?? '').split('---').pop()?.trim() ?? '';
   {
     example && (
       <div class="spec__tabs" role="tablist" aria-label={`${entry.name}: preview or code`}>
-        <button type="button" role="tab" id={`${id}-tab-preview`} aria-controls={`${id}-preview`} aria-selected="true" data-spec-tab="preview">
+        <button type="button" role="tab" id={`${anchor}-tab-preview`} aria-controls={`${anchor}-preview`} aria-selected="true" data-spec-tab="preview">
           Preview
         </button>
-        <button type="button" role="tab" id={`${id}-tab-code`} aria-controls={`${id}-code`} aria-selected="false" tabindex="-1" data-spec-tab="code">
+        <button type="button" role="tab" id={`${anchor}-tab-code`} aria-controls={`${anchor}-code`} aria-selected="false" tabindex="-1" data-spec-tab="code">
           Code
         </button>
       </div>
@@ -53,16 +55,16 @@ const example = (entry.example ?? '').split('---').pop()?.trim() ?? '';
   }
   <div
     class:list={['spec__stage', wide && 'spec__stage--wide']}
-    id={`${id}-preview`}
+    id={`${anchor}-preview`}
     role={example ? 'tabpanel' : undefined}
-    aria-labelledby={example ? `${id}-tab-preview` : undefined}
+    aria-labelledby={example ? `${anchor}-tab-preview` : undefined}
     data-spec-panel="preview"
   >
     <slot />
   </div>
   {
     example && (
-      <div class="spec__code" id={`${id}-code`} role="tabpanel" aria-labelledby={`${id}-tab-code`} data-spec-panel="code" hidden>
+      <div class="spec__code" id={`${anchor}-code`} role="tabpanel" aria-labelledby={`${anchor}-tab-code`} data-spec-panel="code" hidden>
         <CodeBlock code={example} showLineNumbers={false} />
       </div>
     )

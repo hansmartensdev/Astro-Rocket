@@ -27,7 +27,7 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 - **Forms:** a contact form and a newsletter with double opt-in under each blog post, both through Resend, with a limit of five submissions a minute per address.
 - **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and what's already on the first screen fades in and rises just after the hero. Moving between pages, the new page shows at once, without a fade. Under reduced motion everything shows at once.
 - **An announcement bar** above the header. The demo's always shows (`closable: false`); with `closable: true` visitors can close it.
-- **70 components** from Velocity (41 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
+- **84 components** from Velocity (55 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, light and dark mode, share images made at build time, structured data and a sitemap.
 
 ## Getting started

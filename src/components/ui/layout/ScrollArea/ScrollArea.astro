@@ -1,0 +1,34 @@
+---
+/**
+ * A box that scrolls on its own: a long list in a card, a wide table, a row of
+ * chips. Thin scrollbars in the theme's colours, a fade at the edge where more
+ * content waits (pure CSS, scroll-driven), and keyboard scrolling: the box
+ * takes focus and is a labelled region, so arrow keys and screen readers reach
+ * everything in it.
+ *
+ *   <ScrollArea label="Release notes" class="h-72">…</ScrollArea>
+ *   <ScrollArea label="Tags" orientation="horizontal"><div class="flex gap-2 w-max">…</div></ScrollArea>
+ */
+import { cn } from '@/lib/cn';
+import { scrollAreaVariants, type ScrollAreaVariants } from './scroll-area.variants';
+
+interface Props {
+  /** Names the region for screen readers */
+  label: string;
+  orientation?: NonNullable<ScrollAreaVariants['orientation']>;
+  /** Fade the edges where there is more to scroll */
+  fade?: boolean;
+  class?: string;
+}
+
+const { label, orientation = 'vertical', fade = true, class: className } = Astro.props;
+---
+
+<div
+  role="region"
+  aria-label={label}
+  tabindex="0"
+  class={cn(scrollAreaVariants({ orientation, fade }), className)}
+>
+  <slot />
+</div>

@@ -1,0 +1,102 @@
+---
+/**
+ * A button that stays pressed: bold on or off, a filter, "show only open".
+ * It is a <button aria-pressed>, so screen readers say pressed or not pressed.
+ * Clicking flips it and fires a `velocity:toggle` event with `detail.pressed`.
+ * For one choice out of several, use ToggleGroup.
+ *
+ *   <Toggle label="Bold" icon="bold" iconOnly />
+ *   <Toggle pressed name="open" value="1">Open now</Toggle>
+ *
+ * With `name`, a hidden input sends `value` with a form while it is pressed.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { cn } from '@/lib/cn';
+import Icon from '../../primitives/Icon/Icon.astro';
+import { toggleVariants, type ToggleVariants } from './toggle.variants';
+
+interface Props extends Omit<HTMLAttributes<'button'>, 'name' | 'value'> {
+  pressed?: boolean;
+  /** A Lucide icon name */
+  icon?: string;
+  /** Show only the icon; `label` becomes its accessible name */
+  iconOnly?: boolean;
+  label?: string;
+  name?: string;
+  value?: string;
+  variant?: NonNullable<ToggleVariants['variant']>;
+  size?: NonNullable<ToggleVariants['size']>;
+}
+
+const {
+  pressed = false,
+  icon,
+  iconOnly = false,
+  label,
+  name,
+  value = 'on',
+  variant = 'default',
+  size = 'md',
+  class: className,
+  ...attrs
+} = Astro.props;
+---
+
+<button
+  type="button"
+  aria-pressed={pressed ? 'true' : 'false'}
+  aria-label={iconOnly ? label : undefined}
+  class={cn(toggleVariants({ variant, size, iconOnly }), className)}
+  data-toggle
+  data-pressed-initial={pressed ? 'true' : 'false'}
+  {...attrs}
+>
+  {icon && <Icon name={icon} size="sm" />}
+  {!iconOnly && (Astro.slots.has('default') ? <slot /> : label)}
+  {
+    name && (
+      <input
+        type="hidden"
+        name={name}
+        value={value}
+        form={attrs.form}
+        disabled={!pressed || Boolean(attrs.disabled)}
+        data-toggle-input
+      />
+    )
+  }
+</button>
+
+<script>
+  function initToggles() {
+    if (document.documentElement.dataset.togglesInit) return;
+    document.documentElement.dataset.togglesInit = 'true';
+    document.addEventListener('click', (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>('button[data-toggle]');
+      if (!button || button.disabled) return;
+      const pressed = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(pressed));
+      const input = button.querySelector<HTMLInputElement>('[data-toggle-input]');
+      if (input) input.disabled = !pressed;
+      button.dispatchEvent(new CustomEvent('velocity:toggle', { bubbles: true, detail: { pressed } }));
+    });
+    // A form reset puts each toggle back as the page drew it. The hidden input's
+    // disabled state is not something a native reset restores.
+    // Checked after the event has run its course, so a canceled reset leaves it be.
+    document.addEventListener('reset', (event) => {
+      const form = event.target as HTMLFormElement;
+      requestAnimationFrame(() => {
+        if (event.defaultPrevented) return;
+        for (const button of Array.from(form.elements)) {
+        if (!(button instanceof HTMLButtonElement) || !button.matches('[data-toggle]')) continue;
+        const pressed = button.dataset.pressedInitial === 'true';
+        button.setAttribute('aria-pressed', String(pressed));
+        const input = button.querySelector<HTMLInputElement>('[data-toggle-input]');
+        if (input) input.disabled = !pressed || button.disabled;
+        }
+      });
+    });
+  }
+
+  initToggles();
+</script>

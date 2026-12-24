@@ -1,0 +1,233 @@
+---
+/**
+ * A site's main links, where some open a panel of links: Services with six
+ * services and a line on each, Resources with the blog and guides. Panels are
+ * native popovers anchored to their button, so only one is open at a time,
+ * Escape and a click outside close them, and focus returns to the button.
+ *
+ * With a mouse a panel opens on hover too; on touch and keyboard it opens on
+ * press. Arrow keys move along the bar and down through a panel's links.
+ * It is for wide screens: on a phone, put the same items in a Sheet.
+ *
+ *   <NavigationMenu label="Main" items={[
+ *     { label: 'Services', items: [
+ *       { label: 'Roofing', href: '/services/roofing', description: 'Repairs and new roofs', icon: 'house' },
+ *       { label: 'Gutters', href: '/services/gutters', icon: 'droplets' },
+ *     ] },
+ *     { label: 'About', href: '/about' },
+ *   ]} />
+ */
+import { cn } from '@/lib/cn';
+import Icon from '../../primitives/Icon/Icon.astro';
+import { navigationTriggerVariants } from './navigation-menu.variants';
+
+interface Link {
+  label: string;
+  href: string;
+  description?: string;
+  /** A Lucide icon name */
+  icon?: string;
+  /** The page being shown, or a section it belongs to */
+  current?: boolean;
+}
+
+interface Group {
+  label: string;
+  items: Link[];
+  /** Lay the panel's links out in one or two columns */
+  columns?: 1 | 2;
+  /** A link under the panel's list, such as "All services" */
+  footer?: { label: string; href: string };
+  current?: boolean;
+}
+
+type Item = Link | Group;
+
+interface Props {
+  /** Names the navigation for screen readers, such as "Main" */
+  label: string;
+  items: Item[];
+  /** Open panels when the mouse rests on their button */
+  hover?: boolean;
+  align?: 'start' | 'end';
+  class?: string;
+}
+
+const { label, items, hover = true, align = 'start', class: className } = Astro.props;
+const base = `nav-${Math.random().toString(36).slice(2, 9)}`;
+const isGroup = (item: Item): item is Group => 'items' in item;
+---
+
+<nav aria-label={label} class={className} data-navigation-menu data-hover={hover ? 'true' : undefined}>
+  <ul class="flex items-center gap-1">
+    {
+      items.map((item, index) =>
+        isGroup(item) ? (
+          <li>
+            <button
+              type="button"
+              popovertarget={`${base}-${index}`}
+              aria-expanded="false"
+              class={navigationTriggerVariants({ current: Boolean(item.current) })}
+              data-nav-trigger
+            >
+              {item.label}
+              <Icon name="chevron-down" size="xs" class="transition-transform duration-150 group-aria-expanded:rotate-180" />
+            </button>
+            <div
+              id={`${base}-${index}`}
+              popover="auto"
+              data-align={align}
+              data-nav-panel
+              class={cn(
+                'bg-popover text-popover-foreground border-border m-0 rounded-[var(--theme-radius-lg)] border p-2 shadow-lg',
+                'animate-dropdown-in',
+                item.columns === 2 ? 'w-[min(36rem,calc(100vw-2rem))]' : 'w-[min(20rem,calc(100vw-2rem))]'
+              )}
+            >
+              <ul class={cn('grid gap-1', item.columns === 2 && 'sm:grid-cols-2')}>
+                {item.items.map((link) => (
+                  <li>
+                    <a
+                      href={link.href}
+                      aria-current={link.current ? 'page' : undefined}
+                      class={cn(
+                        'flex gap-3 rounded-[var(--theme-radius-md)] p-2.5 transition-colors',
+                        'hover:bg-secondary focus-visible:bg-secondary focus-visible:outline-none',
+                        'aria-[current=page]:bg-secondary'
+                      )}
+                      data-nav-link
+                    >
+                      {link.icon && (
+                        <span class="bg-background-secondary text-foreground-secondary border-border flex h-9 w-9 shrink-0 items-center justify-center rounded-[var(--theme-radius-md)] border">
+                          <Icon name={link.icon} size="sm" />
+                        </span>
+                      )}
+                      <span class="min-w-0">
+                        <span class="text-foreground block text-sm font-medium">{link.label}</span>
+                        {link.description && <span class="text-foreground-muted mt-0.5 block text-sm leading-snug">{link.description}</span>}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {item.footer && (
+                <a
+                  href={item.footer.href}
+                  class="text-foreground-secondary hover:text-foreground border-border hover:bg-secondary focus-visible:bg-secondary mt-1 flex items-center justify-between rounded-[var(--theme-radius-md)] border-t px-2.5 pt-3 pb-2 text-sm font-medium focus-visible:outline-none"
+                  data-nav-link
+                >
+                  {item.footer.label}
+                  <Icon name="arrow-right" size="xs" />
+                </a>
+              )}
+            </div>
+          </li>
+        ) : (
+          <li>
+            <a href={item.href} aria-current={item.current ? 'page' : undefined} class={navigationTriggerVariants({ current: Boolean(item.current) })} data-nav-trigger>
+              {item.label}
+            </a>
+          </li>
+        )
+      )
+    }
+  </ul>
+</nav>
+
+<script>
+  import { anchorPopover } from '@/lib/anchor';
+
+  function initMenu(nav: HTMLElement) {
+    const triggers = Array.from(nav.querySelectorAll<HTMLElement>('[data-nav-trigger]'));
+    const hover = nav.dataset.hover === 'true';
+    let timer = 0;
+
+    const panelOf = (trigger: HTMLElement) => {
+      const id = trigger.getAttribute('popovertarget');
+      return id ? document.getElementById(id) : null;
+    };
+    const later = (fn: () => void, ms: number) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(fn, ms);
+    };
+    const links = (panel: HTMLElement) => Array.from(panel.querySelectorAll<HTMLElement>('[data-nav-link]'));
+
+    for (const trigger of triggers) {
+      const panel = panelOf(trigger);
+      if (panel) {
+        let stop = () => {};
+        panel.addEventListener('toggle', (event) => {
+          const open = (event as ToggleEvent).newState === 'open';
+          trigger.setAttribute('aria-expanded', String(open));
+          if (open) stop = anchorPopover(panel, trigger, { placement: 'bottom', align: panel.dataset.align === 'end' ? 'end' : 'start' });
+          else stop();
+        });
+
+        if (hover) {
+          const show = () => {
+            if (!panel.matches(':popover-open')) panel.showPopover();
+          };
+          trigger.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && later(show, 80));
+          // Leaving with the mouse closes the panel, unless keyboard focus is inside it.
+          const leave = (e: PointerEvent) =>
+            e.pointerType === 'mouse' &&
+            later(() => {
+              if (!panel.contains(document.activeElement)) panel.hidePopover();
+            }, 200);
+          trigger.addEventListener('pointerleave', leave);
+          panel.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && window.clearTimeout(timer));
+          panel.addEventListener('pointerleave', leave);
+          // With a mouse the panel is already open from hovering, so a click
+          // keeps it open instead of toggling it shut.
+          let mouse = false;
+          trigger.addEventListener('pointerdown', (e) => (mouse = e.pointerType === 'mouse'));
+          trigger.addEventListener('click', (e) => {
+            if (!mouse) return;
+            mouse = false;
+            e.preventDefault();
+            window.clearTimeout(timer);
+            show();
+          });
+        }
+
+        panel.addEventListener('keydown', (event) => {
+          const items = links(panel);
+          const index = items.indexOf(document.activeElement as HTMLElement);
+          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            const step = event.key === 'ArrowDown' ? 1 : -1;
+            items[(index + step + items.length) % items.length]?.focus();
+          } else if (event.key === 'Home' || event.key === 'End') {
+            event.preventDefault();
+            (event.key === 'Home' ? items[0] : items.at(-1))?.focus();
+          }
+        });
+      }
+
+      trigger.addEventListener('keydown', (event) => {
+        const index = triggers.indexOf(trigger);
+        if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+          event.preventDefault();
+          const step = event.key === 'ArrowRight' ? 1 : -1;
+          triggers[(index + step + triggers.length) % triggers.length]?.focus();
+        } else if (event.key === 'ArrowDown' && panel) {
+          event.preventDefault();
+          if (!panel.matches(':popover-open')) panel.showPopover();
+          links(panel)[0]?.focus();
+        }
+      });
+    }
+  }
+
+  function initMenus() {
+    document.querySelectorAll<HTMLElement>('[data-navigation-menu]').forEach((nav) => {
+      if (nav.dataset.navigationMenuInit) return;
+      nav.dataset.navigationMenuInit = 'true';
+      initMenu(nav);
+    });
+  }
+
+  initMenus();
+  document.addEventListener('astro:after-swap', initMenus);
+</script>

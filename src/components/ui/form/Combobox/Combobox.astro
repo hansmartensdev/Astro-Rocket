@@ -1,0 +1,376 @@
+---
+/**
+ * A select you can type into: the list narrows to what matches as you type.
+ * For long lists (countries, services, team members) where a plain Select is
+ * slow to scan. Follows the ARIA combobox pattern: arrow keys move through the
+ * matches, Enter picks one, Escape closes the list, then clears the text.
+ *
+ * The chosen option's value is submitted under `name`. Mark `required` and an
+ * empty or unmatched entry fails validation like any field.
+ *
+ *   <Combobox name="country" label="Country" placeholder="Search countries"
+ *     options={[{ value: 'ca', label: 'Canada' }, { value: 'us', label: 'United States' }]} />
+ */
+import { cn } from '@/lib/cn';
+import { generateId } from '@/lib/utils';
+import { getLocale, useTranslations } from '@/i18n';
+import Icon from '../../primitives/Icon/Icon.astro';
+import { inputVariants } from '../Input/input.variants';
+
+interface Option {
+  value: string;
+  label: string;
+  /** Smaller text under the label, also searched */
+  description?: string;
+  disabled?: boolean;
+}
+
+interface Props {
+  name: string;
+  label?: string;
+  options: Option[];
+  /** The value chosen to start */
+  value?: string;
+  placeholder?: string;
+  hint?: string;
+  error?: string;
+  required?: boolean;
+  disabled?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+  id?: string;
+  class?: string;
+}
+
+const {
+  name,
+  label,
+  options,
+  value,
+  placeholder,
+  hint,
+  error,
+  required = false,
+  disabled = false,
+  size = 'md',
+  id,
+  class: className,
+} = Astro.props;
+
+const t = useTranslations(getLocale(Astro));
+const inputId = id || generateId('combobox');
+const listId = `${inputId}-list`;
+const chosen = options.find((option) => option.value === value);
+const describedBy = error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined;
+---
+
+<div class={cn('space-y-1.5', className)} data-combobox>
+  {
+    label && (
+      <label for={inputId} class="text-foreground text-sm leading-none font-medium">
+        {label}
+        {required && <span class="text-destructive ml-0.5" aria-hidden="true">*</span>}
+      </label>
+    )
+  }
+  <div class="relative" data-combobox-anchor>
+    <input
+      id={inputId}
+      type="text"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      aria-expanded="false"
+      aria-controls={listId}
+      aria-invalid={error ? 'true' : undefined}
+      aria-describedby={describedBy}
+      value={chosen?.label ?? ''}
+      placeholder={placeholder}
+      required={required}
+      disabled={disabled}
+      class={cn(inputVariants({ size }), 'pr-10 pl-3', error && 'border-destructive focus-visible:ring-destructive')}
+      data-combobox-input
+    />
+    <input
+      type="hidden"
+      name={name}
+      value={chosen?.value ?? ''}
+      disabled={disabled}
+      data-combobox-value
+      data-invalid-message={t('form.chooseOption')}
+    />
+    <button
+      type="button"
+      tabindex="-1"
+      aria-label={t('form.showOptions')}
+      aria-controls={listId}
+      disabled={disabled}
+      class="text-foreground-muted hover:text-foreground absolute inset-y-0 right-0 flex w-10 items-center justify-center"
+      data-combobox-toggle
+    >
+      <Icon name="chevrons-up-down" size="sm" />
+    </button>
+    <ul
+      id={listId}
+      role="listbox"
+      popover="manual"
+      aria-label={label}
+      class="bg-popover text-popover-foreground border-border m-0 max-h-64 overflow-y-auto rounded-[var(--theme-radius-md)] border p-1 shadow-lg"
+      data-combobox-list
+    >
+      {
+        options.map((option, index) => (
+          <li
+            id={`${inputId}-option-${index}`}
+            role="option"
+            aria-selected={option.value === chosen?.value ? 'true' : 'false'}
+            aria-disabled={option.disabled ? 'true' : undefined}
+            data-value={option.value}
+            data-label={option.label}
+            data-search={`${option.label} ${option.description ?? ''}`.toLowerCase()}
+            class={cn(
+              'group flex cursor-pointer items-start gap-2 rounded-[calc(var(--theme-radius-md)-2px)] px-2.5 py-2 text-sm',
+              'data-[active]:bg-secondary aria-disabled:cursor-not-allowed aria-disabled:opacity-50'
+            )}
+          >
+            <Icon name="check" size="sm" class="mt-0.5 opacity-0 group-aria-selected:opacity-100" />
+            <span class="min-w-0">
+              <span class="block">{option.label}</span>
+              {option.description && <span class="text-foreground-muted block text-xs">{option.description}</span>}
+            </span>
+          </li>
+        ))
+      }
+      <li role="presentation" class="text-foreground-muted px-2.5 py-2 text-sm" data-combobox-empty hidden>
+        {t('form.noResults')}
+      </li>
+    </ul>
+  </div>
+  {error && <p id={`${inputId}-error`} class="text-destructive text-sm">{error}</p>}
+  {hint && !error && <p id={`${inputId}-hint`} class="text-muted-foreground text-sm">{hint}</p>}
+</div>
+
+<script>
+  import { anchorPopover } from '@/lib/anchor';
+
+  function initCombobox(root: HTMLElement) {
+    const input = root.querySelector<HTMLInputElement>('[data-combobox-input]');
+    const hidden = root.querySelector<HTMLInputElement>('[data-combobox-value]');
+    const list = root.querySelector<HTMLElement>('[data-combobox-list]');
+    const toggle = root.querySelector<HTMLButtonElement>('[data-combobox-toggle]');
+    const anchor = root.querySelector<HTMLElement>('[data-combobox-anchor]');
+    const empty = root.querySelector<HTMLElement>('[data-combobox-empty]');
+    if (!input || !hidden || !list || !toggle || !anchor || !empty) return;
+    const options = Array.from(list.querySelectorAll<HTMLElement>('[role="option"]'));
+    let stopAnchor = () => {};
+    let active: HTMLElement | undefined;
+    // The value chosen last, and the one the page was drawn with (for reset).
+    // A hidden input's defaultValue follows its value, so it can't be used.
+    const initial = hidden.value;
+    let committed = hidden.value;
+
+    const visible = () => options.filter((o) => !o.hidden && o.getAttribute('aria-disabled') !== 'true');
+    const isOpen = () => input.getAttribute('aria-expanded') === 'true';
+    const labelOf = (value: string) => options.find((o) => o.dataset.value === value)?.dataset.label ?? '';
+    const exactMatch = (text: string) => {
+      const typed = text.trim().toLowerCase();
+      return options.find(
+        (o) => (o.dataset.label ?? '').toLowerCase() === typed && o.getAttribute('aria-disabled') !== 'true'
+      );
+    };
+
+    function select(value: string) {
+      hidden!.value = value;
+      for (const o of options) o.setAttribute('aria-selected', String(o.dataset.value === value));
+    }
+
+    // What is submitted always matches the text: an exact label submits its
+    // option, empty text submits nothing (required catches it), and anything
+    // else is invalid, so pressing Enter can't send a stale or empty value.
+    function validate() {
+      const text = input!.value.trim();
+      const exact = exactMatch(text);
+      if (exact) select(exact.dataset.value ?? '');
+      else if (!text) select('');
+      else hidden!.value = '';
+      input!.setCustomValidity(text && !exact ? (hidden!.dataset.invalidMessage ?? '') : '');
+    }
+
+    function setActive(option: HTMLElement | undefined) {
+      active?.removeAttribute('data-active');
+      active = option;
+      if (option) {
+        option.setAttribute('data-active', '');
+        input!.setAttribute('aria-activedescendant', option.id);
+        option.scrollIntoView({ block: 'nearest' });
+      } else {
+        input!.removeAttribute('aria-activedescendant');
+      }
+    }
+
+    function filter(query: string) {
+      const q = query.trim().toLowerCase();
+      let count = 0;
+      for (const option of options) {
+        const match = !q || (option.dataset.search ?? '').includes(q);
+        option.hidden = !match;
+        if (match) count++;
+      }
+      empty!.hidden = count > 0;
+      if (active?.hidden) setActive(undefined);
+    }
+
+    function open() {
+      if (isOpen() || input!.disabled) return;
+      list!.style.minWidth = `${anchor!.offsetWidth}px`;
+      list!.showPopover();
+      stopAnchor = anchorPopover(list!, anchor!, { placement: 'bottom', align: 'start' });
+      input!.setAttribute('aria-expanded', 'true');
+    }
+
+    function close() {
+      if (!isOpen()) return;
+      stopAnchor();
+      list!.hidePopover();
+      input!.setAttribute('aria-expanded', 'false');
+      setActive(undefined);
+    }
+
+    function choose(option: HTMLElement) {
+      if (option.getAttribute('aria-disabled') === 'true') return;
+      const value = option.dataset.value ?? '';
+      const changed = value !== committed;
+      for (const o of options) o.setAttribute('aria-selected', String(o === option));
+      hidden!.value = value;
+      committed = value;
+      input!.value = option.dataset.label ?? '';
+      input!.setCustomValidity('');
+      if (changed) hidden!.dispatchEvent(new Event('change', { bubbles: true }));
+      close();
+      filter('');
+    }
+
+    function move(step: number) {
+      const items = visible();
+      if (!items.length) return;
+      const index = active ? items.indexOf(active) : -1;
+      if (index === -1) setActive(step > 0 ? items[0] : items.at(-1));
+      else setActive(items[(index + step + items.length) % items.length]);
+    }
+
+    input.addEventListener('input', () => {
+      open();
+      filter(input.value);
+      setActive(visible()[0]);
+      validate();
+    });
+
+    input.addEventListener('keydown', (event) => {
+      switch (event.key) {
+        case 'ArrowDown':
+          event.preventDefault();
+          if (!isOpen()) {
+            open();
+            if (!event.altKey) setActive(visible().find((o) => o.dataset.value === hidden.value) ?? visible()[0]);
+          } else move(1);
+          break;
+        case 'ArrowUp':
+          event.preventDefault();
+          if (!isOpen()) open();
+          move(-1);
+          break;
+        case 'Home':
+        case 'End':
+          if (!isOpen()) return;
+          event.preventDefault();
+          setActive(event.key === 'Home' ? visible()[0] : visible().at(-1));
+          break;
+        case 'Enter':
+          if (isOpen() && active) {
+            event.preventDefault();
+            choose(active);
+          }
+          break;
+        case 'Escape':
+          if (isOpen()) {
+            event.preventDefault();
+            close();
+          } else if (input.value) {
+            event.preventDefault();
+            input.value = '';
+            committed = '';
+            validate();
+            filter('');
+          }
+          break;
+        case 'Tab':
+          close();
+          break;
+      }
+    });
+
+    // Leaving the field: an exact match counts as a choice, anything else goes
+    // back to the last option chosen, so the value sent is always an option.
+    input.addEventListener('blur', () => {
+      requestAnimationFrame(() => {
+        if (root.contains(document.activeElement)) return;
+        close();
+        const exact = exactMatch(input.value);
+        if (exact) choose(exact);
+        else if (!input.value.trim()) {
+          committed = '';
+          validate();
+        } else {
+          input.value = labelOf(committed);
+          validate();
+        }
+        filter('');
+      });
+    });
+
+    list.addEventListener('pointerdown', (event) => event.preventDefault());
+    list.addEventListener('click', (event) => {
+      const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
+      if (option) choose(option);
+    });
+    list.addEventListener('pointermove', (event) => {
+      const option = (event.target as Element).closest<HTMLElement>('[role="option"]');
+      if (option && option !== active && option.getAttribute('aria-disabled') !== 'true') setActive(option);
+    });
+
+    toggle.addEventListener('pointerdown', (event) => event.preventDefault());
+    toggle.addEventListener('click', () => {
+      if (isOpen()) close();
+      else {
+        filter('');
+        open();
+        input.focus();
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (isOpen() && !root.contains(event.target as Node)) close();
+    });
+
+    // A canceled reset leaves the control as it is, as a native one does.
+    input.form?.addEventListener('reset', (event) =>
+      requestAnimationFrame(() => {
+        if (event.defaultPrevented) return;
+        committed = initial;
+        select(initial);
+        input.value = labelOf(initial);
+        input.setCustomValidity('');
+      })
+    );
+  }
+
+  function initComboboxes() {
+    document.querySelectorAll<HTMLElement>('[data-combobox]').forEach((root) => {
+      if (root.dataset.comboboxInit) return;
+      root.dataset.comboboxInit = 'true';
+      initCombobox(root);
+    });
+  }
+
+  initComboboxes();
+  document.addEventListener('astro:after-swap', initComboboxes);
+</script>
