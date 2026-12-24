@@ -9,6 +9,7 @@
  *
  * The post about the moving light became The Animations when the light went,
  * and Choose Your Colour became The Site's Colour when the theme kept one colour.
+ * The 70 Components became The 84 Components when fourteen more came in.
  */
 export const redirects = {
   '/blog/animations-in-astro-rocket/': '/blog/',
@@ -38,4 +39,5 @@ export const redirects = {
   '/blog/youtube-embeds/': '/blog/',
   '/blog/the-moving-light-and-the-animations/': '/blog/the-animations/',
   '/blog/choose-your-colour/': '/blog/the-colour/',
+  '/blog/the-70-components/': '/blog/the-84-components/',
 };

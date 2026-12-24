@@ -1,16 +1,17 @@
 ---
-title: "The 70 Components"
+title: "The 84 Components"
 description: "Every component that comes with Astro Rocket: where each one lives, how to use it, and what it does for you without a line of extra code."
 publishedAt: 2026-12-23
+updatedAt: 2026-12-25
 author: "Hans Martens"
 category: product
-cover: "70 components"
+cover: "84 components"
 icon: "blocks"
 tags: ["Components", "Design"]
 locale: en
 ---
 
-Astro Rocket comes with 70 components from [Velocity](https://github.com/southwellmedia/velocity): buttons and form fields, cards and tables, dialogs and menus, the header and the footer, and whole page sections. They're all in your project, in the site's colour, in light and dark mode. You don't install them; you import them.
+Astro Rocket comes with 84 components from [Velocity](https://github.com/southwellmedia/velocity): buttons and form fields, cards and tables, dialogs and menus, the header and the footer, and whole page sections. They're all in your project, in the site's colour, in light and dark mode. You don't install them; you import them.
 
 You can see every one of them live on the [components page](/components/), with the code to copy.
 
@@ -20,14 +21,14 @@ The components are grouped by what they are, in `src/components/`:
 
 | Folder | Count | What's in it |
 | --- | --- | --- |
-| `ui/` | 41 | The building blocks: form fields, cards, badges, tables, dialogs, menus, tabs, alerts, the icon |
+| `ui/` | 55 | The building blocks: form fields, cards, badges, tables, dialogs, menus, tabs, alerts, a navigation menu, the icon |
 | `patterns/` | 10 | Blocks made from them: the contact form, the newsletter signup, a search field, a stat card, the page header |
 | `blocks/` | 15 | Whole page sections: steps, testimonials, pricing, FAQ, a team, a timeline, opening hours |
 | `layout/` | 2 | The header and the footer |
 | `hero/` | 1 | A page-opening hero, centred or split |
 | `seo/` | 1 | Breadcrumbs, with their structured data for search engines |
 
-`ui/` has a folder per kind: `form/` (Button, Input, Textarea, Select, Checkbox, Radio, Switch, ToggleGroup), `data-display/` (Card, Badge, Avatar, AvatarGroup, Table, Pagination, Progress, Skeleton, Carousel, GoogleMap), `feedback/` (Alert, Toast, Tooltip, Spinner), `overlay/` (Accordion, Dialog, Sheet, Dropdown, Popover, Tabs, VerticalTabs, ConsentBanner), `content/` (CodeBlock, Kbd), `layout/` (Separator), `marketing/` (AnnouncementBar, CTA, Logo, NpmCopyButton, SocialProof, TerminalDemo, VideoEmbed) and `primitives/` (Icon).
+`ui/` has a folder per kind: `form/` (Button, ButtonGroup, Input, InputGroup, Textarea, Select, Combobox, Checkbox, CheckboxGroup, Radio, Switch, Toggle, ToggleGroup, Slider, Label), `data-display/` (Card, Badge, Avatar, AvatarGroup, Table, Pagination, Progress, Skeleton, Carousel, GoogleMap), `feedback/` (Alert, Toast, Tooltip, Spinner), `overlay/` (Accordion, Dialog, AlertDialog, Sheet, Dropdown, Popover, HoverCard, Tabs, VerticalTabs, ConsentBanner), `navigation/` (NavigationMenu, ThemeToggle), `content/` (CodeBlock, Kbd, Prose), `layout/` (Separator, ScrollArea, AspectRatio), `marketing/` (AnnouncementBar, CTA, Logo, NpmCopyButton, SocialProof, TerminalDemo, VideoEmbed) and `primitives/` (Icon).
 
 ## Using one
 
@@ -56,10 +57,12 @@ Icons work the same way everywhere: `<Icon name="rocket" />` takes any name from
 
 Where the browser already has the right element, the components use it, so they work for every visitor and need little or no script:
 
-- **Dialog** and **Sheet** are a native `<dialog>`: the browser keeps the focus inside, and Escape or a click beside it closes it.
-- **Dropdown** and **Popover** use the `popover` attribute: they open in the top layer, anchored to their button, and close on Escape or a click outside.
+- **Dialog** and **Sheet** are a native `<dialog>`: the browser keeps the focus inside, and Escape or a click beside it closes it. **AlertDialog** is one too, for a question that needs an answer, such as "Delete this?": only its buttons or Escape close it, and Cancel has the focus first.
+- **Dropdown** and **Popover** use the `popover` attribute: they open in the top layer, anchored to their button, and close on Escape or a click outside. **NavigationMenu** does the same for a menu whose links open a panel, and opens on hover with a mouse; **HoverCard** shows a small card behind a link while the pointer rests on it.
 - **Accordion** is built on `<details>` and `<summary>`, so it opens and closes without JavaScript.
-- **ToggleGroup**, the Monthly / Yearly switch, is a row of radio buttons: it works without JavaScript and sends its choice with a form.
+- **ToggleGroup**, the Monthly / Yearly switch, is a row of radio buttons: it works without JavaScript and sends its choice with a form. **CheckboxGroup** is a fieldset of checkboxes, where `required` means at least one, and the browser checks it.
+- **Slider** is a native range input: it follows the arrow keys and sends its value with a form, with its value shown and read out to screen readers.
+- **Combobox** is an input you type in to narrow a long list, then pick with the arrow keys and Enter; it sends the chosen value with a form.
 - **Carousel** scrolls with CSS scroll snap, so it follows a swipe, a trackpad and the arrow keys.
 
 ## Thoughtful about your visitors
@@ -95,7 +98,7 @@ Every section takes a `tone`: `default`, `secondary`, `invert` (a dark band) or 
 
 ## Finding the right one
 
-- The [components page](/components/) shows all 70, live. Search by name in its hero, or use the index beside the page. Each component has a Preview and a Code tab with the example to copy.
+- The [components page](/components/) shows all 84, live. Search by name in its hero, or use the index beside the page. Each component has a Preview and a Code tab with the example to copy.
 - `component-registry.json` lists every component with a description, its files and an example.
 - `.agents/components.md` is the same list written for AI assistants, with what to use instead where two components are close.
 
