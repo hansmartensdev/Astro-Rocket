@@ -376,9 +376,6 @@ const en = {
       primary: 'See my work',
       /** To the contact page. */
       secondary: 'Get in touch',
-      /** The picture under the buttons: this site's homepage on a laptop
-       *  (src/assets/hero/rocket.webp). */
-      shotAlt: 'The homepage of this website on a laptop',
     },
     /** The running row under the hero: 2.7's stack strip. */
     ticker: {

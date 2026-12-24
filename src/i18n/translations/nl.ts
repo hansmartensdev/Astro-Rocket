@@ -397,7 +397,6 @@ const nl: SiteStrings & UIStrings = {
       lead: 'Ik ontwerp en bouw snelle, mooie websites met Astro, van de eerste schets tot de dag dat de site live gaat.',
       primary: 'Bekijk mijn werk',
       secondary: 'Neem contact op',
-      shotAlt: 'De homepage van deze website op een laptop',
     },
     ticker: {
       p1: 'Astro',
