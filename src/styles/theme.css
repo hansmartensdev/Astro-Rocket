@@ -368,3 +368,12 @@ html,
 body {
   overflow-x: clip;
 }
+
+/* A jump to a heading (the table of contents, a link to #section) stops with
+   the heading under the floating header, not behind it: the header's foot
+   is 78px from the top of the window, and the heading keeps 26px of room
+   below it. Posts, projects and the docs all set their text in .prose. */
+.prose :is(h2, h3, h4)[id] {
+  scroll-margin-top: 104px;
+}
+
