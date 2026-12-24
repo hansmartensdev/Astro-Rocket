@@ -351,6 +351,7 @@ const es: SiteStrings = {
       lead: 'Diseño y construyo sitios web rápidos y accesibles con Astro, desde el primer boceto hasta el día en que el sitio sale en línea.',
       primary: 'Ver mi trabajo',
       secondary: 'Contáctame',
+      shotAlt: 'La página de inicio de este sitio web en un portátil',
     },
     ticker: {
       p1: 'Astro',
