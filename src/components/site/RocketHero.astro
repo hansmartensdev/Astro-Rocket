@@ -286,9 +286,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     background: linear-gradient(to bottom, var(--brand-500) 0%, var(--brand-950) 100%);
   }
   /* The homepage (the full-size hero): Astro Rocket 2.7's, the 500 into
-     black at the foot. */
+     black. It reaches black where the first screen ends (the ground starts
+     100px above the hero, behind the bar and the header: 100svh + 22px is
+     the first screen's foot with the header's 78px), not at the hero's foot:
+     with the laptop under the buttons the hero is about twice the window's
+     height, and a gradient over all of it left the first screen bright.
+     Below that it stays black, under the laptop and the tools. */
   .rk-hero--deep.rk-hero--full::before {
-    background: linear-gradient(to bottom, var(--brand-500) 0%, #000 100%);
+    background: linear-gradient(to bottom, var(--brand-500) 0, #000 calc(100svh + 22px), #000 100%);
   }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
