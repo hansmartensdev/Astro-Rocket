@@ -22,7 +22,7 @@ Read the files; don't ask. Check in this order and take the first match.
 | State | Signals | What to do |
 |---|---|---|
 | Brief exists | `.agents/site.md` exists | Resume. Compare the brief with the site, then continue the Sitemap or apply what the user asked, and update the brief |
-| Demo | `name` in `src/config/site.config.ts` is `'Astro Rocket'`, or `author` is `'Alex Morgan'` | Interview, plan, replace the demo (step 3), build |
+| Demo | `name` in `src/config/site.config.ts` is `'Astro Rocket'`, or `author` is `'Hans Martens'` (the theme's maker) | Interview, plan, replace the demo (step 3), build |
 | Customized | none of the above | Re-target inside the existing design: keep `src/styles/theme.css` and the existing pages unless the user asks for a change. Ask before removing any page |
 
 ## 1. Interview
@@ -89,7 +89,7 @@ Real, specific copy in the brief's voice, in `src/i18n/translations/<language>.t
 ## 6. Verify and hand off
 
 1. `pnpm validate` (lint, `astro check`, unit tests, build, `check:agent`). Fix every error.
-2. Reread each view against the brief, and search the source for the demo's names: `grep -rn "Astro Rocket\|Alex Morgan\|Sarah Chen\|Bright Studio\|Luma Agency\|Amsterdam\|Your Client Name" src`. What's left is either the theme's own code comments or a demo fact to replace.
+2. Reread each view against the brief, and search the source for the demo's names: `grep -rn "Astro Rocket\|Hans Martens\|Alex Morgan\|Sarah Chen\|Bright Studio\|Luma Agency\|Amsterdam\|Your Client Name" src`. What's left is the theme's own code comments, the theme's credit in the footer ("Built with Astro Rocket by Hans Martens"), which stays, or a demo fact to replace.
 3. Only if a Playwright browser is already installed (`pnpm exec playwright --version` works and a test run doesn't ask for a download): `pnpm build && pnpm test:e2e` for axe and CSP. Otherwise skip it and say so, with the command; `pnpm exec playwright install chromium` is a download of about 150 MB the user may choose to run.
 4. Look at the homepage and one other page on a desktop and a phone width, in dark and light mode.
 5. Update the brief: Sitemap statuses, Placeholders (from `check:agent`'s `content/placeholder` findings), Assumptions, Decisions log, and `Status: built`.

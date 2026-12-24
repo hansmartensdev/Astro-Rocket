@@ -327,7 +327,7 @@ const posters = await Promise.all(
 
 <style>
   /* The panel ("Studio"): a neutral grey with a faint white light from the
-     top, a fine light edge. It has no colour of its own, so it sits with
+     top and from both bottom corners, a fine light edge. It has no colour of its own, so it sits with
      pictures of any colour. Its buttons and text are a dark island (`dark`). */
   .pg {
     position: relative;
@@ -336,17 +336,21 @@ const posters = await Promise.all(
     border-radius: 22px;
     background:
       radial-gradient(70% 60% at 50% 0%, rgb(255 255 255 / 0.09), transparent 75%),
+      radial-gradient(55% 60% at 0% 100%, rgb(255 255 255 / 0.13), transparent 75%),
+      radial-gradient(55% 60% at 100% 100%, rgb(255 255 255 / 0.13), transparent 75%),
       oklch(20% 0 0);
     background-clip: padding-box;
     color: #fff;
   }
-  /* In light mode the panel is a light grey, lit white from the top, with
+  /* In light mode the panel is a light grey, lit white from the top and from both bottom corners, with
      a fine dark edge; the small pictures sit on white. The buttons keep
      their dark capsule. */
   :global(html:not(.dark)) .pg {
     border-color: rgb(0 0 0 / 0.1);
     background:
       radial-gradient(70% 60% at 50% 0%, #fff, transparent 75%),
+      radial-gradient(55% 60% at 0% 100%, rgb(255 255 255 / 0.85), transparent 75%),
+      radial-gradient(55% 60% at 100% 100%, rgb(255 255 255 / 0.85), transparent 75%),
       oklch(93.5% 0 0);
   }
   :global(html:not(.dark)) .pg__thumb {

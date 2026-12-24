@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The page no longer slides sideways on a phone:** `overflow-x: clip` on `html` and `body` (the end of `src/styles/theme.css`). The hero's glow, the running row of tools and the gallery's slides are wider than a phone's screen and are cut off at their frame's edge, which Safari doesn't always do for a moving part.
 - **A long post or project title no longer widens the page on a phone:** the hero's text took the width of the breadcrumbs, whose last one is the page's own title, so a long title made the page wider than the screen before its ellipsis could show. The text takes the hero's width now (`.rk-hero--entry .rk-hero__inner` in `RocketHero.astro`).
 - **About no longer moves sideways on a phone:** the row of tools under The tools behind my work took its full laptop width (1152px) inside its section, so the page could be dragged left and right. The ticker is never wider than the space it's given now (`width: 100%` in `Ticker.astro`); on a laptop it's as before.
 - **The header over the components page's hero:** the page told the layout it had no hero, so in light mode the header showed its light glass over the blue hero until the page's script ran; it's dark from the first paint now, as on every other page with a hero.
@@ -20,6 +21,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The README's line under the banner** reads "Check out my premium themes", linked to the themes page on hansmartens.dev, in place of the link to Astro Orbit.
+- **The pictures of the demo are redrawn** with the homepage's laptop in the hero: the four in the demo project's gallery (`src/assets/projects/astro-rocket-*.webp`) and the README's gallery (`.github/gallery.webp`).
+- **The footer says what the theme is built on:** under the credit, "Astro Rocket is built on Velocity", with Velocity linked to its code on GitHub, in all four languages (`src/components/site/SiteFooter.astro`, `footer.builtOn`).
+- **Two more lights on the gallery's panel:** the neutral grey panel behind the gallery's pictures (Studio) is lit from both bottom corners as well as from the top, in white, so it keeps no colour of its own and still sits with pictures of any colour (`src/components/site/ProjectCarousel.astro`).
+- **The demo's author is the theme's maker:** the six posts about the theme and `author` in `site.config.ts` read Hans Martens in place of the made-up Alex Morgan. The demo's other made-up people stay.
+- **The homepage laptop on a phone held upright:** it sits on a panel of the covers' ground, the brand's 500 into its 900 with the fine grid, lit from the top and from both bottom corners, 16:11 with rounded corners, 12px from the screen's edges, leaning back 8° and still. Elsewhere it leans back and comes upright as the page scrolls, which only some phone browsers can do (`src/views/PortfolioHomeView.astro`).
 - **The homepage hero shows the site on a laptop:** under the hero's buttons, before the tools, a picture of the site's homepage on a laptop, as on Astro Galaxy: 900px wide on a desktop, with a glow of its own behind it, leaning back and coming upright as it scrolls into view (still under reduced motion). Its words are `portfolio.hero.shotAlt` in the four languages; the picture is `src/assets/hero/rocket.webp`. From 1024px the homepage hero takes the other pages' top padding, so its pill stays at the same height as theirs (`src/views/PortfolioHomeView.astro`).
 - **The gallery's panel is a neutral grey:** the panel behind the gallery's pictures was lit in the site's colour, which clashed with pictures of the same colour. It's a neutral grey with a faint white light from the top now, a light grey in light mode, with a fine edge, so it sits with pictures of any colour (`src/components/site/ProjectCarousel.astro`).
 - **The README's picture:** the homepage on the tilted laptop, without the phone, and the gallery's four pictures one after another, as on a project's page.

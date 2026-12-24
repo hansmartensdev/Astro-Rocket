@@ -2,7 +2,7 @@
 title: "The 70 Components"
 description: "Every component that comes with Astro Rocket: where each one lives, how to use it, and what it does for you without a line of extra code."
 publishedAt: 2026-12-23
-author: "Alex Morgan"
+author: "Hans Martens"
 category: product
 cover: "70 components"
 icon: "blocks"

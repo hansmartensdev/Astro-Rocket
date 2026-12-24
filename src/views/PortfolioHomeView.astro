@@ -321,6 +321,55 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       padding-top: clamp(72px, calc(50vh - 329px - var(--announce-h) / 2), 120px);
     }
   }
+  /* On a phone held upright the laptop sits on a panel of the covers' ground
+     (ProjectCover: the brand's 500 into its 900, with the fine grid), lit
+     from the top and from both bottom corners, 16:11
+     with rounded corners, 12px from the screen's edges, the laptop whole in
+     the middle, leaning back 8° and still, with a soft shadow under it. It
+     doesn't straighten as it scrolls there: browsers that can't do the
+     scroll-driven animation showed it upright, so every phone shows it the
+     same. The tools follow with their own room above them. */
+  @media (max-width: 767px) and (orientation: portrait) {
+    .rk-hero-shot {
+      overflow: hidden;
+      width: calc(100% + 24px);
+      margin-inline: -12px;
+      aspect-ratio: 16 / 11;
+      border-radius: 22px;
+      /* Three lights over the covers' ground: a paler one from the top, and
+         one from each bottom corner. */
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in oklch, var(--brand-300) 55%, transparent), transparent 100%),
+        radial-gradient(ellipse 55% 60% at 0% 100%, color-mix(in oklch, var(--brand-400) 60%, transparent), transparent 100%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, color-mix(in oklch, var(--brand-400) 60%, transparent), transparent 100%),
+        linear-gradient(to bottom, color-mix(in srgb, var(--brand-900) 14%, var(--brand-500)), var(--brand-900));
+    }
+    /* The glow gives way to the covers' grid: sixteen square columns that
+       fade out towards the edges. */
+    .rk-hero-shot::before {
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgb(255 255 255 / 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(255 255 255 / 0.09) 1px, transparent 1px);
+      background-size: 6.25% 9.0909%;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+      mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+    }
+    .rk-hero-tilt {
+      position: absolute;
+      top: 51.8%;
+      left: 50%;
+      width: 95.5%;
+      translate: -50% -50%;
+      perspective: 1200px;
+    }
+    .rk-hero-shot :global(img) {
+      animation: none;
+      transform: rotateX(8deg) scale(0.97);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 30px 40px rgb(0 3 28 / 0.55));
+    }
+  }
   /* The stack strip at the foot of the hero, as in 2.7. */
   .rk-hero-stack {
     margin-top: var(--space-16);

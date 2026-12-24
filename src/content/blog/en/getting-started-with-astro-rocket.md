@@ -2,7 +2,7 @@
 title: "Getting Started with Astro Rocket"
 description: "Install Astro Rocket, run it on your computer and put it online."
 publishedAt: 2026-11-27
-author: "Alex Morgan"
+author: "Hans Martens"
 category: product
 cover: "get started"
 icon: "rocket"

@@ -44,7 +44,7 @@ gallery:
 ```
 
 - The paths of pictures and posters are relative to the project's file; a video's path starts at `public/`.
-- One large picture shows at a time, on a neutral grey panel with a faint white light from the top (a light grey in light mode), with the previous and next buttons, a count and a pause button at its foot, and a row of small pictures under it to jump to one. With one picture there are none of these.
+- One large picture shows at a time, on a neutral grey panel with a faint white light from the top and from both bottom corners (a light grey in light mode), with the previous and next buttons, a count and a pause button at its foot, and a row of small pictures under it to jump to one. With one picture there are none of these.
 - A visitor swipes, uses the buttons, taps a small picture, or uses the arrow keys once the gallery has focus.
 - It moves on to the next picture by itself every five seconds and starts again after the last. It waits while someone uses the keyboard in it, while a video plays, while it's off the screen and while the tab is hidden; with reduced motion it doesn't move by itself.
 - The first picture loads at once and the others when they're needed. A video loads nothing until it's played, shows its poster until then, and stops when the gallery moves on.

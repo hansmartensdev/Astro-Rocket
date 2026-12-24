@@ -2,7 +2,7 @@
 title: "The Site's Colour"
 description: "Astro Rocket is blue, and that one colour runs through the whole site. To change it, you change one scale."
 publishedAt: 2026-11-25
-author: "Alex Morgan"
+author: "Hans Martens"
 category: product
 cover: "your colour"
 icon: "palette"

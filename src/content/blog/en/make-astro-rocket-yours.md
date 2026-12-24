@@ -2,7 +2,7 @@
 title: "Make Astro Rocket Yours"
 description: "Your name, your text and your logo: the files that turn the demo into your website."
 publishedAt: 2026-11-26
-author: "Alex Morgan"
+author: "Hans Martens"
 category: product
 cover: "make it yours"
 icon: "user-pen"
