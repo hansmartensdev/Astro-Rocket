@@ -24,7 +24,7 @@ announcement: {
   closable: false,
   id: 'rocket-demo',
   items: [
-    { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first' },
+    { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first', textIcon: 'star' },
     { href: '/docs/', key: 'announcement.docs', icon: 'book-open' },
   ],
 },
@@ -36,7 +36,7 @@ announcement: {
 | `mobile` | `false` hides it on a phone, below 640px. |
 | `closable` | `false` leaves out the close button: the bar always shows, and nothing is kept in the browser. Leave it out, or `true`, for the button. |
 | `id` | A closed bar stays closed for this id. Give a new announcement a new id, so visitors who closed the last one see it. |
-| `items` | One or two announcements: the link, and the key of its words in the translations (`tag`, `title` and `text`). `icon`, a Lucide name, replaces the label. |
+| `items` | One or two announcements: the link, and the key of its words in the translations (`tag`, `title` and `text`). `icon`, a Lucide name, replaces the label; `textIcon`, a Lucide name, follows the text (the demo's star). |
 
 On a phone only the first announcement shows, with its label and title.
 

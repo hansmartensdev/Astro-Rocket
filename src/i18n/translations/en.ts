@@ -31,7 +31,7 @@ const en = {
   announcement: {
     label: 'Announcement',
     /** The demo's bar: switch it off in aurora.config.mjs → announcement.show. */
-    first: { tag: 'Demo', title: 'Astro Rocket', text: 'This is the demo of a free Astro theme. Get it on GitHub.' },
+    first: { tag: 'New', title: 'Astro Rocket v3.0', text: 'Get it on GitHub and give the theme a star' },
     docs: { title: 'Docs', text: 'How to set up Astro Rocket and make it yours.' },
   },
 
@@ -371,7 +371,7 @@ const en = {
       /** The heading is the site's name (site.config.ts → name), a dash and
        *  this role. A developer writes 'Developer', a designer 'Web Designer'. */
       role: 'Web Designer & Developer',
-      lead: 'I design and build fast, accessible websites with Astro, from the first sketch to the day the site goes live.',
+      lead: 'I design and build fast, beautiful websites with Astro, from the first sketch to the day the site goes live.',
       /** To the projects (to About with projects off). */
       primary: 'See my work',
       /** To the contact page. */

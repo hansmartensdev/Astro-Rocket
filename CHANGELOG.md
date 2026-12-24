@@ -22,6 +22,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The pictures of the demo are redrawn** with the new announcement bar and homepage line: the hero's own picture (`src/assets/hero/rocket.webp`), the demo project's gallery (`src/assets/projects/astro-rocket-*.webp`) and the README's gallery.
+- **The homepage hero's line** reads "I design and build fast, beautiful websites with Astro, from the first sketch to the day the site goes live.", in all four languages (`portfolio.hero.lead`).
+- **The demo's announcement bar** reads "New · Astro Rocket v3.0 · Get it on GitHub and give the theme a star", with a star after the last word, linked to the theme on GitHub, in all four languages (`announcement.first`). An item can take an icon after its text (`textIcon` in `announcement.items`).
 - **The README's line under the banner** reads "Check out my premium themes", linked to the themes page on hansmartens.dev, in place of the link to Astro Orbit.
 - **The pictures of the demo are redrawn** with the homepage's laptop in the hero and its floor light: the hero's own picture (`src/assets/hero/rocket.webp`), the four in the demo project's gallery (`src/assets/projects/astro-rocket-*.webp`) and the README's gallery (`.github/gallery.webp`).
 - **The footer says what the theme is built on:** under the credit, "Astro Rocket is built on Velocity", with Velocity linked to its code on GitHub, in all four languages (`src/components/site/SiteFooter.astro`, `footer.builtOn`).
