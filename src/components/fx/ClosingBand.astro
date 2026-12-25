@@ -4,7 +4,7 @@
  *
  * The last section before the footer, as Astro Rocket 2.7's: the brand's
  * bright 500 into its 900, top to bottom, with a grid of fine light lines
- * that fades out towards the edges. Whatever goes
+ * that fades out towards the edges (not on a phone held upright, below 640px). Whatever goes
  * in the slot reads white on it: the band remaps the --color-* tokens the
  * way .invert-section does (styles/global.css), so the components inside
  * need no changes. A section in the slot drops its own background.
@@ -65,6 +65,13 @@ const { class: cls } = Astro.props;
     background-size: 60px 60px;
     -webkit-mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
     mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
+  }
+  /* No grid on a phone held upright: there the band is narrow and tall, and
+     the lines crowd the words. */
+  @media (max-width: 639px) and (orientation: portrait) {
+    .fx-band__grid {
+      display: none;
+    }
   }
   /* The copy icon on the white npm button takes the brand colour. */
   .fx-band__content :global([data-copy-icon]) {
