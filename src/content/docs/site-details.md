@@ -25,6 +25,13 @@ The menu is `navItems` in `src/config/nav.config.ts`. Each item has a label (a k
 
 ## The footer
 
-The footer is `src/components/site/SiteFooter.astro`. It has the logo with the line under your name in the hero, your profiles, the groups of links, and at the bottom the copyright, the privacy page and the theme's credit, "Built with Astro Rocket by Hans Martens", with links to the theme on GitHub and to hansmartens.dev, and under it "Astro Rocket is built on Velocity", with a link to Velocity on GitHub.
+The footer is `src/components/site/SiteFooter.astro`. It has the logo on the left and four columns:
 
-The "The theme" group, with the docs, the components page, the theme on GitHub and its licence, is for the demo: it goes with the components page (`showcase` in the settings).
+- Navigation: Home, Services, Projects, Blog, About and Contact (`pages` in the file);
+- Contact me: your email from `site.config.ts`;
+- Find me: your profiles from `socialLinks`, as icons;
+- The theme: the docs, the components page, the theme on GitHub and its licence.
+
+Under them is your site's name, large, across the foot of the page, in the site's colour. It's `name` from `site.config.ts`, drawn with CSS, sized for a name of about eleven letters: for a longer or shorter one, set `--rk-mark-size` in the footer's styles. Under the name are the copyright with the privacy page, and the theme's credit, "Built with Astro Rocket by Hans Martens", with links to the theme on GitHub and to hansmartens.dev, and under it "Astro Rocket is built on Velocity", with a link to Velocity on GitHub. The headings' words are under `footer` in the translations.
+
+"The theme" is for the demo: it goes with the components page (`showcase` in the settings).

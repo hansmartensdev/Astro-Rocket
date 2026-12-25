@@ -2,25 +2,23 @@
 /**
  * SiteFooter: the footer on every page (every layout renders it).
  *
- * Velocity's columns layout: the logo with the hero's line and the person's
- * own profiles (site.config.ts → socialLinks), then the groups of links
- * (Work, More, and The theme with the components page on), and underneath
- * the copyright, the privacy page and the theme's credit: "Built with Astro
- * Rocket by Hans Martens", the theme linked to its code and the name to
- * hansmartens.dev, with "Astro Rocket is built on Velocity" under it,
- * Velocity linked to its code on GitHub. Projects follow aurora.config.mjs → projects; a
- * group with no links left is dropped. Labels come from `footer` in the
- * translations.
+ * The logo on the left, then the columns: Navigation (the site's pages),
+ * Contact me (the email from site.config.ts), Find me (the person's own
+ * profiles, site.config.ts → socialLinks, as icons) and, with the components
+ * page on, The theme (the docs, the components page, the theme's code and its
+ * licence). Under them the site's name, large, across the foot of the page,
+ * and under the name the copyright with the privacy page, and the theme's
+ * credit: "Built with Astro Rocket by Hans Martens", the theme linked to its
+ * code and the name to hansmartens.dev, with "Astro Rocket is built on
+ * Velocity" under it, Velocity linked to its code on GitHub. Projects follow
+ * aurora.config.mjs → projects. Labels come from `footer` in the translations.
  */
-import type { ComponentProps } from 'astro/types';
-import Footer from '@/components/layout/Footer.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import BackToTop from '@/components/site/BackToTop.astro';
 import { aurora } from '@/config/aurora.config.mjs';
 import siteConfig from '@/config/site.config';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import { getLocale, localizeRoute, useTranslations } from '@/i18n';
-
-type Props = ComponentProps<typeof Footer>;
 
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
@@ -35,115 +33,100 @@ const velocity = 'https://github.com/southwellmedia/velocity';
 const social = siteConfig.socialLinks.map((url) => {
   const host = new URL(url).hostname.replace(/^www\./, '');
   const platform = host === 'github.com' ? 'github' : host === 'linkedin.com' ? 'linkedin' : host === 'x.com' || host === 'twitter.com' ? 'x' : host;
-  return { platform, href: url, label: platform === 'github' || platform === 'linkedin' ? t(`contact.other.${platform}`) : host };
+  const icon = platform === 'github' ? 'github' : platform === 'linkedin' ? 'linkedin' : platform === 'x' ? 'brand-x' : 'globe';
+  return { icon, href: url, label: platform === 'github' || platform === 'linkedin' ? t(`contact.other.${platform}`) : host };
 });
 const year = new Date().getFullYear();
 
-const linkGroups = [
-  {
-    title: t('footer.work'),
-    links: [
-      { label: t('nav.services'), href: localizeRoute('services', locale) },
-      ...(aurora.projects
-        ? [{ label: t('nav.projects'), href: localizeRoute('projects', locale) }]
-        : []),
-    ],
-  },
-  {
-    title: t('footer.more'),
-    links: [
-      { label: t('nav.about'), href: localizeRoute('about', locale) },
-      { label: t('nav.blog'), href: localizeRoute('blog', locale) },
-      { label: t('nav.contact'), href: localizeRoute('contact', locale) },
-    ],
-  },
-  // The theme's own links, for the demo: they go with the components page
-  // (aurora.config.mjs → showcase), so a site with it off has none.
-  ...(aurora.showcase
-    ? [
-        {
-          title: t('footer.theme'),
-          links: [
-            ...(aurora.docs ? [{ label: t('nav.docs'), href: localizeRoute('docs', locale) }] : []),
-            { label: t('nav.components'), href: localizeRoute('components', locale) },
-            { label: t('nav.github'), href: repo, external: true },
-            { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },
-          ],
-        },
-      ]
-    : []),
-].filter((group) => group.links.length > 0);
+const pages = [
+  { label: t('nav.home'), href: localizeRoute('home', locale) },
+  { label: t('nav.services'), href: localizeRoute('services', locale) },
+  ...(aurora.projects ? [{ label: t('nav.projects'), href: localizeRoute('projects', locale) }] : []),
+  { label: t('nav.blog'), href: localizeRoute('blog', locale) },
+  { label: t('nav.about'), href: localizeRoute('about', locale) },
+  { label: t('nav.contact'), href: localizeRoute('contact', locale) },
+];
+// The theme's own links, for the demo: they go with the components page
+// (aurora.config.mjs → showcase), so a site with it off has none.
+const themeLinks = aurora.showcase
+  ? [
+      ...(aurora.docs ? [{ label: t('nav.docs'), href: localizeRoute('docs', locale), external: false }] : []),
+      { label: t('nav.components'), href: localizeRoute('components', locale), external: false },
+      { label: t('nav.github'), href: repo, external: true },
+      { label: t('footer.license'), href: `${repo}/blob/main/LICENSE`, external: true },
+    ]
+  : [];
+const columns = 2 + (social.length > 0 ? 1 : 0) + (themeLinks.length > 0 ? 1 : 0);
 ---
 
 {aurora.backToTop && <BackToTop />}
 
-<Footer
-  {...Astro.props}
-  class="relative rk-footer dark rk-dark-scope border-t-0"
-  data-mark={siteConfig.name}
-  layout="columns"
-  columns={4}
-  linkGroups={linkGroups}
-  tagline={t('portfolio.hero.lead')}
-  socialLinks={social}
-  showCopyright
->
-  <Monogram slot="logo" />
-  <Fragment slot="bottom">
-    <p class="text-sm text-foreground-muted" data-copyright>
-      {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
-      <a href={localizeRoute('privacy', locale)} class="aurora-credit">{t('privacy.link')}</a>
-    </p>
-    <p class="rk-credit text-sm text-foreground-muted">
-      <span>
-        {t('footer.creditWith')} <a href={repo} class="aurora-credit">Astro Rocket</a> {t('footer.creditBy')}{' '}
-        <a href={maker} class="aurora-credit">Hans Martens</a>
-      </span>
-      <span>
-        {t('footer.builtOn', { theme: 'Astro Rocket' })} <a href={velocity} class="aurora-credit">{'Velocity'}</a>
-      </span>
-    </p>
-  </Fragment>
-</Footer>
+<footer class="rk-footer dark rk-dark-scope" style={`--gf-cols: ${columns}`}>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="gf-top">
+      <div class="gf-brand">
+        <Monogram />
+      </div>
+      <div class="gf-col">
+        <p class="gf-head">{t('footer.navigation')}</p>
+        <ul role="list">
+          {pages.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="gf-col">
+        <p class="gf-head">{t('footer.contactMe')}</p>
+        <ul role="list">
+          <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
+        </ul>
+      </div>
+      {social.length > 0 && (
+        <div class="gf-col">
+          <p class="gf-head">{t('footer.findMe')}</p>
+          <ul role="list" class="gf-social">
+            {social.map((s) => (
+              <li>
+                <a href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer"><Icon name={s.icon} size="md" /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {themeLinks.length > 0 && (
+        <div class="gf-col">
+          <p class="gf-head">{t('footer.theme')}</p>
+          <ul role="list">
+            {themeLinks.map((l) => (
+              <li>
+                <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </div>
+  {/* The site's name, large: decoration, drawn with CSS (see the styles). */}
+  <div class="gf-mark" data-mark={siteConfig.name} aria-hidden="true"></div>
+  <div class="mx-auto max-w-6xl px-6">
+    <div class="gf-bottom">
+      <p data-copyright data-footer-line>
+        {t('footer.rights', { year, name: siteConfig.name })} ·{' '}
+        <a href={localizeRoute('privacy', locale)} class="aurora-credit">{t('privacy.link')}</a>
+      </p>
+      <p class="rk-credit" data-footer-line>
+        <span>
+          {t('footer.creditWith')} <a href={repo} class="aurora-credit">Astro Rocket</a> {t('footer.creditBy')}{' '}
+          <a href={maker} class="aurora-credit">Hans Martens</a>
+        </span>
+        <span>
+          {t('footer.builtOn', { theme: 'Astro Rocket' })} <a href={velocity} class="aurora-credit">{'Velocity'}</a>
+        </span>
+      </p>
+    </div>
+  </div>
+</footer>
 
 <style>
-  /* The site's name, large, at the foot of the footer, in the site's colour:
-     light at the top and deeper towards the foot, like the light at the top
-     of the heroes. Drawn with CSS (data-mark), so it reads as decoration, not
-     text. It's as wide as most of the screen (15.5vw for a name of about
-     eleven letters; set --rk-mark-size for a longer or shorter one), at the
-     foot of the footer: a little room above it and only 12px under it, so it
-     sits at the bottom of the page rather than floating. */
-  :global(.rk-footer) {
-    overflow: clip;
-    --rk-mark-gap: 12px;
-    --rk-mark-size: 15.5vw;
-  }
-  :global(.rk-footer)::after {
-    content: attr(data-mark);
-    display: block;
-    margin-top: 20px;
-    padding-bottom: var(--rk-mark-gap);
-    text-align: center;
-    font-family: var(--font-display, inherit);
-    font-size: var(--rk-mark-size);
-    font-weight: 500;
-    letter-spacing: -0.05em;
-    line-height: 1;
-    white-space: nowrap;
-    background-image: linear-gradient(
-      180deg,
-      var(--brand-300) 0%,
-      var(--brand-600) 55%,
-      color-mix(in oklch, var(--brand-800) 40%, transparent) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
   /* The footer is dark in both modes, one step darker than the page in
      dark mode (L 13% against 17%, `html.dark:root` in theme.css), so it never
      runs into the part above it, whatever its colour, and it's one footer
@@ -151,10 +134,106 @@ const linkGroups = [
      the dark colours. */
   :global(.rk-footer.rk-dark-scope) {
     --background: oklch(13% 0.025 var(--rk-hue));
+    overflow: clip;
+    padding-top: clamp(48px, 5vw, 72px);
+    padding-bottom: 28px;
     background-color: var(--background);
+    color: var(--color-foreground);
   }
-  /* The credit and the line about Velocity, one under the other, lined up
-     on the right where the row has two sides (from 768px). */
+
+  /* The logo on the left, the columns at fixed widths on the right, as on
+     a wide screen the email needs the most room. */
+  .gf-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px 260px repeat(calc(var(--gf-cols) - 2), 160px);
+  }
+  .gf-col ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gf-head {
+    margin: 0 0 12px;
+    font-size: 15px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--color-foreground);
+  }
+  .gf-col a {
+    color: var(--color-foreground-muted);
+    font-size: 17px;
+    line-height: 24px;
+    text-decoration: none;
+    transition: color 150ms;
+  }
+  .gf-col a:hover {
+    color: var(--color-foreground);
+  }
+  .gf-social {
+    flex-direction: row !important;
+    gap: 16px !important;
+  }
+  .gf-social a {
+    display: inline-flex;
+    color: var(--color-foreground);
+  }
+
+  /* The site's name, large, across the foot of the footer, in the site's
+     colour: light at the top and deeper towards the foot, like the light at
+     the top of the heroes. Drawn with CSS (data-mark), so it reads as
+     decoration, not text. It's as wide as most of the screen (15.5vw for a
+     name of about eleven letters; set --rk-mark-size for a longer or shorter
+     one), with the copyright and the credit under it. */
+  .gf-mark {
+    --rk-mark-size: 15.5vw;
+    margin-top: clamp(40px, 6vw, 88px);
+    text-align: center;
+    pointer-events: none;
+  }
+  .gf-mark::before {
+    content: attr(data-mark);
+    display: block;
+    font-family: var(--font-display, inherit);
+    font-size: var(--rk-mark-size);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    white-space: nowrap;
+    /* Room under the letters for the tails of g, j, p, q and y: the colour
+       is painted only inside the box, so without it they'd be cut off. The
+       negative margin keeps the copyright where it was. */
+    padding-bottom: 0.24em;
+    margin-bottom: -0.24em;
+    background-image: linear-gradient(
+      180deg,
+      var(--brand-300) 0%,
+      var(--brand-600) 45%,
+      color-mix(in oklch, var(--brand-800) 40%, transparent) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.5;
+  }
+
+  /* Under the name: the copyright on the left; the credit and the line about
+     Velocity on the right, one under the other. */
+  .gf-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px 32px;
+    margin-top: 20px;
+    font-size: 14px;
+    color: var(--color-foreground-muted);
+  }
+  .gf-bottom p {
+    margin: 0;
+  }
   .rk-credit > span {
     display: block;
   }
@@ -171,9 +250,29 @@ const linkGroups = [
     text-underline-offset: 3px;
   }
   .aurora-credit:hover {
-    color: var(--brand-600);
-  }
-  :global(.dark) .aurora-credit:hover {
     color: var(--brand-300);
+  }
+
+  /* A tablet: the logo on a row of its own, the columns under it. */
+  @media (max-width: 991px) {
+    .gf-top {
+      grid-template-columns: repeat(var(--gf-cols), auto);
+      justify-content: start;
+      column-gap: clamp(32px, 6vw, 64px);
+      row-gap: 40px;
+    }
+    .gf-brand {
+      grid-column: 1 / -1;
+    }
+  }
+  /* A phone: one column, and the copyright over the credit. */
+  @media (max-width: 767px) {
+    .gf-top {
+      grid-template-columns: 1fr;
+      row-gap: 32px;
+    }
+    .gf-bottom {
+      flex-direction: column;
+    }
   }
 </style>
