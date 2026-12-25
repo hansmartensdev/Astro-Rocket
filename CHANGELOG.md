@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The homepage hero on an upright tablet:** it filled the whole window, so on a tall upright tablet the heading floated in the middle, with a wide empty band under the header and another under the tools. It's only as tall as its content there now, with 96px under the tools (`RocketHero.astro`), as before the earlier heroes came back. A tablet on its side, a laptop, a desktop and a phone are unchanged.
 - **A jump to a heading stops under the header:** clicking a link in a post's or project's table of contents (or opening an address with `#heading`) put the heading at the very top of the window, behind the floating header. Headings in `.prose` now keep 104px above them (`scroll-margin-top`, the end of `src/styles/theme.css`), so they stop just under the header, on a desktop and a phone.
 - **The page no longer slides sideways on a phone:** `overflow-x: clip` on `html` and `body` (the end of `src/styles/theme.css`). The hero's glow, the running row of tools and the gallery's slides are wider than a phone's screen and are cut off at their frame's edge, which Safari doesn't always do for a moving part.
 - **A long post or project title no longer widens the page on a phone:** the hero's text took the width of the breadcrumbs, whose last one is the page's own title, so a long title made the page wider than the screen before its ellipsis could show. The text takes the hero's width now (`.rk-hero--entry .rk-hero__inner` in `RocketHero.astro`).
