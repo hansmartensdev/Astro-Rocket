@@ -33,7 +33,7 @@ A post's card ends in "Read the post" and a project's card in "View the project"
 
 The covers the theme draws for posts and projects (`src/components/fx/ProjectCover.astro`) run from the site's bright 500 at the top into its 900 at the foot, or a post's category's colour in the same steps, with a grid of fine light lines that fades out towards the edges, four corner marks, the word and the icon, the same in light and dark mode.
 
-The call to action before the footer (`src/components/fx/ClosingCta.astro`) is a rounded card on the page in the same colours: the site's 500 into its 900, with the same grid. In light mode a deep shadow lifts it off the page.
+The call to action before the footer (`src/components/fx/ClosingCta.astro`) is a rounded card on the page in the same colours: the site's 500 into its 900, with the same grid, except on a phone held upright, where the band is narrow and the lines would crowd the words. In light mode a deep shadow lifts it off the page.
 
 ## The animations
 
