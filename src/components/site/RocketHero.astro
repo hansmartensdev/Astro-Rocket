@@ -169,6 +169,17 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     padding: 72px 24px 120px;
     text-align: center;
   }
+  /* On an upright tablet the window is far taller than the hero's
+     content, so filling it left a wide empty band above the pill and
+     below the tools. There the homepage's hero is only as tall as its
+     content, with 96px under the tools; on its side, a tablet is shaped
+     like a laptop window and the hero fills it as there. */
+  @media (min-width: 768px) and (orientation: portrait) {
+    .rk-hero.rk-hero--full {
+      min-height: auto;
+      padding-bottom: 96px;
+    }
+  }
   .rk-hero__inner {
     max-width: 76rem;
   }
