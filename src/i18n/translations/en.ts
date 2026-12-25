@@ -54,9 +54,10 @@ const en = {
     creditBy: 'by',
     /** The line under the credit: "Astro Rocket is built on Velocity", Velocity linked to its code. */
     builtOn: '{theme} is built on',
-    work: 'Work',
-    /** The column with About, Blog and Contact. */
-    more: 'More',
+    /** The footer's columns: the site's pages, the email and the profiles. */
+    navigation: 'Navigation',
+    contactMe: 'Contact me',
+    findMe: 'Find me',
     /** The demo's column with the theme's links (aurora.config.mjs → showcase). */
     theme: 'The theme',
     license: 'License',

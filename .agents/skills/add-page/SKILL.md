@@ -126,7 +126,7 @@ If the page belongs in the header's menu, add it to `navItems` with an `order` a
 { label: 'nav.pricingPlans', route: 'pricingPlans', order: 3.5, icon: 'tag' },
 ```
 
-The footer builds its own link groups in `src/components/site/SiteFooter.astro`; add the page there too if it belongs in the footer.
+The footer's Navigation column is `pages` in `src/components/site/SiteFooter.astro`; add the page there too if it belongs in the footer.
 
 ## Add the words
 

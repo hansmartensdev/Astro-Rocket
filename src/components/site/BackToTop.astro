@@ -8,9 +8,10 @@
  * aurora.config.mjs → backToTop turns it off.
  *
  * At the foot of the page the footer's large name (SiteFooter, data-mark)
- * comes into view. Where the button would sit over it (a phone or a tablet
- * held upright, not a laptop), it fades out once the copyright line reaches
- * it (is-tucked), and comes back as the page scrolls up again.
+ * comes into view, with the copyright and the credit under it. Where the
+ * button would sit over the name (a phone or a tablet held upright, not a
+ * laptop), it fades out once the name reaches it (is-tucked), and comes back
+ * as the page scrolls up again.
  *
  * The scroll position and page height come from scroll events and a
  * ResizeObserver, never from a layout read before first paint. The ring is
@@ -139,19 +140,19 @@ const t = useTranslations(getLocale(Astro));
     maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   };
 
-  // Whether the button would sit over the footer's large name: its place
-  // (offsetLeft leaves the fade's move out) against the name's width,
-  // measured in the name's own font. Then it hides once the copyright line
-  // (data-copyright) reaches it.
+  // Whether the button would sit over the footer's large name, or over the
+  // copyright and the credit under it: its place (offsetLeft leaves the
+  // fade's move out) against the name's width, measured in the name's own
+  // font, and against the lines under it. Then it hides once the name
+  // reaches it, and stays hidden down to the foot of the page.
   let canvas: CanvasRenderingContext2D | null = null;
   const tucked = (btn: HTMLElement) => {
-    const footer = document.querySelector<HTMLElement>('.rk-footer[data-mark]');
-    const line = footer?.querySelector<HTMLElement>('[data-copyright]');
-    if (!footer || !line) return false;
-    const top = line.getBoundingClientRect().top;
+    const footer = document.querySelector<HTMLElement>('.rk-footer [data-mark]');
+    if (!footer) return false;
+    const top = footer.getBoundingClientRect().top;
     const bottom = btn.offsetTop + btn.offsetHeight;
     if (top >= bottom) return false;
-    const mark = getComputedStyle(footer, '::after');
+    const mark = getComputedStyle(footer, '::before');
     const text = footer.dataset.mark ?? '';
     const f = footer.getBoundingClientRect();
     canvas ??= document.createElement('canvas').getContext('2d');
@@ -161,7 +162,12 @@ const t = useTranslations(getLocale(Astro));
       width = canvas.measureText(text).width + (parseFloat(mark.letterSpacing) || 0) * text.length;
     }
     const left = f.left + (f.width - width) / 2;
-    return btn.offsetLeft < left + width && btn.offsetLeft + btn.offsetWidth > left;
+    const over = (l: number, r: number) => btn.offsetLeft < r && btn.offsetLeft + btn.offsetWidth > l;
+    if (over(left, left + width)) return true;
+    return [...document.querySelectorAll<HTMLElement>('.rk-footer [data-footer-line]')].some((line) => {
+      const r = line.getBoundingClientRect();
+      return over(r.left, r.right);
+    });
   };
 
   const update = () => {
