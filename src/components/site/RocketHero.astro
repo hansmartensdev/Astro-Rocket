@@ -259,28 +259,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
       display: none;
     }
   }
-  /* The secondary buttons in the hero are outlines: a light edge on the
-     hero's own colour, a faint white tint on hover. */
-  .rk-hero {
-    --color-secondary: rgb(255 255 255 / 0.1);
-    --color-secondary-hover: rgb(255 255 255 / 0.18);
-    --color-secondary-foreground: #fff;
-    --color-border: rgb(255 255 255 / 0.28);
-    --color-border-strong: rgb(255 255 255 / 0.5);
-  }
-  /* The hero's one light colour, a soft silver with a trace of the site's
-     colour (94% at the top): the heading is it, and the light button, the
-     header's button and the announcement bar's tag are it too, with a soft
-     gradient to 88%, a thin edge and dark text (13.6:1 at the darker end);
-     a step lighter on hover. */
-  .rk-hero :global(.bg-primary) {
-    background-color: oklch(94% 0.012 var(--rk-hue)) !important;
-    border-color: oklch(82% 0.018 var(--rk-hue)) !important;
-    color: oklch(16% 0.03 var(--rk-hue)) !important;
-  }
-  .rk-hero :global(.bg-primary:hover) {
-    background-color: oklch(96.5% 0.01 var(--rk-hue)) !important;
-  }
   /* The pill: an outline on the hero's dark ground, its words in the mono
      font. The homepage's starts with a dot that pulses like a light; the
      other pages' with the page's icon, in the site's lighter colour. */

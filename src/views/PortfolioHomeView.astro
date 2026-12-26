@@ -398,6 +398,15 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       filter: drop-shadow(0 30px 40px rgb(0 3 28 / 0.55));
     }
   }
+  /* With the laptop, the hero is taller than a laptop's window, so from
+     1024px it takes the other pages' top padding (.rk-hero--page in
+     RocketHero): its pill sits at the same height as theirs on every
+     window. */
+  @media (min-width: 1024px) {
+    :global(main .rk-hero.rk-hero--full) {
+      padding-top: clamp(72px, calc(50vh - 329px - var(--announce-h) / 2), 120px);
+    }
+  }
   /* What I work with, at the foot of the hero under the laptop: a small
      grey label in the mono font and the tools running under it, small and
      grey too, so the hero stays calm. */

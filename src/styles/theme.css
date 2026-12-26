@@ -86,25 +86,6 @@ html.dark:root {
 }
 
 /*
- * One primary button wherever the ground is dark: in dark mode, in the hero,
- * the header over it and the closing band. The hero's soft silver, flat, with
- * a thin edge and dark text (16.3:1); a step lighter on hover.
- */
-html.dark:root {
-  --primary: oklch(94% 0.012 var(--rk-hue));
-  --primary-hover: oklch(96.5% 0.01 var(--rk-hue));
-  --primary-foreground: oklch(16% 0.03 var(--rk-hue));
-}
-html.dark .bg-primary[class~="hover:bg-primary/90"],
-.fx-band .bg-primary[class~="hover:bg-primary/90"] {
-  border-color: oklch(82% 0.018 var(--rk-hue));
-}
-html.dark .bg-primary[class~="hover:bg-primary/90"]:hover,
-.fx-band .bg-primary[class~="hover:bg-primary/90"]:hover {
-  background-color: oklch(96.5% 0.01 var(--rk-hue));
-}
-
-/*
  * The dividers that stand on their own in the content: above the footer's
  * copyright, under a post's or a project's text, and above the related
  * posts. 2px in the stronger border colour, so they read as a line, not a
@@ -175,35 +156,32 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 }
 
 /*
- * In light mode the primary colour is the brand's 600 instead of near-black,
- * so every primary button (and the labels and icons that use the colour) is
- * in the site's colour, with white text and the 700 on hover. Dark mode, and
- * the parts that stay dark in both modes (the hero, the header over it), keep
- * their own primary.
+ * Buttons, as on Astro Galaxy. The primary is a solid fill in the site's
+ * colour (the brand's 600) with white text (5.2:1), in both modes and on the
+ * dark hero and header too; a step deeper on hover in light mode, a step
+ * lighter in dark mode, never see-through, which would turn it grey. The
+ * closing band keeps its own silver (fx/ClosingBand.astro).
  */
-:root:not(.dark) {
+:root,
+.dark {
   --primary: var(--brand-600);
   --primary-hover: var(--brand-700);
   --primary-foreground: oklch(99% 0.005 var(--rk-hue));
 }
-/* Their hover goes a step darker (the 700) instead of see-through, which
-   would lighten them and lower the contrast. */
-:root:not(.dark) [class~="hover:bg-primary/90"]:not(.dark *, .fx-band *):hover {
+.dark {
+  --primary-hover: oklch(59% 0.2 var(--rk-hue));
+}
+[class~="hover:bg-primary/90"]:not(.fx-band *):hover {
   background-color: var(--primary-hover);
 }
-
-/* --- The buttons under a project's or post's title (a `post-buttons` row) ---
-   The main button is solid: in dark mode the hero's soft silver button
-   (a gradient, a thin edge, dark text), in light mode the
-   brand's 600 (the primary colour). The second one is an outline (Button's
-   `secondary`). */
-.dark .post-buttons .bg-primary {
-  background-color: oklch(94% 0.012 var(--rk-hue));
-  border-color: oklch(82% 0.018 var(--rk-hue));
-  color: oklch(16% 0.03 var(--rk-hue));
-}
-.dark .post-buttons .bg-primary:hover {
-  background-color: oklch(96.5% 0.01 var(--rk-hue));
+/* Velocity's page sections (src/components/blocks/) and PageHeader write
+   their small labels, the timeline's dates and the team's roles in
+   text-primary, the buttons' fill. In dark mode that deep shade is too dark
+   on the dark backgrounds, so those take the lighter 400 for text, as on
+   Astro Galaxy. The invert and brand bands set their own primary, so they
+   keep it. */
+.dark .text-primary:not(:is(.invert-section, .brand-section) *) {
+  color: var(--brand-400);
 }
 
 /*
@@ -267,36 +245,22 @@ html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-sp
 }
 
 /*
- * Dark mode: outline buttons on the page (Button's `secondary` and
- * `outline`) have an edge in the site's colour, as the cards do, so they
- * don't fade into the dark ground. In the hero and the closing band they
- * keep their light edge.
+ * The secondary and outline buttons are an outline in the stronger border
+ * colour with the page's own text, its edge a step lighter on hover, as on
+ * Astro Galaxy. Not in the closing band, which keeps its light outline and
+ * silver text, nor in Velocity's brand and invert bands, which recolour
+ * their own buttons.
  */
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *) {
-  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
+:is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *) {
+  border-color: var(--color-border-strong);
+  color: var(--color-foreground);
 }
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band) *):hover {
-  border-color: var(--brand-400);
+:is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *):hover {
+  border-color: var(--color-foreground-subtle);
+  background-color: transparent;
 }
-/* Wherever the ground is dark (dark mode, the hero, the closing band), an
-   outline button's text and icon are the hero's soft silver, the same as
-   the primary button beside it. Not in Velocity's bright brand and invert
-   bands, which keep their own dark text. */
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.brand-section, .invert-section) *),
-:is(.rk-hero, .fx-band) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"] {
+.fx-band :is(a, button).bg-transparent.border[class~="hover:bg-secondary"] {
   color: oklch(94% 0.012 var(--rk-hue));
-}
-/* Light mode: the same outline buttons have an edge in the site's colour,
-   as the cards (the 300), the 500 on hover, and their text and icon in the
-   brand's 700. Not in Velocity's brand and invert bands, which recolour
-   their own buttons: the 700 on the brand band, or on the near-black of the
-   invert band, fell below 3:1. */
-html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark, .brand-section, .invert-section) *) {
-  border-color: var(--brand-300);
-  color: var(--brand-700);
-}
-html:not(.dark) :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.rk-hero, .fx-band, .dark, .brand-section, .invert-section) *):hover {
-  border-color: var(--brand-500);
 }
 
 /* A right arrow on a button or a link slides 3px to the right on hover or
