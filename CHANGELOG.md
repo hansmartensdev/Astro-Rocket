@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## Unreleased
+
+### Removed
+
+- **The demo's Documentation Site project:** its page is gone, and its old address, `/projects/docs-site/`, goes to the projects page (`src/config/redirects.mjs`).
+
 ## [3.1.0] — 2026-12-26
 
 3.1 gives every page Astro Galaxy's hero, with the header, the announcement bar and the buttons to match, puts a blog post and a project under a hero of their own with a new gallery on a project's page, adds a new footer with the site's name large across its foot, and brings the components to 84 on a new components page. Every grey on the site is now in the site's colour, and a colour test keeps it so.
