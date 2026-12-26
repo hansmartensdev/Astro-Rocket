@@ -8,8 +8,7 @@
  * site's colour as a soft wash from the hero's top edge, fading out towards
  * the sides; faint white dots that fade out towards the foot and the sides;
  * and a soft glow in the site's colour, behind the buttons and the picture on
- * the homepage, at the foot of the other pages (from 1024px, wider than
- * tall). The other pages' hero ends in a fine line. Nothing moves, so the
+ * the homepage, at the foot of the other pages, on every screen. The other pages' hero ends in a fine line. Nothing moves, so the
  * words keep the contrast measured over it.
  *
  * Its parts slide up one after another when the page opens (fx/Motion.astro,
@@ -47,10 +46,9 @@ interface Props {
   /** The heading's id, for the section's aria-labelledby. */
   id?: string;
   /** The glow in the site's colour: behind the buttons and the picture on
-   *  the homepage, at the hero's foot on the other pages. 'wide': only on a
-   *  desktop and a tablet on its side (from 1024px, wider than tall); a
-   *  phone and an upright tablet have none. false: no glow. */
-  glow?: boolean | 'wide';
+   *  the homepage, at the hero's foot on the other pages, on every screen.
+   *  false: no glow. */
+  glow?: boolean;
   /** A blog post's or a project's hero: the `top` slot (the breadcrumbs)
    *  above the pill, and a heading sized for a title of a few lines. */
   entry?: boolean;
@@ -68,7 +66,7 @@ let n = 0;
 const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
 ---
 
-<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, glow === 'wide' && 'rk-hero--glow-wide', entry && 'rk-hero--entry', overlap && 'rk-hero--overlap']} data-light-rise aria-labelledby={id}>
+<section class:list={['rk-hero', 'dark', 'rk-dark-scope', `rk-hero--${size}`, entry && 'rk-hero--entry', overlap && 'rk-hero--overlap']} data-light-rise aria-labelledby={id}>
   {glow && <span class="rk-hero__glow" aria-hidden="true"></span>}
   <span class="rk-hero__lines" aria-hidden="true"></span>
   <span class="rk-hero__horizon" aria-hidden="true"></span>
@@ -250,14 +248,6 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     bottom: -198px;
     height: 420px;
     opacity: 0.7;
-  }
-  /* glow="wide" (About, Contact, Projects, a post, a project): only on a
-     desktop and a tablet on its side (from 1024px, wider than tall); a
-     phone and an upright tablet have none. */
-  @media not ((min-width: 1024px) and (orientation: landscape)) {
-    .rk-hero--glow-wide .rk-hero__glow {
-      display: none;
-    }
   }
   /* The pill: an outline on the hero's dark ground, its words in the mono
      font. The homepage's starts with a dot that pulses like a light; the

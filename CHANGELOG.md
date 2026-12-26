@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Every hero has both lights on every screen:** the glow at the hero's foot shows on About, Contact, Projects, a post, a project and the components page on a phone and an upright tablet too, as on the other pages; `glow="wide"` is gone from `RocketHero`.
 - **About's heading as the homepage's:** its second line, "Web Designer & Developer", is in the same violet italic (`highlight` on About's `RocketHero`).
 - **A project card's name on one line:** the word on a project card's drawn cover is 10% of the cover's width instead of 11%, so the demo's project names ("E-Commerce Store", "Freelancer Website") fit on one line (`RocketProjectCard`).
 - **The homepage heading's second line as on Astro Galaxy:** "Web Designer & Developer" is in Instrument Sans's italic at weight 400, in the site's lighter colour, the brand's 400 (`highlight` on `RocketHero`). The italic is registered and preloaded with the upright.
