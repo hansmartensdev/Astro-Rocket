@@ -34,8 +34,9 @@ interface Props {
   badgeIcon?: string;
   /** The heading's lines, one under the other. */
   lines: string[];
-  /** The lines after the first in italic, in the site's lighter colour (the
-   *  homepage's "Web Designer & Developer"), as on Astro Galaxy. */
+  /** Marks the lines after the first (the homepage's "Web Designer &
+   *  Developer"); they're set as the first: upright, 500, the heading's
+   *  lavender. */
   highlight?: boolean;
   /** The line under the heading. */
   lead?: string;
@@ -312,10 +313,10 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.045em;
-    /* The brand's 100, a faint tint of the site's colour rather than white.
-       The hero is dark in both modes; it keeps at least 6.4:1 against the
-       lightest part of the hero behind it. */
-    color: oklch(94% 0.012 var(--rk-hue));
+    /* Lavender: the brand's 100, a pale tint of the site's colour rather
+       than white. The hero is dark in both modes; it keeps far more than
+       4.5:1 against the lightest part of the hero behind it. */
+    color: var(--brand-100);
   }
   .rk-hero__line {
     display: block;
@@ -323,15 +324,12 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-word {
     display: inline-block;
   }
-  /* highlight, as on Astro Galaxy: the lines after the first in italic at
-     400, in the brand's 400, which keeps 4.1:1 (large text) over the
-     brightest part of the hero's light. */
+  /* highlight: the lines after the first, set as the first (upright, 500,
+     the heading's lavender). */
   .rk-hero__line--soft {
-    /* A step lighter than the brand's 400 (6 points lighter, a little less
-       strong): brighter on the dark hero, still a full violet (or blue). */
-    color: oklch(from var(--brand-400) calc(l + 0.06) calc(c - 0.035) h);
-    font-style: italic;
-    font-weight: 400;
+    color: inherit;
+    font-style: normal;
+    font-weight: inherit;
   }
   .rk-hero__lead {
     max-width: 40rem;

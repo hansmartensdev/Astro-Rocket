@@ -18,8 +18,8 @@
 @import './theme.css';
 
 /* Fonts are self-hosted via the Astro Fonts API — see `fonts` in astro.config.mjs
-   and <Font /> in BaseLayout. Themes reference --font-instrument-sans and
-   --font-dm-mono. */
+   and <Font /> in BaseLayout. Themes reference --font-manrope / --font-outfit /
+   --font-jetbrains-mono. */
 
 /* Native cross-document view transitions (replaces <ClientRouter />).
    Zero JavaScript and CSP-compatible: supporting browsers cross-fade between

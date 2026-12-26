@@ -47,15 +47,14 @@ const {
 
 const locale = getLocale(Astro);
 const t = useTranslations(locale);
-// Every family registered in astro.config.mjs. The first is preloaded, as on
-// Astro Galaxy: Instrument Sans, the body and heading font, used above the
-// fold, with its italic (the second line of the homepage's heading). Without
-// the preload the heading font was found only once the CSS was read, the
-// longest chain on a phone in Lighthouse.
+// Every family registered in astro.config.mjs. The first two are preloaded:
+// the body font and the heading font (Manrope and Outfit), both used above
+// the fold. Without the preload the heading font was found only once the CSS
+// was read, the longest chain on a phone in Lighthouse.
 const fontVariables = Object.keys(fontData) as (keyof typeof fontData)[];
-const firstFaces = fontVariables.length ? (fontData[fontVariables[0]] ?? []) : [];
-const preloadFonts = [firstFaces[0], firstFaces.find((face) => face.style === 'italic')]
-  .map((face) => face?.src[0]?.url)
+const preloadFonts = fontVariables
+  .slice(0, 2)
+  .map((v) => fontData[v]?.[0]?.src[0]?.url)
   .filter((url): url is string => Boolean(url));
 const xDefault = alternates.find((a) => a.locale === defaultLocale);
 
