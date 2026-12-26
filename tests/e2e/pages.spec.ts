@@ -97,7 +97,7 @@ test('component showcase dialog opens and closes under the CSP', async ({ page }
   await expect(cancel).toBeHidden();
 });
 
-test('only the Latin faces of the body and heading fonts are preloaded, and other scripts have a font', async ({ page }) => {
+test('only the Latin faces of the body font and its italic are preloaded, and accented letters have a font', async ({ page }) => {
   await page.goto('/');
   const preloads = page.locator('link[rel="preload"][as="font"]');
   await expect(preloads).toHaveCount(2);
@@ -115,7 +115,10 @@ test('only the Latin faces of the body and heading fonts are preloaded, and othe
     const body = unquote(getComputedStyle(document.body).fontFamily.split(',')[0]);
     return [...document.fonts].filter((f) => unquote(f.family) === body).map((f) => f.unicodeRange);
   });
-  expect(ranges.join(',')).toMatch(/U\+4[0-9A-F]{2}/i); // Cyrillic
+  // Latin Extended (from U+0100): the accented letters of Spanish, French,
+  // Dutch and other Latin-script languages. Instrument Sans has no Cyrillic
+  // or Greek faces.
+  expect(ranges.join(',')).toMatch(/U\+100-/i);
 });
 
 test('search pages are out of the sitemap but readable by crawlers', async ({ request }) => {

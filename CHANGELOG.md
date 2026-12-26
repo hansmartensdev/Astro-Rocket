@@ -8,8 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Added
+
+- **Violet as the theme's colour, with blue as the second:** `color` in `aurora.config.mjs` is `'violet'` (Astro Aurora's, the demo's) or `'blue'` (Astro Rocket 2.7's). Each has its scale in `theme.css` and its hex values in `colors.mjs`; the docs, the colour post, the README and the skills describe both. To keep your site blue, set `color: 'blue'`.
+
 ### Changed
 
+- **The homepage heading's second line as on Astro Galaxy:** "Web Designer & Developer" is in Instrument Sans's italic at weight 400, in the site's lighter colour, the brand's 400 (`highlight` on `RocketHero`). The italic is registered and preloaded with the upright.
+- **Astro Galaxy's type:** Instrument Sans for the text and the headings and DM Mono for labels and code, in place of Manrope, Outfit and JetBrains Mono. Headings are weight 500 with the letters a little closer together (-0.035em; the hero's -0.045em, a section's heading -0.04em), and the text's lines are at 1.6 (`astro.config.mjs`, `midnight.css`, `theme.css`, `RocketHero`, `SectionHead`).
 - **The README's banner is the blue one again:** the banner from before 3.1, on the site's blue, with "Version 3.1" (`.github/banner.webp`).
 
 ### Removed

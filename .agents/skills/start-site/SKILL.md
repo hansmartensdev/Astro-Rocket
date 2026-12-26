@@ -35,7 +35,7 @@ One message, at most seven questions, skipping any the request or brief already 
 4. Your facts for About and the homepage: where you're based, how long you've worked, the tools you use. Only what you want shown.
 5. Projects and posts: which work to show (title, year, what you did, a link, screenshots), and whether to keep a blog. Any real testimonials, with the client's permission?
 6. Contact: the email address messages go to, your social profiles, and whether the forms should send through Resend now.
-7. Language (English, Spanish, French or Dutch), light or dark on a first visit, and anything about the look: your own logo, a colour other than the blue.
+7. Language (English, Spanish, French or Dutch), light or dark on a first visit, and anything about the look: your own logo, blue instead of violet, or a colour of their own.
 
 If the user says "just do it", or nobody is there to answer (a headless run), keep the demo's pages and design, put placeholders where facts are missing, and record every choice under Assumptions.
 
@@ -69,7 +69,7 @@ The homepage, the blog and the projects page build without posts or projects: th
 
 **Words.** In `src/i18n/translations/<language>.ts` every word of the demo is the demo's: `site.tagline`, `meta`, `announcement`, `portfolio` (the homepage: hero role and lead, services, work with me, testimonials, about and its figures), `servicesPage`, `about`, `contact`, `closingContact`, `blogPage` and `projectsPage`. Step 5 rewrites them. The privacy page's text is in `src/i18n/privacy/<language>.astro`; it describes what the site does with personal data, so keep it in step with the forms and settings. It takes the owner's name and email from `site.config.ts`; its complaint section names the Dutch data protection authority, so for an owner outside the Netherlands, name their country's.
 
-**Look:** apply what the user asked for with the `rebrand` skill. Without a request, keep the blue.
+**Look:** apply what the user asked for with the `rebrand` skill. Without a request, keep the violet.
 
 **Photos:** copy the user's screenshots and photos into `src/assets/` with descriptive file names. A project's screenshots go in its `gallery` (see the `add-content` skill). Write alt text from what each picture shows; decorative pictures get `alt=""`. Never use stock or generated images unless the user asks.
 

@@ -22,18 +22,22 @@ const target = await resolveDeployTarget();
 
 /**
  * Register an installed @fontsource-variable package with the Fonts API using
- * the local provider. Every subset the package ships is registered, so languages
- * such as Russian or Vietnamese work; browsers only download the ones a page
- * uses. Latin comes first because BaseLayout preloads the first face.
+ * the local provider. Every subset the package ships is registered (Instrument
+ * Sans and DM Mono ship Latin and Latin Extended, so a language in another
+ * script, such as Russian or Greek, needs another font); browsers only
+ * download the ones a page uses. Latin comes first because BaseLayout preloads
+ * the first face. `italic: true` also registers the package's italic
+ * (wght-italic.css).
  * Swap in fontProviders.google() or fontProviders.fontsource() if you prefer to
  * fetch fonts at build time.
  */
-function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
+function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks, italic = false }) {
   const dir = `./node_modules/@fontsource-variable/${pkg}`;
-  const css = readFileSync(`${dir}/index.css`, 'utf8');
-  const faces = [...css.matchAll(/url\(\.\/files\/([^)]+\.woff2)\)[\s\S]*?unicode-range:\s*([^;]+);/g)]
-    .map(([, file, range]) => ({ file, range }))
-    .sort((a, b) => Number(b.file.includes('-latin-wght')) - Number(a.file.includes('-latin-wght')));
+  const read = (file, style) =>
+    [...readFileSync(`${dir}/${file}`, 'utf8').matchAll(/url\(\.\/files\/([^)]+\.woff2)\)[\s\S]*?unicode-range:\s*([^;]+);/g)]
+      .map(([, font, range]) => ({ font, range, style }))
+      .sort((a, b) => Number(/-latin-wght/.test(b.font)) - Number(/-latin-wght/.test(a.font)));
+  const faces = [...read('index.css', 'normal'), ...(italic ? read('wght-italic.css', 'italic') : [])];
 
   return {
     provider: fontProviders.local(),
@@ -41,9 +45,39 @@ function fontsourceVariable({ name, pkg, cssVariable, weight, fallbacks }) {
     cssVariable,
     fallbacks,
     options: {
-      variants: faces.map(({ file, range }) => ({
-        src: [`${dir}/files/${file}`],
+      variants: faces.map(({ font, range, style }) => ({
+        src: [`${dir}/files/${font}`],
         weight,
+        style,
+        unicodeRange: range.split(',').map((r) => r.trim()),
+      })),
+    },
+  };
+}
+
+/**
+ * The same for an installed static @fontsource package (one file per weight),
+ * for a face without a variable version, such as DM Mono. Only the upright
+ * faces of the given weights are registered; latin first. The heaviest also
+ * serves the weights above it up to 700, so a semibold label uses it as it is
+ * instead of a bold the browser fakes.
+ */
+function fontsourceStatic({ name, pkg, cssVariable, weights, fallbacks }) {
+  const dir = `./node_modules/@fontsource/${pkg}`;
+  const faces = [...readFileSync(`${dir}/index.css`, 'utf8').matchAll(/font-style:\s*normal;[\s\S]*?font-weight:\s*(\d+);[\s\S]*?url\(\.\/files\/([^)]+\.woff2)\)[\s\S]*?unicode-range:\s*([^;]+);/g)]
+    .map(([, w, font, range]) => ({ weight: Number(w), font, range }))
+    .filter((f) => weights.includes(f.weight))
+    .sort((a, b) => Number(/-latin-\d/.test(b.font)) - Number(/-latin-\d/.test(a.font)));
+
+  return {
+    provider: fontProviders.local(),
+    name,
+    cssVariable,
+    fallbacks,
+    options: {
+      variants: faces.map(({ weight, font, range }) => ({
+        src: [`${dir}/files/${font}`],
+        weight: weight === Math.max(...weights) && weight < 700 ? `${weight} 700` : weight,
         style: 'normal',
         unicodeRange: range.split(',').map((r) => r.trim()),
       })),
@@ -115,9 +149,10 @@ export default defineConfig({
   // packages (no network at build time), with preload links and
   // metric-matched fallbacks to minimise layout shift.
   fonts: [
-    fontsourceVariable({ name: 'Manrope', pkg: 'manrope', cssVariable: '--font-manrope', weight: '200 800', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'Outfit', pkg: 'outfit', cssVariable: '--font-outfit', weight: '100 900', fallbacks: ['sans-serif'] }),
-    fontsourceVariable({ name: 'JetBrains Mono', pkg: 'jetbrains-mono', cssVariable: '--font-jetbrains-mono', weight: '100 800', fallbacks: ['monospace'] }),
+    // Astro Galaxy's type: Instrument Sans for the text and the headings,
+    // DM Mono for labels, figures and code.
+    fontsourceVariable({ name: 'Instrument Sans', pkg: 'instrument-sans', cssVariable: '--font-instrument-sans', weight: '400 700', fallbacks: ['sans-serif'], italic: true }),
+    fontsourceStatic({ name: 'DM Mono', pkg: 'dm-mono', cssVariable: '--font-dm-mono', weights: [400, 500], fallbacks: ['monospace'] }),
   ],
 
   // Route caching (stable in Astro 7). Applies to on-demand routes; prerendered

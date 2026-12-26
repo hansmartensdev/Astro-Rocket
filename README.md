@@ -4,7 +4,7 @@
 
 # Astro Rocket
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in blue and in one of four languages. Put your own name in place of "Astro Rocket" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in violet or blue and in one of four languages. Put your own name in place of "Astro Rocket" and change the text.
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
@@ -18,7 +18,7 @@ Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/veloci
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour and always take the other background from the section they sit in, in both modes. There are no lines between the sections: each has its own background. The footer is dark in both modes.
 - **A dark hero** on every page, the same in light and dark mode: near-black with the site's colour coming in from its top edge, faint dots and a soft glow. On the homepage it holds the site on a laptop that comes upright as it scrolls into view, with the tools under it.
 - **A full-width header** under a full-width announcement bar in the site's colour; once the page scrolls it takes a see-through background.
-- **One colour:** blue, Astro Rocket 2.7's. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
+- **Two colours:** violet, Astro Aurora's (the default), or blue, Astro Rocket 2.7's. The logo and the favicon are a badge in the site's colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Search** with Pagefind: the posts' and projects' topics before anything is typed, then results as cards with filters for posts, projects and pages.
 - **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
@@ -61,7 +61,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
-| `color` | The site's colour: `'blue'` |
+| `color` | The site's colour: `'violet'` or `'blue'` |
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |
