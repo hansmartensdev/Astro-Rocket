@@ -8,6 +8,90 @@
 
 @import './themes/midnight.css';
 
+/* Velocity's neutral colours (the greys, edges, fills and the inverted band)
+   in the site's hue: midnight.css tints them violet (hue 285), which showed
+   next to the site's own blue in the header's menu, the share bar, inline
+   code and the components. Same lightness and strength, only the hue moves.
+   The site's own backgrounds are set further down and win over these. The
+   light page's near-white stays midnight's: it's all but white. */
+:root {
+  --background-secondary: oklch(97% 0.01 var(--rk-hue));
+  --background-tertiary: oklch(94.5% 0.015 var(--rk-hue));
+  --background-elevated: oklch(99.5% 0.004 var(--rk-hue));
+  --foreground: oklch(16% 0.03 var(--rk-hue));
+  --foreground-secondary: oklch(30% 0.025 var(--rk-hue));
+  --foreground-muted: oklch(42% 0.02 var(--rk-hue));
+  --foreground-subtle: oklch(52% 0.015 var(--rk-hue));
+  --border: oklch(90% 0.018 var(--rk-hue));
+  --border-strong: oklch(82% 0.025 var(--rk-hue));
+  --border-subtle: oklch(95% 0.01 var(--rk-hue));
+  --secondary: oklch(94.5% 0.015 var(--rk-hue));
+  --secondary-hover: oklch(90% 0.018 var(--rk-hue));
+  --secondary-foreground: oklch(16% 0.03 var(--rk-hue));
+  --muted: oklch(94.5% 0.015 var(--rk-hue));
+  --muted-foreground: oklch(52% 0.015 var(--rk-hue));
+  --card: oklch(99% 0.006 var(--rk-hue));
+  --card-border: oklch(90% 0.018 var(--rk-hue));
+  --input-bg: oklch(99.5% 0.004 var(--rk-hue));
+  --input-border: oklch(82% 0.025 var(--rk-hue));
+  --gradient-start: oklch(96% 0.012 var(--rk-hue));
+  --gradient-end: oklch(99% 0.006 var(--rk-hue));
+  --surface-invert: oklch(14% 0.04 var(--rk-hue));
+  --surface-invert-secondary: oklch(18% 0.035 var(--rk-hue));
+  --surface-invert-tertiary: oklch(24% 0.03 var(--rk-hue));
+  --on-invert: oklch(95% 0.01 var(--rk-hue));
+  --on-invert-secondary: oklch(80% 0.02 var(--rk-hue));
+  --on-invert-muted: oklch(65% 0.015 var(--rk-hue));
+  --border-invert: oklch(24% 0.03 var(--rk-hue));
+  --border-invert-strong: oklch(32% 0.025 var(--rk-hue));
+  --theme-shadow-sm: 0 1px 3px oklch(20% 0.04 var(--rk-hue) / 0.08);
+  --theme-shadow-md: 0 4px 12px oklch(20% 0.04 var(--rk-hue) / 0.1),
+    0 0 1px oklch(20% 0.04 var(--rk-hue) / 0.06);
+  --theme-shadow-lg: 0 8px 24px oklch(20% 0.04 var(--rk-hue) / 0.12),
+    0 0 1px oklch(20% 0.04 var(--rk-hue) / 0.06);
+  --theme-shadow-xl: 0 24px 48px oklch(20% 0.04 var(--rk-hue) / 0.16),
+    0 0 1px oklch(20% 0.04 var(--rk-hue) / 0.06);
+}
+.dark {
+  --background: oklch(10% 0.04 var(--rk-hue));
+  --background-secondary: oklch(14% 0.035 var(--rk-hue));
+  --background-tertiary: oklch(18% 0.03 var(--rk-hue));
+  --background-elevated: oklch(14% 0.035 var(--rk-hue));
+  --foreground: oklch(94% 0.012 var(--rk-hue));
+  --foreground-secondary: oklch(75% 0.02 var(--rk-hue));
+  --foreground-muted: oklch(76% 0.018 var(--rk-hue));
+  --foreground-subtle: oklch(72% 0.015 var(--rk-hue));
+  --border: oklch(20% 0.035 var(--rk-hue));
+  --border-strong: oklch(28% 0.03 var(--rk-hue));
+  --border-subtle: oklch(14% 0.035 var(--rk-hue));
+  --secondary: oklch(18% 0.03 var(--rk-hue));
+  --secondary-hover: oklch(24% 0.028 var(--rk-hue));
+  --secondary-foreground: oklch(90% 0.015 var(--rk-hue));
+  --muted: oklch(18% 0.03 var(--rk-hue));
+  --muted-foreground: oklch(60% 0.018 var(--rk-hue));
+  --card: oklch(14% 0.035 var(--rk-hue));
+  --card-border: oklch(20% 0.035 var(--rk-hue));
+  --input-bg: oklch(14% 0.035 var(--rk-hue));
+  --input-border: oklch(28% 0.03 var(--rk-hue));
+  --gradient-start: oklch(10% 0.04 var(--rk-hue));
+  --gradient-end: oklch(14% 0.035 var(--rk-hue));
+  --surface-invert: oklch(14% 0.035 var(--rk-hue));
+  --surface-invert-secondary: oklch(18% 0.03 var(--rk-hue));
+  --surface-invert-tertiary: oklch(24% 0.028 var(--rk-hue));
+  --on-invert: oklch(94% 0.012 var(--rk-hue));
+  --on-invert-secondary: oklch(75% 0.02 var(--rk-hue));
+  --on-invert-muted: oklch(62% 0.018 var(--rk-hue));
+  --border-invert: oklch(24% 0.028 var(--rk-hue));
+  --border-invert-strong: oklch(32% 0.025 var(--rk-hue));
+  --theme-shadow-sm: 0 1px 3px oklch(10% 0.05 var(--rk-hue) / 0.3);
+  --theme-shadow-md: 0 4px 12px oklch(10% 0.05 var(--rk-hue) / 0.35),
+    0 0 1px oklch(10% 0.05 var(--rk-hue) / 0.15);
+  --theme-shadow-lg: 0 8px 24px oklch(10% 0.05 var(--rk-hue) / 0.4),
+    0 1px 2px oklch(50% 0.15 var(--rk-hue) / 0.05);
+  --theme-shadow-xl: 0 24px 48px oklch(10% 0.05 var(--rk-hue) / 0.5),
+    0 2px 4px oklch(50% 0.15 var(--rk-hue) / 0.08);
+}
+
 /* Astro Rocket's colour: blue, Astro Rocket 2.7's. It's `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
    and the scale below colours the whole site. */
@@ -143,8 +227,8 @@ html:has(.fx-light):not(.dark) .rk-glass[data-spot] {
 /* Text on the see-through glass in dark mode is a step lighter, so it keeps
    4.5:1 over the brightest light that shows through the card. */
 .dark .rk-glass {
-  --foreground-muted: oklch(84% 0.015 285);
-  --color-foreground-muted: oklch(84% 0.015 285);
+  --foreground-muted: oklch(84% 0.015 var(--rk-hue));
+  --color-foreground-muted: oklch(84% 0.015 var(--rk-hue));
 }
 
 /*
