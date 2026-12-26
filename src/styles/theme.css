@@ -377,3 +377,8 @@ body {
   scroll-margin-top: 104px;
 }
 
+/* The block above the hero (the announcement bar and the header) on the
+   hero's own near-black ground, so the two read as one. */
+.aurora-top.rk-dark-scope {
+  background-color: oklch(13% 0.018 var(--rk-hue));
+}

@@ -25,14 +25,17 @@ interface Props {
   /** true adds a button that stops and starts the row. */
   control?: boolean;
   class?: string;
+  /** true fills the column it sits in, edge to edge, instead of keeping its
+      own width and side padding. */
+  fit?: boolean;
 }
 
-const { items, duration = 48, control = false, class: className } = Astro.props;
+const { items, duration = 48, control = false, fit = false, class: className } = Astro.props;
 const t = useTranslations(getLocale(Astro));
 const list = items.map((item) => (typeof item === 'string' ? { label: item, icon: undefined } : item));
 ---
 
-<div class:list={['fx-ticker', className]} style={`--ticker-duration: ${duration}s`} data-ticker>
+<div class:list={['fx-ticker', fit && 'fx-ticker--fit', className]} style={`--ticker-duration: ${duration}s`} data-ticker>
   <div class="fx-ticker__window">
     <div class="fx-ticker__track">
       <ul class="fx-ticker__list">
@@ -112,6 +115,18 @@ const list = items.map((item) => (typeof item === 'string' ? { label: item, icon
      so they step back behind it. */
   :global(.rk-hero) .fx-ticker__list li {
     color: oklch(68% 0.02 var(--rk-hue));
+  }
+  /* In a column: as wide as the column, with a short fade at its ends, so
+     its words run nearly to its edges. */
+  .fx-ticker--fit {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding-inline: 0;
+  }
+  .fx-ticker--fit .fx-ticker__window {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 3rem, #000 calc(100% - 3rem), transparent);
   }
   /* A tool's logo, in the theme colour on a soft disc. */
   .fx-ticker__logo {

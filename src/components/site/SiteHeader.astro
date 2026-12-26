@@ -45,108 +45,100 @@ const actions = [
 ];
 ---
 
-<div class="aurora-top">
-  {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', !bar.mobile && 'aurora-bar--no-phone']} />}
-  <Header position="static" shape="floating" size="lg" showActiveState showCta actions={actions} {...props} class:list={['aurora-header', hero && 'dark rk-dark-scope rk-header-rest']}>
+<div class:list={['aurora-top', 'fd-top', hero && 'dark rk-dark-scope']} data-over-hero={hero ? '' : undefined}>
+  {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', 'fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
+  <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...props} class="aurora-header fd-header">
     <Monogram slot="logo" />
     <MobileMenu slot="mobile-menu" />
   </Header>
 </div>
 
 <style is:global>
-  /* Buttons are pills (--theme-radius-button in theme.css), so the header's
-     menu links, its icon buttons and the phone menu's links are too. */
-  .aurora-header .nav-link,
-  .aurora-header a.rounded-md,
-  .aurora-header button.rounded-md,
+  /* On an upright phone the search icon leaves the header: the phone menu
+     has its search field, and its button, at the top and the foot. */
+  @media (max-width: 639px) {
+    .fd-header a[href$="/search"],
+    .fd-header a[href$="/search/"] {
+      display: none;
+    }
+  }
+  /* On an upright phone the search lives in the phone menu (MobileMenu). */
+  @media (max-width: 639px) {
+    .fd-header :is(.fd-search-action, .fd-signin) {
+      display: none;
+    }
+  }
+  .fd-header .fd-signin {
+    padding-inline: 12px;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-foreground);
+  }
+  .fd-header .nav-link,
+  .fd-header a.rounded-md,
+  .fd-header button.rounded-md,
   .mm-link {
     border-radius: 9999px;
-  }
-  /* Where the header is dark (dark mode, or over the hero), its light button
-     is the hero's: its flat soft silver, a thin edge and dark
-     text, the same as the hero's heading and button; lighter on hover. */
-  :is(.dark .aurora-header, .aurora-header.dark) .bg-primary {
-    background-color: oklch(94% 0.012 var(--rk-hue));
-    border-color: oklch(82% 0.018 var(--rk-hue));
-    color: oklch(16% 0.03 var(--rk-hue));
-  }
-  :is(.dark .aurora-header, .aurora-header.dark) .bg-primary:hover {
-    background-color: oklch(96.5% 0.01 var(--rk-hue));
   }
   :root {
     --announce-h: 0px;
   }
-
-  /* The header's hover ground (the icons, the menu's links): see-through
-     white glass instead of black while the header is dark, over the hero
-     and in dark mode, as the glass buttons in the hero. */
-  .aurora-top .aurora-header.dark,
-  html.dark .aurora-top .aurora-header {
-    --color-secondary: rgb(255 255 255 / 0.12);
-  }
-
   /* The header's button shows on tablets and desktops. A phone, upright
      (narrower than 640px) or on its side (lower than 500px), leaves it out:
      the phone menu has it. */
   @media (max-width: 639px), (orientation: landscape) and (max-height: 500px) {
-    .aurora-top .hdr-invert-cta {
+    .fd-top :is(.hdr-invert-cta, .hdr-cta) {
       display: none;
     }
   }
   /* Until the script has measured the bar: one line's height. */
-  :root:has(.aurora-bar:not([hidden])) {
+  :root:has(.fd-bar:not([hidden])) {
     --announce-h: 2.75rem;
   }
   /* The bar and the header as one block in the page's flow, so the page
      starts below both. It sticks with the bar just above the screen. */
-  .aurora-top {
+  .fd-top {
     position: sticky;
     top: calc(-1 * var(--announce-h));
     z-index: 50;
   }
-  /* The floating header: a capsule 12px below the bar (or the top of the
-     screen), with the page showing around it. */
-  .aurora-top .aurora-header {
-    margin-top: 12px;
-    width: calc(100% - 2rem);
-  }
-  /* A glass capsule, after deployvelocity.com's header, at rest and on
-     scroll, over the hero and on a dark page: dark tinted glass with a thin
-     edge, the page (the light and the dots) blurred behind it, and a
-     soft shadow. In light mode below the hero the light capsule stays.
-     In the base layer: the header's own colours are !important Tailwind
-     utilities, and for !important rules an earlier layer wins. */
+  /* The header: a full-width bar on the page's own ground, with a fine line
+     under it. At the top of the page the ground is the page's; once the page
+     scrolls it's the page's, a little see-through, with the page blurred
+     behind it. The menu sits beside the logo. */
   @layer base {
-    .aurora-top .aurora-header {
-      border-radius: 1rem !important;
-      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    .fd-top .fd-header {
+      background: transparent !important;
+      border-bottom: 1px solid var(--color-border) !important;
+      transition: background-color 0.25s;
     }
-    .aurora-top .aurora-header.rk-header-rest,
-    .aurora-top .aurora-header.dark,
-    html.dark .aurora-top .aurora-header {
-      background: linear-gradient(oklch(24% 0.008 var(--rk-hue) / 0.55), oklch(14% 0.006 var(--rk-hue) / 0.55)) !important;
-      /* No visible edge: even a faint one read as a coloured line along
-         the top against the bright hero. Transparent, so the capsule keeps
-         its size, and the gradient starts at the outer edge: sized to the
-         inside, it repeated into the border, its dark foot along the top
-         and its light top along the foot, a rim all round. */
-      border-color: transparent !important;
-      background-origin: border-box !important;
-      box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.6) !important;
-      -webkit-backdrop-filter: blur(22px) saturate(1.6) !important;
-      backdrop-filter: blur(22px) saturate(1.6) !important;
+    .fd-top.is-scrolled .fd-header {
+      background: color-mix(in oklch, var(--color-background) 82%, transparent) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(1.4);
+      backdrop-filter: blur(16px) saturate(1.4);
     }
   }
-  .aurora-bar[hidden] {
+  .fd-header > div > nav {
+    margin-inline: 2.5rem auto;
+  }
+  /* Grid: the header sits inside the ruled column, its line drawn from edge
+     to edge of the column only. */
+  [data-design='grid'] .fd-top .fd-header {
+    border-bottom: 0 !important;
+  }
+  [data-design='grid'] .fd-header > div {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .fd-bar[hidden] {
     display: none;
   }
   /* announcement.mobile: false. Hidden on a phone: the observer then
      reports 0, so the header sits at the top. */
   @media (max-width: 639px) {
-    .aurora-bar.aurora-bar--no-phone {
+    .fd-bar.fd-bar--no-phone {
       display: none;
     }
-    :root:has(.aurora-bar--no-phone) {
+    :root:has(.fd-bar--no-phone) {
       --announce-h: 0px;
     }
   }
@@ -157,85 +149,52 @@ const actions = [
    *  sizes after layout, so reading them doesn't force a reflow. A closed
    *  bar (hidden) reports 0. */
   function initBarHeight() {
-    const bar = document.querySelector<HTMLElement>('.aurora-bar');
+    const bar = document.querySelector<HTMLElement>('.fd-bar');
     if (!bar || bar.dataset.heightInit) return;
     bar.dataset.heightInit = 'true';
     const root = document.documentElement;
     new ResizeObserver(([entry]) => {
-      // Rounded up, never down: the bar is often a fraction of a pixel
-      // taller than a whole number (40.4px), and rounding down left that
-      // fraction of it showing as a thin line above the stuck header.
-      const height = Math.ceil(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
+      const height = Math.round(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
       root.style.setProperty('--announce-h', `${height}px`);
     }).observe(bar);
   }
 
-  /** At rest at the top of the page the header has no background at all,
-   *  the same in both modes. As soon as the page scrolls its capsule comes
-   *  in: dark over the hero in both modes; in light mode it turns light once
-   *  the hero has scrolled away under it, at the second section, as in
-   *  Astro Rocket 2.7. It only changes its colours; the browser moves it. */
-  function initHeaderFlip() {
-    const header = document.querySelector<HTMLElement>('.aurora-header');
-    if (!header || header.dataset.flipInit) return;
-    header.dataset.flipInit = 'true';
+  /** Once the page has scrolled, the header takes its see-through ground.
+   *  It only toggles a class; the browser moves the header. */
+  function initScrolled() {
+    const top = document.querySelector<HTMLElement>('.fd-top');
+    if (!top || top.dataset.scrollInit) return;
+    top.dataset.scrollInit = 'true';
+    const hero = 'overHero' in top.dataset ? document.querySelector('.rk-hero') : null;
     let queued = false;
-    // Once a link to another page is clicked the header keeps its colours:
-    // the phone menu closes on the click, and fading the header to the
-    // hero's dark while the page is on its way out showed it grey for a
-    // moment. Coming back to the page from the browser's cache resets it.
-    let leaving = false;
-    header.addEventListener(
-      'click',
-      (event) => {
-        const link = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
-        if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (link.target && link.target !== '_self') return;
-        const url = new URL(link.href, location.href);
-        if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
-        leaving = true;
-      },
-      true,
-    );
-    addEventListener('pageshow', (event) => {
-      if (!event.persisted) return;
-      leaving = false;
-      queue();
-    });
     const update = () => {
       queued = false;
-      if (leaving) return;
-      // Looked up each time: this script runs before the page's content.
-      const hero = document.querySelector<HTMLElement>('.rk-hero');
-      // With the phone menu open the header follows the page's mode: in light
-      // mode the menu and the header above it are light, even over the hero.
-      const open = !!header.querySelector('[aria-controls][aria-expanded="true"]');
-      const over = !open && !!hero && hero.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
-      header.classList.toggle('dark', over);
-      header.classList.toggle('rk-dark-scope', over);
-      // At rest: the top of the page, not yet scrolled, and the menu closed.
-      header.classList.toggle('rk-header-rest', !open && !!hero && scrollY < 8);
-    };
-    const queue = () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(update);
+      top.classList.toggle('is-scrolled', scrollY > 8);
+      // Over a hero the header is dark, as the hero is in both modes; once the
+      // hero has gone up under it, it takes the page's own mode.
+      if (hero) {
+        const over = hero.getBoundingClientRect().bottom > top.getBoundingClientRect().bottom;
+        top.classList.toggle('dark', over);
+        top.classList.toggle('rk-dark-scope', over);
       }
     };
-    addEventListener('scroll', queue, { passive: true });
-    // Opening or closing the phone menu flips its aria-expanded.
-    header.querySelectorAll('[aria-controls][aria-expanded]').forEach((button) =>
-      new MutationObserver(queue).observe(button, { attributes: true, attributeFilter: ['aria-expanded'] }),
+    addEventListener(
+      'scroll',
+      () => {
+        if (!queued) {
+          queued = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
     );
-    addEventListener('resize', queue);
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', update, { once: true });
-    else update();
+    update();
   }
 
   initBarHeight();
-  initHeaderFlip();
+  initScrolled();
   document.addEventListener('astro:after-swap', () => {
     initBarHeight();
-    initHeaderFlip();
+    initScrolled();
   });
 </script>

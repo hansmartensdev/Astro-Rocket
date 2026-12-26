@@ -368,6 +368,9 @@ const en = {
   /** The homepage (views/PortfolioHomeView.astro): Astro Rocket 2.7's words. */
   portfolio: {
     hero: {
+      /** The picture under the buttons: this site's homepage on a laptop
+       *  (src/assets/hero/rocket.webp). */
+      shotAlt: 'The homepage of this website on a laptop',
       badge: 'Available for new projects',
       /** The heading is the site's name (site.config.ts → name), a dash and
        *  this role. A developer writes 'Developer', a designer 'Web Designer'. */
