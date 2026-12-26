@@ -20,7 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **A lighter second line in the hero:** "Web Designer & Developer" on the homepage and About is a step lighter than the brand's 400 (6 points lighter, a little less strong), so it stands out more on the dark hero; it keeps 5.15:1 against the hero at its lowest, on a phone (`RocketHero`).
+- **A white second line in the hero:** "Web Designer & Developer" on the homepage and About is in the heading's own silver, still in italic at weight 400, in place of the brand's colour (`RocketHero`).
 - **Every hero has both lights on every screen:** the glow at the hero's foot shows on About, Contact, Projects, a post, a project and the components page on a phone and an upright tablet too, as on the other pages; `glow="wide"` is gone from `RocketHero`.
 - **About's heading as the homepage's:** its second line, "Web Designer & Developer", is in the same violet italic (`highlight` on About's `RocketHero`).
 - **A project card's name on one line:** the word on a project card's drawn cover is 10% of the cover's width instead of 11%, so the demo's project names ("E-Commerce Store", "Freelancer Website") fit on one line (`RocketProjectCard`).
