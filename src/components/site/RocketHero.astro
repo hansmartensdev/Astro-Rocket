@@ -35,6 +35,9 @@ interface Props {
   badgeIcon?: string;
   /** The heading's lines, one under the other. */
   lines: string[];
+  /** The lines after the first in italic, in the site's lighter colour (the
+   *  homepage's "Web Designer & Developer"), as on Astro Galaxy. */
+  highlight?: boolean;
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
@@ -57,7 +60,7 @@ interface Props {
   overlap?: boolean;
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, glow = true, entry = false, overlap = false } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, glow = true, entry = false, overlap = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -80,7 +83,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__dot" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}<span>{badge}</span>{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
           {words.map((line, li) => (
-            <span class="rk-hero__line">
+            <span class:list={['rk-hero__line', highlight && li > 0 && 'rk-hero__line--soft']}>
               <span class="rk-hero__words">
                 {line.map((x) => (
                   <>
@@ -109,7 +112,7 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__dot" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}<span>{badge}</span>{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line, li) => (
-        <span class="rk-hero__line">
+        <span class:list={['rk-hero__line', highlight && li > 0 && 'rk-hero__line--soft']}>
           <span class="rk-hero__words">
             {line.map((x) => (
               <>
@@ -316,9 +319,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(2.6rem, 7vw, 5.6rem);
-    font-weight: 600;
+    font-weight: 500;
     line-height: 0.98;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.045em;
     /* The brand's 100, a faint tint of the site's colour rather than white.
        The hero is dark in both modes; it keeps at least 6.4:1 against the
        lightest part of the hero behind it. */
@@ -329,6 +332,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   }
   .rk-word {
     display: inline-block;
+  }
+  /* highlight, as on Astro Galaxy: the lines after the first in italic at
+     400, in the brand's 400, which keeps 4.1:1 (large text) over the
+     brightest part of the hero's light. */
+  .rk-hero__line--soft {
+    color: var(--brand-400);
+    font-style: italic;
+    font-weight: 400;
   }
   .rk-hero__lead {
     max-width: 40rem;

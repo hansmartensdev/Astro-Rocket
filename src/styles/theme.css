@@ -92,15 +92,31 @@
     0 2px 4px oklch(50% 0.15 var(--rk-hue) / 0.08);
 }
 
-/* Astro Rocket's colour: blue, Astro Rocket 2.7's. It's `color` in
+/* Astro Rocket's two colours: violet (Astro Aurora's, the default) and blue
+   (Astro Rocket 2.7's). The site's colour is `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
-   and the scale below colours the whole site. */
+   and the matching scale below colours the whole site. */
 :root,
+[data-color="violet"] {
+  /* Violet: Astro Aurora's (themes/midnight.css), a true purple. */
+  /* The colour's hue, for the places that mix their own tint of it: the
+     zebra's second background, the hero's dark ground and the covers. */
+  --rk-hue: 295;
+  --brand-50: oklch(97% 0.015 295);
+  --brand-100: oklch(94% 0.035 295);
+  --brand-200: oklch(87% 0.07 295);
+  --brand-300: oklch(77% 0.13 295);
+  --brand-400: oklch(68% 0.2 295);
+  --brand-500: oklch(63% 0.25 295);
+  --brand-600: oklch(50% 0.22 295);
+  --brand-700: oklch(42% 0.18 295);
+  --brand-800: oklch(34% 0.14 295);
+  --brand-900: oklch(24% 0.1 295);
+  --brand-950: oklch(17% 0.075 295);
+}
 [data-color="blue"] {
   /* Blue: Astro Rocket 2.7's scale, a bright sky blue (hue 255, the
      lighter shades leaning a little towards azure), with a 950 added. */
-  /* The colour's hue, for the places that mix their own tint of it: the
-     zebra's second background, the hero's dark ground and the covers. */
   --rk-hue: 255;
   --brand-50: oklch(97.5% 0.02 255);
   --brand-100: oklch(94.5% 0.029 240);
@@ -395,15 +411,24 @@ html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-sp
   display: flow-root;
 }
 
-/* Headings: weight 600 with a little room between the letters, so they don't
-   close up. Outside any layer, so it also sets the headings that carry
-   font-bold or a tight tracking class; the hero's heading has its own rule
-   (.rk-hero__title in RocketHero). */
+/* Headings as on Astro Galaxy: Instrument Sans at weight 500, the letters a
+   little closer (-0.035em), lines at 1.1. Outside any layer, so it also sets
+   the headings that carry font-bold or a tracking class; the hero's heading
+   and SectionHead's have their own rules (RocketHero, SectionHead). */
 h1,
 h2,
-h3.font-display {
-  font-weight: 600;
-  letter-spacing: -0.015em;
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+/* A section's heading (SectionHead), as Astro Galaxy's: a little tighter. */
+.rk-sh__title {
+  letter-spacing: -0.04em;
+  line-height: 1.02;
 }
 
 /* The page never scrolls sideways. A few parts are wider than a phone's

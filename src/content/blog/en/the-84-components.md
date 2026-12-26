@@ -49,7 +49,7 @@ The variants are written down in a file of their own beside each component, such
 
 ## They take the site's colour
 
-No component has a colour written into it. They read the theme's colour tokens, `bg-brand-600` or `text-foreground-muted` for example, so they follow the site's blue, and they switch with light and dark mode by themselves. Change the colour scale in `src/styles/theme.css`, and every button, badge and link changes with it.
+No component has a colour written into it. They read the theme's colour tokens, `bg-brand-600` or `text-foreground-muted` for example, so they follow the site's colour, and they switch with light and dark mode by themselves. Change the colour scale in `src/styles/theme.css`, and every button, badge and link changes with it.
 
 Icons work the same way everywhere: `<Icon name="rocket" />` takes any name from [Lucide](https://lucide.dev/icons), and draws it in the colour of the text around it.
 

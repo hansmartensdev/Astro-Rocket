@@ -41,8 +41,8 @@ export default function favicon() {
           return;
         }
         const name = html.match(/<meta property="og:site_name" content="([^"]*)"/)?.[1] ?? '';
-        const color = html.match(/<html[^>]*\sdata-color="([a-z]+)"/)?.[1] ?? 'blue';
-        const hex = colorHex[color] ?? colorHex.blue;
+        const color = html.match(/<html[^>]*\sdata-color="([a-z]+)"/)?.[1] ?? 'violet';
+        const hex = colorHex[color] ?? colorHex.violet;
         const letter = name.trim().charAt(0).toUpperCase() || 'A';
         const { buildFaviconSvg, buildFaviconIconSvg } = await import('../src/lib/favicon/svg.ts');
         if (showsRocket(name)) {

@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test';
  * components did, unnoticed. This opens every built page in light and dark
  * mode and fails on any tinted grey (a colour with a little chroma) whose hue
  * is far from the site's. Strong colours (the brand, code highlighting) are
- * left alone, and so are the status colours' own tints (success, warning,
+ * left alone (code blocks included), and so are the status colours' own tints (success, warning,
  * error, info, destructive), which are meant to be green, amber and red.
  */
 
@@ -32,7 +32,7 @@ const builtPages = (() => {
   return out.map((p) => (p === '/' ? '/' : `${p.replace(/^\/+/, '/')}/`)).sort();
 })();
 
-/** How far a tinted grey's hue may stray from the site's (the scale itself spans 240 to 255). */
+/** How far a tinted grey's hue may stray from the site's (blue's scale itself spans 240 to 255). */
 const HUE_TOLERANCE = 30;
 /** Below this chroma a colour reads as plain grey, and its hue is only noise. */
 const MIN_CHROMA = 0.012;
@@ -111,6 +111,8 @@ for (const scheme of ['light', 'dark'] as const) {
 
             const hits = new Set<string>();
             for (const el of document.querySelectorAll<HTMLElement>('body *')) {
+              // Code highlighting (Shiki's theme) has colours of its own.
+              if (el.closest('.astro-code')) continue;
               const rect = el.getBoundingClientRect();
               if (rect.width < 4 || rect.height < 4) continue;
               const cs = getComputedStyle(el);
