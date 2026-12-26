@@ -26,10 +26,13 @@ importers:
       '@astrojs/vercel':
         specifier: 12.0.1
         version: 12.0.1(astro@7.5.0(@netlify/blobs@11.1.13)(@types/node@24.19.4)(@typescript-eslint/types@8.74.0)(@vercel/functions@3.13.0(ws@8.22.0))(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(react@19.3.1)(ws@8.22.0)
-      '@fontsource-variable/instrument-sans':
+      '@fontsource-variable/jetbrains-mono':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/dm-mono':
+      '@fontsource-variable/manrope':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource-variable/outfit':
         specifier: ^5.3.1
         version: 5.3.1
       astro:
@@ -985,11 +988,14 @@ packages:
   '@fastify/busboy@3.2.4':
     resolution: {integrity: sha512-lQS8xcXT54rdJb+wlG/Q7SMSdtkZEpLPHooSDUZyyZm9LJD7X1kONPhVoPaHq+dsPtWUGGLIz9gBNhs9qKbylw==}
 
-  '@fontsource-variable/instrument-sans@5.3.1':
-    resolution: {integrity: sha512-wzGCv+XcXpLmEGHols6perKNHgP9yzf4Qvrr2Q7z10wb2SxAHmYJDsVzXSGhBrabKMalfFHBC0zOIL6MiGkK9A==}
+  '@fontsource-variable/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-vMT6GZLekHGSS+WxmiIcIiA7rStudDPKVMNezDVonS/8cVB12vyF0bhGAHWWBJuTq4c8VYf36/N+eMLhlPsQBg==}
 
-  '@fontsource/dm-mono@5.3.1':
-    resolution: {integrity: sha512-yoXra+9ITIeHYnFfAxL99LyS3kbDsELwTDeO4V4S9NejRdZotGggEz40tr/a6zg0CO/pvLqw1FoySRgicng6Wg==}
+  '@fontsource-variable/manrope@5.3.2':
+    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+
+  '@fontsource-variable/outfit@5.3.1':
+    resolution: {integrity: sha512-o4c2iq5H9aqz5Rwq+JIG+HWDWms24n1FBPsAFp8r5a02iez7e6OYfv5bjpopzeDEhm+UC2k4azdkyMyFlLNfxg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -6005,9 +6011,11 @@ snapshots:
 
   '@fastify/busboy@3.2.4': {}
 
-  '@fontsource-variable/instrument-sans@5.3.1': {}
+  '@fontsource-variable/jetbrains-mono@5.3.1': {}
 
-  '@fontsource/dm-mono@5.3.1': {}
+  '@fontsource-variable/manrope@5.3.2': {}
+
+  '@fontsource-variable/outfit@5.3.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

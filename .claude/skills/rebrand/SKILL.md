@@ -29,7 +29,7 @@ You can keep the name `'violet'` or `'blue'` for the new scale: it's only the ke
 
 ## 3. Change the fonts
 
-The theme uses Velocity's `midnight.css` font tokens: Instrument Sans for the text (`--theme-font-sans`) and the headings (`--theme-font-display`), and DM Mono for labels and code (`--theme-font-mono`). They're registered in `fonts` in `astro.config.mjs` with the `fontsourceVariable()` helper, which self-hosts an installed `@fontsource-variable/*` package, and `fontsourceStatic()` for a font with one file per weight, such as DM Mono. `BaseLayout` renders every registered family and preloads the first, so put the body font first.
+The theme uses Velocity's `midnight.css` font tokens: Manrope for text (`--theme-font-sans`), Outfit for headings (`--theme-font-display`) and JetBrains Mono for labels and code (`--theme-font-mono`). They're registered in `fonts` in `astro.config.mjs` with the `fontsourceVariable()` helper, which self-hosts an installed `@fontsource-variable/*` package. `BaseLayout` renders every registered family and preloads the first two (the text and heading fonts), so put the body font first and the heading font second.
 
 1. Ask before installing a package, then install it: `pnpm add @fontsource-variable/inter`. The helper only reads variable packages. For a family with no variable build, use `fontProviders.fontsource()` or `fontProviders.google()`, as the comment above the helper describes.
 2. Register it, copying the weight range from `font-weight` in the package's `index.css`:
@@ -50,7 +50,7 @@ The theme uses Velocity's `midnight.css` font tokens: Instrument Sans for the te
    }
    ```
 
-4. Remove any family you stop using from `fonts` and uninstall its package. Override every token that still names a removed family (`--font-instrument-sans`, `--font-dm-mono`); otherwise that font stack becomes invalid and the text falls back to the browser default.
+4. Remove any family you stop using from `fonts` and uninstall its package. Override every token that still names a removed family (`--font-manrope`, `--font-outfit`, `--font-jetbrains-mono`); otherwise that font stack becomes invalid and the text falls back to the browser default.
 5. A wider font can push the hero's heading onto more lines: check the homepage hero on a phone, and the pill's height on a laptop (see Pages in `AGENTS.md`).
 
 Don't `@import` font CSS or add `<link>` tags for font services. CSP only allows styles from the site itself, and the preload depends on the Fonts API.

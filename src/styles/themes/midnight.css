@@ -1,8 +1,8 @@
 /* =============================================================================
    Velocity Theme - Midnight
    =============================================================================
-   Deep purple atmosphere with electric violet accents. Instrument Sans for
-   body and display, DM Mono for code, as Astro Galaxy.
+   Deep purple atmosphere with electric violet accents. Manrope for body,
+   Outfit for display, JetBrains Mono for code: Velocity's own.
 
    Dark mode is the hero. Light mode carries the purple tint gracefully.
 
@@ -90,14 +90,14 @@
   --border-invert-strong: oklch(32% 0.025 285);
 
   /* -------------------------------------------------------------------------
-     Typography — Instrument Sans (body and display) + DM Mono, as Astro Galaxy
+     Typography — Manrope (body) + Outfit (display) + JetBrains Mono, Velocity's own
      ------------------------------------------------------------------------- */
-  --theme-font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui,
+  --theme-font-sans: var(--font-manrope), ui-sans-serif, system-ui,
     -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
     Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
     'Segoe UI Symbol', 'Noto Color Emoji';
-  --theme-font-display: var(--font-instrument-sans), var(--theme-font-sans);
-  --theme-font-mono: var(--font-dm-mono), ui-monospace,
+  --theme-font-display: var(--font-outfit), var(--theme-font-sans);
+  --theme-font-mono: var(--font-jetbrains-mono), ui-monospace,
     SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New',
     monospace;
   --theme-heading-weight: 500;

@@ -412,7 +412,7 @@ html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-sp
 }
 
 /* Headings as on Astro Galaxy: the base layer (global.css) gives every
-   heading Instrument Sans at 500 with the letters a little closer
+   heading Outfit at 500 with the letters a little closer
    (--theme-heading-weight and --theme-heading-tracking in midnight.css) and
    lines at 1.1; a heading's own classes (font-bold, a tracking or leading
    class) still win, as on Galaxy. A section's heading (SectionHead) is
