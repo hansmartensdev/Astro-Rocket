@@ -2,7 +2,7 @@
 
 Instructions for AI coding agents (Claude Code, Codex, Cursor, etc.) working in this project.
 
-This project is Astro Rocket, a theme by Hans Martens: a ready-made website for a freelance web designer or developer. It's built on Astro Aurora, a theme by the same author, which is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. The theme's demo is at [astrorocket.dev](https://astrorocket.dev), its docs at [astrorocket.dev/docs](https://astrorocket.dev/docs/) and its code at [github.com/hansmartensdev/Astro-Rocket](https://github.com/hansmartensdev/Astro-Rocket). Read and follow @.agents/rules.md before changing code: Velocity's rules apply here too.
+This project is Astro Rocket, a theme by Hans Martens: a ready-made website for a freelance web designer or developer. It's built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. The theme's demo is at [astrorocket.dev](https://astrorocket.dev), its docs at [astrorocket.dev/docs](https://astrorocket.dev/docs/) and its code at [github.com/hansmartensdev/Astro-Rocket](https://github.com/hansmartensdev/Astro-Rocket). Read and follow @.agents/rules.md before changing code: Velocity's rules apply here too.
 
 Don't run `create-velocity-astro upgrade` on this project: it would replace files the theme has changed.
 
