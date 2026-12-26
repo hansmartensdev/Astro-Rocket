@@ -14,21 +14,22 @@ Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/veloci
 
 ## What's in it
 
-- **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
-- **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour and always take the other background from the section they sit in, in both modes. There are no lines between the sections: each has its own background. The footer is dark in both modes.
-- **A dark hero** on every page, the same in light and dark mode: near-black with the site's colour coming in from its top edge, faint dots and a soft glow. On the homepage it holds the site on a laptop that comes upright as it scrolls into view, with the tools under it.
-- **A full-width header** under a full-width announcement bar in the site's colour; once the page scrolls it takes a see-through background.
-- **Two colours:** violet, Astro Aurora's (the default), or blue, Astro Rocket 2.7's. The logo and the favicon are a badge in the site's colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
-- **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
-- **Search** with Pagefind: the posts' and projects' topics before anything is typed, then results as cards with filters for posts, projects and pages.
-- **Docs** at `/docs/`: how to set up the theme and make it yours, a page for each part. The footer and the demo's announcement bar link to them.
-- **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, in the site's colour or the category's, a table of contents beside each post, a reading bar, a floating share bar, related posts, comments from Giscus or Artalk, and an RSS feed.
-- **Projects:** tags, pages of twelve projects, and a page per project, built like a blog post: a gallery of pictures and videos at the top, then its title, facts and links, its text with a table of contents, and the three projects that follow it.
-- **Forms:** a contact form and a newsletter with double opt-in under each blog post, both through Resend, with a limit of five submissions a minute per address.
-- **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and what's already on the first screen fades in and rises just after the hero. Moving between pages, the new page shows at once, without a fade. Under reduced motion everything shows at once.
-- **An announcement bar** across the top of the page, above the header. The demo's always shows (`closable: false`); with `closable: true` visitors can close it.
-- **84 components** from Velocity (55 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
-- From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, light and dark mode, share images made at build time, structured data and a sitemap.
+- **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, a privacy page, search, docs and a components page.
+- **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a pale lavender. On the homepage it shows the site on a laptop that turns upright as you scroll to it.
+- **Two colours:** violet (the default) or blue, set with one setting. The logo, the favicon, the buttons and the covers follow it.
+- **Light and dark mode,** with a switch in the header. The demo opens in dark mode.
+- **Fonts:** Outfit for headings, Manrope for text and JetBrains Mono for labels and code, served from the site itself.
+- **Four languages:** English, Spanish, French or Dutch, one per site, set with one setting.
+- **Blog:** tags, pages of twelve posts, covers the theme draws from a word and an icon, a table of contents, a reading bar, a share bar, related posts, comments with Giscus or Artalk, and an RSS feed.
+- **Projects:** tags, pages of twelve projects, and a page per project with a gallery of pictures and videos, the project's facts, its write-up and three more projects.
+- **Forms:** a contact form and a newsletter under each post, both through Resend. The newsletter adds a subscriber only after they confirm their address.
+- **Search** with Pagefind.
+- **Docs** at `/docs/`: how to set up the theme and make it yours.
+- **84 components,** each shown with its code on the components page.
+- **Animations:** the hero's parts slide up when a page opens, and sections and cards rise into view as you scroll. With reduced motion set on the device, everything shows at once.
+- **An announcement bar** above the header, for news with a link.
+- **Ready for AI assistants:** an `AGENTS.md`, a rules file and seven skills for Claude Code, Codex, Cursor and others (see [Working with AI assistants](#working-with-ai-assistants)).
+- **Built on Velocity:** Astro 7, Tailwind CSS 4 and TypeScript, with a strict Content Security Policy, share images, structured data and a sitemap.
 
 ## Getting started
 

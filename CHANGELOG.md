@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The README says what the theme is:** its list under What's in it gives the pages and features in plain words, and its gallery and the demo project's gallery pictures show the theme with Velocity's fonts and the lavender heading.
 - **The hero's heading in lavender, its second line as the first:** every hero's heading is the brand's 100, a pale lavender, in place of the near-white silver; on the homepage and About "Web Designer & Developer" is set as "Astro Rocket" above it, upright at weight 500, in place of the brand's colour in italic at 400 (`RocketHero`).
 - **Every hero has both lights on every screen:** the glow at the hero's foot shows on About, Contact, Projects, a post, a project and the components page on a phone and an upright tablet too, as on the other pages; `glow="wide"` is gone from `RocketHero`.
 - **A project card's name on one line:** the word on a project card's drawn cover is 10% of the cover's width instead of 11%, so the demo's project names ("E-Commerce Store", "Freelancer Website") fit on one line (`RocketProjectCard`).
