@@ -37,7 +37,7 @@ With an `image`, the post shows that picture instead of the drawn cover.
 
 The blog shows the featured posts first, then all posts, twelve to a page. Each tag has its own page, `/blog/tag/<tag>/`. A post has a table of contents beside the text (above it on a phone), a share bar that floats at the foot of the screen while it is read, its tags, and related posts: those that share a tag with it. The blog has an RSS feed at `/rss.xml`.
 
-The reading bar along the top edge of the floating header, which fills as a visitor reads a post (and a docs page) and runs into the header's rounded corners at both ends, is `readingProgress` in the settings.
+The reading bar along the bottom edge of the header, which fills as a visitor reads a post (and a docs page), is `readingProgress` in the settings.
 
 ## Comments
 
