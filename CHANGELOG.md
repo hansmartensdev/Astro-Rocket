@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## Unreleased
 
+### Changed
+
+- **The README's banner is the blue one again:** the banner from before 3.1, on the site's blue, with "Version 3.1" (`.github/banner.webp`).
+
 ### Removed
 
 - **The demo's Documentation Site project:** its page is gone, and its old address, `/projects/docs-site/`, goes to the projects page (`src/config/redirects.mjs`).
