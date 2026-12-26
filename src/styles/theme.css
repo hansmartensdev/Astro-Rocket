@@ -411,22 +411,15 @@ html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-sp
   display: flow-root;
 }
 
-/* Headings as on Astro Galaxy: Instrument Sans at weight 500, the letters a
-   little closer (-0.035em), lines at 1.1. Outside any layer, so it also sets
-   the headings that carry font-bold or a tracking class; the hero's heading
-   and SectionHead's have their own rules (RocketHero, SectionHead). */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-}
-/* A section's heading (SectionHead), as Astro Galaxy's: a little tighter. */
+/* Headings as on Astro Galaxy: the base layer (global.css) gives every
+   heading Instrument Sans at 500 with the letters a little closer
+   (--theme-heading-weight and --theme-heading-tracking in midnight.css) and
+   lines at 1.1; a heading's own classes (font-bold, a tracking or leading
+   class) still win, as on Galaxy. A section's heading (SectionHead) is
+   Galaxy's .sh__title: 500, a little tighter, outside any layer so it wins
+   over the font-bold it carries. */
 .rk-sh__title {
+  font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1.02;
 }

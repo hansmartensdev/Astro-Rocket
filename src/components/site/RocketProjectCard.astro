@@ -41,6 +41,12 @@ const Title = level === 2 ? 'h2' : 'h3';
 </a>
 
 <style>
+  /* The cover's word a little smaller on a project card than on a post's
+     card (10% of the cover's width against 11%), so a project's name, such
+     as "E-Commerce Store", stays on one line. */
+  .rpc :global(.fx-cover__label) {
+    font-size: clamp(1rem, 10cqi, 4.75rem);
+  }
   .rpc {
     display: flex;
     flex-direction: column;
