@@ -31,7 +31,7 @@ const en = {
   announcement: {
     label: 'Announcement',
     /** The demo's bar: switch it off in aurora.config.mjs → announcement.show. */
-    first: { tag: 'New', title: 'Astro Rocket v3.0', text: 'Get it on GitHub and give the theme a star' },
+    first: { tag: 'New', title: 'Astro Rocket v3.1', text: 'Get it on GitHub and give the theme a star' },
     docs: { title: 'Docs', text: 'How to set up Astro Rocket and make it yours.' },
   },
 

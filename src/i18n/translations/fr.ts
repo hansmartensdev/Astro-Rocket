@@ -27,7 +27,7 @@ const fr: SiteStrings = {
     label: 'Annonce',
     first: {
       tag: 'Nouveau',
-      title: 'Astro Rocket v3.0',
+      title: 'Astro Rocket v3.1',
       text: 'Récupérez-le sur GitHub et donnez une étoile au thème',
     },
     docs: { title: 'Docs', text: "Comment installer Astro Rocket et l'adapter à votre site." },
