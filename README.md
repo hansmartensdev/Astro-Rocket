@@ -16,8 +16,8 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 
 - **Astro Rocket 2.7's design, rebuilt:** every page is a hero and then sections, each with the same spacing, a centred heading with a pill above it, 2.7's tiles and cards, one width, and taking turns on two backgrounds. Dark and light mode are the same layout in different colours.
 - **A calm page:** no moving light or patterns behind it. The sections take turns on two quiet backgrounds, and cards have an edge in the site's colour and always take the other background from the section they sit in, in both modes. There are no lines between the sections: each has its own background. The footer is dark in both modes.
-- **A hero in the site's colour** on every page, the same in light and dark mode: a gradient from the colour's bright 500 into its 950.
-- **A floating header** with no background at the top of the page; its capsule comes in as soon as the page scrolls.
+- **A dark hero** on every page, the same in light and dark mode: near-black with the site's colour coming in from its top edge, faint dots and a soft glow. On the homepage it holds the site on a laptop that comes upright as it scrolls into view, with the tools under it.
+- **A full-width header** under a full-width announcement bar in the site's colour; once the page scrolls it takes a see-through background.
 - **One colour:** blue, Astro Rocket 2.7's. The logo and the favicon are a badge in that colour: a rocket while the site is called Astro Rocket, the first letter of your site's name once you put in your own, or your own logo.
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, Privacy, search, and a components page.
 - **Search** with Pagefind: the posts' and projects' topics before anything is typed, then results as cards with filters for posts, projects and pages.
@@ -26,7 +26,7 @@ Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/veloci
 - **Projects:** tags, pages of twelve projects, and a page per project, built like a blog post: a gallery of pictures and videos at the top, then its title, facts and links, its text with a table of contents, and the three projects that follow it.
 - **Forms:** a contact form and a newsletter with double opt-in under each blog post, both through Resend, with a limit of five submissions a minute per address.
 - **2.7's animations:** the hero's parts slide up one after another and the header drops in when a visitor arrives; sections, tiles and cards rise into view as they're scrolled to, cards in a row one after another, and what's already on the first screen fades in and rises just after the hero. Moving between pages, the new page shows at once, without a fade. Under reduced motion everything shows at once.
-- **An announcement bar** above the header. The demo's always shows (`closable: false`); with `closable: true` visitors can close it.
+- **An announcement bar** across the top of the page, above the header. The demo's always shows (`closable: false`); with `closable: true` visitors can close it.
 - **84 components** from Velocity (55 UI components, 10 patterns, 15 page sections and more), listed in `component-registry.json` and shown live on the components page.
 - From Velocity: Astro 7, Tailwind CSS 4, TypeScript, a strict Content Security Policy, light and dark mode, share images made at build time, structured data and a sitemap.
 

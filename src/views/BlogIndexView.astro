@@ -135,29 +135,32 @@ const showFeatured = !tag && page === 1 && featured.length > 0;
     gap: 10px;
     margin-top: 36px;
   }
+  /* The tags: outlines on the hero's dark ground; the chosen one filled
+     in the site's colour. */
   .bl-tag {
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    border: 1px solid color-mix(in oklch, var(--brand-400) 35%, transparent);
+    border: 1px solid var(--rk-edge);
     border-radius: 999px;
-    /* Solid, the brand's 700 like the hero's pill, so the hero's grid
-       doesn't show through. */
-    background: var(--brand-700);
+    background: transparent;
     font-size: 14px;
     font-weight: 500;
-    color: oklch(86% 0.018 var(--rk-hue));
+    color: var(--rk-grey);
     text-decoration: none;
     transition: border-color 0.2s;
   }
-  .bl-tag:hover,
-  .bl-tag[aria-current='page'] {
-    border-color: var(--brand-400);
+  .bl-tag:hover {
+    border-color: color-mix(in oklch, var(--rk-grey) 45%, transparent);
   }
   .bl-tag[aria-current='page'] {
-    /* The chosen tag: the hero's silver for its words, with its lit edge. */
-    color: oklch(94% 0.012 var(--rk-hue));
+    border-color: transparent;
+    background: var(--brand-600);
+    color: #fff;
+  }
+  .bl-tag[aria-current='page'] .bl-tag__count {
+    color: #fff;
   }
   .bl-tag:focus-visible,
   .bl-page:focus-visible {
@@ -166,7 +169,7 @@ const showFeatured = !tag && page === 1 && featured.length > 0;
   }
   .bl-tag__count {
     font-size: 12px;
-    color: var(--color-foreground-muted);
+    color: var(--rk-grey-muted);
   }
   .bl-featured {
     display: grid;

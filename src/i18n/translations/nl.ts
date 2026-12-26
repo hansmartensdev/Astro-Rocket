@@ -393,6 +393,7 @@ const nl: SiteStrings & UIStrings = {
   },
   portfolio: {
     hero: {
+      shotAlt: 'De homepage van deze website op een laptop',
       badge: 'Beschikbaar voor nieuwe projecten',
       role: 'Webdesigner & -developer',
       lead: 'Ik ontwerp en bouw snelle, mooie websites met Astro, van de eerste schets tot de dag dat de site live gaat.',

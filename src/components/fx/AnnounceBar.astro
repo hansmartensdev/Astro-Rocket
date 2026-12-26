@@ -2,11 +2,12 @@
 /**
  * AnnounceBar: the bar above the header for launches and news.
  *
- * A capsule above the floating header, in the header's own dark glass, with
- * the hero's colour running behind both: one or two announcements side by
- * side, divided by a thin line. Each is one link: an optional label ("New"), a
- * bold title, a short line and an arrow. On a page without a hero in light
- * mode the capsule is the brand's 700, so it doesn't turn grey on white. On a phone only the label and title show,
+ * A strip in the site's colour in both modes: one even sweep from left to
+ * right, the brand's 800 into its 600 and on into the 600 eight points
+ * lighter at the right end, with white text and a near-black label. White keeps 4.5:1 on every part of
+ * it (4.7:1 at its lightest, with violet). One or two
+ * announcements sit side by side, divided by a thin line. Each is one link: an
+ * optional label ("NEW"), a bold title, a short line and an arrow. Below 900px only the label and title show,
  * and only the first announcement, centred like the rest. With `closable`, a
  * close button hides the bar, and it stays closed for this `id`
  * (localStorage); give each new announcement a new id. Without it there's no
@@ -25,8 +26,8 @@ interface Item {
   key: string;
   /** Optional Lucide icon in place of the label. */
   icon?: string;
-  /** A Lucide icon after the item's text (the demo's star after "give the theme a star"). */
-  textIcon?: string;
+    /** A Lucide icon after the item's text. */
+    textIcon?: string;
 }
 
 interface Props {
@@ -81,10 +82,14 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
 <style>
   .fx-announce {
     position: relative;
-    /* Padding, not the capsule's margin, so the bar's measured height
-       (--announce-h) includes the space above the capsule. */
-    padding-top: 12px;
     color: #fff;
+    background: var(--brand-600);
+    background: linear-gradient(
+      90deg in oklch,
+      var(--brand-800) 0%,
+      var(--brand-600) 45%,
+      oklch(from var(--brand-600) calc(l + 0.08) c h) 100%
+    );
     font-size: 14px;
   }
   .fx-announce[hidden] {
@@ -95,30 +100,13 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     align-items: center;
     justify-content: center;
     gap: 18px;
-    width: fit-content;
-    max-width: calc(100% - 2rem);
+    max-width: 72rem;
     margin: 0 auto;
-    padding: 5px 14px 5px 5px;
-    /* No visible edge: even a faint one read as a coloured line along the
-       top against the bright hero. Transparent, so the capsule keeps its
-       size, and the gradient starts at the outer edge (background-origin
-       below): sized to the inside, it repeated into the border, its dark
-       foot along the top and its light top along the foot, a rim all round. */
-    border: 1px solid transparent;
-    border-radius: 999px;
-    /* The floating header's glass (SiteHeader), the same edge and blur,
-       with a little more of the site's hue and a little less see-through:
-       the bar sits on the hero's brightest part, and plain grey glass there
-       turned greyish-cyan. This comes out at the header's own colour
-       (measured on blue: bar #014080, header #0a4080). */
-    background: linear-gradient(oklch(24% 0.06 var(--rk-hue) / 0.6), oklch(14% 0.05 var(--rk-hue) / 0.6));
-    background-origin: border-box;
-    box-shadow: 0 10px 28px -14px rgb(0 0 0 / 0.6);
-    -webkit-backdrop-filter: blur(22px) saturate(1.6);
-    backdrop-filter: blur(22px) saturate(1.6);
+    padding: 9px 52px;
   }
-  :global(html:not(.dark):not(:has(.rk-hero))) .fx-announce__inner {
-    background: var(--brand-700);
+  /* No close button: the same space on both sides. */
+  .fx-announce--fixed .fx-announce__inner {
+    padding-inline: 16px;
   }
   .fx-announce__link {
     display: inline-flex;
@@ -128,9 +116,15 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     color: inherit;
     text-decoration: none;
   }
-  .fx-announce__link:hover b {
+  /* The title is underlined, so the bar reads as a link; the line thickens
+     on hover. */
+  .fx-announce__link b {
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+  }
+  .fx-announce__link:hover b {
+    text-decoration-thickness: 2px;
   }
   .fx-announce__link:focus-visible,
   .fx-announce__close:focus-visible {
@@ -140,23 +134,22 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
   }
   .fx-announce__tag {
     flex: none;
-    padding: 2px 9px;
+    padding: 2px 10px;
     border-radius: 999px;
-    /* The hero's soft silver, as its heading and light button. */
-    background: oklch(94% 0.012 var(--rk-hue));
-    box-shadow: inset 0 0 0 1px oklch(82% 0.018 var(--rk-hue));
-    color: oklch(16% 0.03 var(--rk-hue));
-    font-size: 12px;
-    font-weight: 700;
+    /* Near-black with a trace of the site's colour, as the header below. */
+    background: oklch(14% 0.02 var(--rk-hue));
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .fx-announce__link b {
+    font-weight: 600;
   }
   .fx-announce__more {
-    color: rgb(255 255 255 / 0.9);
-  }
-  /* An icon after the text, on its line, in the text's colour. */
-  .fx-announce__more :global(.fx-announce__text-icon) {
-    display: inline-block;
-    margin-left: 0.3em;
-    vertical-align: -0.15em;
+    color: #fff;
   }
   .fx-announce__link :global(.fx-announce__arrow) {
     flex: none;
@@ -172,8 +165,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
   }
   .fx-announce__close {
     position: absolute;
-    /* Level with the capsule, below the bar's 12px of padding. */
-    top: calc(50% + 6px);
+    top: 50%;
     right: 12px;
     display: grid;
     place-items: center;
@@ -195,12 +187,24 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     .fx-announce__second {
       display: none;
     }
-
+    /* Centred on a phone too; the close button's space is kept on both
+       sides, so the text stays in the middle. */
+    .fx-announce__inner {
+      padding: 9px 50px;
+    }
+    .fx-announce--fixed .fx-announce__inner {
+      padding: 9px 16px;
+    }
+  }
+  .fx-announce__more :global(.fx-announce__text-icon) {
+    display: inline-block;
+    margin-left: 0.3em;
+    vertical-align: -0.15em;
   }
 </style>
 
 <script>
-  const key = (id: string) => `aurora-announcement:${id}`;
+  const key = (id: string) => `announcement:${id}`;
 
   function initAnnounce() {
     document.querySelectorAll<HTMLElement>('[data-announce]').forEach((bar) => {

@@ -128,9 +128,10 @@ const postSchema = createBlogPostSchema({
     size="page"
     entry
     overlap
+    glow="wide"
     id="post-title"
     badge={t(`blogPage.categories.${category}`)}
-    badgeIcon={iconFor(category, icon)}
+    icon={iconFor(category, icon)}
     lines={[title]}
     lead={description}
   >

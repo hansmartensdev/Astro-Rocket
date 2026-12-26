@@ -18,6 +18,8 @@ import RocketHero from '@/components/site/RocketHero.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import CountUp from '@/components/fx/CountUp.astro';
 import Ticker from '@/components/fx/Ticker.astro';
+import { Image } from 'astro:assets';
+import heroShot from '@/assets/hero/rocket.webp';
 import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
@@ -100,6 +102,8 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   <RocketHero
     badge={t('portfolio.hero.badge')}
     pulse
+    badgeIcon="brand-astro"
+    highlight
     lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
     lead={t('portfolio.hero.lead')}
   >
@@ -123,7 +127,20 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
         {t('portfolio.hero.secondary')}
       </Button>
     </div>
-    <div class="rk-hero-stack" aria-hidden="true"><Ticker items={ticker} /></div>
+    <div class="hm-hero-shot">
+      <span class="hm-hero-tilt"><Image
+        src={heroShot}
+        alt={t('portfolio.hero.shotAlt')}
+        widths={[640, 960, 1280, 1600, 2400]}
+        sizes="(min-width: 1064px) 900px, calc((100vw - 65px) * 0.9)"
+        loading="eager"
+        decoding="async"
+      /></span>
+    </div>
+    <div class="hm-hero-tools">
+      <p class="hm-hero-tools__label">{t('about.tools.title')}</p>
+      <Ticker items={ticker} fit />
+    </div>
   </RocketHero>
 
   {/* ---------- Services: three tiles to the Services page ---------- */}
@@ -238,12 +255,6 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
 </LandingLayout>
 
 <style>
-  /* The stack strip at the foot of the hero, as in 2.7. */
-  .rk-hero-stack {
-    margin-top: var(--space-16);
-    width: min(72rem, 100vw);
-    margin-inline: calc(50% - min(36rem, 50vw));
-  }
   /* The hero's two buttons: round, each with an icon for where it leads
      (layers for the projects, or a person for About; a letter for contact)
      and an arrow. A pair: both as wide as the wider one side by side; on a phone
@@ -273,11 +284,176 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       width: 100%;
     }
   }
-  /* The logos on the hero's dark ground: the grey of the names beside them,
-     on a lighter disc. */
-  .rk-hero-stack :global(.fx-ticker__logo) {
-    background: rgb(255 255 255 / 0.14);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
-    color: var(--color-foreground-secondary);
+  /* The picture at the foot of the hero: the site's homepage on a laptop,
+     on a see-through ground (src/assets/hero/rocket.webp: the page taken at
+     1440 x 900 in dark mode). 900px wide on a desktop, 90% of the column
+     below that. The hero has no bottom padding, so the picture keeps its
+     own room above the tools. */
+  .hm-hero-shot {
+    display: block;
+    margin-top: var(--space-16);
+    padding-bottom: clamp(56px, 7vw, 96px);
+    width: min(900px, calc((100% - 25px) * 0.9));
+    margin-inline: auto;
+    position: relative;
+    isolation: isolate;
+  }
+  /* A glow of its own behind the laptop, wider than the picture and
+     reaching below it, so the laptop sits in the hero's light. */
+  .hm-hero-shot::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4% -18% -6%;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--brand-500) 30%, transparent), transparent);
+    pointer-events: none;
+  }
+  /* The laptop leans back, turning on its top edge so it keeps the same
+     space under the buttons as a flat picture, and comes upright as it
+     scrolls into view (from when most of it shows): CSS scroll-driven
+     animation, no script. Browsers without it show it upright; reduced
+     motion keeps it still, leaning back. */
+  .hm-hero-tilt {
+    display: block;
+    perspective: 1800px;
+  }
+  .hm-hero-shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 0;
+    transform: rotateX(18deg) scale(0.94);
+  }
+  @supports (animation-timeline: view()) {
+    .hm-hero-shot :global(img) {
+      /* Longhands: the CSS minifier folds the `animation` shorthand and
+         animation-timeline into one `animation`, which browsers reject. */
+      animation-name: hm-straighten;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 65%;
+    }
+  }
+  @supports not (animation-timeline: view()) {
+    .hm-hero-shot :global(img) {
+      transform: none;
+    }
+  }
+  @keyframes hm-straighten {
+    to {
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-hero-shot :global(img) {
+      animation: none;
+    }
+  }
+  /* On a phone held upright the laptop sits on a deep panel in the site's
+     colour (the brand's 700 into its 950, so it sits quietly in the dark
+     hero), lit softly from the top and from both bottom corners, 16:11 with
+     rounded corners, 12px from the screen's edges, the laptop whole in the
+     middle, leaning back 8° and still, with a soft shadow under it. It
+     doesn't straighten as it scrolls there: browsers that can't do the
+     scroll-driven animation showed it upright, so every phone shows it the
+     same. The panel is the same in both modes, as the hero. */
+  @media (max-width: 767px) and (orientation: portrait) {
+    .hm-hero-shot {
+      overflow: hidden;
+      width: calc(100% + 24px);
+      margin-inline: -12px;
+      aspect-ratio: 16 / 11;
+      padding-bottom: 0;
+      border-radius: 22px;
+      /* Three soft lights over the deep ground: a paler one from the top,
+         and one from each bottom corner. */
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, color-mix(in oklch, var(--brand-300) 30%, transparent), transparent 100%),
+        radial-gradient(ellipse 55% 60% at 0% 100%, color-mix(in oklch, var(--brand-400) 32%, transparent), transparent 100%),
+        radial-gradient(ellipse 55% 60% at 100% 100%, color-mix(in oklch, var(--brand-400) 32%, transparent), transparent 100%),
+        linear-gradient(to bottom, color-mix(in srgb, var(--brand-950) 30%, var(--brand-700)), var(--brand-950));
+    }
+    /* The room under the panel is the hero's own padding, so its dark
+       ground runs on under the panel in both modes. */
+    :global(.rk-hero.rk-hero--full:has(.hm-hero-shot)) {
+      padding-bottom: 56px;
+    }
+    /* No glow behind the laptop here: the panel is its own ground. */
+    .hm-hero-shot::before {
+      display: none;
+    }
+    .hm-hero-tilt {
+      position: absolute;
+      top: 51.8%;
+      left: 50%;
+      width: 95.5%;
+      translate: -50% -50%;
+      perspective: 1200px;
+    }
+    .hm-hero-shot :global(img) {
+      animation: none;
+      transform: rotateX(8deg) scale(0.97);
+      transform-origin: 50% 50%;
+      filter: drop-shadow(0 30px 40px rgb(0 3 28 / 0.55));
+    }
+  }
+  /* With the laptop, the hero is taller than a laptop's window, so from
+     1024px it takes the other pages' top padding (.rk-hero--page in
+     RocketHero): its pill sits at the same height as theirs on every
+     window. */
+  @media (min-width: 1024px) {
+    :global(main .rk-hero.rk-hero--full) {
+      padding-top: clamp(72px, calc(50vh - 329px - var(--announce-h) / 2), 120px);
+    }
+  }
+  /* What I work with, at the foot of the hero under the laptop: a small
+     grey label in the mono font and the tools running under it, small and
+     grey too, so the hero stays calm. */
+  .hm-hero-tools {
+    padding-bottom: clamp(48px, 6vw, 80px);
+    width: min(64rem, 100%);
+    min-width: 0;
+    margin-inline: auto;
+    text-align: center;
+    /* The running row is wider than the screen: it mustn't widen the hero. */
+    contain: inline-size;
+  }
+  .hm-hero-tools__label {
+    margin: 0 0 18px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rk-grey-subtle);
+  }
+  .hm-hero-tools :global(.fx-ticker .fx-ticker__list li) {
+    padding-right: 2.5rem;
+    font-size: 1.05rem;
+    color: var(--rk-grey-muted);
+  }
+  .hm-hero-tools :global(.fx-ticker .fx-ticker__list li::after) {
+    width: 7px;
+    height: 7px;
+    margin-left: 2.5rem;
+  }
+  .hm-hero-tools :global(.fx-ticker .fx-ticker__logo) {
+    width: 44px;
+    height: 44px;
+    margin-right: 14px;
+    scale: 0.8;
+    opacity: 0.8;
+  }
+  .hm-hero-tools :global(.fx-ticker .fx-ticker__logo svg) {
+    width: 22px;
+    height: 22px;
+  }
+  /* On a phone held upright the laptop's panel has no room under it, so
+     the tools keep their own; the hero's padding (56px) follows them. */
+  @media (max-width: 767px) and (orientation: portrait) {
+    .hm-hero-tools {
+      margin-top: 48px;
+      padding-bottom: 0;
+    }
   }
 </style>
