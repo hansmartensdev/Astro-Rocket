@@ -977,6 +977,33 @@ const head = (id: string) => {
 </script>
 
 <style>
+  /* The page sections take the theme's own two backgrounds, as every other
+     page does: the alternating sections the second background (--rk-alt),
+     the others the page's own; cards and placeholder fills are the other of
+     the two from what's behind them. The inverted band is the hero's
+     near-black, with its light colours in the site's hue. Without this
+     they'd show Velocity's own violet greys next to the theme's blue ones. */
+  .cmp__sections {
+    --color-background-secondary: var(--rk-alt);
+    --color-card: var(--rk-alt);
+    --color-muted: var(--rk-alt);
+    /* Velocity's muted grey is too faint on --rk-alt: the theme's own muted
+       grey keeps 4.5:1 on both of its backgrounds. */
+    --color-muted-foreground: var(--color-foreground-muted);
+    --surface-invert: oklch(13% 0.018 var(--rk-hue));
+    --surface-invert-secondary: oklch(18% 0.03 var(--rk-hue));
+    --surface-invert-tertiary: oklch(24% 0.028 var(--rk-hue));
+    --on-invert: oklch(94% 0.012 var(--rk-hue));
+    --on-invert-secondary: oklch(80% 0.02 var(--rk-hue));
+    --on-invert-muted: oklch(70% 0.015 var(--rk-hue));
+    --border-invert: oklch(24% 0.03 var(--rk-hue));
+    --border-invert-strong: oklch(32% 0.025 var(--rk-hue));
+  }
+  .cmp__sections :global(.bg-background-secondary) {
+    --color-card: var(--color-background);
+    --color-muted: var(--color-background);
+  }
+
   /* AspectRatio's sample: a tile that fills the ratio. */
   .cmp-ratio {
     display: grid;
