@@ -154,7 +154,11 @@ const actions = [
     bar.dataset.heightInit = 'true';
     const root = document.documentElement;
     new ResizeObserver(([entry]) => {
-      const height = Math.round(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height);
+      // The exact height, not rounded: the bar can be a fraction of a pixel
+      // taller than a whole number (40.39px), and a rounded --announce-h
+      // left that fraction of the bar showing above the stuck header, a
+      // thin line in the site's colour on a high-density screen.
+      const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
       root.style.setProperty('--announce-h', `${height}px`);
     }).observe(bar);
   }

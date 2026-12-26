@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **No line above the stuck header:** the script that measures the announcement bar rounded its height (40.39px to 40px), so a fraction of the bar stayed above the header once it stuck to the top, a thin violet line on a high-density screen. It takes the exact height now (`SiteHeader`).
 - **Headings as on Astro Galaxy:** Galaxy's heading weight (500) and spacing were forced onto every heading, so the closing band, a post's headings, About's heading, Related posts and Subscribe lost their bold. They're now Galaxy's default, as on Galaxy, and a heading's own `font-bold` or spacing wins again (`theme.css`).
 
 ### Changed
