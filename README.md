@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.0, 4 languages, MIT licence." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.1, 4 languages, MIT licence." width="100%"></p>
 
 <p align="center"><a href="https://hansmartens.dev/themes/">Check out my premium themes</a></p>
 
@@ -8,7 +8,7 @@ A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made webs
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
-Astro Rocket 3.0 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
+Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
 <p align="center"><img src=".github/gallery.webp" alt="The Astro Rocket demo on a laptop, one page after another: the homepage, the projects, the components page and a blog post." width="80%"></p>
 
