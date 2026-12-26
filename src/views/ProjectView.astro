@@ -208,6 +208,12 @@ const breadcrumbs = [
     border-bottom: 1px solid var(--color-card-border);
     border-radius: 0;
   }
+  /* The cover's word at 10% of the cover's width, as on a project's card
+     (RocketProjectCard), so a name such as "E-Commerce Store" stays on one
+     line on a phone too. */
+  :global(.pv-card .fx-cover__label) {
+    font-size: clamp(1rem, 10cqi, 4.75rem);
+  }
   :global(.post-cover) {
     height: clamp(220px, 34vw, 400px);
     border: 1px solid var(--color-card-border);
