@@ -327,7 +327,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
      400, in the brand's 400, which keeps 4.1:1 (large text) over the
      brightest part of the hero's light. */
   .rk-hero__line--soft {
-    color: var(--brand-400);
+    /* A step lighter than the brand's 400 (6 points lighter, a little less
+       strong): brighter on the dark hero, still a full violet (or blue). */
+    color: oklch(from var(--brand-400) calc(l + 0.06) calc(c - 0.035) h);
     font-style: italic;
     font-weight: 400;
   }

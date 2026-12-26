@@ -14,11 +14,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **A project's cover on a phone:** the drawn cover at the top of a project's page sets its word at 10% of the cover's width, as a project's card does, so a name such as "E-Commerce Store" stays on one line on a phone too (`ProjectView`).
 - **No line above the stuck header:** the script that measures the announcement bar rounded its height (40.39px to 40px), so a fraction of the bar stayed above the header once it stuck to the top, a thin violet line on a high-density screen. It takes the exact height now (`SiteHeader`).
 - **Headings as on Astro Galaxy:** Galaxy's heading weight (500) and spacing were forced onto every heading, so the closing band, a post's headings, About's heading, Related posts and Subscribe lost their bold. They're now Galaxy's default, as on Galaxy, and a heading's own `font-bold` or spacing wins again (`theme.css`).
 
 ### Changed
 
+- **A lighter second line in the hero:** "Web Designer & Developer" on the homepage and About is a step lighter than the brand's 400 (6 points lighter, a little less strong), so it stands out more on the dark hero; it keeps 5.15:1 against the hero at its lowest, on a phone (`RocketHero`).
 - **Every hero has both lights on every screen:** the glow at the hero's foot shows on About, Contact, Projects, a post, a project and the components page on a phone and an upright tablet too, as on the other pages; `glow="wide"` is gone from `RocketHero`.
 - **About's heading as the homepage's:** its second line, "Web Designer & Developer", is in the same violet italic (`highlight` on About's `RocketHero`).
 - **A project card's name on one line:** the word on a project card's drawn cover is 10% of the cover's width instead of 11%, so the demo's project names ("E-Commerce Store", "Freelancer Website") fit on one line (`RocketProjectCard`).
