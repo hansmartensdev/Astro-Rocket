@@ -12,7 +12,7 @@ const nl: SiteStrings & UIStrings = {
   meta: {
     portfolio: {
       title: 'Gratis open-source Astro 7 thema',
-      description: 'Een gratis, razendsnel Astro 7-startthema om alles op te bouwen.',
+      description: 'Een gratis, razendsnel en productieklaar Astro 7-thema voor webdesigners en -developers.',
     },
     newsletter: {
       title: 'Bevestig je aanmelding',

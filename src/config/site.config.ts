@@ -72,7 +72,7 @@ export interface SiteConfig {
 
 const siteConfig: SiteConfig = {
   name: 'Astro Rocket',
-  description: 'A free, lightning-fast Astro 7 starter theme to build anything on.',
+  description: 'A free, lightning-fast, production-ready Astro 7 theme for web designers and developers.',
   url: SITE_URL || 'https://astrorocket.dev',
   // The demo opens in dark mode; visitors can still switch with the toggle
   defaultTheme: 'dark',

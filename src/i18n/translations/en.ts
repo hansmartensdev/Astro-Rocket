@@ -16,7 +16,7 @@ const en = {
   meta: {
     portfolio: {
       title: 'Free open-source Astro 7 theme',
-      description: 'A free, lightning-fast Astro 7 starter theme to build anything on.',
+      description: 'A free, lightning-fast, production-ready Astro 7 theme for web designers and developers.',
     },
     newsletter: {
       title: 'Confirm your subscription',
