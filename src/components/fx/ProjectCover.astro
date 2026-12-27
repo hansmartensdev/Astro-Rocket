@@ -80,9 +80,15 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
     mask-image: radial-gradient(ellipse at center, #000 45%, transparent 100%);
   }
   /* The large cover at the top of a post or a project: Astro Rocket 2.7's
-     lines, 60px apart. */
+     lines, 60px apart; on a phone held upright (below 640px), where the
+     cover is only about 350px wide, 24px apart, about the cards' grid. */
   .fx-cover--grid::after {
     background-size: 60px 60px;
+  }
+  @media (max-width: 639px) {
+    .fx-cover--grid::after {
+      background-size: 24px 24px;
+    }
   }
   /* The corner marks: a thin light frame with rounded corners, drawn only at
      its four corners. */
