@@ -23,7 +23,7 @@ gallery:
   - src: "../../../assets/projects/astro-rocket-components.webp"
     alt: "The components page in dark mode, with its index and the Button component, on a laptop"
   - src: "../../../assets/projects/astro-rocket-post.webp"
-    alt: "A blog post's hero and cover in light mode, on a laptop"
+    alt: "A blog post's hero and cover in dark mode, with the hero's light behind the cover, on a laptop"
 featured: true
 order: 0
 locale: en
