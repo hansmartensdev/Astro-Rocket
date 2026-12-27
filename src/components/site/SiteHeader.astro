@@ -35,7 +35,7 @@ const { hero = false, ...props } = Astro.props;
 const bar = aurora.announcement;
 // The search icon opens the search page (Pagefind); the phone menu has its
 // own search field as well. Where the GitHub icon was, the palette button
-// steps the site through violet, blue and emerald (ColorToggle, colorSwitch in
+// opens a panel to pick violet, blue or emerald (ColorToggle, colorSwitch in
 // aurora.config.mjs), on every screen; GitHub stays in the footer's Find me.
 const actions = [
   { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true },

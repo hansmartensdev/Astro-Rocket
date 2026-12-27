@@ -48,13 +48,14 @@ const nl: SiteStrings & UIStrings = {
     features: 'Functies',
     docs: 'Documentatie',
   },
-  // The palette button in the header (site/ColorToggle.astro): its label says
-  // what a click does.
+  // The palette button in the header and its panel (site/ColorToggle.astro).
   colourSwitch: {
-    to: {
-      violet: 'Kleur wisselen naar violet',
-      blue: 'Kleur wisselen naar blauw',
-      emerald: "Kleur wisselen naar smaragd",
+    label: "Kies de kleur van de site",
+    title: 'Kleur',
+    names: {
+      violet: 'Violet',
+      blue: 'Blauw',
+      emerald: 'Smaragd',
     },
   },
   footer: {

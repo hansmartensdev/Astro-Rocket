@@ -46,13 +46,14 @@ const en = {
     github: 'Astro Rocket on GitHub',
   },
 
-  // The palette button in the header (site/ColorToggle.astro): its label says
-  // what a click does.
+  // The palette button in the header and its panel (site/ColorToggle.astro).
   colourSwitch: {
-    to: {
-      violet: 'Switch the colour to violet',
-      blue: 'Switch the colour to blue',
-      emerald: "Switch the colour to emerald",
+    label: "Choose the site's colour",
+    title: 'Colour',
+    names: {
+      violet: 'Violet',
+      blue: 'Blue',
+      emerald: 'Emerald',
     },
   },
   footer: {

@@ -16,7 +16,7 @@ Astro Rocket comes in three colours: violet, Astro Aurora's, which the demo uses
 color: 'violet', // or 'blue' or 'emerald'
 ```
 
-The palette button in the header lets a visitor switch between the three as well: violet, blue, emerald and back. The browser remembers the choice for the next page. Set `colorSwitch: false` to take the button away and keep the site in your own colour.
+The palette button in the header lets a visitor choose between the three as well: it opens a small panel with each colour and its name. The browser remembers the choice for the next page. Set `colorSwitch: false` to take the button away and keep the site in your own colour.
 
 ## What follows the colour
 
