@@ -4,7 +4,7 @@
 
 # Astro Rocket
 
-A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in violet, blue or emerald and in one of four languages. Put your own name in place of "Astro Rocket" and change the text.
+A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made website for a freelance web designer or developer. A homepage, Services, Projects, a blog, About, Contact and a privacy page, in violet or blue and in one of four languages. Put your own name in place of "Astro Rocket" and change the text.
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
@@ -15,8 +15,8 @@ Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/veloci
 ## What's in it
 
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, a privacy page, search, docs and a components page.
-- **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a pale lavender. On the homepage it shows the site on a laptop that turns upright as you scroll to it.
-- **Three colours:** violet (the default), blue or emerald, set with one setting. The logo, the favicon, the buttons and the covers follow it, and a palette button in the header lets a visitor switch between them.
+- **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a near-white silver. On the homepage it shows the site on a laptop that turns upright as you scroll to it.
+- **Two colours:** violet (the default) or blue, set with one setting. The logo, the favicon, the buttons and the covers follow it.
 - **Light and dark mode,** with a switch in the header. The demo opens in dark mode.
 - **Fonts:** Outfit for headings, Manrope for text and JetBrains Mono for labels and code, served from the site itself.
 - **Four languages:** English, Spanish, French or Dutch, one per site, set with one setting.
@@ -62,8 +62,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
-| `color` | The site's colour: `'violet'`, `'blue'` or `'emerald'` |
-| `colorSwitch` | The palette button in the header that lets a visitor switch the colour |
+| `color` | The site's colour: `'violet'` or `'blue'` |
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |

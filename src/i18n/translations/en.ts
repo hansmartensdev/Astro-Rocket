@@ -46,16 +46,6 @@ const en = {
     github: 'Astro Rocket on GitHub',
   },
 
-  // The palette button in the header and its panel (site/ColorToggle.astro).
-  colourSwitch: {
-    label: "Choose the site's colour",
-    title: 'Colour',
-    names: {
-      violet: 'Violet',
-      blue: 'Blue',
-      emerald: 'Emerald',
-    },
-  },
   footer: {
     backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Rocket by Hans Martens".

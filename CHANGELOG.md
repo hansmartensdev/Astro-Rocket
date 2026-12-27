@@ -10,8 +10,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- **A colour switch in the header:** a palette button, in place of the GitHub icon and on every screen, opens a small panel with the site's colours, violet, blue and emerald, each with a round swatch and its name and the one in use ticked; a click on one switches the site to it. Every brand element follows at once, also the browser's toolbar colour, the favicon (the build writes `favicon-<colour>.svg` for each) and the homepage's laptop picture, which has a version per colour (`rocket-blue.webp`, `rocket-emerald.webp`). The browser keeps the choice as `color` in localStorage while it differs from your `color`, and the privacy page says so in the four languages. `colorSwitch: false` in `aurora.config.mjs` takes the button away. Your GitHub link stays in the footer.
-- **Emerald as a third colour:** `color: 'emerald'` (hue 163), with its scale in `theme.css` and its hex values in `colors.mjs`. Measured in both modes, on a desktop and a phone: every text keeps 4.5:1.
 - **A rocket before "Astro Rocket v3.1" in the announcement bar:** `titleIcon` on an announcement puts a Lucide icon before its title (`AnnounceBar`, `aurora.config.mjs`).
 - **The light at the foot of a blog post's hero rises from behind the cover:** the hero's glow sits just under the cover's top edge and is wider than the cover, so it shows above and beside it, as the other pages' heroes have their light at the foot (`.rk-hero--overlap .rk-hero__glow` in `RocketHero`).
 - **The homepage's and About's heading highlight the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView` and `AboutView`).
@@ -19,7 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
-- **The announcement bar in blue:** its lighter right end left the white text at 3.9:1 in blue. The end now lifts less in blue and emerald (`--rk-bar-lift`), so white keeps 4.5:1 in every colour.
+- **The announcement bar in blue:** its lighter right end left the white text at 3.9:1 in blue. The end now lifts less in blue (`--rk-bar-lift`), so white keeps 4.5:1 in both colours.
 - **No gap above the stuck header:** with the bar's exact height, a browser that rounds the stuck block to whole device pixels could leave a sliver of the page showing above the header, on a phone and on posts and projects. The block now sticks 1px higher, with the header's top pixel above the screen, so neither the bar's edge nor the page can show there (`SiteHeader`).
 - **A project's cover on a phone:** the drawn cover at the top of a project's page sets its word at 10% of the cover's width, as a project's card does, so a name such as "E-Commerce Store" stays on one line on a phone too (`ProjectView`).
 - **No line above the stuck header:** the script that measures the announcement bar rounded its height (40.39px to 40px), so a fraction of the bar stayed above the header once it stuck to the top, a thin violet line on a high-density screen. It takes the exact height now (`SiteHeader`).
@@ -27,11 +25,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The hero's heading in silver again:** every hero's heading is a near-white silver with a trace of the site's colour, in place of the brand's 100, a pale lavender that read as too much colour. It follows the site's colour (`RocketHero`).
 - **The laptops in the pictures are Space Grey:** the base under the screen in the gallery, the README's gallery and the homepage's laptop is a darker grey, in place of the light silver.
 - **Every pill, tag and outline button has the edge in the site's colour:** the hero's pill and buttons (the homepage's second button loses its white ring), the brand pills above the sections' headings, the closing band's pill, the tags in the blog's and the projects' heroes and under a post, the Services page's links in its hero and the page numbers, as the secondary buttons: the brand's 300 in light mode, its 400 at 55% in dark mode and on the dark heroes, a step stronger on hover.
 - **The secondary buttons have an edge in the site's colour:** the cards' edge (the brand's 300 in light mode, its 400 at 55% in dark mode), a step stronger on hover; it was grey (`theme.css`).
 - **The README says what the theme is:** its list under What's in it gives the pages and features in plain words, and its gallery and the demo project's gallery pictures show the theme with Velocity's fonts and the lavender heading.
-- **The hero's heading in lavender, its second line as the first:** every hero's heading is the brand's 100, a pale lavender, in place of the near-white silver; on the homepage and About "Web Designer & Developer" is set as "Astro Rocket" above it, upright at weight 500, in place of the brand's colour in italic at 400 (`RocketHero`).
+- **The hero's heading, its second line as the first:** on the homepage and About "Web Designer & Developer" is set as "Astro Rocket" above it, upright at weight 500, in place of the brand's colour in italic at 400 (`RocketHero`).
 - **Every hero has both lights on every screen:** the glow at the hero's foot shows on About, Contact, Projects, a post, a project and the components page on a phone and an upright tablet too, as on the other pages; `glow="wide"` is gone from `RocketHero`.
 - **A project card's name on one line:** the word on a project card's drawn cover is 10% of the cover's width instead of 11%, so the demo's project names ("E-Commerce Store", "Freelancer Website") fit on one line (`RocketProjectCard`).
 - **Headings as on Astro Galaxy, in Velocity's fonts:** the fonts stay Velocity's (Manrope for the text, Outfit for the headings, JetBrains Mono for labels and code); headings are weight 500 with the letters a little closer together (-0.035em; the hero's -0.045em, a section's -0.04em), and text lines are at 1.6.

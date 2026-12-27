@@ -41,16 +41,6 @@ const es: SiteStrings = {
     services: 'Servicios',
     github: 'Astro Rocket en GitHub',
   },
-  // The palette button in the header and its panel (site/ColorToggle.astro).
-  colourSwitch: {
-    label: "Elegir el color del sitio",
-    title: 'Color',
-    names: {
-      violet: 'Violeta',
-      blue: 'Azul',
-      emerald: 'Esmeralda',
-    },
-  },
   footer: {
     backToTop: 'Volver arriba',
     creditWith: 'Hecho con',
