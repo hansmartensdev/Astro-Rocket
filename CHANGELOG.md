@@ -10,18 +10,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **A rocket before "Astro Rocket v3.1" in the announcement bar:** `titleIcon` on an announcement puts a Lucide icon before its title (`AnnounceBar`, `aurora.config.mjs`).
 - **The light at the foot of a blog post's hero rises from behind the cover:** the hero's glow sits just under the cover's top edge and is wider than the cover, so it shows above and beside it, as the other pages' heroes have their light at the foot (`.rk-hero--overlap .rk-hero__glow` in `RocketHero`).
-- **The homepage's heading highlights the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView`). About keeps its heading as it was.
+- **The homepage's and About's heading highlight the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView` and `AboutView`).
 - **Violet as the theme's colour, with blue as the second:** `color` in `aurora.config.mjs` is `'violet'` (Astro Aurora's, the demo's) or `'blue'` (Astro Rocket 2.7's). Each has its scale in `theme.css` and its hex values in `colors.mjs`; the docs, the colour post, the README and the skills describe both. To keep your site blue, set `color: 'blue'`.
 
 ### Fixed
 
+- **No gap above the stuck header:** with the bar's exact height, a browser that rounds the stuck block to whole device pixels could leave a sliver of the page showing above the header, on a phone and on posts and projects. The block now sticks 1px higher, with the header's top pixel above the screen, so neither the bar's edge nor the page can show there (`SiteHeader`).
 - **A project's cover on a phone:** the drawn cover at the top of a project's page sets its word at 10% of the cover's width, as a project's card does, so a name such as "E-Commerce Store" stays on one line on a phone too (`ProjectView`).
 - **No line above the stuck header:** the script that measures the announcement bar rounded its height (40.39px to 40px), so a fraction of the bar stayed above the header once it stuck to the top, a thin violet line on a high-density screen. It takes the exact height now (`SiteHeader`).
 - **Headings as on Astro Galaxy:** Galaxy's heading weight (500) and spacing were forced onto every heading, so the closing band, a post's headings, About's heading, Related posts and Subscribe lost their bold. They're now Galaxy's default, as on Galaxy, and a heading's own `font-bold` or spacing wins again (`theme.css`).
 
 ### Changed
 
+- **The secondary buttons have an edge in the site's colour:** the cards' edge (the brand's 300 in light mode, its 400 at 55% in dark mode), a step stronger on hover; it was grey (`theme.css`).
 - **The README says what the theme is:** its list under What's in it gives the pages and features in plain words, and its gallery and the demo project's gallery pictures show the theme with Velocity's fonts and the lavender heading.
 - **The hero's heading in lavender, its second line as the first:** every hero's heading is the brand's 100, a pale lavender, in place of the near-white silver; on the homepage and About "Web Designer & Developer" is set as "Astro Rocket" above it, upright at weight 500, in place of the brand's colour in italic at 400 (`RocketHero`).
 - **Every hero has both lights on every screen:** the glow at the hero's foot shows on About, Contact, Projects, a post, a project and the components page on a phone and an upright tablet too, as on the other pages; `glow="wide"` is gone from `RocketHero`.

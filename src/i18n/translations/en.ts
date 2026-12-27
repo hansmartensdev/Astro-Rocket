@@ -372,8 +372,8 @@ const en = {
        *  (src/assets/hero/rocket.webp). */
       shotAlt: 'The homepage of this website on a laptop',
       badge: 'Available for new projects',
-      /** On the homepage the heading is the site's name (site.config.ts →
-       *  name) and this role under it; on About, the name, a dash and the role.
+      /** On the homepage and About the heading is the site's name
+       *  (site.config.ts → name) and this role under it.
        *  A developer writes 'Developer', a designer 'Web Designer'. */
       role: 'Web Designer & Developer',
       lead: 'I design and build fast, beautiful websites with Astro, from the first sketch to the day the site goes live.',

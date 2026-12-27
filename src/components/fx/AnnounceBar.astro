@@ -28,6 +28,8 @@ interface Item {
   icon?: string;
     /** A Lucide icon after the item's text. */
     textIcon?: string;
+    /** A Lucide icon before the item's title. */
+    titleIcon?: string;
 }
 
 interface Props {
@@ -58,6 +60,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
               has(`${item.key}.tag`) && <span class="fx-announce__tag">{t(`${item.key}.tag`)}</span>
             )}
             <span>
+              {item.titleIcon && <Icon name={item.titleIcon} size="sm" class="fx-announce__title-icon" />}
               <b>{t(`${item.key}.title`)}</b>
               {has(`${item.key}.text`) && (
                 <span class="fx-announce__more">
@@ -149,6 +152,13 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
     font-weight: 600;
   }
   .fx-announce__more {
+    color: #fff;
+  }
+  /* The icon before a title (`titleIcon`): white, on the title's line. */
+  .fx-announce__link :global(.fx-announce__title-icon) {
+    display: inline-block;
+    margin-right: 6px;
+    vertical-align: -0.2em;
     color: #fff;
   }
   .fx-announce__link :global(.fx-announce__arrow) {

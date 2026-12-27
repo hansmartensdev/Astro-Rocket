@@ -96,10 +96,13 @@ const actions = [
     --announce-h: 2.75rem;
   }
   /* The bar and the header as one block in the page's flow, so the page
-     starts below both. It sticks with the bar just above the screen. */
+     starts below both. It sticks with the bar just above the screen and the
+     header's top pixel above it too: a browser that rounds the bar's height
+     (40.39px) or the block's position to whole device pixels then can't leave
+     the bar's edge showing above the header, or a sliver of the page. */
   .fd-top {
     position: sticky;
-    top: calc(-1 * var(--announce-h));
+    top: calc(-1 * var(--announce-h) - 1px);
     z-index: 50;
   }
   /* The header: a full-width bar on the page's own ground, with a fine line
