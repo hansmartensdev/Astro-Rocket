@@ -12,7 +12,7 @@ const es: SiteStrings = {
     portfolio: {
       title: 'Tema gratuito y de código abierto para Astro 7',
       description:
-        'Un tema de inicio para Astro 7, gratuito y ultrarrápido, para construir cualquier cosa.',
+        'Un tema para Astro 7 gratuito, ultrarrápido y listo para producción, para diseñadores y desarrolladores web.',
     },
     newsletter: {
       title: 'Confirma tu suscripción',

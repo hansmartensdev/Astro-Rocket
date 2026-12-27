@@ -11,7 +11,7 @@ const fr: SiteStrings = {
   meta: {
     portfolio: {
       title: 'Thème Astro 7 gratuit et open source',
-      description: 'Un thème de démarrage Astro 7 gratuit et ultrarapide pour tout construire.',
+      description: 'Un thème Astro 7 gratuit, ultrarapide et prêt pour la production, pour les designers et développeurs web.',
     },
     newsletter: {
       title: 'Confirmez votre abonnement',
