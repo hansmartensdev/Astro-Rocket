@@ -24,6 +24,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Every pill, tag and outline button has the edge in the site's colour:** the hero's pill and buttons (the homepage's second button loses its white ring), the brand pills above the sections' headings, the closing band's pill, the tags in the blog's and the projects' heroes and under a post, the Services page's links in its hero and the page numbers, as the secondary buttons: the brand's 300 in light mode, its 400 at 55% in dark mode and on the dark heroes, a step stronger on hover.
 - **The secondary buttons have an edge in the site's colour:** the cards' edge (the brand's 300 in light mode, its 400 at 55% in dark mode), a step stronger on hover; it was grey (`theme.css`).
 - **The README says what the theme is:** its list under What's in it gives the pages and features in plain words, and its gallery and the demo project's gallery pictures show the theme with Velocity's fonts and the lavender heading.
 - **The hero's heading in lavender, its second line as the first:** every hero's heading is the brand's 100, a pale lavender, in place of the near-white silver; on the homepage and About "Web Designer & Developer" is set as "Astro Rocket" above it, upright at weight 500, in place of the brand's colour in italic at 400 (`RocketHero`).

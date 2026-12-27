@@ -269,7 +269,7 @@ const postSchema = createBlogPostSchema({
   .post-tags a {
     display: inline-block;
     padding: 6px 12px;
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid var(--brand-300);
     border-radius: 999px;
     font-size: 13px;
     color: var(--color-foreground-secondary);
@@ -278,6 +278,12 @@ const postSchema = createBlogPostSchema({
   .post-tags a:hover {
     border-color: var(--brand-500);
     color: var(--color-foreground);
+  }
+  :global(html.dark) .post-tags a {
+    border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
+  }
+  :global(html.dark) .post-tags a:hover {
+    border-color: var(--brand-400);
   }
   :global(.post-cover) {
     height: clamp(220px, 34vw, 400px);

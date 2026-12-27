@@ -21,7 +21,7 @@ In dark mode the page's own background, the darker half of the zebra, is a dark 
 
 ## The buttons
 
-A page has two kinds of button. The primary one is a solid fill in the site's colour with white text, in light and dark mode and in the hero and the header too; on hover it turns a step deeper in light mode and a step lighter in dark mode. The secondary one is an outline in the site's colour, the same edge as the cards, with the page's own text, and the edge a step stronger on hover. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. The closing band keeps its own: a silver first button with dark text and a light outline.
+A page has two kinds of button. The primary one is a solid fill in the site's colour with white text, in light and dark mode and in the hero and the header too; on hover it turns a step deeper in light mode and a step lighter in dark mode. The secondary one is an outline in the site's colour, the same edge as the cards, with the page's own text, and the edge a step stronger on hover. Every pill, the tags and the page numbers have the same edge. Both have a 1px border (the primary's is transparent), so a pair is exactly the same size. The closing band keeps its own: a silver first button with dark text and a light outline.
 
 On every button or link, a right arrow slides a little to the right on hover or focus, as the announcement bar's.
 
