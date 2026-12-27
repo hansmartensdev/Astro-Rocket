@@ -36,7 +36,7 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
       <Image src={cover} alt={coverAlt} widths={[480, 800, 1200, 1600]} sizes={sizes} class="fx-cover__img" />
     ) : label ? (
       <span class="fx-cover__word" aria-hidden="true">
-        {icon && <Icon name={icon} class="fx-cover__icon" />}
+        {icon && <Icon name={icon} class="fx-cover__icon" strokeWidth={1.5} />}
         <span class="fx-cover__label">{label}</span>
       </span>
     ) : (
@@ -144,7 +144,7 @@ const { tone = 'violet', cover, coverAlt = '', label, icon, sizes = '(max-width:
   }
   .fx-cover__label {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 400;
     /* The cover's width, not the screen's: a card and a post's header get
        the word at the size that fits them. */
     font-size: clamp(1.6rem, 11cqi, 4.75rem);

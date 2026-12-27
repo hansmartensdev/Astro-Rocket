@@ -73,6 +73,20 @@ const t = useTranslations(getLocale(Astro));
   :global(html.dark) .theme-toggle__moon {
     display: none;
   }
+  /* While the mode switches, the old page stays whole under the growing
+     circle (page changes hide it, at the end of theme.css), and the parts
+     that move on their own between pages (the hero's text, a project's
+     cover) are part of the page, so the circle uncovers them too. */
+  :global(html.rk-flip *) {
+    view-transition-name: none !important;
+  }
+  :global(html.rk-flip::view-transition-old(root)) {
+    opacity: 1;
+    animation: none;
+  }
+  :global(html.rk-flip::view-transition-new(root)) {
+    animation: none;
+  }
 </style>
 
 <script>
@@ -125,11 +139,37 @@ const t = useTranslations(getLocale(Astro));
     root.dataset.themeToggleInit = 'true';
 
     document.addEventListener('click', (event) => {
-      if (!(event.target as Element).closest('[data-theme-toggle]')) return;
+      const button = (event.target as Element).closest('[data-theme-toggle]');
+      if (!button) return;
+      // The new mode grows as a circle out of the button until it covers the
+      // page. Without view transitions, or under reduced motion, it simply
+      // switches.
+      if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        flip();
+        return;
+      }
+      const box = button.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.classList.add('rk-flip');
+      const transition = document.startViewTransition(flip);
+      transition.ready
+        .then(() => {
+          root.animate(
+            { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+            { duration: 600, easing: 'cubic-bezier(0.3, 0.7, 0, 1)', pseudoElement: '::view-transition-new(root)' }
+          );
+        })
+        .catch(() => {});
+      transition.finished.finally(() => root.classList.remove('rk-flip'));
+    });
+
+    function flip() {
       const targetDark = !root.classList.contains('dark');
       write(targetDark === defaultIsDark() ? null : targetDark ? 'dark' : 'light');
       render();
-    });
+    }
 
     // Follow the OS live while nothing is stored, and keep other tabs in step.
     media.addEventListener('change', render);

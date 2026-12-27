@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **The light/dark switch grows as a circle:** the new mode spreads out of the theme toggle until it covers the page (a view transition in `ThemeToggle`); it simply switches under reduced motion.
 - **A rocket before "Astro Rocket v3.1" in the announcement bar:** `titleIcon` on an announcement puts a Lucide icon before its title (`AnnounceBar`, `aurora.config.mjs`).
 - **The light at the foot of a blog post's hero rises from behind the cover:** the hero's glow sits just under the cover's top edge and is wider than the cover, so it shows above and beside it, as the other pages' heroes have their light at the foot (`.rk-hero--overlap .rk-hero__glow` in `RocketHero`).
 - **The homepage's and About's heading highlight the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView` and `AboutView`).
@@ -25,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **One weight for headings, 500:** the page's titles, the sections', the closing band's, About's, the cards' and the headings in a post or a project were 600 or 700 in places; every heading is now 500 (an unlayered `h1`–`h6` rule in `theme.css`, and the cards' own titles). Only bold words in the text stay heavier, at 600.
+- **Lighter covers:** the word on the drawn covers is 400 in place of 700, and the icon's line 1.5 in place of 2 (`ProjectCover`).
+- **A post's and a project's text closer together:** 19px with lines 1.4 apart (17px on a phone) in place of 18px at 1.78, 20px between paragraphs and list items in place of 24, and the headings in the text 22px with 50px above and 20px under in place of 30px with 56 and 32 (`.rk-text` in `theme.css`).
 - **The hero's heading in silver again:** every hero's heading is a near-white silver with a trace of the site's colour, in place of the brand's 100, a pale lavender that read as too much colour. It follows the site's colour (`RocketHero`).
 - **The laptops in the pictures are Space Grey:** the base under the screen in the gallery, the README's gallery and the homepage's laptop is a darker grey, in place of the light silver.
 - **Every pill, tag and outline button has the edge in the site's colour:** the hero's pill and buttons (the homepage's second button loses its white ring), the brand pills above the sections' headings, the closing band's pill, the tags in the blog's and the projects' heroes and under a post, the Services page's links in its hero and the page numbers, as the secondary buttons: the brand's 300 in light mode, its 400 at 55% in dark mode and on the dark heroes, a step stronger on hover.

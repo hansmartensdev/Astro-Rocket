@@ -17,7 +17,7 @@ The hero, the closing band and the footer stay dark in light mode too. The foote
 
 ## The fonts
 
-Astro Rocket uses Velocity's fonts: Manrope for the text, Outfit for the headings and JetBrains Mono for labels and code, served from the site itself. Headings are weight 500 with the letters a little closer together. The fonts are registered in `fonts` in `astro.config.mjs`, and `src/styles/themes/midnight.css` maps them (`--theme-font-sans`, `--theme-font-display`, `--theme-font-mono`).
+Astro Rocket uses Velocity's fonts: Manrope for the text, Outfit for the headings and JetBrains Mono for labels and code, served from the site itself. Every heading is weight 500 with the letters a little closer together: the page's titles, the sections', the cards' and the headings in a post or a project; only bold words in the text are heavier. A post's and a project's text is 19px with lines 1.4 apart (17px on a phone), 20px between paragraphs and list items, and its headings 22px with 50px above and 20px under (`.rk-text` in `src/styles/theme.css`). The fonts are registered in `fonts` in `astro.config.mjs`, and `src/styles/themes/midnight.css` maps them (`--theme-font-sans`, `--theme-font-display`, `--theme-font-mono`).
 
 For another font: install its `@fontsource-variable` package (or its `@fontsource` package, for a font without a variable version), register it in `astro.config.mjs`, and point the theme variable at it. Don't `@import` font CSS.
 
