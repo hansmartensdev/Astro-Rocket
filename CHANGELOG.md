@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A finer grid on a post's cover on a phone:** the large cover at the top of a post or a project has its lines 24px apart on a phone held upright (below 640px), in place of 60px, about the cards' grid (`ProjectCover`).
 - **Lighter names, figures, links and icons:** the logo's name, the current menu link, the announcement bar's titles, the figures and their labels, the step numbers, the small card titles on Services and Contact, the names under the quotes, the author's name, a project's facts, the cards' "Read the post" and "View the project" and the current link in the table of contents and the docs are 500 in place of 600 or 700; every icon's line is 1.5 in place of 2 (`Icon`). The very small labels stay at 600.
 - **One weight for headings, 500:** the page's titles, the sections', the closing band's, About's, the cards' and the headings in a post or a project were 600 or 700 in places; every heading is now 500 (an unlayered `h1`–`h6` rule in `theme.css`, and the cards' own titles). Only bold words in the text stay heavier, at 600.
 - **Lighter covers:** the word on the drawn covers is 400 in place of 700, and the icon's line 1.5 in place of 2 (`ProjectCover`).
