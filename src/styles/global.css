@@ -809,7 +809,7 @@
     /* Nav link - active state (current page) */
     --nav-link-active-color: var(--color-foreground);
     --nav-link-active-bg: var(--color-secondary);
-    --nav-link-active-font-weight: 600;
+    --nav-link-active-font-weight: 500;
 
     /* Nav link - focus state */
     --nav-link-focus-ring: var(--color-ring);

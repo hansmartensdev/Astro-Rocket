@@ -26,6 +26,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Lighter names, figures, links and icons:** the logo's name, the current menu link, the announcement bar's titles, the figures and their labels, the step numbers, the small card titles on Services and Contact, the names under the quotes, the author's name, a project's facts, the cards' "Read the post" and "View the project" and the current link in the table of contents and the docs are 500 in place of 600 or 700; every icon's line is 1.5 in place of 2 (`Icon`). The very small labels stay at 600.
 - **One weight for headings, 500:** the page's titles, the sections', the closing band's, About's, the cards' and the headings in a post or a project were 600 or 700 in places; every heading is now 500 (an unlayered `h1`–`h6` rule in `theme.css`, and the cards' own titles). Only bold words in the text stay heavier, at 600.
 - **Lighter covers:** the word on the drawn covers is 400 in place of 700, and the icon's line 1.5 in place of 2 (`ProjectCover`).
 - **A post's and a project's text closer together:** 19px with lines 1.4 apart (17px on a phone) in place of 18px at 1.78, 20px between paragraphs and list items in place of 24, and the headings in the text 22px with 50px above and 20px under in place of 30px with 56 and 32 (`.rk-text` in `theme.css`).

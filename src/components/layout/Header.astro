@@ -237,7 +237,7 @@ const buttonId = `${menuId}-button`;
                         ? 'hdr-nav-active font-semibold'
                         : 'font-medium opacity-80 hover:opacity-100')
                     : (isActive(href)
-                        ? 'nav-link-active font-semibold text-foreground bg-secondary'
+                        ? 'nav-link-active font-medium text-foreground bg-secondary'
                         : 'nav-link-inactive font-medium text-foreground-muted hover:text-foreground hover:bg-secondary/70')
                 )}
                 aria-current={isActive(href) ? 'page' : undefined}
@@ -367,7 +367,7 @@ const buttonId = `${menuId}-button`;
                   'mobile-nav-link block rounded-md px-3 py-2 text-sm',
                   'transition-all duration-(--transition-fast)',
                   isActive(href)
-                    ? 'mobile-nav-link-active bg-secondary text-foreground font-semibold'
+                    ? 'mobile-nav-link-active bg-secondary text-foreground font-medium'
                     : 'mobile-nav-link-inactive text-foreground-muted hover:bg-secondary/70 hover:text-foreground font-medium'
                 )}
                 aria-current={isActive(href) ? 'page' : undefined}
