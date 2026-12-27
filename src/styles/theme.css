@@ -433,17 +433,70 @@ html.dark [class~="border-brand-500/20"],
   display: flow-root;
 }
 
-/* Headings as on Astro Galaxy: the base layer (global.css) gives every
-   heading Outfit at 500 with the letters a little closer
-   (--theme-heading-weight and --theme-heading-tracking in midnight.css) and
-   lines at 1.1; a heading's own classes (font-bold, a tracking or leading
-   class) still win, as on Galaxy. A section's heading (SectionHead) is
-   Galaxy's .sh__title: 500, a little tighter, outside any layer so it wins
-   over the font-bold it carries. */
-.rk-sh__title {
+/* One weight for every heading: 500, Outfit's own (--theme-heading-weight
+   in midnight.css), the page's titles, the sections', the closing band's,
+   the cards' and the headings in a post or a project alike. Outside any
+   layer, so it wins over a font-bold or font-semibold a heading carries;
+   only bold words in the text are heavier (600). A section's heading
+   (SectionHead) is also a little tighter. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: 500;
+}
+.rk-sh__title {
   letter-spacing: -0.04em;
   line-height: 1.02;
+}
+
+/* The text of a post and a project (rk-text on its prose): 19px with lines
+   1.4 apart (17px on a phone), 20px under every paragraph and list item,
+   and its headings at 22px (19px for the smaller ones) with 50px above and
+   20px under, so it reads close together. */
+.rk-text {
+  font-size: 19px;
+  line-height: 1.4;
+}
+.rk-text :where(h2, h3, h4) {
+  margin: 50px 0 20px;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: -0.01em;
+}
+.rk-text :where(h3, h4) {
+  font-size: 19px;
+}
+.rk-text > :first-child {
+  margin-top: 0;
+}
+.rk-text :where(p, li) {
+  margin: 0 0 20px;
+  font-size: inherit;
+  line-height: inherit;
+}
+.rk-text :where(ul, ol) {
+  margin: 0;
+}
+.rk-text :where(li > p) {
+  margin: 0;
+}
+.rk-text :where(pre, figure, img, video, table) {
+  margin: 0 0 20px;
+}
+.rk-text :where(blockquote) {
+  margin: 40px 0;
+}
+.rk-text :where(strong) {
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  .rk-text {
+    font-size: 17px;
+  }
 }
 
 /* The page never scrolls sideways. A few parts are wider than a phone's
