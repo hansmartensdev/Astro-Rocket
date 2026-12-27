@@ -142,7 +142,7 @@ const showFeatured = !tag && page === 1 && featured.length > 0;
     align-items: center;
     gap: 8px;
     padding: 8px 14px;
-    border: 1px solid var(--rk-edge);
+    border: 1px solid color-mix(in oklch, var(--brand-400) 55%, transparent);
     border-radius: 999px;
     background: transparent;
     font-size: 14px;
@@ -152,7 +152,7 @@ const showFeatured = !tag && page === 1 && featured.length > 0;
     transition: border-color 0.2s;
   }
   .bl-tag:hover {
-    border-color: color-mix(in oklch, var(--rk-grey) 45%, transparent);
+    border-color: var(--brand-400);
   }
   .bl-tag[aria-current='page'] {
     border-color: transparent;
@@ -201,11 +201,20 @@ const showFeatured = !tag && page === 1 && featured.length > 0;
     place-items: center;
     width: 42px;
     height: 42px;
-    border: 1px solid var(--color-border-strong);
+    border: 1px solid var(--brand-300);
     border-radius: 12px;
     font-weight: 600;
     color: var(--color-foreground);
     text-decoration: none;
+  }
+  .bl-page:hover {
+    border-color: var(--brand-500);
+  }
+  :global(html.dark) .bl-page:not([aria-current='page']) {
+    border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
+  }
+  :global(html.dark) .bl-page:not([aria-current='page']):hover {
+    border-color: var(--brand-400);
   }
   .bl-page[aria-current='page'] {
     border-color: var(--brand-500);

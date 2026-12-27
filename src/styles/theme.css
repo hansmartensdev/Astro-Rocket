@@ -359,14 +359,27 @@ html .rk-section--alt :is([data-spot], .rk-glass, .toc, .docs-menu) :is([data-sp
   border-color: var(--brand-500);
   background-color: transparent;
 }
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *) {
+html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *),
+.rk-dark-scope :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *) {
   border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
 }
-html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *):hover {
+html.dark :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *):hover,
+.rk-dark-scope :is(a, button).bg-transparent.border[class~="hover:bg-secondary"]:not(:is(.fx-band, .brand-section, .invert-section) *):hover {
   border-color: var(--brand-400);
 }
 .fx-band :is(a, button).bg-transparent.border[class~="hover:bg-secondary"] {
   color: oklch(94% 0.012 var(--rk-hue));
+}
+
+/* The brand pills (Velocity's Badge, variant brand: the pills above the
+   sections' headings) have the secondary buttons' edge in the site's
+   colour, in both modes and on a dark island. */
+[class~="border-brand-500/20"] {
+  border-color: var(--brand-300);
+}
+html.dark [class~="border-brand-500/20"],
+.rk-dark-scope [class~="border-brand-500/20"] {
+  border-color: color-mix(in oklch, var(--brand-400) 55%, transparent);
 }
 
 /* A right arrow on a button or a link slides 3px to the right on hover or
