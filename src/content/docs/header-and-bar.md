@@ -7,7 +7,7 @@ order: 3
 
 ## The header
 
-The header runs the full width of the page: the logo, the menu, the theme toggle, the search icon, your GitHub icon and the "Get in touch" button. The search icon opens the search page (`/search/`). At the top of the page it sits on the hero's own dark ground, as one with the hero. Once the page scrolls it takes a see-through background with a fine line under it: dark over the hero, in both modes, and in light mode light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
+The header runs the full width of the page: the logo, the menu, the theme toggle, the search icon, the palette button and the "Get in touch" button. The palette button switches the site's colour: violet, blue, emerald and back to violet, on every screen (`colorSwitch` in `aurora.config.mjs`; see [Colour, fonts and logo](/docs/look/)). The search icon opens the search page (`/search/`). At the top of the page it sits on the hero's own dark ground, as one with the hero. Once the page scrolls it takes a see-through background with a fine line under it: dark over the hero, in both modes, and in light mode light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
 
 From 1024px wide the header shows the menu; narrower screens get a menu button. Below 640px the search icon and the header's button are hidden: the menu opens as a panel (`src/components/site/MobileMenu.astro`) with a search field, the pages with an icon each, and the header's button.
 

@@ -13,7 +13,7 @@ order: 1
 - `description`: the description search engines and share cards show.
 - `url`: the address. It reads `SITE_URL` from the environment, so set that at your host.
 - `email`: the address contact messages go to, shown on the contact page.
-- `socialLinks`: your profiles, such as GitHub or LinkedIn. They show in the footer and on the contact page, and a GitHub link becomes the GitHub icon in the header. Without one, there's no icon.
+- `socialLinks`: your profiles, such as GitHub or LinkedIn. They show in the footer and on the contact page.
 - `defaultTheme`: `'dark'`, `'light'` or `'system'` for visitors who haven't used the theme toggle. The demo opens in dark mode.
 - `branding`: the logo (see [Colour, fonts and logo](/docs/look/)) and the favicon.
 
