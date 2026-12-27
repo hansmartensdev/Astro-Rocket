@@ -67,7 +67,8 @@ const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) =
     id="ab-title"
     badge={k('hero.badge')}
     highlight
-    lines={[`${siteConfig.name} —`, t('portfolio.hero.role')]}
+    markIcon="rocket"
+    lines={[siteConfig.name, t('portfolio.hero.role')]}
     lead={k('hero.lead')}
   />
 

@@ -7,7 +7,7 @@
  * Settings that turn whole parts of the site on or off. Your name, email and
  * links are in site.config.ts; the menu is in nav.config.ts.
  */
-/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'violet' | 'blue', projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string, textIcon?: string }[] } }} */
+/** @type {{ language: 'en' | 'es' | 'fr' | 'nl', color: 'violet' | 'blue', projects: boolean, docs: boolean, showcase: boolean, motion: boolean, newsletter: boolean, readingProgress: boolean, backToTop: boolean, comments: { enabled: boolean, provider: 'giscus' | 'artalk', giscus: { repo: string, repoId: string, category: string, categoryId: string, mapping?: 'pathname' | 'url' | 'title' | 'og:title', strict?: boolean, reactionsEnabled?: boolean, inputPosition?: 'top' | 'bottom', theme?: string, lang?: string }, artalk: { server: string, site: string, jsUrl?: string, cssUrl?: string, darkMode?: boolean | 'auto', locale?: string } }, announcement: { show: boolean, mobile: boolean, closable?: boolean, id: string, items: { href: string, key: string, icon?: string, textIcon?: string, titleIcon?: string }[] } }} */
 export const aurora = {
   /**
    * The site's language: 'en', 'es', 'fr' or 'nl'. It sets the menus, the
@@ -132,7 +132,8 @@ export const aurora = {
    * `href` (a path on this site or a full URL) and takes its words from the
    * translations under `key`: .tag (a small label such as "New"), .title and
    * .text. `icon` (a Lucide name) replaces the label; `textIcon` (a Lucide
-   * name) follows the text, as the demo's star. Visitors can close the
+   * name) follows the text, as the demo's star; `titleIcon` (a Lucide name)
+   * comes before the title, as the demo's rocket. Visitors can close the
    * bar, and it stays closed for this `id`: give each new announcement a new
    * id. closable: false leaves out the close button, so the bar always shows
    * and nothing is kept in the browser. Check that no announcement links to a page that's turned off, such
@@ -150,7 +151,7 @@ export const aurora = {
     closable: false,
     id: 'rocket-demo',
     items: [
-      { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first', textIcon: 'star' },
+      { href: 'https://github.com/hansmartensdev/Astro-Rocket', key: 'announcement.first', titleIcon: 'rocket', textIcon: 'star' },
       { href: '/docs/', key: 'announcement.docs', icon: 'book-open' },
     ],
   },
