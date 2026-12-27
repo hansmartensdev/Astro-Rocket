@@ -30,9 +30,9 @@ export const aurora = {
   color: 'violet',
 
   /**
-   * The palette button in the header (site/ColorToggle.astro): a visitor
-   * steps the site through its three colours, violet, blue and emerald, on
-   * every screen. The browser
+   * The palette button in the header (site/ColorToggle.astro): it opens a
+   * small panel with the site's three colours, violet, blue and emerald, and
+   * a visitor picks one, on every screen. The browser
    * keeps the choice (localStorage `color`) while it differs from `color`
    * above, and the privacy page says so. false takes the button away; the
    * site then always shows `color`.

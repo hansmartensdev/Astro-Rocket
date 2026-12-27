@@ -1,22 +1,23 @@
 ---
 /**
- * ColorToggle: the palette button in the header that steps the site through
- * its three colours, violet, blue and emerald, in that order and round again
- * (aurora.config.mjs → colorSwitch; it takes the GitHub icon's place in the
- * header, on every screen). Its label names the colour a click switches to.
+ * ColorToggle: the palette button in the header (aurora.config.mjs →
+ * colorSwitch; in the GitHub icon's old place, on every screen). It opens a
+ * small panel under it (a native popover, placed by lib/anchor) that shows
+ * the site's three colours, violet, blue and emerald, each with its name; the
+ * one in use is marked. A click on a colour puts it on <html data-color>, so
+ * the whole page follows at once: the buttons, the pills, the hero's lights,
+ * the covers, the closing band and the logo's badge. The panel stays open, so
+ * a visitor can try each; Escape or a click outside closes it.
  *
- * A click puts the next colour on <html data-color>, so the whole page
- * follows at once: the buttons, the pills, the hero's lights, the covers,
- * the closing band and the logo's badge. The browser keeps the choice in
- * localStorage (`color`) while it differs from the site's own colour
- * (`color` in the settings), and the layout's theme script reads it before
- * the page is drawn, so the next page opens in it without a flash; coming
- * back round to the site's own colour removes it. The browser's toolbar
- * colour follows too (meta theme-color), and so does the favicon: the build
- * writes one per colour (integrations/favicon.mjs). The homepage hero's
- * laptop has a picture per colour (PortfolioHomeView). Only the share
- * images, made when the site builds, stay in the site's own colour. The
- * privacy page says what's kept.
+ * The browser keeps the choice in localStorage (`color`) while it differs
+ * from the site's own colour (`color` in the settings), and the layout's
+ * theme script reads it before the page is drawn, so the next page opens in
+ * it without a flash; choosing the site's own colour removes it. The
+ * browser's toolbar colour follows too (meta theme-color), and so does the
+ * favicon: the build writes one per colour (integrations/favicon.mjs). The
+ * homepage hero's laptop has a picture per colour (PortfolioHomeView). Only
+ * the share images, made when the site builds, stay in the site's own
+ * colour. The privacy page says what's kept.
  */
 import Button from '@/components/ui/form/Button/Button.astro';
 import Icon from '@/components/ui/primitives/Icon/Icon.astro';
@@ -25,9 +26,8 @@ import { colorHex } from '@/config/colors.mjs';
 import { getLocale, useTranslations } from '@/i18n';
 
 const t = useTranslations(getLocale(Astro));
-const order = ['violet', 'blue', 'emerald'] as const;
-const next = order[(order.indexOf(aurora.color) + 1) % order.length];
-const label = (c: (typeof order)[number]) => t(`colourSwitch.to.${c}` as never);
+const colours = ['violet', 'blue', 'emerald'] as const;
+const id = 'rk-colour-panel';
 ---
 
 <Button
@@ -36,21 +36,120 @@ const label = (c: (typeof order)[number]) => t(`colourSwitch.to.${c}` as never);
   icon
   type="button"
   class="rk-color-toggle"
-  data-color-toggle
-  data-default={aurora.color}
-  data-label-violet={label('violet')}
-  data-label-blue={label('blue')}
-  data-label-emerald={label('emerald')}
-  data-hex-violet={colorHex.violet[600]}
-  data-hex-blue={colorHex.blue[600]}
-  data-hex-emerald={colorHex.emerald[600]}
-  aria-label={label(next)}
-  title={label(next)}
+  popovertarget={id}
+  aria-label={t('colourSwitch.label')}
+  title={t('colourSwitch.label')}
+  data-color-trigger
 >
   <Icon name="palette" size="sm" />
 </Button>
 
+<div
+  id={id}
+  popover="auto"
+  role="dialog"
+  aria-label={t('colourSwitch.label')}
+  class="rk-cpanel"
+  data-color-panel
+  data-default={aurora.color}
+>
+  <p class="rk-cpanel__title">{t('colourSwitch.title')}</p>
+  <div class="rk-cpanel__options" role="group" aria-label={t('colourSwitch.title')}>
+    {
+      colours.map((c) => (
+        <button
+          type="button"
+          class="rk-cpanel__option"
+          data-color-option={c}
+          data-hex={colorHex[c][600]}
+          aria-pressed={c === aurora.color ? 'true' : 'false'}
+        >
+          <span class="rk-cpanel__swatch" data-color={c} aria-hidden="true" />
+          <span class="rk-cpanel__name">{t(`colourSwitch.names.${c}` as never)}</span>
+          <Icon name="check" size="sm" class="rk-cpanel__check" />
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .rk-cpanel {
+    margin: 0;
+    padding: 14px;
+    border: 1px solid var(--color-card-border, var(--border));
+    border-radius: 16px;
+    background: var(--color-card, var(--card));
+    color: var(--color-foreground);
+    box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.45);
+  }
+  .rk-cpanel__title {
+    margin: 0 0 10px;
+    padding: 0 4px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-foreground-muted);
+  }
+  .rk-cpanel__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .rk-cpanel__option:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  .rk-cpanel__swatch {
+    flex: none;
+    display: block;
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-700));
+  }
+  :global(.rk-cpanel__check) {
+    margin-left: auto;
+    opacity: 0;
+  }
+  .rk-cpanel__option[aria-pressed='true'] :global(.rk-cpanel__check) {
+    opacity: 1;
+  }
+
+  /* One colour per row: a round swatch, its name, and a tick and a soft
+     highlight on the one in use. */
+  .rk-cpanel {
+    width: 220px;
+  }
+  .rk-cpanel .rk-cpanel__options {
+    display: grid;
+    gap: 2px;
+  }
+  .rk-cpanel .rk-cpanel__option {
+    width: 100%;
+    padding: 9px 10px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  .rk-cpanel .rk-cpanel__option:hover,
+  .rk-cpanel .rk-cpanel__option[aria-pressed='true'] {
+    background: var(--color-secondary, var(--secondary));
+  }
+  .rk-cpanel .rk-cpanel__swatch {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  }
+
+</style>
+
 <script>
+  import { anchorPopover } from '@/lib/anchor';
+
   const ORDER = ['violet', 'blue', 'emerald'] as const;
   type Colour = (typeof ORDER)[number];
 
@@ -58,51 +157,55 @@ const label = (c: (typeof order)[number]) => t(`colourSwitch.to.${c}` as never);
     const c = document.documentElement.dataset.color as Colour;
     return ORDER.includes(c) ? c : 'violet';
   }
-  const after = (c: Colour): Colour => ORDER[(ORDER.indexOf(c) + 1) % ORDER.length];
-  const cap = (c: Colour) => (c.charAt(0).toUpperCase() + c.slice(1)) as Capitalize<Colour>;
 
   // The meta theme-color (the browser's toolbar) in the colour's 600, and
   // the tab's icon: the build writes favicon-<colour>.svg beside favicon.svg
   // (integrations/favicon.mjs) when the logo is the letter badge; with an
   // own logo, or in `astro dev`, the icon stays as it is.
-  function toolbar(btn: HTMLElement) {
-    const hex = btn.dataset[`hex${cap(current())}`];
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta && hex) meta.content = hex;
+  function sync(panel: HTMLElement) {
+    const colour = current();
+    panel.querySelectorAll<HTMLButtonElement>('[data-color-option]').forEach((b) => {
+      const on = b.dataset.colorOption === colour;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+        if (meta && b.dataset.hex) meta.content = b.dataset.hex;
+      }
+    });
     const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
     if (!icon || import.meta.env.DEV || !document.querySelector('[data-letter-logo]')) return;
     const base = (icon.dataset.base ??= icon.getAttribute('href') ?? '/favicon.svg');
-    icon.href = current() === btn.dataset.default ? base : base.replace(/favicon\.svg$/, `favicon-${current()}.svg`);
+    icon.href = colour === panel.dataset.default ? base : base.replace(/favicon\.svg$/, `favicon-${colour}.svg`);
   }
 
-  // The button's words say what a click does: switch to the next colour.
-  function label(btn: HTMLElement) {
-    const text = btn.dataset[`label${cap(after(current()))}`];
-    if (text) {
-      btn.setAttribute('aria-label', text);
-      btn.setAttribute('title', text);
-    }
-  }
-
-  function apply(colour: Colour, btn: HTMLElement) {
+  function choose(colour: Colour, panel: HTMLElement) {
     document.documentElement.dataset.color = colour;
     try {
-      if (colour === btn.dataset.default) localStorage.removeItem('color');
+      if (colour === panel.dataset.default) localStorage.removeItem('color');
       else localStorage.setItem('color', colour);
     } catch {
       /* site data blocked: the colour holds for this page only */
     }
-    toolbar(btn);
-    document.querySelectorAll<HTMLElement>('[data-color-toggle]').forEach(label);
+    sync(panel);
   }
 
   function init() {
-    document.querySelectorAll<HTMLElement>('[data-color-toggle]').forEach((btn) => {
-      label(btn);
-      toolbar(btn);
-      if (btn.dataset.bound !== undefined) return;
-      btn.dataset.bound = '';
-      btn.addEventListener('click', () => apply(after(current()), btn));
+    document.querySelectorAll<HTMLElement>('[data-color-panel]').forEach((panel) => {
+      sync(panel);
+      if (panel.dataset.bound !== undefined) return;
+      panel.dataset.bound = '';
+      let stop = () => {};
+      panel.addEventListener('toggle', (event) => {
+        const trigger = document.querySelector<HTMLElement>(`[popovertarget="${panel.id}"]`);
+        if ((event as ToggleEvent).newState === 'open' && trigger) {
+          stop = anchorPopover(panel, trigger, { placement: 'bottom', align: 'end' });
+        } else {
+          stop();
+        }
+      });
+      panel.querySelectorAll<HTMLButtonElement>('[data-color-option]').forEach((b) =>
+        b.addEventListener('click', () => choose(b.dataset.colorOption as Colour, panel))
+      );
     });
   }
 
