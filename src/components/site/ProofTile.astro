@@ -52,11 +52,11 @@ const hasBody = Astro.slots.has('default');
   {...attrs}
 >
   {icon && <Icon name={icon} class="h-10 w-10 text-brand-500" />}
-  {number !== undefined && <span class="font-display text-3xl leading-none font-bold text-brand-500">{number}</span>}
+  {number !== undefined && <span class="font-display text-3xl leading-none font-medium text-brand-500">{number}</span>}
   {
     (title || hasBody) && (
       <div>
-        {title && <TitleTag class={cn('font-semibold text-foreground', size === 'sm' ? 'text-sm' : 'text-base')}>{title}</TitleTag>}
+        {title && <TitleTag class={cn('font-medium text-foreground', size === 'sm' ? 'text-sm' : 'text-base')}>{title}</TitleTag>}
         {hasBody && (
           <p class={cn('text-sm leading-relaxed text-foreground-muted', title && 'mt-1.5')}>
             <slot />
