@@ -38,6 +38,10 @@ interface Props {
    *  Developer"); they're set as the first: upright, 500, the heading's
    *  lavender. */
   highlight?: boolean;
+  /** The first line of the heading on a rounded block of the brand's 600,
+   *  in white, after this Lucide icon (the homepage: the site's name after a
+   *  rocket). */
+  markIcon?: string;
   /** The line under the heading. */
   lead?: string;
   size?: 'full' | 'page';
@@ -59,7 +63,7 @@ interface Props {
   overlap?: boolean;
 }
 
-const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, glow = true, entry = false, overlap = false } = Astro.props;
+const { badge, icon, pulse = false, badgeIcon, lines, lead, size = 'full', id = 'rk-hero-title', split = false, highlight = false, markIcon, glow = true, entry = false, overlap = false } = Astro.props;
 // A one- or two-letter word that starts a sentence ("I", "A") stays on the
 // line of the word after it, so it never hangs alone at the end of a line.
 const leadText = lead?.replace(/([.!?]) (\p{L}{1,2}) /gu, '$1 $2\u00a0');
@@ -82,8 +86,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__dot" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}<span>{badge}</span>{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
         <h1 id={id} class="rk-hero__title">
           {words.map((line, li) => (
-            <span class:list={['rk-hero__line', highlight && li > 0 && 'rk-hero__line--soft']}>
+            <span class:list={['rk-hero__line', highlight && li > 0 && 'rk-hero__line--soft', markIcon && li === 0 && 'rk-hero__line--mark']}>
               <span class="rk-hero__words">
+                {markIcon && li === 0 && <Icon name={markIcon} class="rk-hero__mark-icon" />}
                 {line.map((x) => (
                   <>
                     <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
@@ -111,8 +116,9 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     {badge && <p class="rk-badge">{pulse ? <span class="rk-badge__dot" aria-hidden="true" /> : icon && <Icon name={icon} size="sm" class="rk-badge__lead" />}<span>{badge}</span>{badgeIcon && <Icon name={badgeIcon} size="sm" class="rk-badge__icon" />}</p>}
     <h1 id={id} class="rk-hero__title">
       {words.map((line, li) => (
-        <span class:list={['rk-hero__line', highlight && li > 0 && 'rk-hero__line--soft']}>
+        <span class:list={['rk-hero__line', highlight && li > 0 && 'rk-hero__line--soft', markIcon && li === 0 && 'rk-hero__line--mark']}>
           <span class="rk-hero__words">
+            {markIcon && li === 0 && <Icon name={markIcon} class="rk-hero__mark-icon" />}
             {line.map((x) => (
               <>
                 <span class="rk-word" style={`--i:${x.i}`}>{x.w}</span>{' '}
@@ -250,6 +256,13 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     height: 420px;
     opacity: 0.7;
   }
+  /* A post's hero: the cover is pulled up over the hero's foot, so the
+     glow rises behind it, its brightest point just under the cover's top
+     edge and wider than the cover, so the light comes out round it. */
+  .rk-hero--overlap .rk-hero__glow {
+    bottom: calc(var(--entry-overlap) - 190px);
+    width: min(1560px, 160vw);
+  }
   /* The pill: an outline on the hero's dark ground, its words in the mono
      font. The homepage's starts with a dot that pulses like a light; the
      other pages' with the page's icon, in the site's lighter colour. */
@@ -330,6 +343,26 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
     color: inherit;
     font-style: normal;
     font-weight: inherit;
+  }
+  /* markIcon: the first line on a rounded block of the brand's 600 with
+     white words (5.2:1, as the primary button), after the icon. */
+  .rk-hero__line--mark {
+    margin-bottom: 0.12em;
+  }
+  .rk-hero__line--mark .rk-hero__words {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22em;
+    padding: 0.02em 0.22em 0.08em 0.18em;
+    border-radius: 0.16em;
+    background: var(--brand-600);
+    color: #fff;
+  }
+  .rk-hero__line--mark :global(.rk-hero__mark-icon) {
+    flex-shrink: 0;
+    width: 0.7em;
+    height: 0.7em;
+    stroke-width: 2.25;
   }
   .rk-hero__lead {
     max-width: 40rem;

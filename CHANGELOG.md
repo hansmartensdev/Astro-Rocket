@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **The light at the foot of a blog post's hero rises from behind the cover:** the hero's glow sits just under the cover's top edge and is wider than the cover, so it shows above and beside it, as the other pages' heroes have their light at the foot (`.rk-hero--overlap .rk-hero__glow` in `RocketHero`).
+- **The homepage's heading highlights the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView`). About keeps its heading as it was.
 - **Violet as the theme's colour, with blue as the second:** `color` in `aurora.config.mjs` is `'violet'` (Astro Aurora's, the demo's) or `'blue'` (Astro Rocket 2.7's). Each has its scale in `theme.css` and its hex values in `colors.mjs`; the docs, the colour post, the README and the skills describe both. To keep your site blue, set `color: 'blue'`.
 
 ### Fixed
