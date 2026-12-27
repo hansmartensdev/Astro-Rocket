@@ -110,6 +110,14 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   dezelfde modus opent. De keuze blijft op je apparaat en wordt niet naar mij of iemand anders
   gestuurd. Je verwijdert hem door de gegevens van deze website in je browser te wissen.
 </p>
+{aurora.colorSwitch && (
+  <p>
+    Als je met de paletknop in de kop van de pagina de kleur van de site wisselt, onthoudt je browser
+    ook die keuze in zijn lokale opslag, zodat de volgende pagina in dezelfde kleur opent. Ga je terug
+    naar de eigen kleur van de site, dan verdwijnt hij weer. Ook die keuze blijft op je apparaat, en je
+    verwijdert hem op dezelfde manier.
+  </p>
+)}
 {barClosable && (
   <p>
     Als je de balk bovenaan de pagina sluit, onthoudt je browser dat ook, zodat de balk gesloten

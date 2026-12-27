@@ -28,7 +28,7 @@ if (!own) console.warn(`[privacy] There's no src/i18n/privacy/${locale}.astro, s
 const Privacy = (own ?? texts['../i18n/privacy/en.astro']).default;
 
 /** When the text last changed: update it with the text. */
-const updated = new Date('2026-11-29');
+const updated = new Date('2026-12-27');
 /** The host the site runs on: Vercel, Netlify or Cloudflare. */
 const host = 'Vercel';
 const date = updated.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' });

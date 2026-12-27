@@ -113,6 +113,14 @@ const barClosable = aurora.announcement.show && aurora.announcement.closable !==
   en el mismo modo. La elección se queda en tu dispositivo y no se me envía ni a mí ni a nadie.
   Puedes borrarla eliminando los datos de este sitio web en tu navegador.
 </p>
+{aurora.colorSwitch && (
+  <p>
+    Si cambias el color del sitio con el botón de la paleta de la cabecera, tu navegador también
+    recuerda esa elección en su almacenamiento local, para que la siguiente página se abra en el mismo
+    color. Al volver al color propio del sitio, se borra. También se queda en tu dispositivo, y puedes
+    borrarla de la misma manera.
+  </p>
+)}
 {barClosable && (
   <p>
     Si cierras la barra de la parte superior de la página, tu navegador también lo recuerda, para que

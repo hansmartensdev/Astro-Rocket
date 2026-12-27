@@ -91,7 +91,7 @@ const link = (href: string) => (/^https?:/.test(href) ? href : localizePath(href
       90deg in oklch,
       var(--brand-800) 0%,
       var(--brand-600) 45%,
-      oklch(from var(--brand-600) calc(l + 0.08) c h) 100%
+      oklch(from var(--brand-600) calc(l + var(--rk-bar-lift, 0.08)) c h) 100%
     );
     font-size: 14px;
   }

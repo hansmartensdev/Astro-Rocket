@@ -1,0 +1,111 @@
+---
+/**
+ * ColorToggle: the palette button in the header that steps the site through
+ * its three colours, violet, blue and emerald, in that order and round again
+ * (aurora.config.mjs → colorSwitch; it takes the GitHub icon's place in the
+ * header, on every screen). Its label names the colour a click switches to.
+ *
+ * A click puts the next colour on <html data-color>, so the whole page
+ * follows at once: the buttons, the pills, the hero's lights, the covers,
+ * the closing band and the logo's badge. The browser keeps the choice in
+ * localStorage (`color`) while it differs from the site's own colour
+ * (`color` in the settings), and the layout's theme script reads it before
+ * the page is drawn, so the next page opens in it without a flash; coming
+ * back round to the site's own colour removes it. The browser's toolbar
+ * colour follows too (meta theme-color), and so does the favicon: the build
+ * writes one per colour (integrations/favicon.mjs). The homepage hero's
+ * laptop has a picture per colour (PortfolioHomeView). Only the share
+ * images, made when the site builds, stay in the site's own colour. The
+ * privacy page says what's kept.
+ */
+import Button from '@/components/ui/form/Button/Button.astro';
+import Icon from '@/components/ui/primitives/Icon/Icon.astro';
+import { aurora } from '@/config/aurora.config.mjs';
+import { colorHex } from '@/config/colors.mjs';
+import { getLocale, useTranslations } from '@/i18n';
+
+const t = useTranslations(getLocale(Astro));
+const order = ['violet', 'blue', 'emerald'] as const;
+const next = order[(order.indexOf(aurora.color) + 1) % order.length];
+const label = (c: (typeof order)[number]) => t(`colourSwitch.to.${c}` as never);
+---
+
+<Button
+  variant="ghost"
+  size="sm"
+  icon
+  type="button"
+  class="rk-color-toggle"
+  data-color-toggle
+  data-default={aurora.color}
+  data-label-violet={label('violet')}
+  data-label-blue={label('blue')}
+  data-label-emerald={label('emerald')}
+  data-hex-violet={colorHex.violet[600]}
+  data-hex-blue={colorHex.blue[600]}
+  data-hex-emerald={colorHex.emerald[600]}
+  aria-label={label(next)}
+  title={label(next)}
+>
+  <Icon name="palette" size="sm" />
+</Button>
+
+<script>
+  const ORDER = ['violet', 'blue', 'emerald'] as const;
+  type Colour = (typeof ORDER)[number];
+
+  function current(): Colour {
+    const c = document.documentElement.dataset.color as Colour;
+    return ORDER.includes(c) ? c : 'violet';
+  }
+  const after = (c: Colour): Colour => ORDER[(ORDER.indexOf(c) + 1) % ORDER.length];
+  const cap = (c: Colour) => (c.charAt(0).toUpperCase() + c.slice(1)) as Capitalize<Colour>;
+
+  // The meta theme-color (the browser's toolbar) in the colour's 600, and
+  // the tab's icon: the build writes favicon-<colour>.svg beside favicon.svg
+  // (integrations/favicon.mjs) when the logo is the letter badge; with an
+  // own logo, or in `astro dev`, the icon stays as it is.
+  function toolbar(btn: HTMLElement) {
+    const hex = btn.dataset[`hex${cap(current())}`];
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta && hex) meta.content = hex;
+    const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/svg+xml"]');
+    if (!icon || import.meta.env.DEV || !document.querySelector('[data-letter-logo]')) return;
+    const base = (icon.dataset.base ??= icon.getAttribute('href') ?? '/favicon.svg');
+    icon.href = current() === btn.dataset.default ? base : base.replace(/favicon\.svg$/, `favicon-${current()}.svg`);
+  }
+
+  // The button's words say what a click does: switch to the next colour.
+  function label(btn: HTMLElement) {
+    const text = btn.dataset[`label${cap(after(current()))}`];
+    if (text) {
+      btn.setAttribute('aria-label', text);
+      btn.setAttribute('title', text);
+    }
+  }
+
+  function apply(colour: Colour, btn: HTMLElement) {
+    document.documentElement.dataset.color = colour;
+    try {
+      if (colour === btn.dataset.default) localStorage.removeItem('color');
+      else localStorage.setItem('color', colour);
+    } catch {
+      /* site data blocked: the colour holds for this page only */
+    }
+    toolbar(btn);
+    document.querySelectorAll<HTMLElement>('[data-color-toggle]').forEach(label);
+  }
+
+  function init() {
+    document.querySelectorAll<HTMLElement>('[data-color-toggle]').forEach((btn) => {
+      label(btn);
+      toolbar(btn);
+      if (btn.dataset.bound !== undefined) return;
+      btn.dataset.bound = '';
+      btn.addEventListener('click', () => apply(after(current()), btn));
+    });
+  }
+
+  init();
+  document.addEventListener('astro:after-swap', init);
+</script>

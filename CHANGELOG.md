@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **A colour switch in the header:** a palette button, in place of the GitHub icon and on every screen, steps the site through its colours: violet, blue, emerald and back. Every brand element follows at once, also the browser's toolbar colour, the favicon (the build writes `favicon-<colour>.svg` for each) and the homepage's laptop picture, which has a version per colour (`rocket-blue.webp`, `rocket-emerald.webp`). The browser keeps the choice as `color` in localStorage while it differs from your `color`, and the privacy page says so in the four languages. `colorSwitch: false` in `aurora.config.mjs` takes the button away. Your GitHub link stays in the footer.
+- **Emerald as a third colour:** `color: 'emerald'` (hue 163), with its scale in `theme.css` and its hex values in `colors.mjs`. Measured in both modes, on a desktop and a phone: every text keeps 4.5:1.
 - **A rocket before "Astro Rocket v3.1" in the announcement bar:** `titleIcon` on an announcement puts a Lucide icon before its title (`AnnounceBar`, `aurora.config.mjs`).
 - **The light at the foot of a blog post's hero rises from behind the cover:** the hero's glow sits just under the cover's top edge and is wider than the cover, so it shows above and beside it, as the other pages' heroes have their light at the foot (`.rk-hero--overlap .rk-hero__glow` in `RocketHero`).
 - **The homepage's and About's heading highlight the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView` and `AboutView`).
@@ -17,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The announcement bar in blue:** its lighter right end left the white text at 3.9:1 in blue. The end now lifts less in blue and emerald (`--rk-bar-lift`), so white keeps 4.5:1 in every colour.
 - **No gap above the stuck header:** with the bar's exact height, a browser that rounds the stuck block to whole device pixels could leave a sliver of the page showing above the header, on a phone and on posts and projects. The block now sticks 1px higher, with the header's top pixel above the screen, so neither the bar's edge nor the page can show there (`SiteHeader`).
 - **A project's cover on a phone:** the drawn cover at the top of a project's page sets its word at 10% of the cover's width, as a project's card does, so a name such as "E-Commerce Store" stays on one line on a phone too (`ProjectView`).
 - **No line above the stuck header:** the script that measures the announcement bar rounded its height (40.39px to 40px), so a fraction of the bar stayed above the header once it stuck to the top, a thin violet line on a high-density screen. It takes the exact height now (`SiteHeader`).
@@ -24,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The laptops in the pictures are Space Grey:** the base under the screen in the gallery, the README's gallery and the homepage's laptop is a darker grey, in place of the light silver.
 - **Every pill, tag and outline button has the edge in the site's colour:** the hero's pill and buttons (the homepage's second button loses its white ring), the brand pills above the sections' headings, the closing band's pill, the tags in the blog's and the projects' heroes and under a post, the Services page's links in its hero and the page numbers, as the secondary buttons: the brand's 300 in light mode, its 400 at 55% in dark mode and on the dark heroes, a step stronger on hover.
 - **The secondary buttons have an edge in the site's colour:** the cards' edge (the brand's 300 in light mode, its 400 at 55% in dark mode), a step stronger on hover; it was grey (`theme.css`).
 - **The README says what the theme is:** its list under What's in it gives the pages and features in plain words, and its gallery and the demo project's gallery pictures show the theme with Velocity's fonts and the lavender heading.

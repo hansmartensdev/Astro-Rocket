@@ -18,9 +18,9 @@ import Header from '@/components/layout/Header.astro';
 import AnnounceBar from '@/components/fx/AnnounceBar.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import MobileMenu from '@/components/site/MobileMenu.astro';
+import ColorToggle from '@/components/site/ColorToggle.astro';
 import { aurora } from '@/config/aurora.config.mjs';
-import siteConfig from '@/config/site.config';
-import { getLocale, localizeRoute, useTranslations } from '@/i18n';
+import { getLocale, localizeRoute } from '@/i18n';
 
 type Props = ComponentProps<typeof Header> & {
   /** The page opens with a hero (RocketHero). The header is then drawn dark
@@ -33,15 +33,12 @@ type Props = ComponentProps<typeof Header> & {
 const { hero = false, ...props } = Astro.props;
 
 const bar = aurora.announcement;
-const t = useTranslations(getLocale(Astro));
-// The GitHub icon goes to the person's own GitHub (site.config.ts →
-// socialLinks), not to the theme's; without one there's no icon.
-const github = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'github.com');
 // The search icon opens the search page (Pagefind); the phone menu has its
-// own search field as well.
+// own search field as well. Where the GitHub icon was, the palette button
+// steps the site through violet, blue and emerald (ColorToggle, colorSwitch in
+// aurora.config.mjs), on every screen; GitHub stays in the footer's Find me.
 const actions = [
   { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true },
-  ...(github ? [{ icon: 'github', href: github, label: t('contact.other.github'), iconOnly: true, target: '_blank' }] : []),
 ];
 ---
 
@@ -49,6 +46,7 @@ const actions = [
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', 'fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
   <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...props} class="aurora-header fd-header">
     <Monogram slot="logo" />
+    {aurora.colorSwitch && <ColorToggle slot="after-actions" />}
     <MobileMenu slot="mobile-menu" />
   </Header>
 </div>

@@ -46,6 +46,15 @@ const en = {
     github: 'Astro Rocket on GitHub',
   },
 
+  // The palette button in the header (site/ColorToggle.astro): its label says
+  // what a click does.
+  colourSwitch: {
+    to: {
+      violet: 'Switch the colour to violet',
+      blue: 'Switch the colour to blue',
+      emerald: "Switch the colour to emerald",
+    },
+  },
   footer: {
     backToTop: 'Back to top',
     /** The credit beside the copyright: "Built with Astro Rocket by Hans Martens".
