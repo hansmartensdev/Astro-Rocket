@@ -17,15 +17,6 @@
     (stored !== 'light' &&
       (fallback === 'dark' || (fallback === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)));
   root.classList.toggle('dark', dark);
-  // A colour the visitor chose with the header's palette button
-  // (site/ColorToggle.astro) wins over the site's own (data-color, from
-  // aurora.config.mjs → color). Only the theme's three colours are read.
-  try {
-    const colour = localStorage.getItem('color');
-    if (colour === 'violet' || colour === 'blue' || colour === 'emerald') root.dataset.color = colour;
-  } catch {
-    /* site data blocked */
-  }
   // As in Astro Rocket 2.7: the parts below the hero that will move in are
   // hidden from the first paint, so none of them is drawn in place and then
   // pulled down to rise (fx/Motion.astro shows them again; without Motion's

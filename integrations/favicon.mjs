@@ -13,9 +13,7 @@
  *
  * The letter is drawn as a shape (src/lib/favicon/svg.ts, from Rocket 2.7),
  * not as text, so it shows wherever the icon is used, also where the font
- * isn't loaded, such as search results. Beside favicon.svg it writes
- * favicon-<colour>.svg for each colour in colors.mjs, which the palette
- * button in the header (site/ColorToggle.astro) switches to. It runs in astro:build:done, which
+ * isn't loaded, such as search results. It runs in astro:build:done, which
  * is always Node, whatever the deploy target. In `astro dev`,
  * public/favicon.svg shows instead.
  */
@@ -53,11 +51,7 @@ export default function favicon() {
             ? buildFaviconIconSvg(Rocket, h[500], '#ffffff', 48, h[700])
             : buildFaviconSvg(letter, h[500], '#ffffff', 48, h[700]);
         await writeFile(join(out, 'favicon.svg'), draw(hex));
-        // One per colour as well, for the palette button in the header
-        // (site/ColorToggle.astro), which points the page's icon at the
-        // colour the visitor chose.
-        for (const [c, h] of Object.entries(colorHex)) await writeFile(join(out, `favicon-${c}.svg`), draw(h));
-        logger.info(`favicon.svg: ${showsRocket(name) ? 'the rocket' : `"${letter}"`} in ${color}, and one per colour`);
+        logger.info(`favicon.svg: ${showsRocket(name) ? 'the rocket' : `"${letter}"`} in ${color}`);
       },
     },
   };

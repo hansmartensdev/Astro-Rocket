@@ -18,9 +18,9 @@ import Header from '@/components/layout/Header.astro';
 import AnnounceBar from '@/components/fx/AnnounceBar.astro';
 import Monogram from '@/components/site/Monogram.astro';
 import MobileMenu from '@/components/site/MobileMenu.astro';
-import ColorToggle from '@/components/site/ColorToggle.astro';
 import { aurora } from '@/config/aurora.config.mjs';
-import { getLocale, localizeRoute } from '@/i18n';
+import siteConfig from '@/config/site.config';
+import { getLocale, localizeRoute, useTranslations } from '@/i18n';
 
 type Props = ComponentProps<typeof Header> & {
   /** The page opens with a hero (RocketHero). The header is then drawn dark
@@ -33,12 +33,21 @@ type Props = ComponentProps<typeof Header> & {
 const { hero = false, ...props } = Astro.props;
 
 const bar = aurora.announcement;
+const t = useTranslations(getLocale(Astro));
+// The GitHub icon: in the theme's demo (showcase on) it goes to the theme's
+// code on GitHub, as the footer's "The theme" column does; on your own site
+// to your own GitHub (site.config.ts → socialLinks). Without one there's no
+// icon.
+const themeRepo = 'https://github.com/hansmartensdev/Astro-Rocket';
+const ownGithub = siteConfig.socialLinks.find((url) => new URL(url).hostname === 'github.com');
+const github = aurora.showcase
+  ? { href: themeRepo, label: t('nav.github') }
+  : ownGithub && { href: ownGithub, label: t('contact.other.github') };
 // The search icon opens the search page (Pagefind); the phone menu has its
-// own search field as well. Where the GitHub icon was, the palette button
-// opens a panel to pick violet, blue or emerald (ColorToggle, colorSwitch in
-// aurora.config.mjs), on every screen; GitHub stays in the footer's Find me.
+// own search field as well.
 const actions = [
   { icon: 'search', href: localizeRoute('search', getLocale(Astro)), label: 'search.label', iconOnly: true },
+  ...(github ? [{ icon: 'github', href: github.href, label: github.label, iconOnly: true, target: '_blank' }] : []),
 ];
 ---
 
@@ -46,7 +55,6 @@ const actions = [
   {bar.show && <AnnounceBar id={bar.id} items={bar.items} closable={bar.closable !== false} class:list={['aurora-bar', 'fd-bar', !bar.mobile && 'fd-bar--no-phone']} />}
   <Header position="static" shape="bar" size="lg" showActiveState showCta actions={actions} {...props} class="aurora-header fd-header">
     <Monogram slot="logo" />
-    {aurora.colorSwitch && <ColorToggle slot="after-actions" />}
     <MobileMenu slot="mobile-menu" />
   </Header>
 </div>

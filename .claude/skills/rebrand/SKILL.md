@@ -7,7 +7,7 @@ description: Rebrand this site with a new colour, fonts, logo, favicon, site nam
 
 **First, read the Project notes in `AGENTS.md`.** They describe this site's own conventions and take priority over the examples here.
 
-The theme has three colours, `color: 'violet'` (the default), `'blue'` or `'emerald'` in `src/config/aurora.config.mjs`, and every shade of the chosen one comes from its scale in `src/styles/theme.css`. The hero, the header over it, the buttons, the cards' edges, the closing band, the drawn covers, the logo's badge and the favicon all follow that scale. Make every change in the theme's files: `src/styles/theme.css`, `src/config/colors.mjs`, `src/config/aurora.config.mjs`, `src/config/site.config.ts`, `astro.config.mjs`, `src/assets/branding/` and `public/favicon.svg`. The tokens in `src/styles/themes/` and `src/styles/tokens/` are Velocity's; override them in `theme.css`, which loads last, instead of editing them.
+The theme has two colours, `color: 'violet'` (the default) or `'blue'` in `src/config/aurora.config.mjs`, and every shade of the chosen one comes from its scale in `src/styles/theme.css`. The hero, the header over it, the buttons, the cards' edges, the closing band, the drawn covers, the logo's badge and the favicon all follow that scale. Make every change in the theme's files: `src/styles/theme.css`, `src/config/colors.mjs`, `src/config/aurora.config.mjs`, `src/config/site.config.ts`, `astro.config.mjs`, `src/assets/branding/` and `public/favicon.svg`. The tokens in `src/styles/themes/` and `src/styles/tokens/` are Velocity's; override them in `theme.css`, which loads last, instead of editing them.
 
 ## 1. Light or dark on a first visit
 
@@ -15,13 +15,13 @@ Set `defaultTheme` in `src/config/site.config.ts`: `'dark'` (the demo), `'light'
 
 ## 2. Change the colour
 
-The scales are the blocks under `:root, [data-color="violet"]`, `[data-color="blue"]` and `[data-color="emerald"]` near the top of `src/styles/theme.css`, each with `--rk-hue` and `--brand-50` to `--brand-950`, each an OKLCH value.
+The scales are the blocks under `:root, [data-color="violet"]` and `[data-color="blue"]` near the top of `src/styles/theme.css`, each with `--rk-hue` and `--brand-50` to `--brand-950`, each an OKLCH value.
 
 1. Convert the brand's hex colour to OKLCH and take its hue (the h value, 0 to 360).
 2. Set `--rk-hue` to it, and change the hue of every `--brand-*` step to match, keeping each step's lightness and chroma. The scale is set step by step, so Velocity's `--brand-hue` has no effect here. Keep the 500 bright and the 700 to 950 deep: the band and the covers start at the 500 and run into the deep shades, and their white and silver text is measured against them. The hero's Horizon and glow are the 500 too, the pill's icons the 400, and the primary buttons the 600 with white text.
 3. Convert the new 500, 600, 700 and 800 to hex and put them in `src/config/colors.mjs`. They're for what can't read CSS: the favicon (the 500 into the 700), the browser's `theme-color` and the share images (the 600, through `branding.colors.themeColor` in `site.config.ts`).
 
-You can keep the name `'violet'`, `'blue'` or `'emerald'` for the new scale: it's only the key that links `aurora.config.mjs`, `theme.css` and `colors.mjs`. To give it its own name, rename the key in all three places, in the `color` type at the top of `aurora.config.mjs`, in the palette button's list (`src/components/site/ColorToggle.astro`), the theme script (`src/layouts/theme-script.js`), the homepage's laptop pictures (`heroShots` in `PortfolioHomeView`) and the button's words (`colourSwitch.to` in the translations). With a single brand colour, set `colorSwitch: false`.
+You can keep the name `'violet'` or `'blue'` for the new scale: it's only the key that links `aurora.config.mjs`, `theme.css` and `colors.mjs`. To give it its own name, rename the key in all three places, in the `color` type at the top of `aurora.config.mjs`, in the palette button's list (`src/components/site/ColorToggle.astro`), the theme script (`src/layouts/theme-script.js`), the homepage's laptop pictures (`heroShots` in `PortfolioHomeView`) and the button's words (`colourSwitch.to` in the translations). With a single brand colour, set `colorSwitch: false`.
 
 - Yellow, lime and cyan hues (about 85 to 200) look much lighter at the same OKLCH lightness, so white text on them loses contrast.
 - Where `AGENTS.md` says a contrast was measured (the hero's words, the pill, the closing band's eyebrow and line, the covers' words, the announcement bar), measure it again in the new colour, on a desktop and a phone, in light and dark mode. Every text needs 4.5:1. Adjust the steps' lightness, not the components.

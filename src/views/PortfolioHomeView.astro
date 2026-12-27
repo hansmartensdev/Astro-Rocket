@@ -21,7 +21,6 @@ import Ticker from '@/components/fx/Ticker.astro';
 import { Image } from 'astro:assets';
 import heroViolet from '@/assets/hero/rocket.webp';
 import heroBlue from '@/assets/hero/rocket-blue.webp';
-import heroEmerald from '@/assets/hero/rocket-emerald.webp';
 import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
@@ -46,14 +45,9 @@ const t = useTranslations(locale);
 
 const projects = aurora.projects ? await getProjects(locale) : [];
 const posts = (await getPosts(locale)).slice(0, 3);
-// The hero's laptop shows the site in each of its colours: the one on
-// <html data-color> shows (the palette button in the header switches it),
-// the others wait unloaded. The site's own colour loads first.
-const heroShots = [
-  ['violet', heroViolet],
-  ['blue', heroBlue],
-  ['emerald', heroEmerald],
-] as const;
+// The hero's laptop shows the site in its own colour (aurora.config.mjs →
+// color).
+const heroShot = aurora.color === 'blue' ? heroBlue : heroViolet;
 
 
 // The stack strip: each tool with its logo.
@@ -140,17 +134,14 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       </Button>
     </div>
     <div class="hm-hero-shot">
-      <span class="hm-hero-tilt">{heroShots.map(([colour, src]) => (
-        <Image
-          src={src}
-          alt={t('portfolio.hero.shotAlt')}
-          widths={[640, 960, 1280, 1600, 2400]}
-          sizes="(min-width: 1064px) 900px, calc((100vw - 65px) * 0.9)"
-          loading={colour === aurora.color ? 'eager' : 'lazy'}
-          decoding="async"
-          data-shot={colour}
-        />
-      ))}</span>
+      <span class="hm-hero-tilt"><Image
+        src={heroShot}
+        alt={t('portfolio.hero.shotAlt')}
+        widths={[640, 960, 1280, 1600, 2400]}
+        sizes="(min-width: 1064px) 900px, calc((100vw - 65px) * 0.9)"
+        loading="eager"
+        decoding="async"
+      /></span>
     </div>
     <div class="hm-hero-tools">
       <p class="hm-hero-tools__label">{t('about.tools.title')}</p>
@@ -323,15 +314,6 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   .hm-hero-tilt {
     display: block;
     perspective: 1800px;
-  }
-  /* Only the picture in the page's colour shows (data-color on <html>). */
-  .hm-hero-shot :global(img[data-shot]) {
-    display: none !important;
-  }
-  :global(html[data-color='violet']) .hm-hero-shot :global(img[data-shot='violet']),
-  :global(html[data-color='blue']) .hm-hero-shot :global(img[data-shot='blue']),
-  :global(html[data-color='emerald']) .hm-hero-shot :global(img[data-shot='emerald']) {
-    display: block !important;
   }
   .hm-hero-shot :global(img) {
     display: block;

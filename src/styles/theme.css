@@ -92,8 +92,8 @@
     0 2px 4px oklch(50% 0.15 var(--rk-hue) / 0.08);
 }
 
-/* Astro Rocket's three colours: violet (Astro Aurora's, the default), blue
-   (Astro Rocket 2.7's) and emerald. The site's colour is `color` in
+/* Astro Rocket's two colours: violet (Astro Aurora's, the default) and blue
+   (Astro Rocket 2.7's). The site's colour is `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
    and the matching scale below colours the whole site. */
 :root,
@@ -132,24 +132,6 @@
   --brand-800: oklch(37.2% 0.13 255);
   --brand-900: oklch(26.5% 0.09 255);
   --brand-950: oklch(19% 0.065 255);
-}
-[data-color="emerald"] {
-  /* Emerald, a deep green held at hue 163 all the way up. Its scale sits a
-     little darker than a bright green's would, so white text keeps 4.5:1 on
-     the 600 (the buttons) and more on the hero's 700. */
-  --rk-hue: 163;
-  --rk-bar-lift: 0.03;
-  --brand-50: oklch(97.5% 0.02 163);
-  --brand-100: oklch(94.5% 0.05 163);
-  --brand-200: oklch(89% 0.09 163);
-  --brand-300: oklch(82% 0.13 163);
-  --brand-400: oklch(73% 0.16 163);
-  --brand-500: oklch(64% 0.15 163);
-  --brand-600: oklch(51% 0.13 163);
-  --brand-700: oklch(44% 0.11 163);
-  --brand-800: oklch(36% 0.09 163);
-  --brand-900: oklch(27% 0.065 163);
-  --brand-950: oklch(19% 0.045 163);
 }
 /*
  * A dark island on any page: give an element the classes `dark rk-dark-scope`

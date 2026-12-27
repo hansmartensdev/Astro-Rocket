@@ -1,6 +1,6 @@
 ---
 title: "The Site's Colour"
-description: "Astro Rocket comes in violet, blue or emerald, and the colour you pick runs through the whole site. To change it, you change one setting."
+description: "Astro Rocket comes in violet or blue, and the colour you pick runs through the whole site. To change it, you change one setting."
 publishedAt: 2026-11-25
 author: "Hans Martens"
 category: product
@@ -10,13 +10,11 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Rocket comes in three colours: violet, Astro Aurora's, which the demo uses, blue, Astro Rocket 2.7's, and emerald. You pick one in `src/config/aurora.config.mjs`:
+Astro Rocket comes in two colours: violet, Astro Aurora's, which the demo uses, and blue, Astro Rocket 2.7's. You pick one in `src/config/aurora.config.mjs`:
 
 ```js
-color: 'violet', // or 'blue' or 'emerald'
+color: 'violet', // or 'blue'
 ```
-
-The palette button in the header lets a visitor choose between the three as well: it opens a small panel with each colour and its name. The browser remembers the choice for the next page. Set `colorSwitch: false` to take the button away and keep the site in your own colour.
 
 ## What follows the colour
 
@@ -26,9 +24,8 @@ Everything that has a colour on the site:
 - the buttons and the links
 - the hero and the closing band
 - the covers the theme draws for posts and projects
-- the browser's theme colour
+- the browser's theme colour and the share images
 - the laptop picture on the homepage, which has a version for each colour
-- the share images, which stay in the colour you set, also when a visitor switches
 
 ## In dark and light mode
 
