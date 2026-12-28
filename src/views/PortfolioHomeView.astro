@@ -21,6 +21,7 @@ import Ticker from '@/components/fx/Ticker.astro';
 import { Image } from 'astro:assets';
 import heroViolet from '@/assets/hero/rocket.webp';
 import heroBlue from '@/assets/hero/rocket-blue.webp';
+import heroKeyboard from '@/assets/hero/keyboard.webp';
 import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
@@ -134,14 +135,26 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       </Button>
     </div>
     <div class="hm-hero-shot">
-      <span class="hm-hero-tilt"><Image
-        src={heroShot}
-        alt={t('portfolio.hero.shotAlt')}
-        widths={[640, 960, 1280, 1600, 2400]}
-        sizes="(min-width: 1064px) 900px, calc((100vw - 65px) * 0.9)"
-        loading="eager"
-        decoding="async"
-      /></span>
+      <div class="hm-lap">
+        <div class="hm-lap__stage">
+          <span class="hm-lap__deck"><Image
+            src={heroKeyboard}
+            alt=""
+            widths={[640, 960, 1280, 1600, 2288]}
+            sizes="(min-width: 1064px) 900px, calc((100vw - 65px) * 0.9)"
+            loading="eager"
+            decoding="async"
+          /></span>
+          <span class="hm-lap__lid"><Image
+            src={heroShot}
+            alt={t('portfolio.hero.shotAlt')}
+            widths={[640, 960, 1280, 1600, 2400]}
+            sizes="(min-width: 1064px) 787px, calc((100vw - 65px) * 0.79)"
+            loading="eager"
+            decoding="async"
+          /></span>
+        </div>
+      </div>
     </div>
     <div class="hm-hero-tools">
       <p class="hm-hero-tools__label">{t('about.tools.title')}</p>
@@ -282,11 +295,14 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       width: 100%;
     }
   }
-  /* The picture at the foot of the hero: the site's homepage on a laptop,
-     on a see-through ground (src/assets/hero/rocket.webp: the page taken at
-     1440 x 900 in dark mode). 900px wide on a desktop, 90% of the column
-     below that. The hero has no bottom padding, so the picture keeps its
-     own room above the tools. */
+  /* The picture at the foot of the hero: the site's homepage in a Chrome
+     window on a laptop, on a see-through ground, in two layers: the lid
+     (src/assets/hero/rocket.webp, or rocket-blue.webp for blue: the page
+     taken at 1536 x 778 in dark mode under Chrome's tab and address rows,
+     on a 16:9 screen of 1536 x 864) and the keyboard under it
+     (keyboard.webp), cut off below the keys and fading into the hero.
+     900px wide on a desktop, 90% of the column below that. The hero has no
+     bottom padding, so the picture keeps its own room above the tools. */
   .hm-hero-shot {
     display: block;
     margin-top: var(--space-16);
@@ -306,56 +322,107 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     background: radial-gradient(closest-side, color-mix(in oklch, var(--brand-500) 30%, transparent), transparent);
     pointer-events: none;
   }
-  /* The laptop leans back, turning on its top edge so it keeps the same
-     space under the buttons as a flat picture, and comes upright as it
-     scrolls into view (from when most of it shows): CSS scroll-driven
-     animation, no script. Browsers without it show it upright; reduced
-     motion keeps it still, leaning back. */
-  .hm-hero-tilt {
-    display: block;
-    perspective: 1800px;
+  /* The laptop is drawn in units of the picture's width (--u: 1830 units
+     across, 1101 down), so the browser's 3D view matches the one the
+     pictures were drawn in at every size: the keyboard lies flat towards
+     the viewer, seen from above, and the lid stands on its hinge. */
+  .hm-lap {
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 1830 / 1101;
+    view-timeline-name: --hm-lap;
   }
-  .hm-hero-shot :global(img) {
+  .hm-lap__stage {
+    --u: calc(100cqw / 1830);
+    position: absolute;
+    inset: 0;
+    perspective: calc(5600 * var(--u));
+    perspective-origin: calc(915 * var(--u)) calc(-181 * var(--u));
+  }
+  .hm-lap__deck {
+    position: absolute;
+    left: 0;
+    top: calc(947 * var(--u));
+    width: 100%;
+  }
+  /* The lid turns on its hinge (its bottom edge): it leans back further and
+     comes up to its own angle, 14°, as it scrolls into view (from when most
+     of the picture shows), while the keyboard stays where it is, and the
+     whole laptop zooms in 15% towards the middle of its screen: CSS
+     scroll-driven animation, no script. Browsers without it show the lid
+     at 14° and no zoom; reduced motion keeps it still, leaning back. */
+  .hm-lap__lid {
+    position: absolute;
+    left: calc(115 * var(--u));
+    top: calc(-21 * var(--u));
+    width: calc(1600 * var(--u));
+    transform-origin: 50% 100%;
+    transform: rotateX(40deg);
+  }
+  .hm-lap :global(img) {
     display: block;
     width: 100%;
     height: auto;
-    transform-origin: 50% 0;
-    transform: rotateX(18deg) scale(0.94);
+  }
+  .hm-lap__stage {
+    transform-origin: 50% 43%;
   }
   @supports (animation-timeline: view()) {
-    .hm-hero-shot :global(img) {
+    .hm-lap__lid,
+    .hm-lap__stage {
       /* Longhands: the CSS minifier folds the `animation` shorthand and
          animation-timeline into one `animation`, which browsers reject. */
-      animation-name: hm-straighten;
       animation-timing-function: linear;
       animation-fill-mode: both;
-      animation-timeline: view();
+      animation-timeline: --hm-lap;
       animation-range: entry 60% cover 65%;
+    }
+    .hm-lap__lid {
+      animation-name: hm-lid-up;
+    }
+    .hm-lap__stage {
+      animation-name: hm-lap-zoom;
+    }
+    /* The zoom grows the laptop downwards by 5.2% of its width (15% of the
+       57% under the middle of its screen): the same room under it keeps the
+       space above the tools as it was. */
+    .hm-lap {
+      margin-bottom: 5.2%;
     }
   }
   @supports not (animation-timeline: view()) {
-    .hm-hero-shot :global(img) {
-      transform: none;
+    .hm-lap__lid {
+      transform: rotateX(14deg);
     }
   }
-  @keyframes hm-straighten {
+  @keyframes hm-lid-up {
     to {
-      transform: none;
+      transform: rotateX(14deg);
+    }
+  }
+  @keyframes hm-lap-zoom {
+    to {
+      transform: scale(1.15);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .hm-hero-shot :global(img) {
+    .hm-lap__lid,
+    .hm-lap__stage {
       animation: none;
+    }
+    .hm-lap {
+      margin-bottom: 0;
     }
   }
   /* On a phone held upright the laptop sits on a deep panel in the site's
      colour (the brand's 700 into its 950, so it sits quietly in the dark
      hero), lit softly from the top and from both bottom corners, 16:11 with
-     rounded corners, 12px from the screen's edges, the laptop whole in the
-     middle, leaning back 8° and still, with a soft shadow under it. It
-     doesn't straighten as it scrolls there: browsers that can't do the
-     scroll-driven animation showed it upright, so every phone shows it the
-     same. The panel is the same in both modes, as the hero. */
+     rounded corners, 12px from the screen's edges, the laptop in the
+     middle with its lid at 14° and still, its keyboard fading into the
+     panel. The lid doesn't come up as it scrolls there: browsers that can't
+     do the scroll-driven animation showed it at its own angle, so every
+     phone shows it the same. The panel is the same in both modes, as the
+     hero. */
   @media (max-width: 767px) and (orientation: portrait) {
     .hm-hero-shot {
       overflow: hidden;
@@ -381,19 +448,20 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     .hm-hero-shot::before {
       display: none;
     }
-    .hm-hero-tilt {
+    .hm-lap {
       position: absolute;
-      top: 51.8%;
+      margin-bottom: 0;
+      top: 52%;
       left: 50%;
-      width: 95.5%;
+      width: 86%;
       translate: -50% -50%;
-      perspective: 1200px;
     }
-    .hm-hero-shot :global(img) {
+    .hm-lap__lid {
       animation: none;
-      transform: rotateX(8deg) scale(0.97);
-      transform-origin: 50% 50%;
-      filter: drop-shadow(0 30px 40px rgb(0 3 28 / 0.55));
+      transform: rotateX(14deg);
+    }
+    .hm-lap__stage {
+      animation: none;
     }
   }
   /* With the laptop, the hero is taller than a laptop's window, so from
