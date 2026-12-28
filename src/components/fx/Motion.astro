@@ -28,7 +28,8 @@
  *
  * Every piece below the hero animates, as in Astro Rocket 2.7: it's hidden
  * from the first paint (rv-wait), what's below the top three-quarters of the
- * screen waits until it's scrolled into view, and what's above it fades in
+ * screen (the whole screen on an upright tablet) waits until it's scrolled
+ * into view, and what's above it fades in
  * and rises 250ms after load, one piece 80ms after another, so no piece is
  * drawn in place and then pulled down to rise. A link to a #section shows that section straight away
  * instead of animating it mid-jump. Without JavaScript, without
@@ -97,8 +98,11 @@
     mark(main);
     // As in Astro Rocket 2.7: only the top three-quarters of the screen count
     // as the first screen. A piece lower down, peeking in at the bottom edge,
-    // waits for the scroll like the rest instead of rising from below it.
-    const fold = innerHeight * 0.75;
+    // waits for the scroll like the rest instead of rising from below it. On
+    // an upright tablet the screen is so tall that its bottom quarter stayed
+    // empty until the reader scrolled: there the whole screen counts, so it's
+    // filled at once.
+    const fold = innerHeight * (matchMedia('(min-width: 768px) and (orientation: portrait)').matches ? 1 : 0.75);
     // As in Astro Rocket 2.7: a piece starts once it's 15% of the screen above
     // the bottom edge, with 15% of it showing, so its rise plays in front of
     // the reader instead of being hidden by the scroll as it peeks in at the

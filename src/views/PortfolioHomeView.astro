@@ -19,8 +19,6 @@ import Icon from '@/components/ui/primitives/Icon/Icon.astro';
 import CountUp from '@/components/fx/CountUp.astro';
 import Ticker from '@/components/fx/Ticker.astro';
 import { Image } from 'astro:assets';
-import heroViolet from '@/assets/hero/rocket.webp';
-import heroBlue from '@/assets/hero/rocket-blue.webp';
 import ClosingCta from '@/components/fx/ClosingCta.astro';
 import Section from '@/components/site/Section.astro';
 import SectionHead from '@/components/site/SectionHead.astro';
@@ -45,9 +43,6 @@ const t = useTranslations(locale);
 
 const projects = aurora.projects ? await getProjects(locale) : [];
 const posts = (await getPosts(locale)).slice(0, 3);
-// The hero's browser window shows the site in its own colour (aurora.config.mjs →
-// color).
-const heroShot = aurora.color === 'blue' ? heroBlue : heroViolet;
 
 
 // The stack strip: each tool with its logo.
@@ -133,18 +128,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
         {t('portfolio.hero.secondary')}
       </Button>
     </div>
-    <div class="hm-hero-shot">
-      <span class="hm-hero-tilt"><Image
-        src={heroShot}
-        alt={t('portfolio.hero.shotAlt')}
-        widths={[640, 960, 1280, 1600, 2400]}
-        sizes="(min-width: 1064px) 900px, calc((100vw - 65px) * 0.9)"
-        loading="eager"
-        decoding="async"
-      /></span>
-    </div>
     <div class="hm-hero-tools">
-      <p class="hm-hero-tools__label">{t('about.tools.title')}</p>
       <Ticker items={ticker} fit />
     </div>
   </RocketHero>
@@ -180,7 +164,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   {projects.length > 0 && (
     <Section id="work" tone="secondary" aria-labelledby="rk-projects">
       <SectionHead id="rk-projects" icon="layers" badge={t('portfolio.work.eyebrow')} title={t('portfolio.work.title')} />
-      <ul class="grid gap-6 md:grid-cols-3" role="list">
+      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list">
         {projects.slice(0, 3).map((p) => (
           <li><RocketProjectCard project={p} /></li>
         ))}
@@ -282,102 +266,19 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       width: 100%;
     }
   }
-  /* The picture at the foot of the hero: the site's homepage in a Chrome
-     window, on its own (src/assets/hero/rocket.webp, or rocket-blue.webp
-     for blue): Chrome in dark mode with one tab and the address row, and
-     under it the page taken at 1536 x 778 in dark mode, a 16:9 window of
-     1536 x 864 as on a laptop's screen. 900px wide on a desktop, 90% of the
-     column below that. The hero has no bottom padding, so the picture keeps
-     its own room above the tools. */
-  .hm-hero-shot {
-    display: block;
-    margin-top: var(--space-16);
-    padding-bottom: clamp(56px, 7vw, 96px);
-    width: min(900px, calc((100% - 25px) * 0.9));
-    margin-inline: auto;
-    position: relative;
-    isolation: isolate;
-  }
-  /* A glow of its own behind the window, wider than the picture and
-     reaching below it, so the window sits in the hero's light. */
-  .hm-hero-shot::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 4% -18% -6%;
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--brand-500) 30%, transparent), transparent);
-    pointer-events: none;
-  }
-  /* The window leans back, turning on its top edge so it keeps the same
-     space under the buttons as a flat picture, and comes upright as it
-     scrolls into view (from when most of it shows): CSS scroll-driven
-     animation, no script. Browsers without it show it upright; reduced
-     motion keeps it still, leaning back. A fine light edge and a deep
-     shadow lift the dark window off the dark hero. */
-  .hm-hero-tilt {
-    display: block;
-    perspective: 1800px;
-  }
-  .hm-hero-shot :global(img) {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-    border: 1px solid color-mix(in oklch, var(--rk-grey, var(--foreground)) 24%, transparent);
-    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
-    transform-origin: 50% 0;
-    transform: rotateX(18deg) scale(0.94);
-  }
-  @supports (animation-timeline: view()) {
-    .hm-hero-shot :global(img) {
-      /* Longhands: the CSS minifier folds the `animation` shorthand and
-         animation-timeline into one `animation`, which browsers reject. */
-      animation-name: hm-straighten;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 65%;
-    }
-  }
-  @supports not (animation-timeline: view()) {
-    .hm-hero-shot :global(img) {
-      transform: none;
-    }
-  }
-  @keyframes hm-straighten {
-    to {
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hm-hero-shot :global(img) {
-      animation: none;
-    }
-  }
-  /* On a phone held upright the hero has no picture: the visitor is
-     already looking at the site at that size, and a desktop window would be
-     too small to read there. The hero ends with the buttons and the tools. */
-  @media (max-width: 767px) and (orientation: portrait) {
-    .hm-hero-shot {
-      display: none;
-    }
-    :global(.rk-hero.rk-hero--full:has(.hm-hero-shot)) {
-      padding-bottom: 56px;
-    }
-  }
-  /* With the window, the hero is taller than a laptop's window, so from
-     1024px it takes the other pages' top padding (.rk-hero--page in
-     RocketHero): its pill sits at the same height as theirs on every
-     window. */
+  /* From 1024px the homepage's hero takes the other pages' top padding
+     (.rk-hero--page in RocketHero): its pill sits at the same height as
+     theirs on every window. */
   @media (min-width: 1024px) {
     :global(main .rk-hero.rk-hero--full) {
       padding-top: clamp(72px, calc(50vh - 329px - var(--announce-h) / 2), 120px);
     }
   }
-  /* What I work with, at the foot of the hero under the window: a small
-     grey label in the mono font and the tools running under it, small and
-     grey too, so the hero stays calm. */
+  /* The tools at the foot of the hero, 64px under the buttons, as one row
+     running across (Ticker with `fit`), in the ticker's own proportions, as
+     on About; only their words are a softer grey, so the hero stays calm. */
   .hm-hero-tools {
+    margin-top: var(--space-16);
     padding-bottom: clamp(48px, 6vw, 80px);
     width: min(64rem, 100%);
     min-width: 0;
@@ -386,41 +287,25 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     /* The running row is wider than the screen: it mustn't widen the hero. */
     contain: inline-size;
   }
-  .hm-hero-tools__label {
-    margin: 0 0 18px;
-    font-family: var(--font-mono, ui-monospace, monospace);
-    font-size: 0.75rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--rk-grey-subtle);
-  }
   .hm-hero-tools :global(.fx-ticker .fx-ticker__list li) {
-    padding-right: 2.5rem;
-    font-size: 1.05rem;
     color: var(--rk-grey-muted);
   }
-  .hm-hero-tools :global(.fx-ticker .fx-ticker__list li::after) {
-    width: 7px;
-    height: 7px;
-    margin-left: 2.5rem;
+  /* On an upright tablet the hero is only as tall as its content, with
+     96px under the tools, so it doesn't end tight under the row. */
+  @media (min-width: 768px) and (orientation: portrait) {
+    .hm-hero-tools {
+      padding-bottom: 96px;
+    }
   }
-  .hm-hero-tools :global(.fx-ticker .fx-ticker__logo) {
-    width: 44px;
-    height: 44px;
-    margin-right: 14px;
-    scale: 0.8;
-    opacity: 0.8;
-  }
-  .hm-hero-tools :global(.fx-ticker .fx-ticker__logo svg) {
-    width: 22px;
-    height: 22px;
-  }
-  /* On a phone held upright the hero has no picture, so the tools sit 48px
-     under the buttons; the hero's padding (56px) follows them. */
+  /* On a phone held upright the tools sit 48px under the buttons, and the
+     hero's padding (56px) follows them. */
   @media (max-width: 767px) and (orientation: portrait) {
     .hm-hero-tools {
       margin-top: 48px;
       padding-bottom: 0;
+    }
+    :global(.rk-hero.rk-hero--full:has(.hm-hero-tools)) {
+      padding-bottom: 56px;
     }
   }
 </style>
