@@ -10,9 +10,10 @@
  * - The hero: its badge, heading, line and buttons slide up 80px one after
  *   another, 90ms apart (RocketHero's `.rk-hero__inner > *`). The heading
  *   only rises and doesn't fade, so the largest paint isn't held back.
- * - The header drops in from above at the same time, 150ms after the hero
- *   starts, when a visitor arrives from elsewhere; between this site's own
- *   pages it stays where it is.
+ * - The announcement bar and the header drop in from above together, as one
+ *   block, at the same time, 150ms after the hero starts, when a visitor
+ *   arrives from elsewhere; between this site's own pages they stay where
+ *   they are.
  * - Below the hero, as they scroll into view, once:
  *     [data-reveal]           slides up 96px and fades in. ="left"/"right"
  *                             come in from the side (from below on a phone),
@@ -315,13 +316,14 @@
     header[data-post-intro] > :nth-child(n + 4) {
       animation-delay: 450ms;
     }
-    /* The header drops in from above, just after the hero starts, when a
-       visitor arrives; moving between this site's own pages it stays put
-       (.nav-within, set by the layout's theme script). */
-    .aurora-top .aurora-header {
+    /* The announcement bar and the header drop in from above together, as
+       one block, just after the hero starts, when a visitor arrives; moving
+       between this site's own pages they stay put (.nav-within, set by the
+       layout's theme script). */
+    .aurora-top {
       animation: rk-header-drop 0.8s var(--rv-ease) 150ms both;
     }
-    .nav-within .aurora-top .aurora-header {
+    .nav-within .aurora-top {
       animation: none;
     }
   }

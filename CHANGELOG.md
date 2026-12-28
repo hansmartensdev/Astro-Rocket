@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The announcement bar drops in with the header:** when a visitor arrives, the bar and the header slide down from above together, as one block, with the same timing as the header had; before, the header slid in under a bar that stood still (`Motion`).
 - **The announcement bar in blue:** its lighter right end left the white text at 3.9:1 in blue. The end now lifts less in blue (`--rk-bar-lift`), so white keeps 4.5:1 in both colours.
 - **No gap above the stuck header:** with the bar's exact height, a browser that rounds the stuck block to whole device pixels could leave a sliver of the page showing above the header, on a phone and on posts and projects. The block now sticks 1px higher, with the header's top pixel above the screen, so neither the bar's edge nor the page can show there (`SiteHeader`).
 - **A project's cover on a phone:** the drawn cover at the top of a project's page sets its word at 10% of the cover's width, as a project's card does, so a name such as "E-Commerce Store" stays on one line on a phone too (`ProjectView`).
