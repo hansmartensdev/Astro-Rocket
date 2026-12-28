@@ -27,6 +27,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **The laptop in the pictures has a number pad:** the demo project's gallery pictures and the README's gallery show the keyboard with a number pad on the right (`src/assets/projects/astro-rocket-*.webp`, `.github/gallery.webp`).
 - **The homepage hero ends with the tools:** no laptop or picture and no label over the tools: under the buttons the tools run across, 64px down, in the ticker's own proportions, as on About (the hero had shrunk their logos and words). On an upright tablet the hero has 96px under them, as it did before. `src/assets/hero/` is gone.
 - **An upright tablet is filled at once:** there the whole screen counts as the first screen, so what's on it rises in just after load; before, only the top three-quarters did, and the bottom quarter stayed empty until the reader scrolled (`Motion`).
 - **Two columns of projects on an upright tablet:** the projects page and the homepage's projects show two cards a row below 1024px, three from 1024px, as the blog's posts do; three in a row made them narrow on a tablet held upright.
