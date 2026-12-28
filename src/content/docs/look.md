@@ -7,7 +7,7 @@ order: 2
 
 ## The colour
 
-`color` in `src/config/aurora.config.mjs` picks one of two colours: `'violet'` (Astro Aurora's, the default) or `'blue'` (Astro Rocket 2.7's). It colours the whole site: the buttons, the links, the hero, the cards' edges, the closing band, the post covers, the logo, the favicon and the homepage's laptop picture (the lid's screen, `src/assets/hero/rocket.webp` or `rocket-blue.webp`).
+`color` in `src/config/aurora.config.mjs` picks one of two colours: `'violet'` (Astro Aurora's, the default) or `'blue'` (Astro Rocket 2.7's). It colours the whole site: the buttons, the links, the hero, the cards' edges, the closing band, the post covers, the logo, the favicon and the homepage's browser window (`src/assets/hero/rocket.webp` or `rocket-blue.webp`).
 
 Each colour is a scale, `--brand-50` to `--brand-950`, in `src/styles/theme.css`, under `[data-color="violet"]` and `[data-color="blue"]`, with its hue in `--rk-hue`. `src/config/colors.mjs` holds the 500, 600, 700 and 800 shades of each as hex, for what can't read CSS: the browser's toolbar colour and the share images use the 600, and the favicon goes from the 500 to the 700, like the logo's badge. Change them together with the scale.
 

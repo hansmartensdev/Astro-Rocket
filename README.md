@@ -15,7 +15,7 @@ Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/veloci
 ## What's in it
 
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, a privacy page, search, docs and a components page.
-- **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a near-white silver. On the homepage it shows the site in a browser on a laptop, whose lid comes up as you scroll to it.
+- **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a near-white silver. On the homepage it shows the site in a browser window that comes upright as you scroll to it.
 - **Two colours:** violet (the default) or blue, set with one setting. The logo, the favicon, the buttons and the covers follow it.
 - **Light and dark mode,** with a switch in the header. The demo opens in dark mode.
 - **Fonts:** Outfit for headings, Manrope for text and JetBrains Mono for labels and code, served from the site itself.
