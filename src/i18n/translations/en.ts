@@ -369,7 +369,7 @@ const en = {
   portfolio: {
     hero: {
       /** The picture under the buttons: this site's homepage on a laptop
-       *  (src/assets/hero/rocket.webp). */
+       *  (src/assets/hero/rocket.webp, the laptop's lid with its screen). */
       shotAlt: 'The homepage of this website on a laptop',
       badge: 'Available for new projects',
       /** On the homepage and About the heading is the site's name
