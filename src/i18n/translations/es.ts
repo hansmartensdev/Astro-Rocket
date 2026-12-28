@@ -348,7 +348,7 @@ const es: SiteStrings = {
   },
   portfolio: {
     hero: {
-      shotAlt: 'La página de inicio de este sitio web en un portátil',
+      shotAlt: 'La página de inicio de este sitio web en una ventana del navegador',
       badge: 'Disponible para nuevos proyectos',
       role: 'Diseñador y desarrollador web',
       lead: 'Diseño y construyo sitios web rápidos y bonitos con Astro, desde el primer boceto hasta el día en que el sitio sale en línea.',
