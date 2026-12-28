@@ -351,7 +351,6 @@ const fr: SiteStrings = {
   },
   portfolio: {
     hero: {
-      shotAlt: "La page d'accueil de ce site web dans une fenêtre de navigateur",
       badge: 'Disponible pour de nouveaux projets',
       role: 'Designer & développeur web',
       lead: "Je conçois et réalise de beaux sites web rapides avec Astro, du premier croquis jusqu'à la mise en ligne.",
