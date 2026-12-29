@@ -3,10 +3,10 @@
  * SiteFooter: the footer on every page (every layout renders it).
  *
  * The logo on the left, then the columns: Navigation (the site's pages),
- * Contact me (the email from site.config.ts), Find me (the person's own
- * profiles, site.config.ts → socialLinks, as icons) and, with the components
- * page on, The theme (the docs, the components page, the theme's code and its
- * licence). Under them the site's name, large, across the foot of the page,
+ * with the components page on, The theme (the docs, the components page, the
+ * theme's code and its licence), Contact me (the email from site.config.ts)
+ * and Find me (the person's own profiles, site.config.ts → socialLinks, as
+ * icons). Under them the site's name, large, across the foot of the page,
  * and under the name the copyright with the privacy page, and the theme's
  * credit: "Built with Astro Rocket by Hans Martens", the theme linked to its
  * code and the name to hansmartens.dev, with "Astro Rocket is built on
@@ -67,37 +67,37 @@ const columns = 2 + (social.length > 0 ? 1 : 0) + (themeLinks.length > 0 ? 1 : 0
       <div class="gf-brand">
         <Monogram />
       </div>
-      <div class="gf-col">
+      <div class="gf-col gf-col--nav">
         <p class="gf-head">{t('footer.navigation')}</p>
         <ul role="list">
           {pages.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </div>
-      <div class="gf-col">
+      {themeLinks.length > 0 && (
+        <div class="gf-col gf-col--narrow">
+          <p class="gf-head">{t('footer.theme')}</p>
+          <ul role="list">
+            {themeLinks.map((l) => (
+              <li>
+                <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div class="gf-col gf-col--contact">
         <p class="gf-head">{t('footer.contactMe')}</p>
         <ul role="list">
           <li><a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a></li>
         </ul>
       </div>
       {social.length > 0 && (
-        <div class="gf-col">
+        <div class="gf-col gf-col--narrow">
           <p class="gf-head">{t('footer.findMe')}</p>
           <ul role="list" class="gf-social">
             {social.map((s) => (
               <li>
                 <a href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer"><Icon name={s.icon} size="md" /></a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {themeLinks.length > 0 && (
-        <div class="gf-col">
-          <p class="gf-head">{t('footer.theme')}</p>
-          <ul role="list">
-            {themeLinks.map((l) => (
-              <li>
-                <a href={l.href} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>{l.label}</a>
               </li>
             ))}
           </ul>
@@ -141,11 +141,21 @@ const columns = 2 + (social.length > 0 ? 1 : 0) + (themeLinks.length > 0 ? 1 : 0
     color: var(--color-foreground);
   }
 
-  /* The logo on the left, the columns at fixed widths on the right, as on
-     a wide screen the email needs the most room. */
+  /* The logo on the left, the columns at fixed widths on the right:
+     Navigation 180px, The theme 160px, Contact me 260px (on a wide screen
+     the email needs the most room), Find me 160px. */
   .gf-top {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 180px 260px repeat(calc(var(--gf-cols) - 2), 160px);
+    grid-template-columns: minmax(0, 1fr) repeat(var(--gf-cols), max-content);
+  }
+  .gf-col--nav {
+    width: 180px;
+  }
+  .gf-col--contact {
+    width: 260px;
+  }
+  .gf-col--narrow {
+    width: 160px;
   }
   .gf-col ul {
     display: flex;
@@ -263,6 +273,11 @@ const columns = 2 + (social.length > 0 ? 1 : 0) + (themeLinks.length > 0 ? 1 : 0
     }
     .gf-brand {
       grid-column: 1 / -1;
+    }
+    .gf-col--nav,
+    .gf-col--contact,
+    .gf-col--narrow {
+      width: auto;
     }
   }
   /* A phone: one column, and the copyright over the credit. */
