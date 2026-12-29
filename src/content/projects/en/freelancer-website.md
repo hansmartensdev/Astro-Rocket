@@ -19,9 +19,9 @@ gallery:
   - src: "../../../assets/projects/astro-rocket-home.webp"
     alt: "The Astro Rocket homepage in dark mode, on a laptop"
   - src: "../../../assets/projects/astro-rocket-projects.webp"
-    alt: "The 'Projects I've built' section in light mode, on a laptop"
+    alt: "The Projects page in light mode, on a laptop: 'Projects' and its tags in the dark hero, and the first project cards on the light page"
   - src: "../../../assets/projects/astro-rocket-components.webp"
-    alt: "The components page in dark mode, with its index and the Button component, on a laptop"
+    alt: "The components page in dark mode, on a laptop: '84 components, ready to use' in the hero with the search and the groups, and Form starting below"
   - src: "../../../assets/projects/astro-rocket-post.webp"
     alt: "A blog post's hero and cover in dark mode, with the hero's light behind the cover, on a laptop"
 featured: true
