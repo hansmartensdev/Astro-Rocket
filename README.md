@@ -16,7 +16,7 @@ Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/veloci
 
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, a privacy page, search, docs and a components page.
 - **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a near-white silver. On the homepage the tools you work with run across its foot.
-- **Two colours:** violet (the default) or blue, set with one setting. The logo, the favicon, the buttons and the covers follow it.
+- **Two colours:** blue (the default) or violet, set with one setting. The logo, the favicon, the buttons and the covers follow it.
 - **Light and dark mode,** with a switch in the header. The demo opens in dark mode.
 - **Fonts:** Outfit for headings, Manrope for text and JetBrains Mono for labels and code, served from the site itself.
 - **Four languages:** English, Spanish, French or Dutch, one per site, set with one setting.
@@ -62,7 +62,7 @@ The theme's switches are in `src/config/aurora.config.mjs`. Each one is explaine
 | Setting | What it does |
 |---|---|
 | `language` | The site's language: `'en'`, `'es'`, `'fr'` or `'nl'` |
-| `color` | The site's colour: `'violet'` or `'blue'` |
+| `color` | The site's colour: `'blue'` (the default) or `'violet'` |
 | `projects` | `false` removes the projects pages and their menu item |
 | `docs` | `false` removes the docs at `/docs/` and the links to them in the footer and the announcement bar. They're for the demo; turn them off on your own site |
 | `motion` | `false` turns the animations off |

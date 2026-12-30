@@ -1,6 +1,6 @@
 ---
 title: "The Site's Colour"
-description: "Astro Rocket comes in violet or blue, and the colour you pick runs through the whole site. To change it, you change one setting."
+description: "Astro Rocket comes in blue or violet, and the colour you pick runs through the whole site. To change it, you change one setting."
 publishedAt: 2026-11-25
 author: "Hans Martens"
 category: product
@@ -10,10 +10,10 @@ tags: ["Settings", "Design"]
 locale: en
 ---
 
-Astro Rocket comes in two colours: violet, Astro Aurora's, which the demo uses, and blue, Astro Rocket 2.7's. You pick one in `src/config/aurora.config.mjs`:
+Astro Rocket comes in two colours: blue, Astro Rocket 2.7's, which the demo uses, and violet, Astro Aurora's. You pick one in `src/config/aurora.config.mjs`:
 
 ```js
-color: 'violet', // or 'blue'
+color: 'blue', // or 'violet'
 ```
 
 ## What follows the colour

@@ -92,11 +92,10 @@
     0 2px 4px oklch(50% 0.15 var(--rk-hue) / 0.08);
 }
 
-/* Astro Rocket's two colours: violet (Astro Aurora's, the default) and blue
-   (Astro Rocket 2.7's). The site's colour is `color` in
+/* Astro Rocket's two colours: blue (Astro Rocket 2.7's, the default) and
+   violet (Astro Aurora's). The site's colour is `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
    and the matching scale below colours the whole site. */
-:root,
 [data-color="violet"] {
   /* Violet: Astro Aurora's (themes/midnight.css), a true purple. */
   /* The colour's hue, for the places that mix their own tint of it: the
@@ -114,6 +113,7 @@
   --brand-900: oklch(24% 0.1 295);
   --brand-950: oklch(17% 0.075 295);
 }
+:root,
 [data-color="blue"] {
   /* Blue: Astro Rocket 2.7's scale, a bright sky blue (hue 255, the
      lighter shades leaning a little towards azure), with a 950 added. */

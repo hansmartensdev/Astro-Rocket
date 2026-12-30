@@ -7,7 +7,7 @@ description: Rebrand this site with a new colour, fonts, logo, favicon, site nam
 
 **First, read the Project notes in `AGENTS.md`.** They describe this site's own conventions and take priority over the examples here.
 
-The theme has two colours, `color: 'violet'` (the default) or `'blue'` in `src/config/aurora.config.mjs`, and every shade of the chosen one comes from its scale in `src/styles/theme.css`. The hero, the header over it, the buttons, the cards' edges, the closing band, the drawn covers, the logo's badge and the favicon all follow that scale. Make every change in the theme's files: `src/styles/theme.css`, `src/config/colors.mjs`, `src/config/aurora.config.mjs`, `src/config/site.config.ts`, `astro.config.mjs`, `src/assets/branding/` and `public/favicon.svg`. The tokens in `src/styles/themes/` and `src/styles/tokens/` are Velocity's; override them in `theme.css`, which loads last, instead of editing them.
+The theme has two colours, `color: 'blue'` (the default) or `'violet'` in `src/config/aurora.config.mjs`, and every shade of the chosen one comes from its scale in `src/styles/theme.css`. The hero, the header over it, the buttons, the cards' edges, the closing band, the drawn covers, the logo's badge and the favicon all follow that scale. Make every change in the theme's files: `src/styles/theme.css`, `src/config/colors.mjs`, `src/config/aurora.config.mjs`, `src/config/site.config.ts`, `astro.config.mjs`, `src/assets/branding/` and `public/favicon.svg`. The tokens in `src/styles/themes/` and `src/styles/tokens/` are Velocity's; override them in `theme.css`, which loads last, instead of editing them.
 
 ## 1. Light or dark on a first visit
 
