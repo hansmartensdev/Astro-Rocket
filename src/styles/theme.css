@@ -436,17 +436,18 @@ html.dark [class~="border-brand-500/20"],
 }
 
 /* Headings in two steps, set by the heading's job, never by the page:
-   800 for the large ones (every hero's title, a section's heading, the
-   closing band's heading, the covers' word and the large figures; their
-   own components set it) and 700 for every other heading and title (card
-   titles, the headings in a post, a project or the docs, the footer's
-   column headings, names, the logo's name, the current link in a menu).
-   Outside any layer, so it wins over a font-medium or font-semibold a
-   heading carries. A section's heading (SectionHead) is also a little
-   tighter. */
+   700 for the large ones (every hero's title, a section's heading, the
+   other headings of a section's size, rk-title-lg, the closing band's
+   heading, the covers' word and the large figures; the hero, the closing
+   band, the covers and the figures set theirs in their own components)
+   and 600 for every other heading and title (card titles, the headings in
+   a post, a project or the docs, the footer's column headings, names, the
+   logo's name, the current link in a menu). Outside any layer, so it wins
+   over a weight class a heading carries. A section's heading (SectionHead)
+   is also a little tighter. */
 :root {
-  --theme-heading-weight: 700;
-  --nav-link-active-font-weight: 700;
+  --theme-heading-weight: 600;
+  --nav-link-active-font-weight: 600;
 }
 h1,
 h2,
@@ -454,10 +455,13 @@ h3,
 h4,
 h5,
 h6 {
+  font-weight: 600;
+}
+.rk-sh__title,
+.rk-title-lg {
   font-weight: 700;
 }
 .rk-sh__title {
-  font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.02;
 }
@@ -473,7 +477,7 @@ h6 {
 .rk-text :where(h2, h3, h4) {
   margin: 50px 0 20px;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 30px;
   letter-spacing: -0.01em;
 }

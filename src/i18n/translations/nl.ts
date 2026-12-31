@@ -28,7 +28,7 @@ const nl: SiteStrings & UIStrings = {
     label: 'Aankondiging',
     first: {
       tag: 'Nieuw',
-      title: 'Astro Rocket v3.1',
+      title: 'Astro Rocket v3.2',
       text: 'Haal het op GitHub en geef het thema een ster',
     },
     docs: { title: 'Docs', text: 'Hoe je Astro Rocket installeert en eigen maakt.' },

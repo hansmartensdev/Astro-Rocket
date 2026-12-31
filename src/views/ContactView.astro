@@ -61,7 +61,7 @@ const ways = [
 
   <Section tone="secondary" aria-labelledby="ct-form-title" inner="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-12">
     <Card variant="elevated" padding="lg" class="rk-glass ct__form" data-spot data-reveal>
-      <h2 id="ct-form-title" class="mb-6 font-display text-2xl font-bold text-foreground">{t('contact.form.title')}</h2>
+      <h2 id="ct-form-title" class="mb-6 font-display text-2xl font-semibold text-foreground">{t('contact.form.title')}</h2>
       <ContactForm
         submitLabel={t('contact.form.submit')}
         successMessage={t('contact.form.success')}
@@ -97,7 +97,7 @@ const ways = [
                     <Icon name={w.icon} size="md" />
                   </span>
                   <span>
-                    <span class="block font-bold text-foreground">{w.title}</span>
+                    <span class="block font-semibold text-foreground">{w.title}</span>
                     <span class="block text-sm text-foreground-muted">{w.note ? `${w.text} · ${w.note}` : w.text}</span>
                   </span>
                 </span>
@@ -111,7 +111,7 @@ const ways = [
               <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400" aria-hidden="true">
                 <Icon name="map-pin" size="md" />
               </span>
-              <span class="font-bold text-foreground">{t('portfolio.about.basedIn')}</span>
+              <span class="font-semibold text-foreground">{t('portfolio.about.basedIn')}</span>
             </span>
           </Card>
         </li>

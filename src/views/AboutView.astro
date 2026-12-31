@@ -76,7 +76,7 @@ const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) =
     <div class="flex flex-col gap-4" data-reveal>
       <div class="flex flex-col items-start gap-6">
         <Badge variant="brand" pill><Icon name="user" size="sm" />{k('who.eyebrow')}</Badge>
-        <h2 id="ab-who" class="font-display text-3xl font-bold text-foreground md:text-4xl">{k('who.title')}</h2>
+        <h2 id="ab-who" class="rk-title-lg font-display text-3xl font-bold text-foreground md:text-4xl">{k('who.title')}</h2>
       </div>
       {paragraphs.map((p) => <p class="text-lg leading-relaxed text-foreground-muted">{p}</p>)}
     </div>
@@ -84,7 +84,7 @@ const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) =
       <p class="mb-5 text-center text-sm font-medium text-brand-600 dark:text-brand-300">{t('portfolio.about.statsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
-          <strong class="font-display text-4xl font-extrabold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
+          <strong class="font-display text-4xl font-bold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
         </ProofTile>
         <ProofTile size="sm" icon="rocket" titleTag="p" title={t('portfolio.about.astro')} />
         <ProofTile size="sm" icon="globe" titleTag="p" title={t('portfolio.about.worldwide')} />

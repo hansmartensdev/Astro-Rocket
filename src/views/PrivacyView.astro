@@ -38,7 +38,7 @@ const date = updated.toLocaleDateString(locale, { day: 'numeric', month: 'long',
   <RocketHero icon="shield-check" size="page" id="pv-privacy" badge={t('privacy.badge')} lines={[t('privacy.title')]} lead={t('privacy.lead')} />
 
   <Section tone="secondary" inner="">
-    <div class="prose prose-lg prose-headings:font-display prose-headings:font-bold dark:prose-invert max-w-[68ch]">
+    <div class="prose prose-lg prose-headings:font-display prose-headings:font-semibold dark:prose-invert max-w-[68ch]">
       <p class="pr__updated">{t('privacy.updated', { date })}</p>
       <Privacy host={host} />
     </div>
