@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Room round the gallery's buttons, and rounded pictures:** on a project's page the capsule with the gallery's buttons has the same room above and below it, 12px on a phone and up to 20px on a large screen, on every device upright and on its side; on a phone and a tablet it touched the picture, and on a phone on its side it overlapped it. Every picture in the gallery, the small ones under it too, has rounded corners (`src/components/site/ProjectCarousel.astro`).
 - **The reading bar on the floating header again:** on a post and a docs page the bar that fills as the page is read runs along the top edge of the floating header once more, into its rounded corners at both ends, as before 3.2. Since 3.2 it ran along the top of the window, because it still looked for the full-width header of the versions in between (`src/components/site/ReadingProgress.astro`).
 
 ## [3.2.0] — 2026-12-31
