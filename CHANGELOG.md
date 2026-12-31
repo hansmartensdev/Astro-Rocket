@@ -8,13 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [3.2.0] — 2026-12-31
 
-3.2 brings back the hero in the site's colour on every page, with the floating glass header and the announcement bar as a capsule above it, and sets every heading in two weights, 700 for the large ones and 600 for every other title, with icons drawn in a line of 2. The site's name on the homepage and About sits on a block of the site's colour after a rocket, the tools run across under the homepage's buttons, the search moves into the menu on a phone, violet works as a second colour, and the light/dark switch grows as a circle out of its button.
+3.2 brings back the hero in the site's colour on every page, with the floating glass header and the announcement bar as a capsule above it, and sets every heading in two weights, 700 for the large ones and 600 for every other title, with icons drawn in a line of 2. The site's name on the homepage and About follows a rocket, the tools run across under the homepage's buttons, the search moves into the menu on a phone, violet works as a second colour, and the light/dark switch grows as a circle out of its button.
 
 ### Added
 
 - **The light/dark switch grows as a circle:** the new mode spreads out of the theme toggle until it covers the page (a view transition in `ThemeToggle`); it simply switches under reduced motion.
 - **A rocket before "Astro Rocket v3.2" in the announcement bar:** `titleIcon` on an announcement puts a Lucide icon before its title (`AnnounceBar`, `aurora.config.mjs`).
-- **The homepage's and About's heading highlight the site's name:** the name sits on a block of the brand's 600 with rounded corners and white words, after a rocket, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView` and `AboutView`).
+- **A rocket before the site's name:** on the homepage and About the heading's first line, the site's name, follows Lucide's rocket, in the heading's silver, without the dash that followed it (`markIcon` on `RocketHero`, set in `PortfolioHomeView` and `AboutView`).
 - **Violet as a second colour:** `color` in `aurora.config.mjs` is `'blue'` (Astro Rocket 2.7's, the default and the demo's) or `'violet'` (Astro Aurora's). Each has its scale in `theme.css` and its hex values in `colors.mjs`; the docs, the colour post, the README and the skills describe both. For a violet site, set `color: 'violet'`.
 
 ### Fixed

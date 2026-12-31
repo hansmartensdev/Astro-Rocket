@@ -38,9 +38,8 @@ interface Props {
   /** Marks the lines after the first (the homepage's "Web Designer &
    *  Developer"); they're set as the first. */
   highlight?: boolean;
-  /** The first line of the heading on a rounded block of the brand's 600,
-   *  in white, after this Lucide icon (the homepage: the site's name after a
-   *  rocket). */
+  /** A Lucide icon before the first line of the heading, in the heading's
+   *  silver (the homepage: the site's name after a rocket). */
   markIcon?: string;
   /** Kept for the pages that pass it; this hero has no separate glow. */
   glow?: boolean | 'wide';
@@ -510,19 +509,12 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-hero__line--soft {
     color: inherit;
   }
-  /* markIcon: the first line on a rounded block of the brand's 600 with
-     white words (5.2:1, as the primary button), after the icon. */
-  .rk-hero__line--mark {
-    margin-bottom: 0.12em;
-  }
+  /* markIcon: the icon before the first line's words, in the heading's
+     own silver. */
   .rk-hero__line--mark .rk-hero__words {
     display: inline-flex;
     align-items: center;
     gap: 0.22em;
-    padding: 0.02em 0.22em 0.08em 0.18em;
-    border-radius: 0.16em;
-    background: var(--brand-600);
-    color: #fff;
   }
   .rk-hero__line--mark :global(.rk-hero__mark-icon) {
     flex-shrink: 0;
