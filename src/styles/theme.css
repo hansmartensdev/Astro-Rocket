@@ -95,8 +95,10 @@
 /* Astro Rocket's two colours: blue (Astro Rocket 2.7's, the default) and
    violet (Astro Aurora's). The site's colour is `color` in
    src/config/aurora.config.mjs; BaseLayout puts it on <html> as data-color,
-   and the matching scale below colours the whole site. */
-[data-color="violet"] {
+   and the matching scale below colours the whole site. Violet's selector
+   names html so it outweighs the `:root` that blue's block starts with
+   (both would otherwise be equal, and the later one, blue, would win). */
+html[data-color="violet"] {
   /* Violet: Astro Aurora's (themes/midnight.css), a true purple. */
   /* The colour's hue, for the places that mix their own tint of it: the
      zebra's second background, the hero's dark ground and the covers. */
@@ -433,21 +435,29 @@ html.dark [class~="border-brand-500/20"],
   display: flow-root;
 }
 
-/* One weight for every heading: 500, Outfit's own (--theme-heading-weight
-   in midnight.css), the page's titles, the sections', the closing band's,
-   the cards' and the headings in a post or a project alike. Outside any
-   layer, so it wins over a font-bold or font-semibold a heading carries;
-   only bold words in the text are heavier (600). A section's heading
-   (SectionHead) is also a little tighter. */
+/* Headings in two steps, set by the heading's job, never by the page:
+   800 for the large ones (every hero's title, a section's heading, the
+   closing band's heading, the covers' word and the large figures; their
+   own components set it) and 700 for every other heading and title (card
+   titles, the headings in a post, a project or the docs, the footer's
+   column headings, names, the logo's name, the current link in a menu).
+   Outside any layer, so it wins over a font-medium or font-semibold a
+   heading carries. A section's heading (SectionHead) is also a little
+   tighter. */
+:root {
+  --theme-heading-weight: 700;
+  --nav-link-active-font-weight: 700;
+}
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
+  font-weight: 700;
 }
 .rk-sh__title {
+  font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.02;
 }
@@ -463,7 +473,7 @@ h6 {
 .rk-text :where(h2, h3, h4) {
   margin: 50px 0 20px;
   font-size: 22px;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 30px;
   letter-spacing: -0.01em;
 }
@@ -518,8 +528,3 @@ body {
   scroll-margin-top: 104px;
 }
 
-/* The block above the hero (the announcement bar and the header) on the
-   hero's own near-black ground, so the two read as one. */
-.aurora-top.rk-dark-scope {
-  background-color: oklch(13% 0.018 var(--rk-hue));
-}

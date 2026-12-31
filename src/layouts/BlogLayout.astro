@@ -130,7 +130,7 @@ const postSchema = createBlogPostSchema({
     overlap
     id="post-title"
     badge={t(`blogPage.categories.${category}`)}
-    icon={iconFor(category, icon)}
+    badgeIcon={iconFor(category, icon)}
     lines={[title]}
     lead={description}
   >
@@ -302,7 +302,7 @@ const postSchema = createBlogPostSchema({
     color: var(--color-foreground-muted);
   }
   .post-author__name {
-    font-weight: 500;
+    font-weight: 700;
     color: var(--color-foreground);
   }
   .post-author__sep {
