@@ -390,12 +390,14 @@ const posters = await Promise.all(
     scroll-snap-align: center;
     display: flex;
     justify-content: center;
-    padding: clamp(12px, 2.4vw, 32px) clamp(8px, 3vw, 48px) clamp(64px, 6vw, 80px);
+    /* Under the picture: the buttons' capsule with the same room above
+       and below it (--pg-gap), so it never touches the picture. */
+    padding: clamp(12px, 2.4vw, 32px) clamp(8px, 3vw, 48px) calc(var(--pg-ctrl-h) + 2 * var(--pg-gap));
   }
   /* On a phone the picture runs nearly from edge to edge. */
   @media (max-width: 639px) {
     .pg .pg__slide {
-      padding: 12px 6px 60px;
+      padding: 12px 6px calc(var(--pg-ctrl-h) + 2 * var(--pg-gap));
     }
   }
   /* One picture: no buttons under it, so less room at its foot. */
@@ -407,6 +409,11 @@ const posters = await Promise.all(
      never taller than the screen less the header and the room the panel
      needs round it (--pg-room), and it shrinks in width to keep its shape. */
   .pg {
+    /* The capsule's height (36px buttons, 4px padding, 1px edge) and the
+       room above and below it: 12px on a phone, up to 20px on a large
+       screen. */
+    --pg-ctrl-h: 46px;
+    --pg-gap: clamp(12px, 1.6vw, 20px);
     --pg-room: 250px;
     --pg-max-h: max(200px, calc(100svh - var(--header-h, 78px) - var(--pg-room)));
   }
@@ -419,17 +426,15 @@ const posters = await Promise.all(
      under the header, so it's as large as it can be and still shows whole. */
   @media (max-height: 500px) {
     .pg {
-      --pg-room: 72px;
+      --pg-gap: 12px;
+      --pg-room: 90px;
       --pg-max-h: max(160px, calc(100svh - var(--header-h, 78px) - var(--pg-room)));
     }
     .pg .pg__thumbs {
       display: none;
     }
     .pg .pg__slide {
-      padding: 8px 6px 52px;
-    }
-    .pg .pg__controls {
-      bottom: 8px;
+      padding: 8px 6px calc(var(--pg-ctrl-h) + 2 * var(--pg-gap));
     }
   }
   .pg__slide :global(img) {
@@ -438,6 +443,8 @@ const posters = await Promise.all(
     max-width: min(100%, 1000px);
     height: auto;
     max-height: var(--pg-max-h);
+    /* The picture's corners are rounded. */
+    border-radius: 12px;
     user-select: none;
   }
   .pg__video {
@@ -445,7 +452,7 @@ const posters = await Promise.all(
     width: min(100%, 1000px, calc(var(--pg-max-h) * 16 / 9));
     height: auto;
     aspect-ratio: 16 / 9;
-    border-radius: 8px;
+    border-radius: 12px;
     border: 1px solid rgb(255 255 255 / 0.24);
     background: oklch(12.5% 0.005 260);
     box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
@@ -453,7 +460,7 @@ const posters = await Promise.all(
   .pg__controls {
     position: absolute;
     left: 50%;
-    bottom: clamp(12px, 1.6vw, 20px);
+    bottom: var(--pg-gap);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -556,5 +563,8 @@ const posters = await Promise.all(
     display: block;
     width: 100%;
     height: auto;
+    /* The small picture's corners follow its frame's (8px less its 4px
+       padding). */
+    border-radius: 4px;
   }
 </style>
