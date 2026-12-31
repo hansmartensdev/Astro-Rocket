@@ -9,7 +9,7 @@ order: 3
 
 The header floats: a rounded capsule with the page showing around it, holding the logo, the menu, the theme toggle, the search icon, the GitHub icon and the "Get in touch" button. The GitHub icon links to your own GitHub (the GitHub link in `socialLinks` in `site.config.ts`; without one there's no icon); with `showcase` on, as in the theme's demo, it links to the theme's code. The search icon opens the search page (`/search/`). At the top of the page the header has no background, over the hero's colour; once the page scrolls its capsule comes in, a dark tinted glass with the page blurred behind it, dark over the hero in both modes and, in light mode, light once the hero has scrolled away under it. The script in `src/components/site/SiteHeader.astro` only changes its classes; the browser moves it.
 
-The theme toggle switches between light and dark with the new mode growing as a circle out of the button until it covers the page (`src/components/layout/ThemeToggle.astro`). Under reduced motion, or in a browser without view transitions, it simply switches.
+The theme toggle switches between light and dark at once, without an animation (`src/components/layout/ThemeToggle.astro`).
 
 From 1024px wide the header shows the menu; narrower screens get a menu button. On a phone, upright (below 640px) or on its side, the search icon and the header's button are hidden: the menu opens as a panel (`src/components/site/MobileMenu.astro`) with a search field, the pages with an icon each, and the header's button.
 

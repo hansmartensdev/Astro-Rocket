@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The light/dark switch without an animation:** the button switches the mode at once; the new mode no longer grows as a circle out of the button, and nothing fades while the colours change, so the header doesn't flash a colour between the two modes (`src/components/layout/ThemeToggle.astro`).
+
 ### Fixed
 
 - **The reading bar on the floating header again:** on a post and a docs page the bar that fills as the page is read runs along the top edge of the floating header once more, into its rounded corners at both ends, as before 3.2. Since 3.2 it ran along the top of the window, because it still looked for the full-width header of the versions in between (`src/components/site/ReadingProgress.astro`).
