@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **The reading bar on the floating header again:** on a post and a docs page the bar that fills as the page is read runs along the top edge of the floating header once more, into its rounded corners at both ends, as before 3.2. Since 3.2 it ran along the top of the window, because it still looked for the full-width header of the versions in between (`src/components/site/ReadingProgress.astro`).
+
 ## [3.2.0] — 2026-12-31
 
 3.2 brings back the hero in the site's colour on every page, with the floating glass header and the announcement bar as a capsule above it, and sets every heading in two weights, 700 for the large ones and 600 for every other title, with icons drawn in a line of 2. The site's name on the homepage and About follows a rocket, the tools run across under the homepage's buttons, the search moves into the menu on a phone, violet works as a second colour, and the light/dark switch grows as a circle out of its button.
