@@ -22,13 +22,4 @@
   // pulled down to rise (fx/Motion.astro shows them again; without Motion's
   // styles the class does nothing).
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('rv-wait');
-
-  // Arriving from another page of this site: the header is already there, so
-  // it doesn't drop in again (fx/Motion.astro). Read from the referrer, so
-  // nothing is stored.
-  try {
-    if (document.referrer && new URL(document.referrer).origin === location.origin) root.classList.add('nav-within');
-  } catch {
-    /* an unreadable referrer: the header drops in */
-  }
 })();
