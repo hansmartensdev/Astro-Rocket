@@ -84,7 +84,7 @@ const tools = (Object.keys(toolIcons) as (keyof typeof toolIcons)[]).map((key) =
       <p class="mb-5 text-center text-sm font-medium text-brand-600 dark:text-brand-300">{t('portfolio.about.statsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
-          <strong class="font-display text-4xl font-medium text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
+          <strong class="font-display text-4xl font-extrabold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
         </ProofTile>
         <ProofTile size="sm" icon="rocket" titleTag="p" title={t('portfolio.about.astro')} />
         <ProofTile size="sm" icon="globe" titleTag="p" title={t('portfolio.about.worldwide')} />

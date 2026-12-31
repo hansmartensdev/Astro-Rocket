@@ -189,7 +189,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
             <figcaption class="flex items-center gap-3 border-t border-border pt-4">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-medium text-brand-600 dark:text-brand-300" aria-hidden="true">{initials(q.name)}</span>
               <span>
-                <span class="block text-sm font-medium text-foreground">{q.name}</span>
+                <span class="block text-sm font-bold text-foreground">{q.name}</span>
                 <span class="block text-xs text-foreground-muted">{q.role}</span>
               </span>
             </figcaption>
@@ -217,7 +217,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       <p class="mb-5 text-center text-sm font-medium text-brand-600 dark:text-brand-400">{t('portfolio.about.statsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
-          <strong class="font-display text-4xl font-medium text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
+          <strong class="font-display text-4xl font-extrabold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
         </ProofTile>
         <ProofTile size="sm" icon="rocket" titleTag="p" title={t('portfolio.about.astro')} />
         <ProofTile size="sm" icon="globe" titleTag="p" title={t('portfolio.about.worldwide')} />
@@ -287,8 +287,15 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     /* The running row is wider than the screen: it mustn't widen the hero. */
     contain: inline-size;
   }
+  /* On the hero's colour: the words in the hero's softer silver, the logos
+     on a lighter disc, as Astro Rocket 2.7's strip. */
   .hm-hero-tools :global(.fx-ticker .fx-ticker__list li) {
-    color: var(--rk-grey-muted);
+    color: oklch(86% 0.018 var(--rk-hue));
+  }
+  .hm-hero-tools :global(.fx-ticker__logo) {
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
+    color: oklch(86% 0.018 var(--rk-hue));
   }
   /* On an upright tablet the hero is only as tall as its content, with
      96px under the tools, so it doesn't end tight under the row. */
