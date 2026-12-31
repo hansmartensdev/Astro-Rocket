@@ -102,7 +102,7 @@ const faqGroups = sp.faq.cards.map((card, c) => ({
       <div class:list={['flex flex-col gap-4', i % 2 === 1 && 'lg:order-2']} data-reveal>
         <div class="flex flex-col items-start gap-6">
           <Badge variant="brand" pill><Icon name={s.icon} size="sm" />{s.badge}</Badge>
-          <h2 id={`sv-${s.key}`} class="font-display text-3xl font-bold text-foreground md:text-4xl">{s.heading}</h2>
+          <h2 id={`sv-${s.key}`} class="rk-title-lg font-display text-3xl font-bold text-foreground md:text-4xl">{s.heading}</h2>
         </div>
         {s.paragraphs.map((para) => <p class="text-lg leading-relaxed text-foreground-muted">{para}</p>)}
         <Button href={s.href} variant="outline" trailingIcon="arrow-right" class="mt-2 self-start">{s.cta}</Button>

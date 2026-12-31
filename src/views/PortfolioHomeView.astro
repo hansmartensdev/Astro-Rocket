@@ -189,7 +189,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
             <figcaption class="flex items-center gap-3 border-t border-border pt-4">
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-500/15 text-sm font-medium text-brand-600 dark:text-brand-300" aria-hidden="true">{initials(q.name)}</span>
               <span>
-                <span class="block text-sm font-bold text-foreground">{q.name}</span>
+                <span class="block text-sm font-semibold text-foreground">{q.name}</span>
                 <span class="block text-xs text-foreground-muted">{q.role}</span>
               </span>
             </figcaption>
@@ -204,7 +204,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     <div class="flex flex-col justify-center" data-reveal>
       <div class="mb-6 flex flex-col items-start gap-6">
         <Badge variant="brand" pill><Icon name="user" size="sm" />{t('portfolio.about.eyebrow')}</Badge>
-        <h2 id="rk-about" class="font-display text-3xl font-bold text-foreground md:text-4xl">
+        <h2 id="rk-about" class="rk-title-lg font-display text-3xl font-bold text-foreground md:text-4xl">
           {t('portfolio.about.title')}<br />
           <span class="text-brand-600 dark:text-brand-400">{t('portfolio.about.titleHighlight')}</span>
         </h2>
@@ -217,7 +217,7 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
       <p class="mb-5 text-center text-sm font-medium text-brand-600 dark:text-brand-400">{t('portfolio.about.statsIntro')}</p>
       <div class="grid flex-1 auto-rows-fr grid-cols-2 gap-3">
         <ProofTile size="sm" titleTag="p" title={t('portfolio.about.yearsLabel')}>
-          <strong class="font-display text-4xl font-extrabold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
+          <strong class="font-display text-4xl font-bold text-foreground"><CountUp value={t('portfolio.about.years')} /></strong>
         </ProofTile>
         <ProofTile size="sm" icon="rocket" titleTag="p" title={t('portfolio.about.astro')} />
         <ProofTile size="sm" icon="globe" titleTag="p" title={t('portfolio.about.worldwide')} />
@@ -276,10 +276,12 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   }
   /* The tools at the foot of the hero, 64px under the buttons, as one row
      running across (Ticker with `fit`), in the ticker's own proportions, as
-     on About; only their words are a softer grey, so the hero stays calm. */
+     on About; only their words are a softer grey, so the hero stays calm.
+     The room under them is the hero's own padding (RocketHero), not theirs.
+     From 1024px they sit 46px under the buttons, so on a laptop's window of
+     about 1536 x 730 the whole row shows above the window's foot. */
   .hm-hero-tools {
     margin-top: var(--space-16);
-    padding-bottom: clamp(48px, 6vw, 80px);
     width: min(64rem, 100%);
     min-width: 0;
     margin-inline: auto;
@@ -297,11 +299,9 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
     color: oklch(86% 0.018 var(--rk-hue));
   }
-  /* On an upright tablet the hero is only as tall as its content, with
-     96px under the tools, so it doesn't end tight under the row. */
-  @media (min-width: 768px) and (orientation: portrait) {
+  @media (min-width: 1024px) {
     .hm-hero-tools {
-      padding-bottom: 96px;
+      margin-top: 46px;
     }
   }
   /* On a phone held upright the tools sit 48px under the buttons, and the
@@ -309,7 +309,6 @@ const zebra = { quotes: tone(quotesOnSecondary), about: tone(!quotesOnSecondary)
   @media (max-width: 767px) and (orientation: portrait) {
     .hm-hero-tools {
       margin-top: 48px;
-      padding-bottom: 0;
     }
     :global(.rk-hero.rk-hero--full:has(.hm-hero-tools)) {
       padding-bottom: 56px;

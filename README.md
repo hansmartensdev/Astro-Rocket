@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.1, 4 languages, MIT licence." width="100%"></p>
+<p align="center"><img src=".github/banner.webp" alt="Astro Rocket: a free Astro theme for web designers and developers. Version 3.2, 4 languages, MIT licence." width="100%"></p>
 
 <p align="center"><a href="https://hansmartens.dev/themes/">Check out all my other themes</a></p>
 
@@ -8,14 +8,14 @@ A free Astro theme by [Hans Martens](https://hansmartens.dev): a ready-made webs
 
 **Demo:** [astrorocket.dev](https://astrorocket.dev). The demo's name, projects and figures are examples.
 
-Astro Rocket 3.1 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
+Astro Rocket 3.2 is built on [Velocity](https://github.com/southwellmedia/velocity) by Southwell Media. Coming from 2.7? The [migration guide](CHANGELOG.md#migrating-from-27) says what moves where.
 
-<p align="center"><img src=".github/gallery.webp" alt="The Astro Rocket demo, one page after another: the homepage, the projects, the components page and a blog post." width="80%"></p>
+<p align="center"><img src=".github/gallery.webp" alt="The Astro Rocket demo in the theme's own gallery slider, one page after another: the homepage, the projects, the components page and a blog post." width="80%"></p>
 
 ## What's in it
 
 - **Pages:** a homepage, Services, Projects with a page per project, a blog, About, Contact, a privacy page, search, docs and a components page.
-- **A dark hero on every page,** in light and dark mode, with the site's colour coming in from the top and the heading in a near-white silver. On the homepage the tools you work with run across its foot.
+- **A hero in the site's colour on every page,** in light and dark mode, bright at the top and deep at the foot, under a floating header and announcement bar. On the homepage the tools you work with run across its foot.
 - **Two colours:** blue (the default) or violet, set with one setting. The logo, the favicon, the buttons and the covers follow it.
 - **Light and dark mode,** with a switch in the header. The demo opens in dark mode.
 - **Fonts:** Outfit for headings, Manrope for text and JetBrains Mono for labels and code, served from the site itself.

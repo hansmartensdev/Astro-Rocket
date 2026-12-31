@@ -17,13 +17,13 @@ icon: "rocket"
 #    alt: "What the video shows"
 gallery:
   - src: "../../../assets/projects/astro-rocket-home.webp"
-    alt: "The Astro Rocket homepage in dark mode, on a laptop"
+    alt: "The Astro Rocket homepage in dark mode: the announcement bar and the floating header, 'Astro Rocket' on a blue block after a rocket with 'Web Designer & Developer' under it, the two buttons and the tools running across"
   - src: "../../../assets/projects/astro-rocket-projects.webp"
-    alt: "The Projects page in light mode, on a laptop: 'Projects' and its tags in the dark hero, and the first project cards on the light page"
+    alt: "The Projects page in light mode: 'Projects' and its tags on the blue hero, and the first project cards on the light page"
   - src: "../../../assets/projects/astro-rocket-components.webp"
-    alt: "The components page in dark mode, on a laptop: '84 components, ready to use' in the hero with the search and the groups, and Form starting below"
+    alt: "The components page in dark mode: '84 components, ready to use' on the blue hero with the search and the groups"
   - src: "../../../assets/projects/astro-rocket-post.webp"
-    alt: "A blog post's hero and cover in dark mode, with the hero's light behind the cover, on a laptop"
+    alt: "A blog post in dark mode: 'The 84 Components' on the blue hero with the author, and the drawn cover rising over the hero's foot"
 featured: true
 order: 0
 locale: en
