@@ -28,7 +28,7 @@ The band at the foot of the pages takes its words from `closingContact`; Service
 
 Every page starts with the same hero, `src/components/site/RocketHero.astro`. Below it, a page is made only of the theme's shared parts, so all pages look alike:
 
-- `Section`: a section of the page, with `tone` `'default'` or `'secondary'`. Sections take turns, starting with `'secondary'`, which in dark mode is drawn as the darker background (the two trade places in dark mode, so the darker one comes first under the hero).
+- `Section`: a section of the page, with `tone` `'default'` or `'secondary'`. Sections take turns, starting with `'secondary'`, which is the second, tinted background; on the homepage in dark mode it's drawn as the darker background instead (the two trade places there, so the darker one comes first under the hero's black foot).
 - `SectionHead`: the centred heading, with a pill above it and a line under it.
 - `ProofTile`: the tile with an icon or a number, a title and a short text.
 - Velocity's `Card`, with `data-spot` for the edge in the site's colour and the light that follows the pointer.

@@ -191,9 +191,11 @@ html.dark:root {
 }
 
 /*
- * Dark mode only: the zebra starts with the darker of the two backgrounds
- * under the hero, so the step from the hero's near-black foot into the page
- * is small. Inside every section the two backgrounds trade places: a
+ * Dark mode, the homepage only: the zebra starts with the darker of the two
+ * backgrounds under the hero, so the step from the hero's black foot into
+ * the page is small. The other pages keep the lighter one first, under
+ * their hero's deep blue foot. Inside every section of the homepage the two
+ * backgrounds trade places: a
  * 'default' section is the lighter --rk-alt and a 'secondary' one the
  * darker page background, and everything in a section that reads
  * --background or --rk-alt (the cards, the "On this page" box, the docs'
@@ -202,12 +204,12 @@ html.dark:root {
  * lighter background is the near-white page, and the tint under the dark
  * hero is the smaller step. The closing band follows in ClosingCta.
  */
-html.dark .rk-section {
+html.dark:has(.rk-hero--full) .rk-section {
   --background: color-mix(in oklch, var(--brand-500) 9%, oklch(17% 0.012 var(--rk-hue)));
   --rk-alt: oklch(17% 0.03 var(--rk-hue));
   --color-background: var(--background);
 }
-html.dark .rk-section:not(.rk-section--alt) {
+html.dark:has(.rk-hero--full) .rk-section:not(.rk-section--alt) {
   background-color: var(--background);
 }
 
