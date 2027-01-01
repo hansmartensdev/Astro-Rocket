@@ -91,10 +91,10 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
      the band after a section takes the other one there too: the page's own
      colour after a 'default' section, the second background after a
      'secondary' one. After a post's or a project's text it stays --rk-alt. */
-  :global(html.dark .rk-section:not(.rk-section--alt)) + .rk-cta {
+  :global(html.dark:has(.rk-hero--full) .rk-section:not(.rk-section--alt)) + .rk-cta {
     background: transparent;
   }
-  :global(html.dark .rk-section--alt) + .rk-cta {
+  :global(html.dark:has(.rk-hero--full) .rk-section--alt) + .rk-cta {
     background: var(--rk-alt);
   }
   .rk-cta :global(.rk-cta__card) {
