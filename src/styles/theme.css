@@ -186,17 +186,8 @@ html[data-color="violet"] {
  * is a dark blue-grey instead of near-black, still darker than --rk-alt and
  * the cards, so the sections keep taking turns. Grey text on it keeps 7.6:1.
  */
-:root {
-  /* Dark mode's page background, named once: the page, the darker half of
-     the zebra and the foot of every hero but the homepage's in dark mode
-     (RocketHero), so the
-     hero runs into the first section without a step. Inside the hero
-     (class="dark") --background is the near-black of the dark island, so
-     the hero reads this one. */
-  --rk-page-dark: oklch(17% 0.03 var(--rk-hue));
-}
 html.dark:root {
-  --background: var(--rk-page-dark);
+  --background: oklch(17% 0.03 var(--rk-hue));
 }
 
 /*
@@ -213,7 +204,7 @@ html.dark:root {
  */
 html.dark .rk-section {
   --background: color-mix(in oklch, var(--brand-500) 9%, oklch(17% 0.012 var(--rk-hue)));
-  --rk-alt: var(--rk-page-dark);
+  --rk-alt: oklch(17% 0.03 var(--rk-hue));
   --color-background: var(--background);
 }
 html.dark .rk-section:not(.rk-section--alt) {
