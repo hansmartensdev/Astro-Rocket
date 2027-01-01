@@ -295,6 +295,14 @@ const words = lines.map((line) => line.split(' ').map((w) => ({ w, i: n++ })));
   .rk-hero--deep.rk-hero--full::before {
     background: linear-gradient(to bottom, var(--brand-500) 0%, #000 100%);
   }
+  /* Dark mode, every page but the homepage: the 500 into the page's own
+     dark background (--rk-page-dark, theme.css), the colour of the first
+     section under the hero, so the hero runs into the page without a step.
+     The homepage keeps its 500 into black, and light mode both gradients
+     above. */
+  :global(html.dark) .rk-hero--deep:not(.rk-hero--full)::before {
+    background: linear-gradient(to bottom, var(--brand-500) 0%, var(--rk-page-dark) 100%);
+  }
   .rk-hero--gradient .rk-hero__glass,
   .rk-hero--gradient .rk-hero__side,
   .rk-hero--gradient::after {
