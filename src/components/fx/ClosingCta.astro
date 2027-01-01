@@ -87,6 +87,16 @@ const secondary = own.secondary === false ? undefined : own.secondary ?? {
   :global(.rk-section--alt) + .rk-cta {
     background: transparent;
   }
+  /* Dark mode swaps the two backgrounds inside the sections (theme.css), so
+     the band after a section takes the other one there too: the page's own
+     colour after a 'default' section, the second background after a
+     'secondary' one. After a post's or a project's text it stays --rk-alt. */
+  :global(html.dark .rk-section:not(.rk-section--alt)) + .rk-cta {
+    background: transparent;
+  }
+  :global(html.dark .rk-section--alt) + .rk-cta {
+    background: var(--rk-alt);
+  }
   .rk-cta :global(.rk-cta__card) {
     border-radius: 1.25rem;
   }
