@@ -9,7 +9,7 @@ order: 1
 
 Behind the page is its own plain background, set by `src/components/fx/LightField.astro`. Nothing moves or glows behind it: the moving light, its still glow and the dot pattern are gone, so the page is calm. The rhythm comes from the sections, which take turns on two backgrounds (the zebra): a `default` section is the page's own background, a `secondary` one the second background, `--rk-alt` in `src/styles/theme.css`, a quiet solid shade with a hint of the site's colour, in both modes.
 
-Every page opens with the same hero, the same in light and dark mode, in the site's colour: the brand's bright 500 at the top, behind the floating header and the announcement bar too, into its deep 950 at the foot, with a fine rim along its bottom edge; the homepage's runs into black at the foot instead. Nothing in it moves. The homepage's hero ends with the tools running across under the buttons. A blog post's and a project's hero (`entry`) has the breadcrumbs above the pill and a smaller heading sized for a title of a few lines; a post's cover is pulled up over the hero's foot (`overlap`).
+Every page opens with the same hero, the same in light and dark mode, in the site's colour: the brand's bright 500 at the top, behind the floating header and the announcement bar too, into its deep 950 at the foot, with a straight bottom edge; the homepage's runs into black at the foot instead. Nothing in it moves. The homepage's hero ends with the tools running across under the buttons. A blog post's and a project's hero (`entry`) has the breadcrumbs above the pill and a smaller heading sized for a title of a few lines; a post's cover is pulled up over the hero's foot (`overlap`).
 
 The hero's words step down in grey from its heading, which is a near-white silver with a trace of the site's colour; on the homepage and About the heading's first line, the site's name, follows a rocket. The pill above the heading is solid in the brand's 700 with an edge in the site's colour: the homepage's starts with a dot that pulses like a light, every other page's with its icon. The blog's and projects' tags in their heroes are solid pills the same way; the chosen tag's words are the silver. The main button in the hero is a soft silver, so it shows on the hero's colour. All of it keeps 4.5:1.
 
@@ -17,7 +17,7 @@ The hero's words step down in grey from its heading, which is a near-white silve
 
 There are no lines between the parts of a page. The hero, the sections, the closing band and the footer each have their own background, and the change of background marks the border.
 
-In dark mode the page's own background, the darker half of the zebra, is a dark grey with a hint of the site's colour rather than near-black, so the page doesn't feel heavy; the second background and the cards stay a step lighter.
+In dark mode the page's own background, the darker half of the zebra, is a dark grey with a hint of the site's colour rather than near-black, so the page doesn't feel heavy; the second background and the cards stay a step lighter. In dark mode the zebra starts with the darker of the two under the hero, so the step from the hero's near-black foot into the page is small: the two backgrounds trade places inside the sections (`html.dark .rk-section` in `theme.css`), and the cards and the closing band follow. Light mode starts with the tint.
 
 ## The buttons
 

@@ -191,6 +191,27 @@ html.dark:root {
 }
 
 /*
+ * Dark mode only: the zebra starts with the darker of the two backgrounds
+ * under the hero, so the step from the hero's near-black foot into the page
+ * is small. Inside every section the two backgrounds trade places: a
+ * 'default' section is the lighter --rk-alt and a 'secondary' one the
+ * darker page background, and everything in a section that reads
+ * --background or --rk-alt (the cards, the "On this page" box, the docs'
+ * panel, the form fields) swaps with it, so a card is still the other of
+ * the two from what's behind it. Light mode keeps its order: there the
+ * lighter background is the near-white page, and the tint under the dark
+ * hero is the smaller step. The closing band follows in ClosingCta.
+ */
+html.dark .rk-section {
+  --background: color-mix(in oklch, var(--brand-500) 9%, oklch(17% 0.012 var(--rk-hue)));
+  --rk-alt: oklch(17% 0.03 var(--rk-hue));
+  --color-background: var(--background);
+}
+html.dark .rk-section:not(.rk-section--alt) {
+  background-color: var(--background);
+}
+
+/*
  * The dividers that stand on their own in the content: above the footer's
  * copyright, under a post's or a project's text, and above the related
  * posts. 2px in the stronger border colour, so they read as a line, not a
